@@ -120,6 +120,7 @@ def validate_contract():
                 matches = re.findall(r'^\s*\*?\s*' + field + r':[^\S\n]*(\S.*)$', header, re.M)
                 assert len(matches) == 1, f'Missing or duplicate {field}: {path}'
     dependencies = sum((DEPENDENCIES[key] for key in ('styles', 'head_scripts', 'defer_scripts')), [])
+    dependencies += sum((paths for group in DEPENDENCIES['conditional'].values() for paths in group.values()), [])
     assert len(dependencies) == len(set(dependencies)), 'Duplicate dependencies'
     actual = {str(p.relative_to(ROOT)) for folder, suffix in [('styles', '.css'), ('scripts', '.js')] for p in (ROOT / folder).rglob('*' + suffix)}
     assert set(dependencies) == actual, 'Manifest and implementation files differ'
@@ -164,7 +165,7 @@ def validate_contract():
     assert len({item['id'] for item in nav['sections']}) == len(nav['sections'])
     assert sorted(item['role'] for item in nav['sections'] if 'role' in item) == ['about','home','portfolio']
     assert [item['brand_key'] for item in nav['social']] == ['linkedin','github','email','discord']
-    assert brand['website'] != brand['legacy_website']
+    assert 'legacy_website' not in brand
     for item in nav['sections']+nav['github']+nav['resources']+nav['social']:
         if 'brand_key' in item: assert item['brand_key'] in brand,item
         if 'animation' in item: assert item['animation'] in DEPENDENCIES['lottie']['animations'],item
@@ -186,6 +187,11 @@ def validate_contract():
         path=ROOT/folder/f'disclosure.{ext}'
         assert not re.search(r'shared\.artifacts\.|data-ui-artifact-|ui-file-search',path.read_text()),path.name
     css=(ROOT/'styles/report-sections.css').read_text()
+    contextual = re.search(r'\.ui-artifact-controls \.ui-search-control\s*\{([^}]+)\}', css)
+    if contextual:
+        properties = {entry.split(':', 1)[0].strip() for entry in contextual[1].split(';') if entry.strip()}
+        assert properties <= {'flex', 'min-width', 'justify-content', 'margin'}, 'Artifact search may only own contextual layout'
+        css = css[:contextual.start()] + css[contextual.end():]
     assert not re.search(r'\.ui-(?:indexed-|toggle-art|search-control|file-search)',css),'Disclosure styling belongs to disclosure.css'
     assert 'localeModule' not in (ROOT/'tools/plotly_presentation.py').read_text()
     assert 'localeModule' not in (ROOT/'scripts/plotly.js').read_text()

@@ -10,7 +10,7 @@ from badge_catalog import active_entry
 from catalog import split_project_name
 from presentation import dictionaries, static_message
 from routing import Document, path_name, relative_href, resource_base, project_source_links
-from validation import fields, local_file, require
+from validation import local_file, require
 
 _FILE_TYPES = {
     'artifact': {'.png', '.jpg', '.jpeg', '.svg', '.csv', '.json', '.txt', '.pdf', '.xlsx'},
@@ -75,10 +75,15 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
     badges = {}
     require(all(isinstance(i, str) for i in meta['badges']), 'Invalid report badge ID')
     require(len(meta['badges']) == len(set(meta['badges'])), 'Duplicate report badge ID')
+    license_files = {'mit': 'LICENSE-CODE.txt', 'cc_by_nc_4_0': 'LICENSE-CONTENT.md'}
     for ident in dict.fromkeys(record['technologies'] + meta['badges']):
         entry = active_entry(ident, catalog)
         badge_files.add(entry['path'])
         badges[ident] = {'src': base + entry['path'], 'label': entry['label']}
+        if ident in license_files:
+            filename = license_files[ident]
+            local_file(Path(source), filename)
+            badges[ident]['href'] = brand['portfolio'].rstrip('/') + '/blob/main/' + filename
     context = {'title': message('content.page.title'), 'description': message('content.page.description'),
                'intro_title': message('content.project.intro.title'),
                'intro_subtitle': message('content.project.intro.subtitle') if display_subtitle else None,

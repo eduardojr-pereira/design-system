@@ -24,7 +24,9 @@ def resource_paths(root=ROOT, *, guide=False, plotly_runtime=False, landing=Fals
     ui = read_json(local_file(root, 'config/ui.json')) if ui_data is None else ui_data
     brand = read_json(local_file(root, 'config/brand.json')) if brand_data is None else brand_data
     asset = path_name(brand['asset_root'])
-    paths = ui['styles'] + ui['head_scripts'] + ui['defer_scripts']
+    landing_dependencies = ui['conditional']['landing']
+    styles = ui['styles'] + (landing_dependencies['styles'] if landing else [])
+    paths = styles + ui['head_scripts'] + ui['defer_scripts'] + (landing_dependencies['defer_scripts'] if landing else [])
     if len(paths) != len(set(paths)):
         raise ValueError('Duplicate canonical dependencies')
     for name in paths:
@@ -40,7 +42,7 @@ def resource_paths(root=ROOT, *, guide=False, plotly_runtime=False, landing=Fals
     for name in runtime:
         paths.append(asset + '/' + path_name(name))
     # Discover local CSS dependencies (currently fonts); preserve matching font notices.
-    for name in ui['styles']:
+    for name in styles:
         css = local_file(root, name).read_text(encoding='utf-8')
         for raw in re.findall(r'url\(\s*([^)]*?)\s*\)', css):
             ref = raw.strip().strip('"\'')
@@ -60,7 +62,6 @@ def resource_paths(root=ROOT, *, guide=False, plotly_runtime=False, landing=Fals
     if plotly_runtime:
         paths.append(PLOTLY_RUNTIME)
     if landing:
-        paths.extend(['styles/landing.css', 'scripts/landing.js'])
         paths.extend(institutional_media_paths(root, institutional_data(root) if institutional is None else institutional))
         permitted = {e['path'] for e in (load_catalog(root) if badge_data is None else badge_data)['entries'] if e['category'] == 'technologies'}
         if not set(badges).issubset(permitted):

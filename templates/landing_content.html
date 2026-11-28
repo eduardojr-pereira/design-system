@@ -34,15 +34,14 @@
 <section class="ui-landing-section ui-landing-catalog ui-container ui-container--wide" id="all-projects" data-ui-section aria-labelledby="landing-catalog-title">
   {{ e.section_heading(message('shared.nav.all_projects'),c['catalog.description'],'landing-catalog-title',section_motion=true,align='end') }}
   {{ i.catalog('landing-catalog',landing.projects,landing.areas,true) }}
-  <p class="ui-landing-catalog__note"{{ motion.section(order=1) }}{{ t.binding(c['catalog.foot']) }}>{{ t.value(c['catalog.foot']) }}</p>
 </section>
 {{ i.marquee(brand.email,'#contact',true) }}
 <section class="ui-landing-section ui-landing-about ui-container ui-container--wide" id="about" data-ui-section aria-labelledby="landing-about-title">
   {{ e.section_heading(message('shared.nav.about'),c['about.description'],'landing-about-title',section_motion=true) }}
   <div class="ui-landing-about__composition">
     <div class="ui-landing-about__portrait"{{ motion.section('reveal-left',entry='in-view',intensity='emphasis') }}><img src="{{ landing.media.portrait }}" alt="{{ t.value(c['about.alt']) }}"{{ t.binding(c['about.alt'],'alt') }} loading="lazy" decoding="async" width="1089" height="1445"></div>
-    <div class="ui-landing-about__panels" data-ui-disclosure-required{{ motion.section(order=2) }}>
-      {% for panel in landing.about %}{% call d.indexed_item(loop.index,panel.label,loop.first,'landing-about',color_token='--ui-color-accent') %}
+    <div class="ui-landing-about__panels" data-ui-disclosure-required="(min-width:761px)"{{ motion.section(order=2) }}>
+      {% for panel in landing.about %}{% call d.indexed_item(loop.index,panel.label,loop.first,'landing-about',color_token='--ui-color-accent',inactive_color_token='--ui-color-text') %}
       <div class="ui-landing-about__copy"{% if panel.background %} data-ui-parallax="background"{% endif %}>
         {% if panel.background %}<div class="ui-landing-about__background-clip" aria-hidden="true"><img class="ui-landing-about__background" src="{{ panel.background }}" alt="" loading="lazy" decoding="async"></div>{% endif %}
         <div class="ui-landing-about__identifier"><span aria-hidden="true">{{ '%02d'|format(loop.index) }}</span><span{{ t.binding(panel.eyebrow) }}>{{ t.value(panel.eyebrow) }}</span></div>
@@ -69,9 +68,9 @@
       <svg aria-hidden="true" class="ui-landing-cta__curtain" viewBox="0 0 1200 600" preserveAspectRatio="none" data-landing-curtain><defs><mask id="landing-cta-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="600"><rect width="1200" height="600" fill="white" data-landing-mask-base/><g fill="black" data-landing-zoom><path data-landing-vector="0"/><path data-landing-vector="1"/></g></mask></defs><rect width="1200" height="600" class="ui-landing-cta__cover" mask="url(#landing-cta-mask)" data-landing-cover/></svg>
       <span hidden data-landing-line="0"{{ t.binding(c['cta.line1']) }}>{{ t.value(c['cta.line1']) }}</span><span hidden data-landing-line="1"{{ t.binding(c['cta.line2']) }}>{{ t.value(c['cta.line2']) }}</span>
       <p class="ui-landing-cta__error" data-landing-video-error hidden{{ t.binding(c['cta.error']) }}>{{ t.value(c['cta.error']) }}</p>
+      <div class="ui-landing-cta__play" data-landing-video-control hidden><button type="button" title="{{ t.value(c['cta.play']) }}"{{ t.binding(c['cta.play'],'title') }}><span data-ui-label{{ t.binding(c['cta.play']) }}>{{ t.value(c['cta.play']) }}</span></button></div>
       <div class="ui-landing-cta__controls">
         <div class="ui-landing-cta__reveal" data-landing-reveal>{{ b.orbit_link('cta-contact',message('shared.action.hello'),message('shared.action.hello_ring'),'#contact','cta') }}</div>
-        <div class="ui-landing-cta__play" data-landing-video-control hidden>{{ b.radial_button(c['cta.play']) }}</div>
       </div>
     </div>
   </div>
@@ -92,7 +91,7 @@
           <div class="ui-landing-contact__send"{{ motion.section(order=4,trigger='once',intensity='subtle') }}>{{ b.send_action() }}</div>
         </fieldset>
         <p data-landing-form-status role="status" aria-live="polite"></p>
-        <p class="ui-landing-contact__note"{{ t.binding(c['contact.note']) }}>{{ t.value(c['contact.note']) }}</p>{{ n.text_link(brand.email,'mailto:'+brand.email) }}
+
       </form>
     </div>
   </div>

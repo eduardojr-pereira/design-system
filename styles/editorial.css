@@ -8,8 +8,8 @@
     align-items: flex-start;
     gap: var(--ui-space-2);
     border-bottom: 1px solid var(--ui-color-border);
-    padding-bottom: var(--ui-space-3);
-    margin-bottom: var(--ui-space-6);
+    padding-bottom: var(--ui-section-heading-padding,var(--ui-space-3));
+    margin-bottom: var(--ui-section-heading-margin,var(--ui-space-6));
     min-width: 0;
 }
 
@@ -115,18 +115,19 @@
     margin: 0;
     overflow-wrap: anywhere;
 }
-.ui-project-hero { padding-block:clamp(24px,4vh,48px) clamp(26px,4vh,48px); display:grid; scroll-margin-top:var(--ui-sticky-offset,0px); }
+.ui-project-hero { padding-block:var(--ui-section-padding); display:grid; scroll-margin-top:var(--ui-sticky-offset,0px); }
 .ui-project-hero__meta { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--ui-space-3); min-width:0; }
 .ui-project-hero__title { display:grid; gap:var(--ui-space-2); min-width:0; }
-.ui-project-hero__details { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(24px,4.5vw,86px); padding-top:clamp(10px,1.7vh,20px); border-top:1px solid var(--ui-color-border); }
+.ui-project-hero__subline { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--ui-space-3); min-width:0; }
+.ui-project-hero__details { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(24px,4.5vw,86px); padding-block:var(--ui-space-4); border-block-start:1px solid var(--ui-color-border); }
 .ui-project-hero__details--single { grid-template-columns:minmax(0,1fr); }
 .ui-project-hero__overview,.ui-project-hero__context,.ui-project-hero__group { display:grid; align-content:start; gap:var(--ui-space-3); min-width:0; }
 .ui-project-hero__context { gap:var(--ui-space-6); }
 .ui-project-hero__links { display:flex; flex-wrap:wrap; align-items:flex-start; gap:var(--ui-space-3) var(--ui-space-6); }
-.ui-project-hero__links .ui-link { min-width:min(100%,180px); font-size:15px; font-weight:var(--ui-weight-semibold); }
+.ui-project-hero__links .ui-link { min-width:min(100%,180px); font-size:15px; font-weight:var(--ui-weight-semibold); --ui-link-hover:var(--ui-color-accent); --ui-link-rule-offset:-1px; border-block-end:1px solid var(--ui-color-border); }
 .ui-project-hero__objectives { padding-inline-start:1.2em; }
 .ui-project-hero__objectives li + li { margin-top:var(--ui-space-2); }
-.ui-project-hero__technologies { display:grid; align-items:start; gap:var(--ui-space-3); border-top:1px solid var(--ui-color-border); padding-top:var(--ui-space-4); min-width:0; --ui-badge-height:24px; }
+.ui-project-hero__technologies { display:grid; align-items:start; gap:var(--ui-space-3); margin-block-start:var(--ui-space-3); min-width:0; --ui-badge-height:24px; }
 @media(max-width:850px) {
     .ui-project-hero__details { grid-template-columns:minmax(0,1fr); gap:var(--ui-space-6); }
 }
@@ -207,3 +208,7 @@
     line-height: var(--ui-line-caption);
     color: var(--ui-color-caption);
 }
+
+/* The report H1 is dominant; landing project cards retain their existing scale. */
+.ui-project-hero .ui-project-title { font-size: var(--ui-text-section-heading); }
+.ui-project-hero__overview .ui-project-intro-links { margin-block-start:var(--ui-space-2); }

@@ -61,7 +61,9 @@ def main():
                     page.locator('#line-chart[data-ui-plotly-ready]').wait_for(timeout=30000)
                     assert page.locator('#line-chart').evaluate('(n)=>Array.from(n.data[0].y)')==[2,3]
                     page.evaluate("UI.i18n.set('pt-BR'); UI.theme.set('light')")
-                    page.wait_for_function("document.querySelector('#line-chart').layout.title.text === 'Observações'")
+                    page.wait_for_function("document.querySelector('#line-chart').closest('[data-ui-plotly-container]').querySelector('h2,h3,h4,h5,h6').textContent.trim() === 'Observações'")
+                    assert page.locator('#line-chart').get_attribute('aria-label') == 'Observações'
+                    assert not page.locator('#line-chart').evaluate("n=>n.layout.title?.text")
                     page.wait_for_function("document.documentElement.dataset.theme === 'light'")
                     assert page.locator('#line-chart').evaluate('(n)=>Array.from(n.data[0].y)')==[2,3]
                     assert page.locator('[data-ui-artifact-explorer]').count()==1

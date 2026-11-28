@@ -39,8 +39,12 @@ def desktop(page,theme):
     assert hero.locator('.ui-project-hero__context li').count()==1
     assert hero.locator('[role=tablist]').count()==0
     def style(loc): return loc.evaluate('e=>[getComputedStyle(e).fontFamily,getComputedStyle(e).fontSize,getComputedStyle(e).fontWeight,getComputedStyle(e).lineHeight]')
-    assert style(hero.locator('.ui-project-title'))==style(page.locator('.ui-feature .ui-project-title'))
-    assert head.evaluate('e=>getComputedStyle(e).flexDirection')=='row'
+    hero_style = style(hero.locator('.ui-project-title')); card_style = style(page.locator('.ui-feature .ui-project-title'))
+    assert hero_style[0] == card_style[0] and hero_style[2] == card_style[2]
+    assert float(hero_style[1][:-2]) > float(card_style[1][:-2])
+    assert hero.locator('.ui-project-hero__details .ui-project-hero__technologies').count()==1
+    assert hero.locator('.ui-project-hero__details .ui-project-hero__links').count()==1
+    assert head.evaluate('e=>getComputedStyle(e).flexDirection')=='column'
     assert head.evaluate('e=>getComputedStyle(e).borderBottomWidth')=='1px'
     page.evaluate("UI.i18n.set('pt-BR')")
     assert hero.get_by_role('heading',name='Análise de demanda').count()==1
@@ -60,8 +64,9 @@ def responsive(page):
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     assert hero.locator('.ui-project-hero__title').evaluate('e=>getComputedStyle(e).opacity')=='1'
     page.set_viewport_size({'width':1280,'height':700})
-    assert head.evaluate('e=>getComputedStyle(e).flexDirection')=='row'
-    assert head.evaluate('e=>getComputedStyle(e).paddingBottom')=='10px'
+    assert head.evaluate('e=>getComputedStyle(e).flexDirection')=='column'
+    assert head.evaluate('e=>parseFloat(getComputedStyle(e).paddingBottom)>0')
+    assert head.locator('h2').evaluate('e=>e.getBoundingClientRect().bottom <= e.closest(".ui-section-heading").getBoundingClientRect().bottom')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     print('PASS: narrow stacked layout, reduced motion, short desktop heading and no overflow')
 

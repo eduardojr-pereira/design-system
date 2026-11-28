@@ -124,5 +124,15 @@
   },
   "plotly": {
     "locale": "vendor/plotly/pt-BR.json"
+  },
+  "conditional": {
+    "landing": {
+      "styles": [
+        "styles/landing.css"
+      ],
+      "defer_scripts": [
+        "scripts/landing.js"
+      ]
+    }
   }
 }

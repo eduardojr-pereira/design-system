@@ -12,7 +12,7 @@ TRACE_TEXT = re.compile(r'(?:name|text|hovertext|hovertemplate|texttemplate|(?:m
 TRACE_COLOR = re.compile(r'(?:marker\.color|marker\.line\.color|line\.color|fillcolor|(?:marker\.)?colorscale)')
 
 
-def chart_payload(ident, figure, *, translations=None, colors=(), palette=None, config=None, local=None, root=ROOT, messages=None):
+def chart_payload(ident, figure, *, translations=None, colors=(), palette=None, config=None, local=None, root=ROOT, messages=None, palettes=None):
     """Return inert JSON. `figure` is a JSON-compatible Plotly figure, not a notebook or HTML export."""
     if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*', ident):
         raise ValueError('Invalid chart ID')
@@ -63,7 +63,7 @@ def chart_payload(ident, figure, *, translations=None, colors=(), palette=None, 
             if not TRACE_TEXT.fullmatch(path): raise ValueError(f'Unsupported trace translation: {path}')
             key_check(value,path,figure['data'][index],trace=True)
     root=Path(root)
-    catalog=read_json(root / 'config/colormaps.json')['palettes']
+    catalog=read_json(root / 'config/colormaps.json')['palettes'] if palettes is None else palettes
     def categorical(name):
         v=catalog[name]
         if v['kind']!='categorical': raise ValueError('Expected categorical palette')

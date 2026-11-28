@@ -37,10 +37,6 @@
       "en": "Explore projects by area, technology or collection.",
       "pt-BR": "Explore projetos por área, tecnologia ou coleção."
     },
-    "catalog.foot": {
-      "en": "Only projects approved for publication appear here.",
-      "pt-BR": "Somente projetos aprovados para publicação são exibidos."
-    },
     "about.description": {
       "en": "Different experiences. A shared curiosity.",
       "pt-BR": "Diferentes experiências. Uma curiosidade em comum."
@@ -84,10 +80,6 @@
     "contact.intro": {
       "en": "Have a project, an opportunity, or an idea in mind? Send me a message.",
       "pt-BR": "Tem um projeto, uma oportunidade ou uma ideia em mente? Envie uma mensagem."
-    },
-    "contact.note": {
-      "en": "Message delivery is not configured. No information is transmitted; email is available below.",
-      "pt-BR": "O envio de mensagens ainda não está configurado. Nenhuma informação é transmitida; o e-mail está disponível abaixo."
     },
     "contact.valid": {
       "en": "Validation successful. No message was sent.",

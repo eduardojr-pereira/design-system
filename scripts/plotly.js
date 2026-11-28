@@ -115,10 +115,7 @@
         // Reserve a separate top area for the native modebar.
         // Legend and native selectors occupy independent rows.
         const oldTop = margin.t ?? 75;
-        const newTop = Math.max(
-            oldTop,
-            hasControls ? 150 : hasLegend ? 90 : 52
-        );
+        const newTop = hasControls ? (hasLegend ? 112 : 76) : hasLegend ? 56 : 30;
 
         margin.t = newTop;
         margin.autoexpand = true;
@@ -141,7 +138,7 @@
             };
         }
 
-        const controlY = 1 + (hasLegend ? 54 : 12) / innerHeight;
+        const controlY = 1 + (hasLegend ? 36 : 8) / innerHeight;
 
         if (selectors.length === 1) {
             Object.assign(selectors[0][1].rangeselector, {

@@ -26,18 +26,29 @@
         if (!host || !UI.assets) return;
         const settle=player=>player.goToAndStop(state.active?Math.max(0,Math.ceil(player.totalFrames)-1):0,true);
         const player=UI.assets.get(host);
-        if (player && !recolor) {
-            if (changed && animate && !reduced.matches && !document.hidden) {
+        const canAnimate=()=>animate && !reduced.matches && !document.hidden;
+        const playChange=player=>{
                 if (art.closest('.ui-indexed-item') && player.frameRate > 0) {
                     const timing=getComputedStyle(art).getPropertyValue('--ui-disclosure-duration').trim() || getComputedStyle(art).getPropertyValue('--ui-duration-link').trim();
                     const duration=parseFloat(timing)/(timing.endsWith('ms')?1000:1);
                     if (duration>0) player.setSpeed(player.totalFrames/(player.frameRate*duration));
                 }
                 player.setDirection(state.active?1:-1); player.play();
-            } else if (changed || !animate) settle(player);
+        };
+        if (player && !recolor) {
+            if (changed && canAnimate()) playChange(player);
+            else if (changed || !animate) settle(player);
         } else if (!state.mounted || changed || recolor) {
             state.mounted=true;
-            UI.assets.mount(host,{id:'search_to_x',variant:'theme',colorToken:state.colorToken,onReady:settle});
+            let pendingChange=changed;
+            const onReady=player=>{
+                const firstChange=pendingChange;pendingChange=false;
+                if(firstChange && canAnimate()) {
+                    player.goToAndStop(state.active?0:Math.max(0,Math.ceil(player.totalFrames)-1),true);
+                    playChange(player);
+                } else settle(player);
+            };
+            UI.assets.mount(host,{id:'search_to_x',variant:'theme',colorToken:state.colorToken,onReady});
         }
     }
     function searchControl(control) {
@@ -46,37 +57,49 @@
         const input=control.querySelector('[data-ui-search-query]');
         const art=toggle.querySelector('[data-ui-toggle-art]');
         let opened=false;
+        const persistent=control.dataset.uiSearchPersistent ? matchMedia(control.dataset.uiSearchPersistent) : null;
         function notify() {
             control.dispatchEvent(new CustomEvent('ui:searchchange',{bubbles:true,detail:{query:input.value}}));
         }
         function setOpen(value,focus=true) {
             opened=value;field.hidden=!value;
             toggle.setAttribute('aria-expanded',String(value));
-            UI.i18n.bind(toggle,'aria-label',value?control.dataset.uiSearchCloseLabel:control.dataset.uiSearchLabel);
+            UI.i18n.bind(toggle,'aria-label',persistent?.matches?control.dataset.uiSearchClearLabel:value?control.dataset.uiSearchCloseLabel:control.dataset.uiSearchLabel);
             toggleArt(art,value,focus,control.dataset.uiSearchColor);
             if(value && focus) input.focus();
             if(!value) {input.value='';notify();if(focus) toggle.focus();}
         }
-        toggle.addEventListener('click',()=>setOpen(!opened));
+        function clear(){input.value='';notify();input.focus({preventScroll:true});}
+        toggle.addEventListener('click',()=>persistent?.matches?clear():setOpen(!opened));
         input.addEventListener('input',notify);
-        input.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();setOpen(false);}});
-        control.hidden=false;setOpen(false,false);
+        input.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();if(persistent?.matches)clear();else setOpen(false);}});
+        persistent?.addEventListener('change',()=>{if(persistent.matches)setOpen(true,false);else if(!input.value)setOpen(false,false);else setOpen(true,false);});
+        control.hidden=false;setOpen(Boolean(persistent?.matches),false);
     }
     function indexedItem(item) {
         const art=item.querySelector(':scope > summary [data-ui-toggle-art]');
-        const update=animate=>toggleArt(art,item.open,animate,item.dataset.uiDisclosureColor||'--ui-color-text');
+        const update=animate=>toggleArt(art,item.open,animate,(!item.open&&item.dataset.uiDisclosureInactiveColor)||item.dataset.uiDisclosureColor||'--ui-color-text');
         update(false);
         item.addEventListener('toggle',()=>update(true));
         // A required-selection consumer uses native exclusive details, but
         // activating the already selected summary must not empty the group.
         if (item.name && item.parentElement?.hasAttribute('data-ui-disclosure-required')) {
             item.querySelector(':scope > summary').addEventListener('click',event=>{
-                if (item.open) event.preventDefault();
+                const condition=item.parentElement.dataset.uiDisclosureRequired;
+                if (item.open && (!condition || matchMedia(condition).matches)) event.preventDefault();
             });
         }
     }
     const start=()=>{
         document.querySelectorAll('[data-ui-search-control]').forEach(searchControl);
+        document.querySelectorAll('[data-ui-disclosure-required]').forEach(group=>{
+            const condition=group.dataset.uiDisclosureRequired;
+            if(!condition)return;
+            const media=matchMedia(condition), items=[...group.querySelectorAll(':scope > details')];
+            if(!media.matches)items.forEach(item=>item.open=false);
+            const ensure=()=>{if(media.matches&&!items.some(item=>item.open)&&items.length)items[0].open=true;};
+            media.addEventListener('change',ensure);ensure();
+        });
         document.querySelectorAll('.ui-indexed-item').forEach(indexedItem);
     };
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});else start();

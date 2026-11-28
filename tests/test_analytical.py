@@ -32,14 +32,24 @@ def markup():
     assert 'ui-feature__metrics' not in html
     return html
 
-def cols(page,selector):
-    return len(page.locator(selector).first.evaluate('e=>getComputedStyle(e).gridTemplateColumns').split())
+def rows(page, selector):
+    # Editorial grid tracks are 4/8/12; assert actual child geometry, not track count.
+    return page.locator(selector).first.evaluate("""e=>{
+        const boxes=[...e.children].filter(c=>c.getClientRects().length).map(c=>c.getBoundingClientRect());
+        const groups=[];
+        for(const box of boxes){
+            let row=groups.find(r=>Math.abs(r.top-box.top)<1);
+            if(!row){row={top:box.top,boxes:[]};groups.push(row);}
+            row.boxes.push(box);
+        }
+        return groups.sort((a,b)=>a.top-b.top).map(r=>r.boxes.length);
+    }""")
 
 def check_geometry(page):
     assert page.locator('.ui-metrics').count()==3
     assert page.locator('.ui-project-card.ui-surface').count()==1
     assert page.locator('.ui-selected .ui-metrics--compact').count()==1
-    for selector in ('.ui-grid .ui-surface','.ui-project-card'):
+    for selector in ('.ui-editorial-grid .ui-surface','.ui-project-card'):
         assert page.locator(selector).first.evaluate('e=>getComputedStyle(e).padding')=='22px'
         assert page.locator(selector).first.evaluate('e=>getComputedStyle(e).borderRadius')=='16px'
     assert page.locator('.ui-table th[scope="row"]').inner_text()=='<sample>'
@@ -56,7 +66,7 @@ if __name__=='__main__':
         try:
             for theme in ('dark','light'):
                 p=new_page(browser,viewport={'width':1280,'height':900},reduced_motion='reduce');load_page(p,html,theme,local=LOCAL,css='main{margin:20px;min-width:0}')
-                check_geometry(p);assert cols(p,'.ui-grid--three')==3 and cols(p,'.ui-grid--two')==2
+                check_geometry(p);assert rows(p,'.ui-grid--three')==[3] and rows(p,'.ui-grid--two')==[2]
                 assert p.locator('.ui-surface').first.evaluate('e=>getComputedStyle(e).backgroundColor')==('rgb(51, 50, 48)' if theme=='dark' else 'rgb(255, 255, 255)')
                 p.evaluate("UI.i18n.set('pt-BR')")
                 assert p.locator('.ui-metric strong').first.inner_text()=='1.200'
@@ -66,10 +76,13 @@ if __name__=='__main__':
                 assert p.locator('.ui-callout h2').text_content()=='Nota sintética'
                 print(f'PASS: {theme} shared card/metric geometry, semantic table, figure and translated values',flush=True);p.close()
             p=new_page(browser,viewport={'width':900,'height':800},reduced_motion='reduce');load_page(p,html,local=LOCAL,css='main{margin:20px;min-width:0}')
-            assert cols(p,'.ui-grid--three')==2
+            assert rows(p,'.ui-grid--three')==[2,1] and rows(p,'.ui-grid--two')==[2]
             p.set_viewport_size({'width':360,'height':740})
-            assert cols(p,'.ui-grid--three')==1 and cols(p,'.ui-grid--two')==1
-            assert cols(p,'.ui-metrics:not(.ui-metrics--compact)')==1 and cols(p,'.ui-metrics--compact')==2
+            assert rows(p,'.ui-grid--three')==[1,1,1] and rows(p,'.ui-grid--two')==[1,1]
+            assert rows(p,'.ui-metrics:not(.ui-metrics--compact) .ui-metrics__items')==[1,1]
+            compact=p.locator('.ui-metrics--compact').first
+            expected=[2] if compact.evaluate('e=>e.clientWidth')>=320 else [1,1]
+            assert rows(p,'.ui-metrics--compact .ui-metrics__items')==expected
             assert p.locator('.ui-table-scroll').evaluate('e=>e.scrollWidth>e.clientWidth')
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
             print('PASS: responsive grids, contained wide-table overflow and compact Selected metrics',flush=True);p.close()

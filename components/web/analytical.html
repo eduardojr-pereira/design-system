@@ -7,12 +7,12 @@
 {% macro surface() -%}
 <div class="ui-surface">{{ caller() }}</div>
 {%- endmacro %}
-{% macro grid(columns=2, evidence=false) -%}
-<div class="ui-editorial-grid{% if evidence %} ui-grid--evidence{% elif columns == 3 %} ui-grid--three{% elif columns == 2 %} ui-grid--two{% endif %}">{{ caller() }}</div>
+{% macro grid(columns=2, evidence=false, reverse=false) -%}
+<div class="ui-editorial-grid{% if evidence %} ui-grid--evidence{% if reverse %} ui-grid--evidence-reverse{% endif %}{% elif columns == 3 %} ui-grid--three{% elif columns == 2 %} ui-grid--two{% endif %}">{{ caller() }}</div>
 {%- endmacro %}
-{% macro metrics(items, compact=false, section_motion=false, protagonist=false, group=none) -%}
+{% macro metrics(items, compact=false, section_motion=false, protagonist=false, group=none, balanced=false, band=false, integrated=false) -%}
 {% if items %}
-<div class="ui-metrics{% if compact %} ui-metrics--compact{% endif %}{% if protagonist %} ui-metrics--protagonist{% endif %}"{% if section_motion %}{{ motion.section(order=3) }}{% endif %}>
+<div class="ui-metrics{% if compact %} ui-metrics--compact{% endif %}{% if protagonist %} ui-metrics--protagonist{% endif %}{% if balanced %} ui-metrics--balanced{% endif %}{% if band %} ui-metrics--band{% endif %}{% if integrated %} ui-metrics--integrated{% endif %}"{% if section_motion %}{{ motion.section(order=3) }}{% endif %}>
 {% if group %}<div class="ui-metrics__group">{{ e.eyebrow(group) }}</div>{% endif %}
 <div class="ui-metrics__items">
 {% for metric in items %}

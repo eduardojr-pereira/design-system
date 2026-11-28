@@ -27,7 +27,7 @@ def search_focus(page):
     field.fill('forca')
     assert page.locator('[data-ui-project]:visible').count()==1
     search.locator('[data-ui-search-toggle]').click()
-    assert field.input_value()=='' and page.locator('[data-ui-project]:visible').count()==2
+    assert search.locator('input[type=search]').input_value()=='' and not field.is_visible() and page.locator('[data-ui-project]:visible').count()==2
     search.locator('[data-ui-search-toggle]').click()
     assert field.evaluate('e=>e===document.activeElement')
     page.mouse.move(0,0)
@@ -38,12 +38,12 @@ def search_focus(page):
 def selected_action(page, hover=False):
     link=page.locator('[data-ui-slide]').first.get_by_role('link',name='View Project')
     assert link.get_attribute('href')=='#bike'
-    assert link.evaluate('e=>e.classList.contains("ui-link--diagonal") && e.classList.contains("ui-underline")')
+    assert link.evaluate('e=>e.classList.contains("ui-link--diagonal") && e.classList.contains("ui-action--pill")')
     assert link.locator('.ui-link__arrow').count()==1
     assert link.evaluate('e=>e.getBoundingClientRect().width<=e.closest(".ui-feature__copy").getBoundingClientRect().width')
     if hover:
         link.hover()
-        page.wait_for_function("e=>Math.abs(new DOMMatrix(getComputedStyle(e,'::after').transform).a-1)<.001",arg=link.element_handle())
+        page.wait_for_function("e=>Math.abs(new DOMMatrix(getComputedStyle(e).transform).a-1)<.001",arg=link.locator('.ui-action__fill').element_handle())
         page.mouse.move(0,0)
 
 
@@ -71,8 +71,8 @@ def desktop(page, theme):
     t=m.locator('.ui-marquee__lanes:not(.ui-marquee__lens) .ui-marquee__track').first
     before=t.evaluate('e=>e.style.transform');page.wait_for_timeout(200);assert t.evaluate('e=>e.style.transform')!=before
     m.get_by_role('link',name='Contact invitation').hover();page.wait_for_timeout(650);assert m.locator('[data-lens-active]').count()==1
-    before=t.evaluate('e=>e.style.transform');page.wait_for_timeout(250);assert t.evaluate('e=>e.style.transform')==before
-    lens=m.locator('.ui-marquee__lens .ui-marquee__track').first;assert lens.evaluate('e=>e.style.transform')==before
+    before=t.evaluate('e=>e.style.transform');page.wait_for_timeout(250);assert t.evaluate('e=>e.style.transform')!=before
+    assert m.evaluate("e=>{const a=e.querySelector('.ui-marquee__lanes:not(.ui-marquee__lens) .ui-marquee__track');const b=e.querySelector('.ui-marquee__lens .ui-marquee__track');return a.style.transform===b.style.transform;}")
     assert m.locator('.ui-marquee__lens').evaluate('e=>getComputedStyle(e).backgroundColor')==('rgb(255, 255, 255)' if theme=='dark' else 'rgb(0, 0, 0)')
     m.get_by_role('button',name='Pause marquee').click();page.mouse.move(0,0);before=t.evaluate('e=>e.style.transform');page.wait_for_timeout(250);assert t.evaluate('e=>e.style.transform')==before
     m.get_by_role('button',name='Play marquee').click();page.mouse.move(0,0);m.scroll_into_view_if_needed();page.wait_for_function('(before)=>document.querySelector(".ui-marquee__lanes:not(.ui-marquee__lens) .ui-marquee__track").style.transform!==before',arg=before,timeout=3000)

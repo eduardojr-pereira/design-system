@@ -182,6 +182,21 @@ class ReportContentTests(unittest.TestCase):
         self.meta['report']['files'].append({'path':'content/charts/line.json','role':'asset','label':None})
         self.reject('build-only inputs')
 
+    def test_license_links_use_portfolio_root(self):
+        self.meta['report']['badges']=['mit','cc_by_nc_4_0']
+        self.save()
+        for filename in ('LICENSE-CODE.txt','LICENSE-CONTENT.md'):
+            (self.source/filename).write_text('synthetic fixture',encoding='utf-8')
+        (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{{ b.badges(report.technologies) }}','{{ b.badges([report.badges.mit, report.badges.cc_by_nc_4_0]) }}'),encoding='utf-8')
+        build(self.source,self.plan,self.output)
+        html=(self.output/'reports/demo/index.html').read_text(encoding='utf-8')
+        for filename in ('LICENSE-CODE.txt','LICENSE-CONTENT.md'):
+            self.assertIn('href="https://github.com/eduardojr-pereira/data-science-portfolio/blob/main/'+filename+'" target="_blank" rel="noopener noreferrer"',html)
+
+    def test_missing_declared_license_file(self):
+        self.meta['report']['badges']=['mit']
+        self.reject('Missing/unsafe file: LICENSE-CODE.txt')
+
     def test_unknown_badge(self):
         self.meta['report']['badges']=['java']
         self.reject('Not an active graphical badge')

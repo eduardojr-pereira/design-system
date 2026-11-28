@@ -47,21 +47,20 @@
     transition: transform var(--ui-duration-fill) var(--ui-ease-out-circ);
     pointer-events: none;
 }
-.ui-action:not(:disabled):is(:hover, :focus-visible) { color: var(--ui-color-on-ink); border-color: var(--ui-color-ink); }
-.ui-action:not(:disabled):is(:hover, :focus-visible) .ui-action__fill { transform: translate(-50%, -50%) scale(1); }
+.ui-action:not(:disabled):is(:hover:where(:root[data-ui-hover] *), :focus-visible) { color: var(--ui-color-on-ink); border-color: var(--ui-color-ink); }
+.ui-action:not(:disabled):is(:hover:where(:root[data-ui-hover] *), :focus-visible) .ui-action__fill { transform: translate(-50%, -50%) scale(1); }
 .ui-action:disabled { opacity: .28; cursor: default; }
 .ui-action--pill .ui-action__body { padding: var(--ui-action-padding, 12px 22px); }
 .ui-action--pill { --ui-link-arrow-size: 24px; }
-.ui-action--download:not(:disabled):is(:hover,:focus-visible) .ui-link__arrow { transform:translateY(var(--ui-distance-arrow)); }
+.ui-action--download:not(:disabled):is(:hover:where(:root[data-ui-hover] *),:focus-visible) .ui-link__arrow { transform:translateY(var(--ui-distance-arrow)); }
 .ui-action--carousel { width: var(--ui-carousel-size, 45px); aspect-ratio: 1; border-color: var(--ui-color-border); }
 .ui-action--carousel svg { width: 21px; height: 21px; flex: none; pointer-events: none; }
 .ui-action--orbit {
-    --ui-action-fill-size: 68.0556%;
-    width: var(--ui-orbit-size, clamp(98px, 9.3vw, 138px));
+    --ui-action-fill-size:100%;
+    width: var(--ui-orbit-size, clamp(156px, 16vw, 200px));
     aspect-ratio: 1;
     border: 0;
 }
-.ui-action--orbit-hero { --ui-orbit-size: min(10.5vw, 11.25cqw, 18svh, 156px); }
 .ui-action--orbit .ui-action__body {
     overflow: visible;
     transform: translate(var(--ui-magnet-x, 0px), var(--ui-magnet-y, 0px));
@@ -71,7 +70,7 @@
 .ui-action__orbit { display: block; width: 100%; height: 100%; overflow: visible; }
 .ui-action__ring {
     transform-origin: 72px 72px;
-    fill: var(--ui-color-ink);
+    fill: currentColor;
     font-family: var(--ui-font-body);
     font-size: 9.1px;
     font-weight: var(--ui-weight-medium);
@@ -80,9 +79,9 @@
 }
 .ui-action__down { fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
 .ui-action__moving, .ui-action__trail { opacity: 0; }
-.ui-action--orbit:is(:hover, :focus-visible) .ui-action__idle { opacity: 0; }
-.ui-action--orbit:is(:hover, :focus-visible) .ui-action__moving { animation: ui-orbit-arrow var(--ui-duration-arrow-cycle) linear infinite; }
-.ui-action--orbit:is(:hover, :focus-visible) .ui-action__trail { animation: ui-orbit-trail var(--ui-duration-arrow-cycle) linear infinite; }
+.ui-action--orbit:is(:hover:where(:root[data-ui-hover] *), :focus-visible) .ui-action__idle { opacity: 0; }
+.ui-action--orbit:is(:hover:where(:root[data-ui-hover] *), :focus-visible) .ui-action__moving { animation: ui-orbit-arrow var(--ui-duration-arrow-cycle) linear infinite; }
+.ui-action--orbit:is(:hover:where(:root[data-ui-hover] *), :focus-visible) .ui-action__trail { animation: ui-orbit-trail var(--ui-duration-arrow-cycle) linear infinite; }
 .ui-action__trail--1 { animation-delay: var(--ui-delay-arrow-trail-first) !important; }
 .ui-action__trail--2 { animation-delay: var(--ui-delay-arrow-trail-second) !important; }
 .ui-action__trail--3 { animation-delay: var(--ui-delay-arrow-trail-third) !important; }
@@ -113,14 +112,13 @@
 .ui-send:is([data-state="success"], [data-state="error"]) .ui-send__status { opacity: 1; }
 .ui-send[data-state="error"] .ui-send__status { color: var(--ui-color-text); }
 @media (max-width: 720px) {
-    .ui-action--orbit-hero { --ui-orbit-size: clamp(90px, 17vw, 120px); }
-    .ui-action--orbit-cta { --ui-orbit-size: 100px; }
+    .ui-action--orbit { --ui-orbit-size: clamp(148px,46vw,180px); }
     .ui-action--carousel { --ui-carousel-size: 40px; }
 }
 @media (max-width: 420px) { .ui-action--carousel { --ui-carousel-size: 36px; } }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
     .ui-action--orbit .ui-action__body { transform: none; }
-    .ui-action--orbit:is(:hover, :focus-visible) .ui-action__idle { opacity: 1; }
+    .ui-action--orbit:is(:hover:where(:root[data-ui-hover] *), :focus-visible) .ui-action__idle { opacity: 1; }
     .ui-action--orbit :is(.ui-action__moving, .ui-action__trail) { animation: none !important; opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ui-action__ring { animation: none; } }

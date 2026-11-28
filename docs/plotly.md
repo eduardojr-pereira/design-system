@@ -86,3 +86,7 @@ visibility or selections.
 
 Exact control clearance, legend wrapping, localized labels and
 responsive behavior require final integrated visual validation.
+
+Editorial headings are centered above their chart viewport. Top geometry is compact and reserves separate rows for legends and controls; native menu hover/active fill is mapped to theme accent and on-accent text in the canonical stylesheet (pinned vendor runtime). Compact landing charts keep their own geometry.
+
+Native menu state colors: the vendor active fill is mapped to the accent only outside hover. Hover uses surface/text tokens as a pair; the header arrow always uses the theme text token. Test the actual pointer transitions in both themes, including the active option.

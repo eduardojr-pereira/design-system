@@ -68,11 +68,11 @@ _UNSUPPORTED_URL_ATTRIBUTES = frozenset({
     'action', 'formaction', 'srcset', 'imagesrcset', 'ping', 'srcdoc',
     'background', 'manifest', 'longdesc', 'usemap', 'profile', 'archive',
     'codebase', 'classid', 'lowsrc', 'dynsrc', 'attributionsrc',
+    'data-dark-en-src', 'data-dark-pt-src', 'data-light-en-src', 'data-light-pt-src',
 })
 _URL_ATTRIBUTES = frozenset({
     'href', 'src', 'poster', 'cite', 'xlink:href', 'data-light-src',
     'data-dark-src', 'data-en-src', 'data-pt-br-src',
-    'data-dark-en-src', 'data-dark-pt-src', 'data-light-en-src', 'data-light-pt-src',
     'data-ui-href-en', 'data-ui-href-pt-br',
 })
 _UNSUPPORTED_TAGS = frozenset({'base', 'iframe', 'frame', 'object', 'embed', 'applet'})

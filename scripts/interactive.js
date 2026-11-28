@@ -111,34 +111,12 @@
         prev.addEventListener('click',()=>go(index-1));next.addEventListener('click',()=>go(index+1));
         track.addEventListener('keydown',event=>{if(event.target!==track)return;const map={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:slides.length-1};if(event.key in map){event.preventDefault();go(map[event.key]);}});
         track.addEventListener('scroll',()=>{clearTimeout(settle);settle=setTimeout(()=>{const i=clamp(Math.round(track.scrollLeft/Math.max(1,track.clientWidth)));if(i!==index)update(i,true);},120);},{passive:true});
-        track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button,input,select,textarea'))return;drag={id:e.pointerId,x:e.clientX,left:track.scrollLeft,moved:false};});
+        track.addEventListener('pointerdown',e=>{if(slides.length<2||e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button,input,select,textarea'))return;drag={id:e.pointerId,x:e.clientX,left:track.scrollLeft,moved:false};});
         track.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6&&!drag.moved){drag.moved=true;track.setPointerCapture(e.pointerId);track.setAttribute('data-dragging','');}if(drag.moved){e.preventDefault();track.scrollLeft=drag.left-dx;}});
         function end(){if(!drag)return;const moved=drag.moved;drag=null;track.removeAttribute('data-dragging');if(moved){blockClick=true;go(Math.round(track.scrollLeft/Math.max(1,track.clientWidth)));setTimeout(()=>blockClick=false,0);}}
         window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
         track.addEventListener('click',e=>{if(blockClick){e.preventDefault();e.stopPropagation();}},true);
         window.addEventListener('resize',()=>track.scrollTo({left:index*track.clientWidth,behavior:'instant'}));
-        // The section header remains in the carousel's own containing block.
-        // Measure against the stable root top, not the shrinking header itself.
-        const heading=root.querySelector('[data-ui-carousel-header]');
-        if(heading){
-            let pending=0;
-            function pin(){
-                pending=0;
-                const style=getComputedStyle(heading), offset=parseFloat(style.top);
-                heading.toggleAttribute('data-ui-pinned',style.position==='sticky' && Number.isFinite(offset) && root.getBoundingClientRect().top<offset-.5);
-            }
-            function schedulePin(){if(!pending)pending=requestAnimationFrame(pin);}
-            window.addEventListener('scroll',schedulePin,{passive:true});
-            window.addEventListener('resize',schedulePin,{passive:true});
-            document.addEventListener('ui:languagechange',schedulePin);
-            if('ResizeObserver' in window){
-                const observer=new ResizeObserver(schedulePin);
-                observer.observe(root);
-                const globalHeader=document.querySelector('.ui-header');
-                if(globalHeader)observer.observe(globalHeader);
-            }
-            schedulePin();
-        }
         root.setAttribute('data-ui-enhanced','');update(0);
     }
     function marquee(root) {
@@ -146,12 +124,12 @@
         const tracks=all(lanes,'.ui-marquee__track');
         let lens=null,lensTracks=[], widths=[1,1], offsets=[0,0], paused=false, hover=false, focused=false, visible=!('IntersectionObserver' in window), raf=0,last=0,velocity=1,boost=0,scroll=window.scrollY;
         const motion = getComputedStyle(root);
-        const speeds = {compact:parseFloat(motion.getPropertyValue('--ui-speed-marquee-compact')), full:parseFloat(motion.getPropertyValue('--ui-speed-marquee')), secondary:parseFloat(motion.getPropertyValue('--ui-speed-marquee-secondary'))};
+        const speeds = {compact:parseFloat(motion.getPropertyValue('--ui-speed-marquee-compact')), full:parseFloat(motion.getPropertyValue('--ui-speed-marquee')), secondary:parseFloat(motion.getPropertyValue('--ui-speed-marquee-secondary')), hover:parseFloat(motion.getPropertyValue('--ui-speed-marquee-hover'))};
         const ramp=parseFloat(motion.getPropertyValue('--ui-marquee-ramp')), maxBoost=parseFloat(motion.getPropertyValue('--ui-marquee-scroll-boost')), scrollReference=parseFloat(motion.getPropertyValue('--ui-marquee-scroll-reference'));
         function paint(){tracks.forEach((track,i)=>{const transform=`translate3d(${i===0?offsets[i]-widths[i]:-offsets[i]}px,0,0)`;track.style.transform=transform;if(lensTracks[i])lensTracks[i].style.transform=transform;});}
         function stop(){cancelAnimationFrame(raf);raf=0;last=0;scroll=window.scrollY;}
         function eligible(){return !reduced.matches&&!paused&&visible&&!document.hidden;}
-        function target(){return hover||focused?0:1;}
+        function target(){return focused&&!hover?0:hover?speeds.hover:1;}
         function tick(now){
             raf=0;
             if(!eligible()){stop();return;}
@@ -172,7 +150,7 @@
         function schedule(){
             if(eligible()){
                 if(!raf&&(target()||velocity>0)){scroll=window.scrollY;last=0;raf=requestAnimationFrame(tick);}
-            }else{stop();boost=0;velocity=paused||hover||focused?0:1;}
+            }else{stop();boost=0;velocity=paused?0:target();}
             toggle.textContent=paused?'▶':'Ⅱ';UI.i18n.bind(toggle,'aria-label',paused?'shared.marquee.play':'shared.marquee.pause');
         }
         function decorativeCopy(node){const copy=node.cloneNode(true);for(const element of [copy,...copy.querySelectorAll("*")])for(const attr of [...element.attributes])if(attr.name.startsWith("data-i18n-"))element.removeAttribute(attr.name);return copy;}

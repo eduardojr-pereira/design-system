@@ -5,6 +5,9 @@
 
 (() => {
     'use strict';
+    const hoverCapability=matchMedia('(hover:hover) and (pointer:fine)');
+    const syncHover=()=>document.documentElement.toggleAttribute('data-ui-hover',hoverCapability.matches);
+    syncHover();hoverCapability.addEventListener('change',syncHover);
     const dropdown = '[data-ui-dropdown]';
     const filter = '[data-ui-filter]';
     const option = '[data-ui-filter-value]';
@@ -232,7 +235,7 @@
                 }
                 if (transitionVisible) {
                     const dominant = group.items.find(entry => visibleHeight(entry.section, top) > (innerHeight - top) / 2);
-                    if (dominant) { activate(group, dominant); continue; }
+                    activate(group, dominant || null); continue;
                 }
                 const offset = parseFloat(getComputedStyle(group.items[0].section).scrollMarginTop) || 0;
                 const sorted = [...group.items].sort((a, b) => a.section.getBoundingClientRect().top - b.section.getBoundingClientRect().top);

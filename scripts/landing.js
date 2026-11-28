@@ -58,7 +58,8 @@
         const toggle = playbackControl.querySelector('button');
         const toggleLabel = toggle.querySelector('[data-ui-label]');
         const outlines = JSON.parse(section.querySelector('#landing-cta-outlines').textContent);
-        let geometry = null, raf = 0, visible = false, paused = reduced.matches, failed = false;
+        let geometry = null, raf = 0, visible = false, paused = reduced.matches, failed = false, blocked = false, pending = false;
+        video.muted=true;video.defaultMuted=true;video.playsInline=true;
         const animate = () => !reduced.matches && innerHeight > 450;
         function update() {
             raf = 0;
@@ -98,19 +99,29 @@
         }
         function playback() {
             playbackControl.hidden = failed;
-            toggle.setAttribute('aria-pressed',String(paused));
-            UI.i18n.bind(toggleLabel,'text','content.landing.cta.'+(paused?'play':'pause'));
-            if (paused || !visible || document.hidden || failed) video.pause();
-            else video.play().catch(()=>{paused=true;playback();});
+            toggle.setAttribute('aria-pressed',String(paused||blocked));
+            toggle.toggleAttribute('data-landing-play-blocked',blocked);
+            const key='content.landing.cta.'+(paused||blocked?'play':'pause');
+            UI.i18n.bind(toggleLabel,'text',key);
+            UI.i18n.bind(toggle,'title',key);
+            if (paused || !visible || document.hidden || failed) {video.pause();return;}
+            if(blocked||pending||!video.paused)return;
+            pending=true;
+            video.play().then(()=>{blocked=false;}).catch(error=>{
+                // An interrupted play request is not a user pause.
+                if(error.name!=='AbortError' && visible && !document.hidden && !paused)blocked=true;
+            }).finally(()=>{pending=false; if(blocked||paused||!visible||document.hidden)playback();else if(video.paused && video.readyState>=2)requestAnimationFrame(playback);});
         }
-        toggle.addEventListener('click',()=>{paused=!paused;playback();});
+        toggle.addEventListener('click',()=>{if(blocked){blocked=false;paused=false;}else paused=!paused;playback();});
+        video.addEventListener('canplay',playback);
+        video.addEventListener('playing',()=>{blocked=false;playback();});
         video.addEventListener('error',()=>{failed=true;section.querySelector('[data-landing-video-error]').hidden=false;playback();});
-        if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;playback();}).observe(stage);
+        if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){video.preload='auto';blocked=false;}playback();}).observe(stage);
         else { visible=true; }
         if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
         addEventListener('scroll',schedule,{passive:true});
         addEventListener('resize',resize,{passive:true});
-        document.addEventListener('visibilitychange',playback);
+        document.addEventListener('visibilitychange',()=>{if(!document.hidden)blocked=false;playback();});
         document.addEventListener('ui:languagechange',()=>{resize();playback();});
         reduced.addEventListener('change',()=>{if(reduced.matches)paused=true;resize();playback();});
         resize(); playback();
@@ -194,6 +205,32 @@
         if('ResizeObserver' in window)new ResizeObserver(measure).observe(section);
         measure();sync();
     }
+    function stabilizeAbout(panels) {
+        const wide=matchMedia('(min-width:761px)');
+        let previousWidth=0, pending=0;
+        function measure(){
+            pending=0;
+            if(!wide.matches){panels.style.removeProperty('--ui-about-min-height');previousWidth=0;return;}
+            const width=panels.getBoundingClientRect().width;if(!width)return;
+            previousWidth=width;
+            const clone=panels.cloneNode(true);clone.removeAttribute('data-ui-disclosure-required');
+            clone.setAttribute('data-ui-measure','');clone.inert=true;clone.setAttribute('aria-hidden','true');
+            clone.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+            clone.style.width=width+'px';
+            const items=[...clone.querySelectorAll(':scope > details')];
+            items.forEach(item=>{item.removeAttribute('name');item.open=false;});
+            panels.parentElement.append(clone);
+            let height=0;
+            try { for(const item of items){item.open=true;height=Math.max(height,clone.getBoundingClientRect().height);item.open=false;} }
+            finally { clone.remove(); }
+            if(height)panels.style.setProperty('--ui-about-min-height',Math.ceil(height)+'px');
+        }
+        const schedule=()=>{if(!pending)pending=requestAnimationFrame(measure);};
+        if('ResizeObserver' in window)new ResizeObserver(()=>{if(Math.abs(panels.getBoundingClientRect().width-previousWidth)>.5)schedule();}).observe(panels);
+        addEventListener('resize',schedule,{passive:true});wide.addEventListener('change',schedule);
+        document.addEventListener('ui:languagechange',schedule);document.fonts?.ready.then(schedule);schedule();
+    }
+    document.querySelectorAll('.ui-landing-about__panels').forEach(stabilizeAbout);
     document.querySelectorAll('[data-landing-cta]').forEach(cta);
     document.querySelectorAll('[data-landing-contact]').forEach(contact);
 })();

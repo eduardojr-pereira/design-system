@@ -13,10 +13,11 @@ from validation import fields, local_file, read_json, require
 
 class ProjectEvidence:
     """One build-local input cache shared by the report and selected-project consumers."""
-    def __init__(self, source, record, *, shared=None):
+    def __init__(self, source, record, *, shared=None, palettes=None):
         self.root = Path(source) / record['path']
         self.translations = read_json(local_file(self.root, 'translations.json'))
         self.shared = dictionaries() if shared is None else shared
+        self.palettes = palettes
         dictionaries(self.translations, shared=self.shared)
         meta = record['report']
         fields(meta, {'files', 'charts', 'badges'} | ({'metrics'} if 'metrics' in meta else set()), 'report metadata')
@@ -61,7 +62,7 @@ class ProjectEvidence:
         mount = mount or ident
         return {'id': mount, 'label': message(item['label']),
                 'fallback': message(item['fallback']) if item['fallback'] is not None else None,
-                'payload': chart_payload(mount, local=local, messages=messages, **self.specs[path])}
+                'payload': chart_payload(mount, local=local, messages=messages, palettes=self.palettes, **self.specs[path])}
 
     def operand(self, selector):
         require(isinstance(selector, dict), 'Invalid metric selector')

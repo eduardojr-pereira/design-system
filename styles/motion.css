@@ -38,6 +38,7 @@
     --ui-speed-marquee-compact: 42;
     --ui-speed-marquee: 66;
     --ui-speed-marquee-secondary: .65;
+    --ui-speed-marquee-hover: .35;
     --ui-marquee-ramp: .11;
     --ui-marquee-scroll-boost: .55;
     --ui-marquee-scroll-reference: 1400;
@@ -179,11 +180,6 @@
     42% { opacity:1; transform:none; color:var(--ui-color-text); }
     86% { opacity:1; transform:none; color:var(--ui-color-text); }
     100% { opacity:0; transform:translateY(-.35em); color:var(--ui-color-text); }
-}
-
-@keyframes ui-motion-fade-out {
-    from { opacity: 1; }
-    to { opacity: 0; }
 }
 
 /* Keyboard navigation must never leave focus inside invisible content. */

@@ -39,7 +39,7 @@ python3 -m venv "$HOME/Downloads/ep-brand-build-env"
 "$HOME/Downloads/ep-brand-build-env/bin/python" -B "$checkout/tools/builder.py" --source "$SOURCE" --plan "$PLAN" --output "$OUTPUT"
 ```
 
-Do not consume mutable branches at build time. Do not create a permanent library copy inside the consumer. A production workflow and its fixed SHA will be established only in the publication stage. Local technical test output is not publication or visual acceptance.
+Do not consume mutable branches at build time. Do not create a permanent library copy inside the consumer. The Portfolio has a manual publication workflow; the approved immutable EP SHA and explicit deployment authorization are required in the publication stage. Local technical test output is not publication or visual acceptance.
 
 ## Validation
 
@@ -50,3 +50,5 @@ The orchestrator shares one validated registry and badge catalog with Landing an
 ### Build-scoped configuration reuse
 
 The builder shares the validated translation dictionary, brand identity, institutional content, badge catalog and UI dependency manifest with consumers during a render/build. Per-page and per-project translation bindings remain isolated. Resource selection is revalidated before copying; no global mutable cache or project-specific policy is introduced. Standalone helpers retain their validation and default loading behavior.
+
+Landing-only CSS and deferred scripts are declared in `config/ui.json` under `conditional.landing`; the builder resolves them for the institutional landing and the resource copier validates the same contract. Palette and badge data are shared within the build context, not cached globally.

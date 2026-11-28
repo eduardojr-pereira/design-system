@@ -16,10 +16,10 @@ def validate_guide_sections(ids, sections):
     require([len(s['paragraphs']) for s in sections] == [1, 5, 5, 11, 14, 9, 16, 15, 14, 11], 'Incomplete Style Guide demonstration copy')
 
 
-def guide_context(base,local,env,*,messages=None):
+def guide_context(base,local,env,*,messages=None,badge_data=None,palettes=None):
     extra={}
     groups = {name: [] for name in ('technologies', 'licenses', 'status')}
-    for entry in load_catalog()['entries']:
+    for entry in (load_catalog() if badge_data is None else badge_data)['entries']:
         groups[entry['category']].append({'src': base + entry['path'], 'label': entry['label']})
     extra['guide_badges'] = groups
     extra.update(guide_runtime_href=base+PLOTLY_RUNTIME,guide_demo_href=base+'style_guide/demo.js',guide_layout_href=base+'style_guide/layout.css')
@@ -34,10 +34,11 @@ def guide_context(base,local,env,*,messages=None):
     require(json.loads((ROOT/'style_guide/samples/summary.json').read_text(encoding='utf-8'))==summary, 'Stale specimen summary; regenerate derived artifacts from the CSV')
     extra['guide_summary']=summary
     figure={'data':[{'type':'scatter','mode':'lines+markers','x':periods,'y':values} for values in series],'layout':{'height':360,'margin':{'l':60,'r':25,'t':65,'b':60}}}
+    palettes = json.loads((ROOT/'config/colormaps.json').read_text(encoding='utf-8'))['palettes'] if palettes is None else palettes
     keys='content.section.7.paragraph.'
-    extra['guide_line']=chart_payload('guide-line',figure,palette='ep-muted-pastel',local=local,messages=messages,translations={'layout':{'title.text':keys+'1','xaxis.title.text':keys+'2','yaxis.title.text':keys+'3'},'traces':[{'index':0,'fields':{'name':keys+'4'}},{'index':1,'fields':{'name':keys+'5'}}]})
+    extra['guide_line']=chart_payload('guide-line',figure,palette='ep-muted-pastel',local=local,messages=messages,palettes=palettes,translations={'layout':{'title.text':keys+'1','xaxis.title.text':keys+'2','yaxis.title.text':keys+'3'},'traces':[{'index':0,'fields':{'name':keys+'4'}},{'index':1,'fields':{'name':keys+'5'}}]})
     heat={'data':[{'type':'heatmap','z':[[1,2,4],[2,4,6],[4,6,9]]}],'layout':{'height':350,'margin':{'l':55,'r':25,'t':60,'b':45}}}
-    extra['guide_heat']=chart_payload('guide-heat',heat,local=local,messages=messages,colors=[{'trace':0,'path':'colorscale','palette':'nuuk'}],translations={'layout':{'title.text':keys+'7'}})
+    extra['guide_heat']=chart_payload('guide-heat',heat,local=local,messages=messages,palettes=palettes,colors=[{'trace':0,'path':'colorscale','palette':'nuuk'}],translations={'layout':{'title.text':keys+'7'}})
     files=['style_guide/samples/observations.csv','style_guide/samples/summary.json']
     items=[]
     for name in files:
@@ -47,6 +48,6 @@ def guide_context(base,local,env,*,messages=None):
     extra['guide_status_pt']=[b for b in groups['status'] if b['src'].endswith('_pt_br.svg')]
     extra['guide_evidence']={kind:{theme:base+'style_guide/samples/evidence-'+kind+'-'+theme+'.svg' for theme in ('dark','light')} for kind in ('line','bar')}
     kinds={'categorical':10,'sequential':11,'diverging':12,'multi-sequential':13,'cyclic':14}
-    catalog=json.loads((ROOT/'config/colormaps.json').read_text(encoding='utf-8'))['palettes']
+    catalog=palettes
     extra['guide_palettes']=[{'name':ident,'kind_index':kinds[v['kind']],**{theme:base+'style_guide/samples/palette-'+ident+'-'+(theme if v['kind']=='categorical' else 'shared')+'.svg' for theme in ('dark','light')}} for ident,v in catalog.items()]
     return extra

@@ -13,7 +13,7 @@
 
 .ui-plotly--editorial {
     display: grid;
-    gap: var(--ui-space-4);
+    gap: var(--ui-space-2);
     min-width: 0;
     align-content: start;
 }
@@ -53,3 +53,26 @@
 .ui-plotly--compact { position:relative; }
 .ui-plotly--compact .ui-plotly__fallback { position:absolute; inset:0; display:grid; place-content:center; padding:var(--ui-space-2); text-align:center; }
 .ui-plotly--compact .ui-plotly__fallback[hidden] { display:none; }
+
+/* Native Plotly 4.1.1 sets the same hard-coded pale fill for active and hover.
+   Map only that vendor state to semantic colors; normal menu backgrounds are
+   still controlled by the adapter. Preserve native selection and arguments. */
+.ui-plotly--editorial > .ui-analytical-subheading { text-align:center; }
+.ui-plotly__graph g:not(:hover) > .updatemenu-item-rect:is([style*="fill: rgb(244, 250, 255)"],[style*="fill: #f4faff" i]) {
+    fill:var(--ui-color-accent) !important;
+    stroke:var(--ui-color-accent) !important;
+}
+.ui-plotly__graph g:not(:hover):has(> .updatemenu-item-rect:is([style*="fill: rgb(244, 250, 255)"],[style*="fill: #f4faff" i])) > .updatemenu-item-text {
+    fill:var(--ui-color-on-accent) !important;
+}
+/* Distinguish the pointer target from a selected option that is not hovered. */
+.ui-plotly__graph :is(.updatemenu-dropdown-button,.updatemenu-button):hover > .updatemenu-item-rect,
+.ui-plotly__graph .updatemenu-header-group:hover .updatemenu-header > .updatemenu-item-rect {
+    fill:var(--ui-color-surface) !important;
+    stroke:var(--ui-color-accent) !important;
+}
+.ui-plotly__graph :is(.updatemenu-dropdown-button,.updatemenu-button):hover > .updatemenu-item-text,
+.ui-plotly__graph .updatemenu-header-group:hover .updatemenu-header > .updatemenu-item-text,
+.ui-plotly__graph .updatemenu-header-arrow {
+    fill:var(--ui-color-text) !important;
+}

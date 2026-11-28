@@ -9,8 +9,8 @@
 {% macro weight(label) -%}
 <span class="ui-link__weight"><span class="ui-link__regular" data-ui-label{{ t.binding(label) }}>{{ t.value(label) }}</span><span class="ui-link__semibold" aria-hidden="true" data-ui-label{{ t.binding(label) }}>{{ t.value(label) }}</span></span>
 {%- endmacro %}
-{% macro diagonal(label, href, accent=true, spread=false, underline=true, href_pt=none, muted=false, notice=none) -%}
-<{% if notice %}button type="button" disabled data-ui-notice="{{ notice }}"{% else %}a href="{{ href }}"{{ external_attributes(href) }}{% endif %}{% if href_pt %} data-ui-href-en="{{ href }}" data-ui-href-pt-br="{{ href_pt }}"{% endif %} class="ui-link ui-link--diagonal{% if muted and not accent %} ui-link--muted{% endif %}{% if underline %} ui-underline{% endif %}{% if accent %} ui-link--accent{% endif %}{% if spread %} ui-link--spread{% endif %}"><span class="ui-link__move" data-ui-label{{ t.binding(label) }}>{{ t.value(label) }}</span>{{ arrow() }}</{% if notice %}button{% else %}a{% endif %}>
+{% macro diagonal(label, href, accent=true, spread=false, underline=true, href_pt=none, muted=false, notice=none, wrap_arrow=false) -%}
+<{% if notice %}button type="button" disabled data-ui-notice="{{ notice }}"{% else %}a href="{{ href }}"{{ external_attributes(href) }}{% endif %}{% if href_pt %} data-ui-href-en="{{ href }}" data-ui-href-pt-br="{{ href_pt }}"{% endif %} class="ui-link ui-link--diagonal{% if muted and not accent %} ui-link--muted{% endif %}{% if underline %} ui-underline{% endif %}{% if accent %} ui-link--accent{% endif %}{% if spread %} ui-link--spread{% endif %}"><span class="ui-link__move" data-ui-label{{ t.binding(label) }}>{{ t.value(label) }}</span>{% if wrap_arrow %}&#160;{% endif %}{{ arrow() }}</{% if notice %}button{% else %}a{% endif %}>
 {%- endmacro %}
 {% macro text_link(label, href, muted=true, href_pt=none) -%}
 <a class="ui-link ui-underline{% if muted %} ui-link--muted{% endif %}" href="{{ href }}"{{ external_attributes(href) }}{% if href_pt %} data-ui-href-en="{{ href }}" data-ui-href-pt-br="{{ href_pt }}"{% endif %}{{ t.binding(label) }}>{{ t.value(label) }}</a>

@@ -18,15 +18,16 @@ from resources import resource_paths, copy_resources, shell_images, PLOTLY_RUNTI
 from report_content import prepare_report, render_report
 
 
-def prepare(source, plan, *, complete_site=False, shared=None):
+def prepare(source, plan, *, complete_site=False, shared=None, palettes=None):
     shared = dictionaries() if shared is None else shared
     catalog = load_catalog()
+    palettes = read_json(ROOT / 'config/colormaps.json')['palettes'] if palettes is None else palettes
     records = {r['path']: r for r in load_projects(source, catalog)}
     evidence = {}
     def inputs(record):
         path = record['path']
         if path not in evidence:
-            evidence[path] = ProjectEvidence(source, record, shared=shared)
+            evidence[path] = ProjectEvidence(source, record, shared=shared, palettes=palettes)
         return evidence[path]
     brand = read_json(ROOT / 'config/brand.json')
     navigation = read_json(ROOT / 'config/navigation.json')
@@ -128,7 +129,8 @@ def prepare(source, plan, *, complete_site=False, shared=None):
 
 def _render(source, plan, *, complete_site=False):
     shared = dictionaries()
-    pages, brand, navigation, legal, reports, landing, records, catalog, evidence = prepare(source, plan, complete_site=complete_site, shared=shared)
+    palettes = read_json(ROOT / 'config/colormaps.json')['palettes']
+    pages, brand, navigation, legal, reports, landing, records, catalog, evidence = prepare(source, plan, complete_site=complete_site, shared=shared, palettes=palettes)
     report_routes = {item['project']: item['route'] for item in plan['pages'] if item['kind'] == 'report'}
     rendered = {}
     landing_plotly = False
@@ -141,14 +143,14 @@ def _render(source, plan, *, complete_site=False):
         messages = dictionaries(local, shared=shared)
         env = environment(local, messages=messages)
         if kind == 'style_guide':
-            extra = guide_context(base,local,env,messages=messages)
+            extra = guide_context(base,local,env,messages=messages,badge_data=catalog,palettes=palettes)
         if route in reports:
             report = reports[route]
             extra = {'report_content': render_report(env, report), 'report_scripts': report['scripts'],
                      'report_styles': report['styles'], 'report_plotly_href': base + PLOTLY_RUNTIME if report['context']['charts'] else None}
         html = env.get_template('templates/' + ('base' if kind == 'plain' else kind) + '.html').render(
             brand=brand, navigation=navigation, title_key=title_key, sections=sections, **extra,
-            head=head_resources(base, local, messages=messages, asset_root=brand['asset_root']),
+            head=head_resources(base, local, messages=messages, asset_root=brand['asset_root'], landing=kind == 'landing' and landing is not None),
             **{key: base + path for key, path in shell_images(brand['asset_root']).items()},
             landing_href=relative_href(route, 'index.html'),
             privacy_href=relative_href(route, legal['privacy']), terms_href=relative_href(route, legal['terms']),

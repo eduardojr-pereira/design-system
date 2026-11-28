@@ -53,11 +53,12 @@ def markup():
            {'name':'summary.json','format':'JSON','href':'/fixture-data/summary.json','label':m('content.file'),'kind':'text','text':'{"value":"<script>test</script>"}','truncated':False},
            {'name':'report.pdf','format':'PDF','href':'/fixture-data/report.pdf','kind':'fallback','truncated':False},
            {'name':'image.png','format':'PNG','href':'/fixture-data/missing.png','kind':'image','truncated':False}]
-    items=[{'label':m('shared.conclusion.results'),'body':[m('content.result')]},{'label':m('shared.conclusion.limitations'),'body':[m('content.limit')]},{'label':m('shared.conclusion.next_steps'),'body':[]}]
+    items=[{'label':m('shared.conclusion.results'),'comment':m('content.result'),'body':[m('content.result')]},{'label':m('shared.conclusion.findings'),'comment':m('content.limit'),'body':[m('content.limit')]},{'label':m('shared.conclusion.next_steps'),'comment':m('content.limit'),'body':[]}]
     sources=[{'label':m('content.source'),'href':'/source','overview':[{'label':m('content.metric'),'value':m('content.value')}]}]
     topics=[{'label':m('content.topic'),'href':'/kb/statistics'}];methods=[m('content.method')]
-    tpl="""{% import 'components/web/report_sections.html' as r %}<main>{{ r.conclusion('conclusion',items,files) }}{{ r.references('references',sources,topics,methods) }}{{ r.references('technical-only',none,topics,methods) }}{{ r.conclusion('empty',[],[]) }}</main>"""
-    html=env.from_string(tpl).render(items=items,files=files,sources=sources,topics=topics,methods=methods)
+    descriptors={key:dict(id=key,title=title,description=None) for key,title in [('conclusion','shared.conclusion.title'),('outputs','shared.artifacts.title'),('references','shared.references.title'),('technical-only','shared.references.title'),('empty','shared.conclusion.title')]}
+    tpl="""{% import 'components/web/report_sections.html' as r %}<main>{{ r.conclusion(descriptors.conclusion,items,limitations=[limitation],next_steps=[limitation]) }}{{ r.outputs(descriptors.outputs,files,level=3) }}{{ r.references(descriptors.references,sources,topics,methods) }}{{ r.references(descriptors['technical-only'],none,topics,methods) }}{{ r.conclusion(descriptors.empty,[],[]) }}</main>"""
+    html=env.from_string(tpl).render(items=items,files=files,sources=sources,topics=topics,methods=methods,descriptors=descriptors,limitation=m('content.limit'))
     validate_bindings(html,LOCAL); assert '<script>test</script>' not in html and '&lt;script&gt;test&lt;/script&gt;' in html
     return html
 
@@ -70,10 +71,12 @@ def state_check(page, locale):
     assert page.locator('#references .ui-method-badge').inner_text()==('Validação cruzada temporal' if is_pt else 'Time-series CV')
     assert page.locator('#references .ui-reference-topics a').inner_text()==('Estatística' if is_pt else 'Statistics')
     assert page.locator('#references .ui-metric strong').inner_text()==('1.200' if is_pt else '1,200')
-    assert page.locator('#references .ui-reference-topics svg').count()==0
+    assert page.locator('#references .ui-reference-topics svg').count()==1
     assert page.locator('#technical-only .ui-grid--two').count()==0
     assert page.locator('#empty').count()==0
-    assert page.locator('.ui-indexed-item').count()==3
+    assert page.locator('.ui-indexed-item').count()==2
+    assert page.locator('#outputs [data-ui-artifact-explorer]').count()==1
+    assert page.locator('#conclusion .ui-beyond-results').count()==1
 
 
 def browser_checks(html):
@@ -82,7 +85,7 @@ def browser_checks(html):
         try:
             page=new_page(browser,locale='pt-BR',viewport={'width':1280,'height':900},reduced_motion='reduce');load_page(page,html,local=LOCAL,lottie=True,css='main{margin:20px;min-width:0}')
             state_check(page,'pt-BR')
-            rows=page.locator('.ui-indexed-item');rows.nth(0).locator('summary').click();rows.nth(2).locator('summary').click()
+            rows=page.locator('.ui-indexed-item');rows.nth(0).locator('summary').click();rows.nth(1).locator('summary').click()
             toggle=page.locator('[data-ui-search-toggle]');toggle.click();query=page.locator('[data-ui-search-query]');query.fill('avaliacao json')
             assert page.locator('[data-ui-artifact-item]:visible').count()==1
             page.locator('[data-ui-artifact-select]:visible').click()
@@ -94,11 +97,11 @@ def browser_checks(html):
             for locale in ('en','pt-BR','en'):
                 page.evaluate('(locale)=>UI.i18n.set(locale)',locale);state_check(page,locale)
                 assert query.input_value()=='avaliacao json' and query.is_visible()
-                assert rows.nth(0).get_attribute('open') is not None and rows.nth(2).get_attribute('open') is not None
+                assert rows.nth(0).get_attribute('open') is None and rows.nth(1).get_attribute('open') is not None
                 assert page.locator('[data-ui-artifact-item]:visible').count()==1
                 assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='summary.json'
                 assert toggle.get_attribute('aria-label')==('Close search' if locale=='en' else 'Fechar busca')
-                assert query.get_attribute('placeholder')==('File name or format…' if locale=='en' else 'Nome ou formato do arquivo…')
+                assert query.get_attribute('placeholder')==('Search titles, names or formats…' if locale=='en' else 'Buscar títulos, nomes ou formatos…')
                 assert page.locator('[data-ui-artifact-preview]:visible a[download]').inner_text()==('Download file' if locale=='en' else 'Baixar arquivo')
             page.evaluate("UI.theme.set('light')")
             assert query.input_value()=='avaliacao json' and page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='summary.json'
@@ -110,17 +113,23 @@ def browser_checks(html):
             print('PASS: PT-BR cold startup, repeated locale/theme switches preserve query, selection and expansion; localized accessibility and real Lottie settling',flush=True)
             page.close()
             page=new_page(browser,viewport={'width':360,'height':740},reduced_motion='reduce');load_page(page,html,local=LOCAL,css='main{margin:12px;min-width:0}')
-            page.locator('.ui-indexed-item').nth(2).locator('summary').click();page.locator('[data-ui-artifact-select]').nth(2).click()
+            page.locator('[data-ui-artifact-select]').nth(2).click()
             assert page.locator('[data-ui-artifact-preview]:visible').inner_text().find('Preview unavailable')>=0
             page.evaluate("UI.i18n.set('pt-BR')");assert 'Prévia indisponível' in page.locator('[data-ui-artifact-preview]:visible').inner_text()
             page.locator('[data-ui-artifact-select]').nth(3).click();page.locator('[data-ui-image-error]').wait_for(state='visible');assert 'Prévia indisponível' in page.locator('[data-ui-image-error]').inner_text()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-            assert len(page.locator('.ui-artifact-layout').evaluate('e=>getComputedStyle(e).gridTemplateColumns').split())==1
+            assert page.locator('.ui-artifact-layout').evaluate("""e=>{
+                const list=e.querySelector('.ui-artifact-list').getBoundingClientRect();
+                const preview=e.querySelector('.ui-artifact-previews').getBoundingClientRect();
+                const parent=e.getBoundingClientRect();
+                return preview.top>=list.bottom-1 && Math.abs(list.left-preview.left)<1 &&
+                    Math.abs(list.width-parent.width)<1 && Math.abs(preview.width-parent.width)<1;
+            }""")
             print('PASS: mobile stacking, unsupported/missing image fallback and no overflow',flush=True);page.close()
             for motion in ('no-preference','reduce'):
                 page=new_page(browser,java_script_enabled=False,viewport={'width':360,'height':740},reduced_motion=motion)
                 load_page(page,html,local=LOCAL,scripts=False)
-                row=page.locator('.ui-indexed-item').nth(2)
+                row=page.locator('.ui-indexed-item').nth(1)
                 row.locator('summary').click()
                 expect(row).to_have_attribute('open','')
                 # Native CSS disclosure can still be transitioning after the click.

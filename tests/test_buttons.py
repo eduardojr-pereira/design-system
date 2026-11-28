@@ -38,8 +38,14 @@ def desktop(page, theme):
     assert matrix(next_button.locator('.ui-action__fill'))[:2] == [1,1]
     assert matrix(next_button.locator('svg'))[2:] == [0,0]
     assert next_button.evaluate('e=>!e.hasAttribute("data-ui-orbit")')
-    orbit = page.get_by_role('link',name='Explore the Work')
+    orbit = page.get_by_role('link',name='Explore My Work')
     assert orbit.evaluate('e=>getComputedStyle(e).borderTopWidth') == '0px'
+    cta=page.locator('#orbits [data-ui-orbit]').last
+    assert cta.evaluate('e=>getComputedStyle(e).borderTopWidth') == '0px'
+    assert abs(cta.bounding_box()['width']-orbit.bounding_box()['width']) <= 1
+    assert orbit.bounding_box()['width'] >= 148
+    assert matrix(orbit.locator('.ui-action__fill'))[:2] == [0,0]
+    assert matrix(cta.locator('.ui-action__fill'))[:2] == [0,0]
     box = orbit.bounding_box()
     page.mouse.move(box['x']+box['width']-5, box['y']+box['height']/2)
     page.wait_for_timeout(650)
@@ -49,9 +55,15 @@ def desktop(page, theme):
     assert orbit.locator('.ui-action__moving').evaluate('e=>getComputedStyle(e).animationDuration') == '3.37s'
     page.mouse.move(0,0); page.wait_for_timeout(900)
     assert all(abs(v) < .05 for v in matrix(orbit.locator('.ui-action__body'))[2:])
+    assert matrix(orbit.locator('.ui-action__fill'))[:2] == [0,0]
+    cta.hover(); page.wait_for_timeout(650)
+    assert matrix(cta.locator('.ui-action__fill'))[:2] == [1,1]
+    assert cta.evaluate('e=>getComputedStyle(e).color') == ('rgb(0, 0, 0)' if theme == 'dark' else 'rgb(255, 255, 255)')
+    page.mouse.move(0,0); page.wait_for_timeout(900)
+    assert matrix(cta.locator('.ui-action__fill'))[:2] == [0,0]
     page.evaluate("UI.i18n.set('pt-BR')")
-    assert page.get_by_role('link',name='Explore os projetos').count() == 1
-    assert 'EXPLORE OS PROJETOS' in page.locator('[data-ui-ring-label]').first.text_content()
+    assert page.get_by_role('link',name='Explore meu trabalho').count() == 1
+    assert 'EXPLORE MEU TRABALHO' in page.locator('[data-ui-ring-label]').first.text_content()
     assert page.locator('svg defs [id]').count() == 4
     page.evaluate('window.scrollTo(0,document.body.scrollHeight)')
     page.wait_for_function("document.querySelector('[data-ui-orbit]').hasAttribute('data-ui-orbit-paused')")
@@ -104,7 +116,7 @@ if __name__ == '__main__':
         page = new_page(browser, viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')
 
         load(page)
-        orbit = page.get_by_role('link',name='Explore the Work'); orbit.focus()
+        orbit = page.get_by_role('link',name='Explore My Work'); orbit.focus()
         assert all(abs(v) < .05 for v in matrix(orbit.locator('.ui-action__body'))[2:])
         assert orbit.locator('.ui-action__ring').evaluate('e=>getComputedStyle(e).animationName') == 'none'
         assert orbit.locator('.ui-action__idle').evaluate('e=>getComputedStyle(e).opacity') == '1'

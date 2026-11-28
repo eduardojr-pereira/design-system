@@ -54,7 +54,7 @@ def switches(page):
     assert page.locator('[data-ui-evidence-toggle]').get_attribute('aria-label')=='Reproduzir resultados'
     assert page.locator('[data-ui-send]').get_attribute('data-state')=='success'
     assert page.locator('[data-ui-send] [role=status]').inner_text()=='Entraremos em contato em breve.'
-    assert page.locator('[data-ui-ring-label]').text_content().startswith('EXPLORE OS PROJETOS')
+    assert page.locator('[data-ui-ring-label]').text_content().startswith('EXPLORE MEU TRABALHO')
     assert page.locator('[data-ui-frame]').first.get_attribute('alt')=='Figura um'
     assert page.get_by_role('button',name='Reproduzir faixa').is_visible()
     assert page.locator('.ui-marquee__track [data-i18n-text]').count()==1
@@ -125,6 +125,7 @@ def validate():
 def atomic_and_search(page):
     fixture(page)
     page.evaluate("UI.i18n.set('en')")
+    page.locator('.ui-catalog__search [data-ui-search-toggle]').click()
     search=page.get_by_role('searchbox')
     cards=page.locator('[data-ui-project]:visible')
     search.fill('Demand forecast')

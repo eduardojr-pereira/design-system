@@ -118,3 +118,5 @@ All data, numerical precision, localized formatting and
 analytical interpretation remain consumer-owned.
 
 Integrated visual acceptance remains pending.
+
+Integrated metric bands suppress cell-top rules because the surrounding summary owns its horizontal dividers. All values and units remain consumer-supplied.

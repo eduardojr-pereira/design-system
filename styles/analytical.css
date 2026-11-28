@@ -98,6 +98,13 @@
     }
 }
 
+@container (min-width: 20rem) {
+    .ui-metrics--balanced .ui-metrics__items:has(> .ui-metric:nth-child(3):last-child) { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .ui-metrics--balanced .ui-metrics__items:has(> .ui-metric:nth-child(3):last-child) > .ui-metric { grid-column:span 2; }
+    .ui-metrics--balanced .ui-metrics__items > .ui-metric:nth-child(3):last-child { grid-column:2 / span 2; align-items:center; text-align:center; }
+    .ui-metrics--balanced .ui-metric:nth-child(3):last-child::after { display:none; }
+}
+
 /* Standard editorial metric strip. */
 @container (min-width: 28rem) {
     .ui-metrics:not(.ui-metrics--compact) .ui-metrics__items:has(> .ui-metric:nth-child(2)) {
@@ -227,14 +234,37 @@
     align-items: start;
 }
 
-@media (min-width: 90rem) {
+@media (min-width: 64rem) {
     .ui-grid--evidence > :first-child {
         --ui-span-desktop: 8;
     }
 
     .ui-grid--evidence > :last-child {
         --ui-span-desktop: 4;
-        border-inline-start: 1px solid var(--ui-color-border);
-        padding-inline-start: var(--ui-space-6);
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        /* The editorial gutter separates chart and commentary. */
     }
+}
+
+/* A bounded metrics band is opt-in, leaving compact and landing metrics unchanged. */
+.ui-metrics--band { border-block-end:1px solid var(--ui-color-border); padding-block-end:var(--ui-space-3); }
+.ui-metrics--band .ui-metric { align-items:center; text-align:center; }
+.ui-metrics--band .ui-metric :is(.ui-small-text,.ui-caption) { text-align:center; }
+/* An integrated band borrows the outer summary rule. */
+.ui-metrics--integrated { border-block-end:0; padding-block-end:0; --ui-metric-gap:var(--ui-space-4); }
+.ui-metrics--integrated .ui-metric::before { display:none; }
+.ui-metrics--integrated .ui-metric { padding-block-start:0; }
+@container (min-width:28rem) {
+  .ui-metrics--integrated:not(.ui-metrics--compact) .ui-metrics__items:has(> .ui-metric:nth-child(3)) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@container (max-width:27.999rem) {
+  .ui-metrics--integrated:not(.ui-metrics--compact) .ui-metrics__items:has(> .ui-metric:nth-child(3)) { grid-template-columns:1fr; }
+}
+
+@media (min-width:64rem) {
+    .ui-grid--evidence-reverse > :first-child { grid-column:5 / span 8; grid-row:1; }
+    .ui-grid--evidence-reverse > :last-child { grid-column:1 / span 4; grid-row:1; }
 }

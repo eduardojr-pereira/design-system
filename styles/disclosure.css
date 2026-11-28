@@ -9,7 +9,7 @@
 .ui-indexed-item > summary::-webkit-details-marker { display:none; }
 .ui-indexed-item__number { color:var(--ui-color-accent); font-size:var(--ui-text-sm); font-variant-numeric:tabular-nums; }
 .ui-indexed-item__label { font-family:var(--ui-font-heading); font-size:clamp(20px,2.1vw,32px); font-weight:var(--ui-weight-medium); overflow-wrap:anywhere; }
-.ui-indexed-item[open] > summary,.ui-indexed-item > summary:hover { color:var(--ui-color-accent); }
+.ui-indexed-item[open] > summary,.ui-indexed-item > summary:hover:where(:root[data-ui-hover] *) { color:var(--ui-color-accent); }
 .ui-indexed-item__body { padding:0 0 var(--ui-space-6); min-width:0; }
 /* Editorial rows retain their comment inside the native summary. */
 .ui-indexed-item--editorial > summary {
@@ -32,9 +32,9 @@
     overflow-wrap:anywhere;
 }
 .ui-indexed-item--editorial[open] > summary,
-.ui-indexed-item--editorial > summary:is(:hover,:focus-visible),
+.ui-indexed-item--editorial > summary:is(:hover:where(:root[data-ui-hover] *),:focus-visible),
 .ui-indexed-item--editorial[open] > summary .ui-indexed-item__number,
-.ui-indexed-item--editorial > summary:is(:hover,:focus-visible) .ui-indexed-item__number {
+.ui-indexed-item--editorial > summary:is(:hover:where(:root[data-ui-hover] *),:focus-visible) .ui-indexed-item__number {
     color:var(--ui-color-accent);
 }
 .ui-indexed-item--editorial > .ui-indexed-item__body {
@@ -73,3 +73,12 @@
 .ui-search-control--editorial { margin:0; align-items:center; min-width:0; }
 .ui-search-control--editorial .ui-search-control__label { display:block; color:var(--ui-color-muted); }
 .ui-search-control--editorial input::-webkit-search-cancel-button { display:none; }
+
+/* Compact disclosure rows in a two-column conclusion. */
+.ui-conclusion-columns .ui-indexed-item__label { font-size:var(--ui-text-analytical-subheading); line-height:1.2; }
+.ui-conclusion-columns .ui-indexed-item__number { color:var(--ui-color-caption); }
+.ui-conclusion-columns .ui-indexed-item:is([open],:hover:where(:root[data-ui-hover] *)) .ui-indexed-item__number { color:var(--ui-color-accent); }
+.ui-conclusion-columns .ui-indexed-item__body { border-block-start:1px solid var(--ui-color-border); padding-block-start:var(--ui-space-5); }
+@media (min-width:64rem) {
+    .ui-conclusion-columns .ui-indexed-item > summary { min-block-size:calc(2.4 * var(--ui-text-analytical-subheading) + 2 * var(--ui-space-5)); }
+}
