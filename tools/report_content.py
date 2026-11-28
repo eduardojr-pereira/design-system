@@ -1,4 +1,4 @@
-"""Responsibility: Prepare trusted project report content, declared chart data and publishable files for the canonical report shell.
+"""Responsibility: Prepare trusted project report content and publishable files using shared declared project evidence for the canonical report shell.
 Boundaries: No analysis, model training, game logic, shared UI implementation, Git operations or deployment.
 """
 import json
@@ -6,11 +6,11 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from artifact_preview import prepare_artifact
-from badge_catalog import active_entry, load_catalog
-from plotly_presentation import chart_payload
+from badge_catalog import active_entry
+from catalog import split_project_name
 from presentation import dictionaries, static_message
 from routing import Document, path_name, relative_href, resource_base, project_source_links
-from validation import fields, local_file, read_json, require
+from validation import fields, local_file, require
 
 _FILE_TYPES = {
     'artifact': {'.png', '.jpg', '.jpeg', '.svg', '.csv', '.json', '.txt', '.pdf', '.xlsx'},
@@ -20,28 +20,34 @@ _FILE_TYPES = {
 }
 
 
-def prepare_report(source, record, route, local, sections, brand):
+def prepare_report(source, record, route, local, sections, brand, catalog, evidence):
     """Load only explicitly declared files. Templates and chart inputs stay private to the build."""
     root = Path(source) / record['path']
     meta = record['report']
-    fields(meta, {'files', 'charts', 'badges'}, 'report metadata')
-    for key in meta:
-        require(isinstance(meta[key], list), f'Report {key} must be a list')
-    translations = read_json(local_file(root, 'translations.json'))
-    require(isinstance(translations, dict) and all(isinstance(entries, dict) for entries in translations.values()), 'Invalid report translation dictionaries')
-    dictionaries(translations)  # Same locale/key/argument contract as shared content.
-    for lang, entries in translations.items():
-        require(not set(entries) & set(local[lang]), 'Report translation collides with generated metadata')
-        local[lang].update(entries)
-    messages = dictionaries(local)
+    evidence.merge(local)
+    display_title, display_subtitle = split_project_name(record['name'])
+    intro_messages = {'content.project.intro.title': display_title}
+    if display_subtitle:
+        intro_messages['content.project.intro.subtitle'] = display_subtitle
+
+    for key, values in intro_messages.items():
+        for lang in local:
+            require(key not in local[lang], 'Project introduction translation collision')
+            local[lang][key] = values[lang]
+
+    evidence.bind_report_metrics(local)
+    messages = dictionaries(local, shared=evidence.shared)
 
     def message(key):
         return {'key': key, 'text': static_message(messages, key)}
 
     template = local_file(root, 'content/project_content.html').read_text(encoding='utf-8')
-    files, artifacts, scripts, styles, charts, badge_files = {}, [], [], [], {}, set()
+    files, artifacts, scripts, styles, badge_files = {}, [], [], [], set()
     for item in meta['files']:
-        fields(item, {'path', 'role', 'label'}, 'report file')
+        base_fields = {'path', 'role', 'label'}
+        display_fields = {'title', 'type', 'category'}
+        require(isinstance(item, dict) and (set(item) == base_fields or set(item) == base_fields | display_fields), 'Invalid report file fields')
+        require(not (display_fields & set(item)) or item['role'] == 'artifact', 'Display metadata is exclusive to artifacts')
         path, role = path_name(item['path']), item['role']
         require(isinstance(role, str) and role in _FILE_TYPES, 'Unknown report file role')
         require(path not in files and Path(path).suffix.lower() in _FILE_TYPES[role], 'Duplicate or unsupported report file')
@@ -54,22 +60,17 @@ def prepare_report(source, record, route, local, sections, brand):
         if role == 'artifact':
             preview = prepare_artifact(root, path, {path}, message(item['label']) if item['label'] is not None else None)
             preview['href'] = files[path]
+            preview['path'] = path
+            if display_fields <= set(item):
+                for key in ('title', 'type', 'category'):
+                    require(isinstance(item[key], str) and bool(item[key].strip()), 'Artifact display fields require message keys')
+                    preview[key] = message(item[key])
             artifacts.append(preview)
         elif role == 'script':
             scripts.append(files[path])
         elif role == 'style':
             styles.append(files[path])
-    for item in meta['charts']:
-        fields(item, {'id', 'path', 'label', 'fallback'}, 'report chart')
-        ident, path = item['id'], path_name(item['path'])
-        require(isinstance(ident, str) and ident not in charts, 'Invalid or duplicate report chart ID')
-        require(path.startswith('content/charts/') and path.endswith('.json'), 'Invalid chart specification path')
-        spec = read_json(local_file(root, path))
-        fields(spec, {'figure', 'translations', 'colors', 'palette', 'config'}, 'chart specification')
-        charts[ident] = {'id': ident, 'label': message(item['label']),
-                         'fallback': message(item['fallback']) if item['fallback'] is not None else None,
-                         'payload': chart_payload(ident, local=local, **spec)}
-    catalog = load_catalog()
+    charts = {ident: evidence.chart(ident, local, messages=messages) for ident in evidence.charts}
     base = resource_base(route)
     badges = {}
     require(all(isinstance(i, str) for i in meta['badges']), 'Invalid report badge ID')
@@ -79,9 +80,11 @@ def prepare_report(source, record, route, local, sections, brand):
         badge_files.add(entry['path'])
         badges[ident] = {'src': base + entry['path'], 'label': entry['label']}
     context = {'title': message('content.page.title'), 'description': message('content.page.description'),
+               'intro_title': message('content.project.intro.title'),
+               'intro_subtitle': message('content.project.intro.subtitle') if display_subtitle else None,
                'files': files, 'artifacts': artifacts, 'charts': charts, 'badges': badges,
                'technologies': [badges[i] for i in record['technologies']],
-               'links': project_source_links(brand['portfolio'], record)}
+               'links': {**project_source_links(brand['portfolio'], record), 'knowledge_base': brand['knowledge_base'].rstrip('/')}}
     return {'template': template, 'context': context, 'sections': sections, 'scripts': scripts,
             'styles': styles, 'files': {record['path'] + '/' + path for path in files}, 'badges': badge_files}
 

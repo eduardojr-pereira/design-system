@@ -2,10 +2,12 @@
    Boundaries: Consumers supply translated references; animation uses global motion primitives. #}
 {% import 'components/web/localization.html' as t %}
 {% import 'components/web/motion.html' as motion %}
-{% macro section_heading(title, description=none, id=none, level=2, section_motion=false) -%}
-<header class="ui-section-heading">
-{% set tag = 'h1' if level == 1 else 'h2' %}<{{ tag }} class="ui-section-heading__title"{% if id %} id="{{ id }}"{% endif %}{% if section_motion %}{{ motion.section() }}{% else %} data-motion="reveal-up" data-scroll-trigger="repeat"{% endif %}{{ t.binding(title) }}>{{ t.value(title) }}</{{ tag }}>
+{% macro section_heading(title, description=none, id=none, level=2, section_motion=false, align='start') -%}
+<header class="ui-section-heading{% if caller is defined %} ui-section-heading--accessory{% endif %}{% if align == 'end' %} ui-section-heading--end{% endif %}">
+{% if caller is defined %}<div class="ui-section-heading__copy">{% endif %}
+{% set tag = 'h' ~ level if level in [1, 2, 3, 4, 5, 6] else 'h2' %}<{{ tag }} class="ui-section-heading__title"{% if id %} id="{{ id }}"{% endif %}{% if section_motion %}{{ motion.section() }}{% else %} data-motion="reveal-up" data-scroll-trigger="repeat"{% endif %}{{ t.binding(title) }}>{{ t.value(title) }}</{{ tag }}>
 {% if description %}<p class="ui-section-heading__description"{% if section_motion %}{{ motion.section(order=1) }}{% else %} data-motion="fade" data-scroll-trigger="repeat"{% endif %}{{ t.binding(description) }}>{{ t.value(description) }}</p>{% endif %}
+{% if caller is defined %}</div><div class="ui-section-heading__accessory">{{ caller() }}</div>{% endif %}
 </header>
 {%- endmacro %}
 {% macro eyebrow(label) -%}
@@ -22,4 +24,9 @@
 {%- endmacro %}
 {% macro minor_heading(label, id=none, level=2) -%}
 {% set tag = 'h3' if level == 3 else 'h2' %}<{{ tag }} class="ui-minor-heading"{% if id %} id="{{ id }}"{% endif %}{{ t.binding(label) }}>{{ t.value(label) }}</{{ tag }}>
+{%- endmacro %}
+
+{% macro content_heading(label, level=3, analytical=false, id=none) -%}
+{% set tag = 'h' ~ level if level in [2, 3, 4, 5, 6] else 'h3' %}
+<{{ tag }} class="{{ 'ui-analytical-subheading' if analytical else 'ui-editorial-heading' }}"{% if id %} id="{{ id }}"{% endif %}{{ t.binding(label) }}>{{ t.value(label) }}</{{ tag }}>
 {%- endmacro %}

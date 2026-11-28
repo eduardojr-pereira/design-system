@@ -8,20 +8,30 @@ import tempfile
 from pathlib import Path
 from catalog import load_projects
 from style_guide import guide_context, validate_guide_sections
-from landing import landing_data, landing_context, asset_paths, badge_paths
+from landing import landing_data, landing_context, badge_paths
+from badge_catalog import load_catalog
+from project_evidence import ProjectEvidence
 from validation import fields, localized, read_json, require
-from presentation import ROOT, environment, head_resources, validate_bindings
+from presentation import ROOT, DEPENDENCIES, dictionaries, environment, head_resources, validate_bindings
 from routing import page_path, project_report_path, relative_href, resource_base, validate_links, validate_page_routes
 from resources import resource_paths, copy_resources, shell_images, PLOTLY_RUNTIME
 from report_content import prepare_report, render_report
 
 
-def prepare(source, plan, *, complete_site=False):
-    records = {r['path']: r for r in load_projects(source)}
+def prepare(source, plan, *, complete_site=False, shared=None):
+    shared = dictionaries() if shared is None else shared
+    catalog = load_catalog()
+    records = {r['path']: r for r in load_projects(source, catalog)}
+    evidence = {}
+    def inputs(record):
+        path = record['path']
+        if path not in evidence:
+            evidence[path] = ProjectEvidence(source, record, shared=shared)
+        return evidence[path]
     brand = read_json(ROOT / 'config/brand.json')
     navigation = read_json(ROOT / 'config/navigation.json')
     fields(plan, {'schema_version', 'legal', 'pages'} | ({'landing_content'} if 'landing_content' in plan else set()), 'build plan')
-    landing = landing_data(source, plan)
+    landing = landing_data(plan)
     require(type(plan['schema_version']) is int and plan['schema_version'] == 1, 'Unsupported build plan')
     fields(plan['legal'], {'privacy', 'terms'}, 'legal')
     legal = {k: page_path(v) for k, v in plan['legal'].items()}
@@ -37,6 +47,16 @@ def prepare(source, plan, *, complete_site=False):
         require((route == 'index.html') == (kind == 'landing'), 'Landing must be index.html')
         require((route == 'style-guide/index.html') == (kind == 'style_guide'), 'Style Guide route is reserved')
         project = item['project']
+        # The publication plan selects routes, not institutional editorial copy.
+        if landing is not None and (kind == 'landing' or route in legal.values()):
+            require(item['title'] is None and item['sections'] == [], 'Institutional content belongs to EP Brand')
+            if kind == 'landing':
+                content = {'title': landing['page_title'], 'sections': [
+                    {'id': ident, 'title': None, 'paragraphs': []} for ident in nav]}
+            else:
+                require(kind == 'plain', 'Legal destination must be a plain page')
+                content = landing['legal'][next(key for key, value in legal.items() if value == route)]
+            item = {**item, **content}
         if kind == 'report':
             require(isinstance(project, str) and project in records and project not in report_projects, 'Invalid or duplicate report project')
             require(item['title'] is None, 'Report title belongs to project metadata')
@@ -63,7 +83,7 @@ def prepare(source, plan, *, complete_site=False):
                 sections.append({'id': section['id'], 'label': add(prefix+'label', section['label']),
                                  'title': add(prefix+'title', section['title']),
                                  'description': add(prefix+'description', section['description']) if section['description'] is not None else None})
-            reports[route] = prepare_report(source, record, route, local, sections, brand)
+            reports[route] = prepare_report(source, record, route, local, sections, brand, catalog, inputs(record))
             pages[route] = (kind, local, title_key, sections)
             continue
         require(isinstance(item['sections'], list) and item['sections'], 'No declared sections')
@@ -98,34 +118,44 @@ def prepare(source, plan, *, complete_site=False):
                 require(item['route'] == project_report_path(item['project']), 'Complete site must preserve canonical report routes')
         require(legal == {'privacy': 'legal/privacy.html', 'terms': 'legal/terms.html'}, 'Complete site must preserve legal routes')
         require(len(reports) == len(report_projects), 'Complete site requires real report content for every project')
-    return pages, brand, navigation, legal, reports
+    if landing is not None:
+        for record in records.values():
+            if record['featured']:
+                require(record['schema_version'] == 2 and 'showcase' in record, 'Featured project requires v2 showcase metadata')
+                inputs(record)
+    return pages, brand, navigation, legal, reports, landing, records, catalog, evidence
 
 
 def _render(source, plan, *, complete_site=False):
-    pages, brand, navigation, legal, reports = prepare(source, plan, complete_site=complete_site)
+    shared = dictionaries()
+    pages, brand, navigation, legal, reports, landing, records, catalog, evidence = prepare(source, plan, complete_site=complete_site, shared=shared)
     report_routes = {item['project']: item['route'] for item in plan['pages'] if item['kind'] == 'report'}
     rendered = {}
-    landing = landing_data(source, plan)
+    landing_plotly = False
     for route, (kind, local, title_key, sections) in pages.items():
         base = resource_base(route)
-        extra = landing_context(source, landing, base, local, brand, report_routes) if kind == 'landing' else {}
-        env = environment(local)
+        extra = landing_context(landing, base, local, brand, report_routes, records.values(), catalog, evidence, shared_messages=shared) if kind == 'landing' else {}
+        if kind == 'landing' and landing is not None:
+            landing_plotly = any(p['frames'] for p in extra['landing']['selected'])
+            extra['landing_plotly_href'] = base + PLOTLY_RUNTIME if landing_plotly else None
+        messages = dictionaries(local, shared=shared)
+        env = environment(local, messages=messages)
         if kind == 'style_guide':
-            extra = guide_context(base,local,env)
+            extra = guide_context(base,local,env,messages=messages)
         if route in reports:
             report = reports[route]
             extra = {'report_content': render_report(env, report), 'report_scripts': report['scripts'],
                      'report_styles': report['styles'], 'report_plotly_href': base + PLOTLY_RUNTIME if report['context']['charts'] else None}
         html = env.get_template('templates/' + ('base' if kind == 'plain' else kind) + '.html').render(
             brand=brand, navigation=navigation, title_key=title_key, sections=sections, **extra,
-            head=head_resources(base, local),
+            head=head_resources(base, local, messages=messages, asset_root=brand['asset_root']),
             **{key: base + path for key, path in shell_images(brand['asset_root']).items()},
             landing_href=relative_href(route, 'index.html'),
             privacy_href=relative_href(route, legal['privacy']), terms_href=relative_href(route, legal['terms']),
             report_sections=[{'label': s['label'], 'href': '#' + s['id']} for s in sections])
-        validate_bindings(html, local)
+        validate_bindings(html, local, messages=messages)
         rendered[route] = html
-    return rendered, reports
+    return rendered, reports, {'landing': landing is not None, 'plotly': landing_plotly, 'badges': badge_paths(records.values(),catalog) if landing is not None else [], 'brand_data': brand, 'institutional': landing, 'badge_data': catalog}
 
 
 def render(source, plan, *, complete_site=False):
@@ -141,20 +171,21 @@ def build(source, plan, output, *, complete_site=False):
     for protected in (source, ROOT.resolve()):
         require(not output.is_relative_to(protected) and not protected.is_relative_to(output), 'Output must be isolated from source and brand')
     require(output.parent.is_dir(), 'Output parent must exist')
-    pages, reports = _render(source, plan, complete_site=complete_site)
+    pages, reports, landing = _render(source, plan, complete_site=complete_site)
     guide = 'style-guide/index.html' in pages
-    landing = landing_data(source, plan)
-    media = sorted(set(asset_paths(source, landing)).union(*(r['files'] for r in reports.values())))
-    badges = badge_paths(source, landing)
+    media = sorted(set().union(*(r['files'] for r in reports.values())))
+    badges = landing['badges']
     report_badges = sorted(set().union(*(r['badges'] for r in reports.values())))
-    plotly_runtime = guide or any(r['context']['charts'] for r in reports.values())
-    paths = resource_paths(guide=guide, plotly_runtime=plotly_runtime, landing=landing is not None, badges=badges, report_badges=report_badges)
-    site_base = read_json(ROOT / 'config/brand.json')['website'] if complete_site else None
+    plotly_runtime = guide or landing['plotly'] or any(r['context']['charts'] for r in reports.values())
+    resource_inputs = {key: landing[key] for key in ('brand_data', 'institutional', 'badge_data')}
+    resource_inputs['ui_data'] = DEPENDENCIES
+    paths = resource_paths(guide=guide, plotly_runtime=plotly_runtime, landing=landing['landing'], badges=badges, report_badges=report_badges, **resource_inputs)
+    site_base = landing['brand_data']['website'] if complete_site else None
     validate_links(pages, {'shared/' + name for name in paths} | set(media), site_base=site_base)
     require(not set(media).intersection(pages), 'Consumer media collides with a page')
     stage = Path(tempfile.mkdtemp(prefix='.ui-build-', dir=output.parent))
     try:
-        copy_resources(stage, paths=paths, guide=guide, plotly_runtime=plotly_runtime, landing=landing is not None, badges=badges, report_badges=report_badges)
+        copy_resources(stage, paths=paths, guide=guide, plotly_runtime=plotly_runtime, landing=landing['landing'], badges=badges, report_badges=report_badges, **resource_inputs)
         for name in media:
             target = stage / name
             target.parent.mkdir(parents=True, exist_ok=True)

@@ -7,7 +7,7 @@ from support import ENV, load_page, launch_browser, new_page, close_browser
 FIXTURE = '''{% import 'components/web/buttons.html' as b %}
 <div class="row" id="learn">{{ b.radial_link(message('shared.action.learn'),'#contact') }}</div>
 <div class="row" id="arrows">{{ b.carousel_arrow('Previous project','previous',true) }}{{ b.carousel_arrow('Next project') }}</div>
-<div class="row" id="orbits">{{ b.orbit_link('hero-test',message('shared.action.selected'),message('shared.action.selected_ring'),'#projects') }}{{ b.orbit_link('cta-test',message('shared.action.hello'),message('shared.action.hello_ring'),'#contact','cta') }}</div>
+<div class="row" id="orbits">{{ b.orbit_link('hero-test',message('shared.action.explore'),message('shared.action.explore_ring'),'#projects') }}{{ b.orbit_link('cta-test',message('shared.action.hello'),message('shared.action.hello_ring'),'#contact','cta') }}</div>
 <form id="form">{{ b.send_action() }}</form>
 <div style="height:1100px"></div><section id="projects">Projects</section><section id="contact">Contact</section>'''
 
@@ -38,7 +38,7 @@ def desktop(page, theme):
     assert matrix(next_button.locator('.ui-action__fill'))[:2] == [1,1]
     assert matrix(next_button.locator('svg'))[2:] == [0,0]
     assert next_button.evaluate('e=>!e.hasAttribute("data-ui-orbit")')
-    orbit = page.get_by_role('link',name='Selected Projects')
+    orbit = page.get_by_role('link',name='Explore the Work')
     assert orbit.evaluate('e=>getComputedStyle(e).borderTopWidth') == '0px'
     box = orbit.bounding_box()
     page.mouse.move(box['x']+box['width']-5, box['y']+box['height']/2)
@@ -50,8 +50,8 @@ def desktop(page, theme):
     page.mouse.move(0,0); page.wait_for_timeout(900)
     assert all(abs(v) < .05 for v in matrix(orbit.locator('.ui-action__body'))[2:])
     page.evaluate("UI.i18n.set('pt-BR')")
-    assert page.get_by_role('link',name='Projetos Selecionados').count() == 1
-    assert 'PROJETOS SELECIONADOS' in page.locator('[data-ui-ring-label]').first.text_content()
+    assert page.get_by_role('link',name='Explore os projetos').count() == 1
+    assert 'EXPLORE OS PROJETOS' in page.locator('[data-ui-ring-label]').first.text_content()
     assert page.locator('svg defs [id]').count() == 4
     page.evaluate('window.scrollTo(0,document.body.scrollHeight)')
     page.wait_for_function("document.querySelector('[data-ui-orbit]').hasAttribute('data-ui-orbit-paused')")
@@ -104,7 +104,7 @@ if __name__ == '__main__':
         page = new_page(browser, viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')
 
         load(page)
-        orbit = page.get_by_role('link',name='Selected Projects'); orbit.focus()
+        orbit = page.get_by_role('link',name='Explore the Work'); orbit.focus()
         assert all(abs(v) < .05 for v in matrix(orbit.locator('.ui-action__body'))[2:])
         assert orbit.locator('.ui-action__ring').evaluate('e=>getComputedStyle(e).animationName') == 'none'
         assert orbit.locator('.ui-action__idle').evaluate('e=>getComputedStyle(e).opacity') == '1'

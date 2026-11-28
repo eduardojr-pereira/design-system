@@ -15,18 +15,20 @@ def load(page, theme='dark', scripts=True):
 
 def search_focus(page):
     field=page.get_by_role('searchbox')
-    control=page.locator('.ui-catalog__search')
+    search=page.locator('.ui-catalog__search')
+    search.locator('[data-ui-search-toggle]').click()
+    control=search.locator('.ui-field__control')
     assert control.evaluate('e=>e.classList.contains("ui-underline") && e.hasAttribute("data-ui-focus-within")')
     page.mouse.move(0,0)
     field.focus()
     page.wait_for_function('''e=>Math.abs(new DOMMatrix(getComputedStyle(e,'::after').transform).a-1)<.001''',arg=control.element_handle())
     assert field.evaluate('e=>getComputedStyle(e).outlineStyle')=='none'
     assert field.evaluate('e=>getComputedStyle(e).fontSize')=='16px'
-    assert control.locator('svg').evaluate('e=>getComputedStyle(e).color')==control.evaluate('e=>getComputedStyle(e).color')
     field.fill('forca')
     assert page.locator('[data-ui-project]:visible').count()==1
-    control.locator('[data-ui-clear-search]').click()
+    search.locator('[data-ui-search-toggle]').click()
     assert field.input_value()=='' and page.locator('[data-ui-project]:visible').count()==2
+    search.locator('[data-ui-search-toggle]').click()
     assert field.evaluate('e=>e===document.activeElement')
     page.mouse.move(0,0)
     field.blur()
@@ -36,13 +38,12 @@ def search_focus(page):
 def selected_action(page, hover=False):
     link=page.locator('[data-ui-slide]').first.get_by_role('link',name='View Project')
     assert link.get_attribute('href')=='#bike'
-    assert link.evaluate('e=>e.classList.contains("ui-action--pill") && !e.classList.contains("ui-underline")')
-    assert link.locator('.ui-action__fill').count()==1
+    assert link.evaluate('e=>e.classList.contains("ui-link--diagonal") && e.classList.contains("ui-underline")')
     assert link.locator('.ui-link__arrow').count()==1
     assert link.evaluate('e=>e.getBoundingClientRect().width<=e.closest(".ui-feature__copy").getBoundingClientRect().width')
     if hover:
         link.hover()
-        page.wait_for_function('e=>Math.abs(new DOMMatrix(getComputedStyle(e).transform).a-1)<.001',arg=link.locator('.ui-action__fill').element_handle())
+        page.wait_for_function("e=>Math.abs(new DOMMatrix(getComputedStyle(e,'::after').transform).a-1)<.001",arg=link.element_handle())
         page.mouse.move(0,0)
 
 

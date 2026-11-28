@@ -11,8 +11,8 @@
         const hover = art.querySelector('[data-ui-icon-hover]');
         const id = art.dataset.uiIconAnimation;
         const tone = art.dataset.uiIconTone;
-        const restVariant = tone === 'contact' ? 'white' : 'theme';
-        const hoverVariant = tone === 'editorial' ? 'copper' : restVariant;
+        const restVariant = 'theme';
+        const hoverVariant = ['editorial','social'].includes(tone) ? 'copper' : restVariant;
         const last = player => { player.loop = false; player.goToAndStop(Math.max(0,Math.ceil(player.totalFrames)-1),true); };
         let mounted = false, pointer = false, focus = false;
         function sync() {

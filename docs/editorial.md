@@ -11,10 +11,78 @@
 {{ h.hero_projects(project, 'overview') }}
 ```
 
-`section_heading(title, description=none, id=none, level=2)` produces one semantic title (h2, or h1 for a standalone page), optional short description and a single bottom rule. The title and description use existing repeatable reveal/fade triggers. Shared geometry consolidates Selected Projects, All Projects and About Me studies: 32–100px desktop title, medium Manrope, 30ch description, 24px gap, mobile stack at 850px with 32–62px title and 48ch description. The short desktop variant follows the All Projects study (at most 760px height). These are a common baseline, not a new independently styled heading. Content must not be forced into a fixed viewport height. Page-level section spacing and real sticky-header composition are verified at integration.
+`section_heading(title, description=none, id=none, level=2, section_motion=false, align='start')` renders one semantic heading (levels 1–6, default and fallback h2), optional italic description and the canonical one-pixel divider. The heading uses Manrope 500, uppercase, tracking -0.05em and line-height 1.05. The optional end alignment applies on notebook and desktop; smaller compositions remain start-aligned. Title-to-description spacing is 8px, description-to-divider 12px and divider-to-content 24px. Existing motion bindings are preserved.
 
-`hero_projects(project, id='project-intro')` expects `category`, `title`, `description` and optionally `subtitle`, `licenses`, `business_context`, `objectives` (list of references), `notebook_href`, `documentation_href`, `technologies`. Text values are `message(key)` references unless invariant. The title is h1; use an ID matching the report navigation and a single intro per page. The license list uses the [shared badge contract](badges.md) with actual `href` values; technologies reuse the existing graphical badges. The consumer resolves assets and legal/source destinations, supplies project-specific text and omits unavailable links and optional groups. No independent reproducibility section is needed; instructions belong in the linked documentation. Badge inventory and generation follow the badge library; analytical components and References are handled separately. The intro has no tabs, fixed height or separate language handler. Its title, subtitle, descriptive text, category and minor heading styles are shared with the existing Selected Projects, cards and shell where applicable.
+`hero_projects(project, id='project-intro')` expects `category`, `title`, `description` and optionally `subtitle`, `licenses`, `business_context`, `objectives` (list of references), `notebook_href`, `documentation_href`, `documentation_href_pt`, `technologies`. Text values are `message(key)` references unless invariant. The title is h1; use an ID matching the report navigation and a single intro per page. The license list uses the [shared badge contract](badges.md) with actual `href` values; technologies reuse the existing graphical badges. The consumer resolves assets and legal/source destinations, supplies project-specific text and omits unavailable links and optional groups. No independent reproducibility section is needed; instructions belong in the linked documentation. Badge inventory and generation follow the badge library; analytical components and References are handled separately. The intro has no tabs, fixed height or separate language handler. Its title, subtitle, descriptive text, category and minor heading styles are shared with the existing Selected Projects, cards and shell where applicable.
 
 ## Verification
 
 `python tests/test_editorial.py` runs the actual shared templates, resources and fonts through the browser fixture: full/minimal intro, heading geometry, shared typography, links and badges, both themes/locales, narrow/short viewport, motion and no-JS fallback. `python tests/support.py` runs the architecture contract and all component suites. Integrated visual acceptance remains reserved for the published GitHub Pages website.
+
+
+## Approved editorial hierarchy
+
+The responsive reference sizes at 360, 768, 1280 and 1920 CSS
+pixels are:
+
+| Role | Mobile | Tablet | Notebook | Desktop |
+| --- | ---: | ---: | ---: | ---: |
+| Section Heading | 36 | 48 | 60 | 80 |
+| Project Title | 32 | 42 | 52 | 72 |
+| Project Subtitle | 18 | 20 | 22 | 24 |
+| Editorial Heading | 24 | 28 | 32 | 40 |
+| Analytical Subheading | 20 | 20 | 22 | 24 |
+
+The values interpolate through canonical rem/vw tokens.
+
+Body and project descriptions remain 1rem. Small Text is
+.875rem, Caption .75rem and Eyebrow .625rem.
+
+Eyebrows use genuine Inter Italic, warm-grey text, lowercase,
+regular weight and one copper dot.
+
+`content_heading()` renders either an Editorial Heading or an
+Analytical Subheading without introducing separate template
+implementations.
+
+The existing minor heading remains available for established
+navigation, footer and utility roles.
+
+Landing sections consume the canonical heading sizes instead of
+local viewport-height typography overrides. Project cards consume
+the canonical project description while retaining their compact
+card-title composition.
+
+These changes do not constitute integrated visual acceptance.
+
+
+## Project introduction composition
+
+Selected Projects and report introductions share the
+`ui-project-flow` spacing rules. The title follows the
+category or existing index at 12px; the subtitle follows
+the title at 8px. Editorial content groups are separated
+by 24px, and links following badge groups use 32px.
+
+Optional elements do not reserve empty space. The report
+retains its contextual details and license badges.
+
+Graphical and methodological badge groups share the
+canonical 8px gap without modifying badge artwork.
+
+`split_project_name()` in `tools/catalog.py` derives the
+display title and subtitle from the existing localized
+project name. Landing and report preparation use that
+single function. The full project name remains available
+for document titles and catalog metadata.
+
+The diagonal link component supports localized destination
+bindings through `href_pt`. External Notebook and Documentation
+links reuse this component without introducing a new arrow
+implementation or language controller.
+
+Report content remains responsible for supplying project
+metadata and analytical context. No builder branch is
+specific to Bike Sharing.
+
+The optional `section_heading` caller slot places an accessory alongside its title and description within the same canonical divider; narrower screens stack the accessory below. A contextual heading size can be supplied through `--ui-section-heading-size` without duplicating typography.

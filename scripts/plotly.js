@@ -1,5 +1,5 @@
 /*
- * Responsibility: Apply canonical presentation to Plotly figures through the single UI theme and locale, with serialized per-graph updates.
+ * Responsibility: Apply canonical report and compact evidence presentation to Plotly figures through the single UI theme and locale, with serialized per-graph updates.
  * Boundaries: No analytical transformations, runtime downloads or independent preferences.
  */
 (() => {
@@ -24,12 +24,17 @@
         }
         target[parts.at(-1)] = copy(value);
     }
-    function themeLayout(layout, spec, theme, locale) {
+    const isCartesianAxis = key => /^[xy]axis\d*$/.test(key);
+    function themeLayout(layout, spec, theme, locale, editorial=false) {
         const css = getComputedStyle(document.documentElement);
         const color = name => css.getPropertyValue('--ui-color-'+name).trim();
         const font = css.getPropertyValue('--ui-font-body').trim();
         const heading = css.getPropertyValue('--ui-font-heading').trim();
-        const background = color('surface'), text = color('text'), border = color('border'), muted = color('muted');
+        const background = color(editorial ? 'bg' : 'surface');
+        const text = color('text'), border = color('border'), muted = color('muted');
+        const rootSize = parseFloat(css.fontSize);
+        const small = rootSize * .875;
+        const caption = rootSize * .75;
         const out = {
             paper_bgcolor:background, plot_bgcolor:background, 'font.color':text, 'font.family':font,
             'title.font.color':text, 'title.font.family':heading,
@@ -38,14 +43,27 @@
             'modebar.bgcolor':background, 'modebar.color':muted, 'modebar.activecolor':color('accent'),
             separators:locale==='pt-BR'?',.': '.,'
         };
+        if (editorial) {
+            Object.assign(out, {
+                'font.size': caption,
+                'hoverlabel.font.size': small,
+                'legend.font.size': caption,
+                'title.text': ''
+            });
+        }
         if (spec.colorway) out.colorway=spec.colorway[theme];
         function axis(key, value) {
             for (const [name, val] of Object.entries({gridcolor:border,zerolinecolor:border,linecolor:border,'tickfont.color':muted,'title.font.color':text})) out[key+'.'+name]=val;
+            if (editorial) {
+                out[key+'.tickfont.size'] = caption;
+                out[key+'.title.font.size'] = caption;
+                out[key+'.automargin'] = true;
+            }
             if (value?.rangeslider) { out[key+'.rangeslider.bgcolor']=background; out[key+'.rangeslider.bordercolor']=border; }
             if (value?.rangeselector) { out[key+'.rangeselector.bgcolor']=background; out[key+'.rangeselector.activecolor']=border; out[key+'.rangeselector.bordercolor']=border; out[key+'.rangeselector.font.color']=text; }
         }
         for (const [key,value] of Object.entries(layout)) {
-            if (/^[xy]axis\d*$/.test(key)) axis(key,value);
+            if (isCartesianAxis(key)) axis(key,value);
             if (/^scene\d*$/.test(key)) {
                 out[key+'.bgcolor']=background;
                 for (const a of ['xaxis','yaxis','zaxis']) { axis(key+'.'+a,value?.[a]); out[key+'.'+a+'.backgroundcolor']=background; }
@@ -56,12 +74,101 @@
         if (spec.data.some(t=>['scatter','scattergl','bar','box','violin','heatmap','histogram','contour','waterfall','funnel','candlestick','ohlc'].includes(t.type||'scatter'))) {for(const key of ['xaxis','yaxis']) if (!layout[key]) axis(key);}
         (layout.updatemenus||[]).forEach((_,i)=>Object.assign(out,{[`updatemenus[${i}].bgcolor`]:background,[`updatemenus[${i}].bordercolor`]:border,[`updatemenus[${i}].font.color`]:text}));
         (layout.sliders||[]).forEach((_,i)=>Object.assign(out,{[`sliders[${i}].bgcolor`]:background,[`sliders[${i}].bordercolor`]:border,[`sliders[${i}].font.color`]:text,[`sliders[${i}].currentvalue.font.color`]:text}));
+        if (editorial) {
+            (layout.annotations || []).forEach((_, i) => {
+                out[`annotations[${i}].font.family`] = font;
+                out[`annotations[${i}].font.size`] = caption;
+            });
+        }
         return out;
     }
-    function presentation(spec, layout, theme, locale) {
+
+    function editorialLayout(node, layout, spec) {
+        const margin = layout.margin ??= {};
+        const axes = Object.entries(layout).filter(
+            ([key]) => isCartesianAxis(key)
+        );
+        const selectors = axes.filter(
+            ([, axis]) => axis.rangeselector
+        );
+        const menus = layout.updatemenus || [];
+
+        const hasControls = selectors.length > 0 || menus.length > 0;
+        const hasLongLabels = spec.data.some(
+            trace => trace.type === 'bar' && trace.orientation === 'h'
+        );
+        const hasColorbar = spec.data.some(
+            trace => ['heatmap', 'contour'].includes(trace.type) ||
+                     trace.colorbar ||
+                     trace.marker?.colorbar
+        );
+        const hasLegend = layout.showlegend !== false &&
+            (layout.showlegend === true ||
+             spec.data.filter(trace => trace.showlegend !== false &&
+                 trace.type !== 'heatmap').length > 1);
+
+        node.toggleAttribute(
+            'data-ui-plotly-dense',
+            hasControls || hasLongLabels || hasColorbar
+        );
+
+        // Reserve a separate top area for the native modebar.
+        // Legend and native selectors occupy independent rows.
+        const oldTop = margin.t ?? 75;
+        const newTop = Math.max(
+            oldTop,
+            hasControls ? 150 : hasLegend ? 90 : 52
+        );
+
+        margin.t = newTop;
+        margin.autoexpand = true;
+
+        layout.height = (layout.height || 400) + newTop - oldTop;
+
+        const innerHeight = Math.max(
+            180,
+            layout.height - margin.t - (margin.b ?? 65)
+        );
+
+        if (hasLegend) {
+            layout.legend = {
+                ...(layout.legend || {}),
+                orientation: 'h',
+                x: 0,
+                xanchor: 'left',
+                y: 1 + 8 / innerHeight,
+                yanchor: 'bottom'
+            };
+        }
+
+        const controlY = 1 + (hasLegend ? 54 : 12) / innerHeight;
+
+        if (selectors.length === 1) {
+            Object.assign(selectors[0][1].rangeselector, {
+                x: 0,
+                xanchor: 'left',
+                y: controlY,
+                yanchor: 'bottom'
+            });
+        }
+
+        if (menus.length === 1 && selectors.length <= 1) {
+            Object.assign(menus[0], {
+                x: 1,
+                xanchor: 'right',
+                y: controlY,
+                yanchor: 'bottom'
+            });
+        }
+    }
+
+    function presentation(spec, layout, theme, locale, editorial=false) {
         const msg = ref => Array.isArray(ref) ? ref.map(msg) : UI.i18n.format(ref,{},locale);
-        const patch = themeLayout(layout,spec,theme,locale);
-        for (const [path,ref] of Object.entries(spec.translations?.layout||{})) patch[path]=msg(ref);
+        const patch = themeLayout(layout,spec,theme,locale,editorial);
+        for (const [path,ref] of Object.entries(spec.translations?.layout||{})) {
+            if (editorial && path === 'title.text') continue;
+            patch[path] = msg(ref);
+        }
         const traces = new Map();
         const fields = i => { if (!traces.has(i)) traces.set(i,{});return traces.get(i); };
         for (const item of spec.translations?.traces||[]) for (const [path,ref] of Object.entries(item.fields)) fields(item.index)[path]=msg(ref);
@@ -84,17 +191,42 @@
             logo.querySelector('svg g[id="symbol"]')?.removeAttribute('id');
         }
     }
+    const compactGeometry = 'ResizeObserver' in window ? new ResizeObserver(entries=>{
+        for (const {target:node} of entries) {
+            const state=graphs.get(node);
+            if (state && node.clientWidth && node.clientHeight &&
+                (!state.ready || state.width!==node.clientWidth || state.height!==node.clientHeight)) schedule(node,state);
+        }
+    }) : null;
     async function apply(node,state) {
         const runtime=window.Plotly;
         if (!runtime?.newPlot || !runtime?.relayout || !runtime?.restyle || !runtime?.react) return;
         await registerLocale(runtime);
         const theme=UI.theme.current(), locale=UI.i18n.current();
-        if (state.ready && state.theme===theme && state.locale===locale) return;
-        const spec=state.spec, config={...spec.config,responsive:true,locale};
-        const {patch,traces}=presentation(spec,state.ready?node.layout:spec.layout,theme,locale);
+        const compact=node.hasAttribute('data-ui-plotly-compact');
+        if (compact && (node.closest('[hidden],[inert]') || !node.clientWidth || !node.clientHeight)) return;
+        if (state.ready && state.theme===theme && state.locale===locale) {
+            if (compact && (state.width!==node.clientWidth || state.height!==node.clientHeight)) {
+                await runtime.Plots.resize(node); state.width=node.clientWidth;state.height=node.clientHeight;
+            }
+            return;
+        }
+        const spec=state.spec, config={...spec.config,responsive:true,locale,...(compact?{staticPlot:true,displayModeBar:false}:{})};
+        const editorial = node.hasAttribute('data-ui-plotly-editorial');
+        const {patch,traces}=presentation(
+            spec,state.ready?node.layout:spec.layout,theme,locale,editorial || compact
+        );
         if (!state.ready) {
             const layout=copy(spec.layout), data=copy(spec.data);
             delete layout.width; layout.autosize=true;
+            if (editorial) editorialLayout(node, layout, spec);
+            if (compact) {
+                // Only presentation changes: preserve all traces and original source specs.
+                delete layout.height;
+                layout.margin={l:52,r:12,t:30,b:38,autoexpand:true};
+                layout.legend={...(layout.legend||{}),orientation:'h',x:0,y:1.02,xanchor:'left',yanchor:'bottom'};
+                for (const [key,axis] of Object.entries(layout)) if (isCartesianAxis(key) && axis?.rangeslider) axis.rangeslider.visible=false;
+            }
             for (const [path,value] of Object.entries(patch)) put(layout,path,value);
             for (const [index,update] of traces) for (const [path,value] of Object.entries(update)) put(data[index],path,value);
             await runtime.newPlot(node,data,layout,config);
@@ -117,6 +249,10 @@
         }
         normalizeModebarLogo(node);
         state.theme=theme;state.locale=locale;
+        if (compact) {
+            if (state.width!==undefined && (state.width!==node.clientWidth || state.height!==node.clientHeight)) await runtime.Plots.resize(node);
+            state.width=node.clientWidth;state.height=node.clientHeight;
+        }
     }
     function schedule(node,state) {
         state.dirty=true;
@@ -140,7 +276,7 @@
                 const node=document.getElementById(spec.id);
                 if (!node?.hasAttribute('data-ui-plotly')) throw new Error(`Missing chart target: ${spec.id}`);
                 let state=graphs.get(node);
-                if (!state) { state={spec,ready:false,dirty:false,pending:null};graphs.set(node,state); }
+                if (!state) { state={spec,ready:false,dirty:false,pending:null};graphs.set(node,state);if(node.hasAttribute('data-ui-plotly-compact')) compactGeometry?.observe(node); }
                 else if (state.spec.id!==spec.id) throw new Error('Chart ID changed');
                 tasks.push(schedule(node,state));
             } catch(error) {report(element,error);}
@@ -150,6 +286,8 @@
     window.UI.plotly=Object.freeze({refresh});
     document.addEventListener('ui:themechange',refresh);
     document.addEventListener('ui:languagechange',refresh);
+    document.addEventListener('ui:evidencechange',()=>requestAnimationFrame(refresh));
+    window.addEventListener('resize',()=>requestAnimationFrame(refresh),{passive:true});
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',refresh,{once:true}); else refresh();
     window.addEventListener('load',refresh,{once:true});
     // Late external Plotly script: load is non-bubbling but observable in capture.

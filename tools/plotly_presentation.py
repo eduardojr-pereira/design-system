@@ -12,7 +12,7 @@ TRACE_TEXT = re.compile(r'(?:name|text|hovertext|hovertemplate|texttemplate|(?:m
 TRACE_COLOR = re.compile(r'(?:marker\.color|marker\.line\.color|line\.color|fillcolor|(?:marker\.)?colorscale)')
 
 
-def chart_payload(ident, figure, *, translations=None, colors=(), palette=None, config=None, local=None, root=ROOT):
+def chart_payload(ident, figure, *, translations=None, colors=(), palette=None, config=None, local=None, root=ROOT, messages=None):
     """Return inert JSON. `figure` is a JSON-compatible Plotly figure, not a notebook or HTML export."""
     if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*', ident):
         raise ValueError('Invalid chart ID')
@@ -25,7 +25,7 @@ def chart_payload(ident, figure, *, translations=None, colors=(), palette=None, 
     translations = translations or {}
     if set(translations) - {'layout', 'traces'}:
         raise ValueError('Unknown translation group')
-    messages = dictionaries(local)
+    messages = dictionaries(local) if messages is None else messages
     def get_field(obj,path):
         for part in re.sub(r'\[(\d+)\]',r'.\1',path).split('.'):
             if isinstance(obj,dict): obj=obj.get(part)

@@ -6,7 +6,7 @@
 - `styles/header.css` and `styles/footer.css`: shell layout, responsive placement and editorial optical icon geometry; consume the shared foundations, [motion](motion.md), [navigation](navigation.md) and [buttons](buttons.md).
 - `scripts/header.js`: moves one navigation tree between desktop and compact disclosure, measures sticky height and forwards preference commands. Global preferences follow [presentation.md](presentation.md).
 - `components/web/animated_icons.html`, `styles/animated-icons.css`, `scripts/animated-icons.js`: shared link artwork, fallback, hover/focus playback intent and final-frame reduced motion. Asset loading and variants are owned by UI.assets (see [presentation.md](presentation.md)).
-- `components/web/social.html` and `styles/social.css`: Follow & Connect content, shared radial fill, icon geometry and contextual contrast. The parent controls placement; no separate player or preference state.
+- `components/web/social.html` and `styles/social.css`: Follow & Connect content, icon-only actions and geometry. The parent controls placement; no separate player or preference state.
 
 Footer headings use the shared [editorial primitives](editorial.md); placement and spacing remain shell responsibilities.
 
@@ -17,10 +17,7 @@ Load brand and navigation from the same immutable EP Brand version. The canonica
 ```jinja
 {% import 'components/web/header.html' as h %}
 {% import 'components/web/footer.html' as f %}
-{% import 'components/web/social.html' as s %}
 {{ h.landing_header(brand,navigation) }}
-{# Place Follow & Connect at the end of the Contact section. #}
-{{ s.follow_connect(brand,navigation,'contact') }}
 {{ f.footer(brand,navigation,'',logo_src,privacy_href,terms_href) }}
 ```
 
@@ -31,9 +28,9 @@ Report composition:
 {{ f.footer(brand,navigation,none,logo_src,privacy_href,terms_href,report=true) }}
 ```
 
-`sections` contains project-local translation keys and local hash hrefs, matching `data-ui-section` IDs. For local fixtures a resolved landing URL without fragment can be supplied to both report macros; `none` selects `brand.website`. The footer logo and Header EP. resolve to the same home role as Navigation/Home. Back to Portfolio is present once in every report Header and points to the portfolio role. Back to Top targets the current `#top`, after Terms of Use, in report Footers only. Landing Footer has neither social links nor Back to Top. Report Footer places Follow & Connect below Repositories; mobile stacks its label and icons. The shared social control uses the approved monochrome radial fill, fixed white/black over the Contact artwork and theme-aware contrast in reports. Social order is LinkedIn, GitHub, Email, Discord. Social animations loop during hover/focus; editorial animations play once. Reduced motion and inactive tabs stop at the final frame.
+`sections` contains project-local translation keys and local hash hrefs, matching `data-ui-section` IDs. For local fixtures a resolved landing URL without fragment can be supplied to both report macros; `none` selects `brand.website`. The footer logo and Header EP. resolve to the same home role as Navigation/Home. Back to Portfolio is present once in every report Header and points to the portfolio role. Back to Top targets the current `#top`, after Terms of Use, in report Footers only. Both Landing and report footers render the same icon-only social component exactly once, in the last column; the Contact form does not render it. Social order is LinkedIn, GitHub, Gmail, Discord. Labels remain accessible, with localized tooltips; artwork uses theme rest and copper hover/focus, loops for social and plays once for navigation. Mobile social links form a horizontal row. Reduced motion and inactive tabs stop at the final frame.
 
-Desktop Landing navigation preserves Home, Selected Projects, All Projects, About Me, Contact and GitHub click disclosure. Report sections are contextual. At insufficient width (including 670px and below), the same tree moves into the compact disclosure; native links remain without JS. The header measures `--ui-sticky-offset`; entry uses shared motion and does not replay for translation. The 12-column Footer retains institutional bio, Learn More, Navigation and Repositories, editorial title/description geometry and legal typography. Editorial optical scales: Home 136%, Award 100%, All Projects 95%, About Me 180%, Contact 80%. Editorial icons use theme-rest/copper-hover. `logo_src` resolves the canonical logo; legal URLs must be real destinations supplied by the builder, not placeholders. No document migration or legal content is generated here.
+Desktop Landing navigation preserves Home, Selected Projects, All Projects, About Me, Contact and GitHub click disclosure. Report sections are contextual. At insufficient width (including 670px and below), the same tree moves into the compact disclosure; native links remain without JS. The header measures `--ui-sticky-offset`; entry uses shared motion and does not replay for translation. The 12-column Footer uses 6 identity + 1 gap + 2 Navigation + 2 Resources + 1 social. Identity is logo/name, two shared bio paragraphs and the canonical CV action; no tagline, About heading or watermark. Navigation uses compact artwork links without descriptions or arrows. Resources contains Portfolio, Knowledge Base and Blog; the latter uses the shared development notice rather than a fabricated destination. The legal links remain beside copyright, with Back to Top only on reports. Tablet and mobile reflow without changing order. Editorial optical scales: Home 136%, Award 100%, All Projects 95%, About Me 180%, Contact 80%. Editorial icons use theme-rest/copper-hover. `logo_src` resolves the canonical logo; legal URLs must be real destinations supplied by the builder, not placeholders. No document migration or legal content is generated here.
 
 ## Validation
 

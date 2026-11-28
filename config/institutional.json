@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "copy": {
+    "hero.description": {
+      "en": "Making sense of complexity.",
+      "pt-BR": "Compreender a complexidade."
+    },
+    "hero.description2": {
+      "en": "Finding meaning in data.",
+      "pt-BR": "Encontrar significado nos dados."
+    },
+    "hero.specialty.1": {
+      "en": "data analytics",
+      "pt-BR": "análise de dados"
+    },
+    "hero.specialty.2": {
+      "en": "econometrics",
+      "pt-BR": "econometria"
+    },
+    "hero.specialty.3": {
+      "en": "market intelligence",
+      "pt-BR": "inteligência de mercado"
+    },
+    "hero.specialty.4": {
+      "en": "predictive modeling",
+      "pt-BR": "modelagem preditiva"
+    },
+    "hero.pause": {
+      "en": "Pause rotating specialties",
+      "pt-BR": "Pausar especialidades rotativas"
+    },
+    "selected.description": {
+      "en": "Applied data science, analytical reasoning and evidence to support decisions.",
+      "pt-BR": "Ciência de dados aplicada, raciocínio analítico e evidências para apoiar decisões."
+    },
+    "catalog.description": {
+      "en": "Explore projects by area, technology or collection.",
+      "pt-BR": "Explore projetos por área, tecnologia ou coleção."
+    },
+    "catalog.foot": {
+      "en": "Only projects approved for publication appear here.",
+      "pt-BR": "Somente projetos aprovados para publicação são exibidos."
+    },
+    "about.description": {
+      "en": "Different experiences. A shared curiosity.",
+      "pt-BR": "Diferentes experiências. Uma curiosidade em comum."
+    },
+    "about.alt": {
+      "en": "Editorial portrait of Eduardo Pereira",
+      "pt-BR": "Retrato editorial de Eduardo Pereira"
+    },
+    "cta.title": {
+      "en": "Let's get in touch",
+      "pt-BR": "Entre em contato"
+    },
+    "cta.line1": {
+      "en": "LET'S GET",
+      "pt-BR": "ENTRE EM"
+    },
+    "cta.line2": {
+      "en": "IN TOUCH",
+      "pt-BR": "CONTATO"
+    },
+    "cta.pause": {
+      "en": "Pause video",
+      "pt-BR": "Pausar vídeo"
+    },
+    "cta.play": {
+      "en": "Play video",
+      "pt-BR": "Reproduzir vídeo"
+    },
+    "cta.error": {
+      "en": "Video unavailable — showing original still.",
+      "pt-BR": "Vídeo indisponível — exibindo quadro original."
+    },
+    "cta.alt": {
+      "en": "Abstract animation of two luminous spheres moving along a dark ribbon",
+      "pt-BR": "Animação abstrata de duas esferas luminosas percorrendo uma fita escura"
+    },
+    "contact.title": {
+      "en": "CONTACT",
+      "pt-BR": "CONTATO"
+    },
+    "contact.intro": {
+      "en": "Have a project, an opportunity, or an idea in mind? Send me a message.",
+      "pt-BR": "Tem um projeto, uma oportunidade ou uma ideia em mente? Envie uma mensagem."
+    },
+    "contact.note": {
+      "en": "Message delivery is not configured. No information is transmitted; email is available below.",
+      "pt-BR": "O envio de mensagens ainda não está configurado. Nenhuma informação é transmitida; o e-mail está disponível abaixo."
+    },
+    "contact.valid": {
+      "en": "Validation successful. No message was sent.",
+      "pt-BR": "Validação concluída. Nenhuma mensagem foi enviada."
+    },
+    "contact.required": {
+      "en": "Please complete this field.",
+      "pt-BR": "Preencha este campo."
+    },
+    "contact.invalid": {
+      "en": "Enter a valid email address.",
+      "pt-BR": "Informe um e-mail válido."
+    },
+    "contact.name": {
+      "en": "Name",
+      "pt-BR": "Nome"
+    },
+    "contact.namePh": {
+      "en": "Your name",
+      "pt-BR": "Seu nome"
+    },
+    "contact.email": {
+      "en": "Email",
+      "pt-BR": "E-mail"
+    },
+    "contact.emailPh": {
+      "en": "Your email",
+      "pt-BR": "Seu e-mail"
+    },
+    "contact.subject": {
+      "en": "Subject",
+      "pt-BR": "Assunto"
+    },
+    "contact.subjectPh": {
+      "en": "What would you like to discuss?",
+      "pt-BR": "Sobre o que gostaria de conversar?"
+    },
+    "contact.message": {
+      "en": "Message",
+      "pt-BR": "Mensagem"
+    },
+    "contact.messagePh": {
+      "en": "Tell me a little about it",
+      "pt-BR": "Conte um pouco sobre isso"
+    },
+    "collection.independent": {
+      "en": "Independent Experiment",
+      "pt-BR": "Experimento Independente"
+    },
+    "collection.selected": {
+      "en": "Selected Project",
+      "pt-BR": "Projeto Selecionado"
+    },
+    "collection.learning": {
+      "en": "Learning Lab",
+      "pt-BR": "Laboratório"
+    },
+    "about.completed": {
+      "en": "Completed in",
+      "pt-BR": "Concluído em"
+    }
+  },
+  "about": [
+    {
+      "label": {
+        "en": "Background",
+        "pt-BR": "Formação"
+      },
+      "eyebrow": {
+        "en": "Economics × Data Science",
+        "pt-BR": "Economia × Ciência de Dados"
+      },
+      "title": {
+        "en": "Where curiosity meets method",
+        "pt-BR": "Onde a curiosidade encontra o método"
+      },
+      "body": [
+        {
+          "en": "Economics shaped the way I understand the world — through relationships, incentives, uncertainty and complex systems.",
+          "pt-BR": "A Economia moldou minha maneira de compreender o mundo — por meio de relações, incentivos, incertezas e sistemas complexos."
+        },
+        {
+          "en": "Data Science expanded that perspective, connecting economic reasoning with statistics, computation and the exploration of evidence.",
+          "pt-BR": "A Ciência de Dados ampliou essa perspectiva, conectando o raciocínio econômico à estatística, à computação e à investigação de evidências."
+        }
+      ],
+      "detail": {
+        "en": "Two disciplines. A broader perspective.",
+        "pt-BR": "Duas disciplinas. Uma perspectiva mais ampla."
+      },
+      "credentials": [
+        {
+          "eyebrow": {
+            "en": "bachelor's degree",
+            "pt-BR": "bacharelado"
+          },
+          "degree": {
+            "en": "Economics",
+            "pt-BR": "Ciências Econômicas"
+          },
+          "institution": {
+            "en": "Federal University of Viçosa",
+            "pt-BR": "Universidade Federal de Viçosa"
+          },
+          "year": 2014,
+          "crest_light": "ufv_crest",
+          "crest_dark": "ufv_crest"
+        },
+        {
+          "eyebrow": {
+            "en": "postgraduate studies",
+            "pt-BR": "pós-graduação"
+          },
+          "degree": {
+            "en": "Data Science",
+            "pt-BR": "Ciência de Dados"
+          },
+          "institution": {
+            "en": "PUC Minas",
+            "pt-BR": "PUC Minas"
+          },
+          "year": 2022,
+          "crest_light": "puc_crest_light",
+          "crest_dark": "puc_crest_dark"
+        }
+      ]
+    },
+    {
+      "label": {
+        "en": "Journey",
+        "pt-BR": "Trajetória"
+      },
+      "eyebrow": {
+        "en": "Experience × Perspective",
+        "pt-BR": "Experiência × Perspectiva"
+      },
+      "title": {
+        "en": "Beyond a linear path",
+        "pt-BR": "Além de uma trajetória linear"
+      },
+      "body": [
+        {
+          "en": "My journey has not been defined by a single path, but by a curiosity to discover different realities. In 2008, I lived in Canada for a year, an experience that broadened my worldview, strengthened my independence and developed my adaptability.",
+          "pt-BR": "Minha trajetória não foi definida por um único caminho, mas pela curiosidade de conhecer diferentes realidades. Em 2008, vivi durante um ano no Canadá, uma experiência que ampliou minha visão de mundo, fortaleceu minha autonomia e desenvolveu minha capacidade de adaptação."
+        },
+        {
+          "en": "Over the years, I gained experience in different sectors, including finance, construction, audiovisual production and commerce. This diversity taught me to interpret problems from different perspectives, balance creativity with pragmatism and recognize the importance of context.",
+          "pt-BR": "Ao longo dos anos, tive experiências em diferentes setores, passando pelo financeiro, pela construção civil, pela produção audiovisual e pelo comércio. Essa diversidade me ensinou a interpretar problemas sob diferentes perspectivas, equilibrar criatividade com pragmatismo e reconhecer a importância do contexto."
+        },
+        {
+          "en": "Today, I find in Data Science a point of convergence between my professional journey, my background in Economics and my interest in understanding what lies beyond the obvious.",
+          "pt-BR": "Hoje, encontro na Ciência de Dados um ponto de convergência entre minha trajetória profissional, minha formação em Economia e meu interesse por compreender o que está além do evidente."
+        }
+      ],
+      "detail": {
+        "en": "Different paths. A continuous evolution.",
+        "pt-BR": "Diferentes caminhos. Uma evolução contínua."
+      },
+      "background": "about_journey"
+    },
+    {
+      "label": {
+        "en": "Approach",
+        "pt-BR": "Abordagem"
+      },
+      "eyebrow": {
+        "en": "Reasoning × Evidence",
+        "pt-BR": "Raciocínio × Evidências"
+      },
+      "title": {
+        "en": "Questions before answers",
+        "pt-BR": "Perguntas antes das respostas"
+      },
+      "body": [
+        {
+          "en": "Understanding comes before calculation. Data does not exist in isolation: it carries relationships, contexts and limitations that must be recognized before any interpretation.",
+          "pt-BR": "Compreender vem antes de calcular. Os dados não existem isoladamente: carregam relações, contextos e limitações que precisam ser reconhecidos antes de qualquer interpretação."
+        },
+        {
+          "en": "At the intersection of Economics, Statistics and Data Science, I seek to turn questions into structured investigations, exploring patterns without losing sight of the reality they represent.",
+          "pt-BR": "Na interseção entre Economia, Estatística e Ciência de Dados, busco transformar perguntas em investigações estruturadas, explorando padrões sem perder de vista a realidade que representam."
+        },
+        {
+          "en": "I believe the value of an analysis lies not in the complexity of its methods, but in the clarity of the knowledge it produces.",
+          "pt-BR": "Acredito que o valor de uma análise não está na complexidade de seus métodos, mas na clareza do conhecimento que ela produz."
+        }
+      ],
+      "detail": {
+        "en": "Less assumption. More understanding.",
+        "pt-BR": "Menos suposições. Mais compreensão."
+      },
+      "background": "about_approach"
+    },
+    {
+      "label": {
+        "en": "Knowledge Base",
+        "pt-BR": "Base de Conhecimento"
+      },
+      "eyebrow": {
+        "en": "Learning × Discovery",
+        "pt-BR": "Aprendizado × Descoberta"
+      },
+      "title": {
+        "en": "Knowledge is a work in progress",
+        "pt-BR": "O conhecimento está em constante construção"
+      },
+      "body": [
+        {
+          "en": "Knowledge is not a destination, but a continuous process of construction. Learning means making connections, revisiting concepts and turning new discoveries into understanding.",
+          "pt-BR": "O conhecimento não é um ponto de chegada, mas uma construção contínua. Aprender significa estabelecer conexões, revisitar conceitos e transformar novas descobertas em compreensão."
+        },
+        {
+          "en": "My knowledge base grew out of this process. It brings together studies, experiments, implementations and references in Data Science, organized in a structured and reproducible way.",
+          "pt-BR": "Minha base de conhecimento nasceu desse processo. Ela reúne estudos, experimentos, implementações e referências em Ciência de Dados, organizados de maneira estruturada e reproduzível."
+        },
+        {
+          "en": "More than documenting what I learn, I seek to build an environment for reference, experimentation and sharing that evolves with me.",
+          "pt-BR": "Mais do que registrar o que aprendo, busco construir um ambiente de consulta, experimentação e compartilhamento que evolua junto comigo."
+        }
+      ],
+      "detail": {
+        "en": "Knowledge grows when shared.",
+        "pt-BR": "O conhecimento cresce quando compartilhado."
+      },
+      "link": {
+        "en": "Explore the Knowledge Base",
+        "pt-BR": "Explorar a Base de Conhecimento"
+      },
+      "background": "about_knowledge"
+    }
+  ],
+  "media": {
+    "portrait": "assets/images/portrait.png",
+    "video": "assets/videos/cta-video.mp4",
+    "poster": "assets/images/cta-poster.jpg",
+    "contact_base": "assets/images/contact-base.webp",
+    "contact_lit": "assets/images/contact-lit.webp",
+    "about_journey": "assets/images/about-journey.jpg",
+    "about_approach": "assets/images/about-approach.jpg",
+    "about_knowledge": "assets/images/about-knowledge.png",
+    "ufv_crest": "assets/logos/academic/ufv-crest.png",
+    "puc_crest_light": "assets/logos/academic/puc-crest-black.png",
+    "puc_crest_dark": "assets/logos/academic/puc-crest-white.png"
+  },
+  "outlines": {
+    "LET'S GET": {
+      "d": "M137 0V1409H432V228H1188V0ZM1254.88 0V1409H2362.88V1181H1549.88V827H2301.88V599H1549.88V228H2403.88V0ZM3123.76 1181V0H2828.76V1181H2373.76V1409H3579.76V1181ZM3822.6400000000003 898H3603.6400000000003L3577.6400000000003 1409H3849.6400000000003ZM5108.52 406Q5108.52 199 4955.02 89.5Q4801.52 -20 4504.52 -20Q4233.52 -20 4079.5200000000004 76.0Q3925.5200000000004 172 3881.5200000000004 367L4166.52 414Q4195.52 302 4279.52 251.5Q4363.52 201 4512.52 201Q4821.52 201 4821.52 389Q4821.52 449 4786.02 488.0Q4750.52 527 4686.02 553.0Q4621.52 579 4438.52 616Q4280.52 653 4218.52 675.5Q4156.52 698 4106.52 728.5Q4056.5200000000004 759 4021.5200000000004 802.0Q3986.5200000000004 845 3967.0200000000004 903.0Q3947.5200000000004 961 3947.5200000000004 1036Q3947.5200000000004 1227 4091.0200000000004 1328.5Q4234.52 1430 4508.52 1430Q4770.52 1430 4902.02 1348.0Q5033.52 1266 5071.52 1077L4785.52 1038Q4763.52 1129 4696.02 1175.0Q4628.52 1221 4502.52 1221Q4234.52 1221 4234.52 1053Q4234.52 998 4263.02 963.0Q4291.52 928 4347.52 903.0Q4403.52 878 4574.52 842Q4777.52 799 4865.02 762.5Q4952.52 726 5003.52 677.5Q5054.52 629 5081.52 561.5Q5108.52 494 5108.52 406ZM6297.280000000001 211Q6412.280000000001 211 6520.280000000001 244.5Q6628.280000000001 278 6687.280000000001 330V525H6343.280000000001V743H6957.280000000001V225Q6845.280000000001 110 6665.780000000001 45.0Q6486.280000000001 -20 6289.280000000001 -20Q5945.280000000001 -20 5760.280000000001 170.5Q5575.280000000001 361 5575.280000000001 711Q5575.280000000001 1059 5761.280000000001 1244.5Q5947.280000000001 1430 6296.280000000001 1430Q6792.280000000001 1430 6927.280000000001 1063L6655.280000000001 981Q6611.280000000001 1088 6517.280000000001 1143.0Q6423.280000000001 1198 6296.280000000001 1198Q6088.280000000001 1198 5980.280000000001 1072.0Q5872.280000000001 946 5872.280000000001 711Q5872.280000000001 472 5983.780000000001 341.5Q6095.280000000001 211 6297.280000000001 211ZM7088.160000000001 0V1409H8196.16V1181H7383.160000000001V827H8135.160000000001V599H7383.160000000001V228H8237.16V0ZM8957.04 1181V0H8662.04V1181H8207.04V1409H9413.04V1181Z",
+      "width": 9435.040000000003,
+      "focus": 2976.26
+    },
+    "IN TOUCH": {
+      "d": "M137 0V1409H432V0ZM1430.88 0 816.88 1085Q834.88 927 834.88 831V0H572.88V1409H909.88L1532.88 315Q1514.88 466 1514.88 590V1409H1776.88V0ZM2990.6400000000003 1181V0H2695.6400000000003V1181H2240.6400000000003V1409H3446.6400000000003V1181ZM4842.52 711Q4842.52 491 4755.52 324.0Q4668.52 157 4506.52 68.5Q4344.52 -20 4128.52 -20Q3796.5200000000004 -20 3608.0200000000004 175.5Q3419.5200000000004 371 3419.5200000000004 711Q3419.5200000000004 1050 3607.5200000000004 1240.0Q3795.5200000000004 1430 4130.52 1430.0Q4465.52 1430 4654.02 1238.0Q4842.52 1046 4842.52 711ZM4541.52 711Q4541.52 939 4433.52 1068.5Q4325.52 1198 4130.52 1198Q3932.5200000000004 1198 3824.5200000000004 1069.5Q3716.5200000000004 941 3716.5200000000004 711Q3716.5200000000004 479 3827.0200000000004 345.5Q3937.5200000000004 212 4128.52 212Q4326.52 212 4434.02 342.0Q4541.52 472 4541.52 711ZM5518.400000000001 -20Q5227.400000000001 -20 5072.900000000001 122.0Q4918.400000000001 264 4918.400000000001 528V1409H5213.400000000001V551Q5213.400000000001 384 5292.900000000001 297.5Q5372.400000000001 211 5526.400000000001 211Q5684.400000000001 211 5769.400000000001 301.5Q5854.400000000001 392 5854.400000000001 561V1409H6149.400000000001V543Q6149.400000000001 275 5983.900000000001 127.5Q5818.400000000001 -20 5518.400000000001 -20ZM6936.280000000001 212Q7203.280000000001 212 7307.280000000001 480L7564.280000000001 383Q7481.280000000001 179 7320.780000000001 79.5Q7160.280000000001 -20 6936.280000000001 -20Q6596.280000000001 -20 6410.780000000001 172.5Q6225.280000000001 365 6225.280000000001 711Q6225.280000000001 1058 6404.280000000001 1244.0Q6583.280000000001 1430 6923.280000000001 1430Q7171.280000000001 1430 7327.280000000001 1330.5Q7483.280000000001 1231 7546.280000000001 1038L7286.280000000001 967Q7253.280000000001 1073 7156.780000000001 1135.5Q7060.280000000001 1198 6929.280000000001 1198Q6729.280000000001 1198 6625.780000000001 1074.0Q6522.280000000001 950 6522.280000000001 711Q6522.280000000001 468 6628.780000000001 340.0Q6735.280000000001 212 6936.280000000001 212ZM8533.16 0V604H7919.160000000001V0H7624.160000000001V1409H7919.160000000001V848H8533.16V1409H8828.16V0Z",
+      "width": 8966.160000000002,
+      "focus": 2843.1400000000003
+    },
+    "ENTRE EM": {
+      "d": "M137 0V1409H1245V1181H432V827H1184V599H432V228H1286V0ZM2227.88 0 1613.88 1085Q1631.88 927 1631.88 831V0H1369.88V1409H1706.88L2329.88 315Q2311.88 466 2311.88 590V1409H2573.88V0ZM3351.76 1181V0H3056.76V1181H2601.76V1409H3807.76V1181ZM4801.64 0 4474.64 535H4128.64V0H3833.6400000000003V1409H4537.64Q4789.64 1409 4926.64 1300.5Q5063.64 1192 5063.64 989Q5063.64 841 4979.64 733.5Q4895.64 626 4752.64 592L5133.64 0ZM4766.64 977Q4766.64 1180 4506.64 1180H4128.64V764H4514.64Q4638.64 764 4702.64 820.0Q4766.64 876 4766.64 977ZM5179.52 0V1409H6287.52V1181H5474.52V827H6226.52V599H5474.52V228H6328.52V0ZM6848.280000000001 0V1409H7956.280000000001V1181H7143.280000000001V827H7895.280000000001V599H7143.280000000001V228H7997.280000000001V0ZM9251.16 0V854Q9251.16 883 9251.66 912.0Q9252.16 941 9261.16 1161Q9190.16 892 9156.16 786L8902.16 0H8692.16L8438.16 786L8331.16 1161Q8343.16 929 8343.16 854V0H8081.160000000001V1409H8476.16L8728.16 621L8798.16 356L8861.16 582L9120.16 1409H9513.16V0Z",
+      "width": 9650.160000000002,
+      "focus": 3204.26
+    },
+    "CONTATO": {
+      "d": "M795 212Q1062 212 1166 480L1423 383Q1340 179 1179.5 79.5Q1019 -20 795 -20Q455 -20 269.5 172.5Q84 365 84 711Q84 1058 263.0 1244.0Q442 1430 782 1430Q1030 1430 1186.0 1330.5Q1342 1231 1405 1038L1145 967Q1112 1073 1015.5 1135.5Q919 1198 788 1198Q588 1198 484.5 1074.0Q381 950 381 711Q381 468 487.5 340.0Q594 212 795 212ZM2852.88 711Q2852.88 491 2765.88 324.0Q2678.88 157 2516.88 68.5Q2354.88 -20 2138.88 -20Q1806.88 -20 1618.38 175.5Q1429.88 371 1429.88 711Q1429.88 1050 1617.88 1240.0Q1805.88 1430 2140.88 1430.0Q2475.88 1430 2664.38 1238.0Q2852.88 1046 2852.88 711ZM2551.88 711Q2551.88 939 2443.88 1068.5Q2335.88 1198 2140.88 1198Q1942.88 1198 1834.88 1069.5Q1726.88 941 1726.88 711Q1726.88 479 1837.38 345.5Q1947.88 212 2138.88 212Q2336.88 212 2444.38 342.0Q2551.88 472 2551.88 711ZM3800.76 0 3186.76 1085Q3204.76 927 3204.76 831V0H2942.76V1409H3279.76L3902.76 315Q3884.76 466 3884.76 590V1409H4146.76V0ZM4924.64 1181V0H4629.64V1181H4174.64V1409H5380.64V1181ZM6402.52 0 6277.52 360H5740.52L5615.52 0H5320.52L5834.52 1409H6182.52L6694.52 0ZM6211.52 582 6072.52 987 6008.52 1192Q5992.52 1134 5978.52 1088.0Q5964.52 1042 5806.52 582ZM7388.400000000001 1181V0H7093.400000000001V1181H6638.400000000001V1409H7844.400000000001V1181ZM9240.28 711Q9240.28 491 9153.28 324.0Q9066.28 157 8904.28 68.5Q8742.28 -20 8526.28 -20Q8194.28 -20 8005.780000000001 175.5Q7817.280000000001 371 7817.280000000001 711Q7817.280000000001 1050 8005.280000000001 1240.0Q8193.28 1430 8528.28 1430.0Q8863.28 1430 9051.78 1238.0Q9240.28 1046 9240.28 711ZM8939.28 711Q8939.28 939 8831.28 1068.5Q8723.28 1198 8528.28 1198Q8330.28 1198 8222.28 1069.5Q8114.280000000001 941 8114.280000000001 711Q8114.280000000001 479 8224.78 345.5Q8335.28 212 8526.28 212Q8724.28 212 8831.78 342.0Q8939.28 472 8939.28 711Z",
+      "width": 9326.28,
+      "focus": 4777.14
+    }
+  },
+  "page_title": {
+    "en": "Eduardo Pereira | Portfolio",
+    "pt-BR": "Eduardo Pereira | Portfólio"
+  },
+  "legal": {
+    "privacy": {
+      "title": {
+        "en": "Privacy Policy",
+        "pt-BR": "Política de Privacidade"
+      },
+      "sections": [
+        {
+          "id": "privacy",
+          "title": {
+            "en": "Scope and contact",
+            "pt-BR": "Escopo e contato"
+          },
+          "paragraphs": [
+            {
+              "en": "This personal portfolio presents educational and analytical projects. Privacy enquiries may be directed to Eduardo Junior Pereira using the email address in the Contact section.",
+              "pt-BR": "Este portfólio pessoal apresenta projetos educacionais e analíticos. Dúvidas sobre privacidade podem ser encaminhadas a Eduardo Junior Pereira pelo endereço de e-mail da seção Contact."
+            }
+          ]
+        },
+        {
+          "id": "hosting",
+          "title": {
+            "en": "Hosting and technical data",
+            "pt-BR": "Hospedagem e dados técnicos"
+          },
+          "paragraphs": [
+            {
+              "en": "The site is hosted on GitHub Pages. GitHub records visitors’ IP addresses for security purposes and processes technical data according to its own privacy statement. External services may have their own privacy practices.",
+              "pt-BR": "O site é hospedado no GitHub Pages. O GitHub registra endereços IP dos visitantes para fins de segurança e trata dados técnicos conforme sua própria política de privacidade. Serviços externos podem ter práticas de privacidade próprias."
+            }
+          ]
+        },
+        {
+          "id": "preferences",
+          "title": {
+            "en": "Local preferences",
+            "pt-BR": "Preferências locais"
+          },
+          "paragraphs": [
+            {
+              "en": "Language and theme preferences may be stored locally in your browser so that they persist between visits. You can clear these preferences using your browser settings.",
+              "pt-BR": "As preferências de idioma e tema podem ser armazenadas localmente no navegador para permanecerem entre visitas. Você pode apagá-las pelas configurações do navegador."
+            }
+          ]
+        },
+        {
+          "id": "messages",
+          "title": {
+            "en": "Messages",
+            "pt-BR": "Mensagens"
+          },
+          "paragraphs": [
+            {
+              "en": "The contact form currently validates entries locally and does not send messages. If you contact me by email, the information you choose to provide may be used to respond to your enquiry and manage the resulting correspondence. Avoid sending unnecessary sensitive information.",
+              "pt-BR": "O formulário de contato atualmente valida os campos localmente e não envia mensagens. Caso entre em contato por e-mail, as informações que você decidir fornecer poderão ser usadas para responder à solicitação e administrar a correspondência decorrente. Evite enviar informações sensíveis desnecessárias."
+            }
+          ]
+        },
+        {
+          "id": "rights",
+          "title": {
+            "en": "Your privacy rights",
+            "pt-BR": "Seus direitos de privacidade"
+          },
+          "paragraphs": [
+            {
+              "en": "You may use the contact email to request information about processing of your personal data and exercise applicable rights, including access, correction and deletion where appropriate, under Brazilian data protection law (LGPD).",
+              "pt-BR": "Você pode utilizar o e-mail de contato para solicitar informações sobre o tratamento de seus dados pessoais e exercer os direitos aplicáveis, incluindo acesso, correção e eliminação quando cabível, nos termos da Lei Geral de Proteção de Dados (LGPD)."
+            }
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": {
+        "en": "Terms of Use",
+        "pt-BR": "Termos de Uso"
+      },
+      "sections": [
+        {
+          "id": "terms",
+          "title": {
+            "en": "Purpose",
+            "pt-BR": "Finalidade"
+          },
+          "paragraphs": [
+            {
+              "en": "This portfolio presents personal educational and analytical work. Its reports describe methods, data, results and limitations for informational purposes. They are not guarantees of future results or professional advice.",
+              "pt-BR": "Este portfólio apresenta trabalhos pessoais educacionais e analíticos. Seus relatórios descrevem métodos, dados, resultados e limitações para fins informativos. Não constituem garantia de resultados futuros nem aconselhamento profissional."
+            }
+          ]
+        },
+        {
+          "id": "licensing",
+          "title": {
+            "en": "Licenses and third-party rights",
+            "pt-BR": "Licenças e direitos de terceiros"
+          },
+          "paragraphs": [
+            {
+              "en": "Original portfolio code is governed by the MIT license and eligible original content by CC BY-NC 4.0, as specified in the repository license files. Third-party datasets, software, marks, artwork and EP Brand resources remain subject to their respective terms. The portfolio licenses do not grant additional rights over third-party materials.",
+              "pt-BR": "O código autoral do portfólio é regido pela licença MIT e o conteúdo autoral elegível pela CC BY-NC 4.0, conforme os arquivos de licença do repositório. Datasets, software, marcas, artes de terceiros e recursos EP Brand permanecem sujeitos aos respectivos termos. As licenças do portfólio não concedem direitos adicionais sobre materiais de terceiros."
+            },
+            {
+              "en": "Consult the source repository for license texts and project-specific attributions. Shared-resource notices are included in shared/THIRD-PARTY-NOTICES.md.",
+              "pt-BR": "Consulte o repositório de origem para os textos das licenças e atribuições específicas de cada projeto. Os avisos de recursos compartilhados estão em shared/THIRD-PARTY-NOTICES.md."
+            }
+          ]
+        },
+        {
+          "id": "external",
+          "title": {
+            "en": "External links",
+            "pt-BR": "Links externos"
+          },
+          "paragraphs": [
+            {
+              "en": "External sites and data sources operate under their own terms and policies. References to technologies and third-party services do not imply endorsement or affiliation.",
+              "pt-BR": "Sites externos e fontes de dados seguem seus próprios termos e políticas. Referências a tecnologias e serviços de terceiros não implicam endosso ou afiliação."
+            }
+          ]
+        },
+        {
+          "id": "availability",
+          "title": {
+            "en": "Availability and updates",
+            "pt-BR": "Disponibilidade e atualizações"
+          },
+          "paragraphs": [
+            {
+              "en": "Projects and reports may be revised as the portfolio develops. Use the documented versions, methodology and source data when reproducing an analysis. Nothing in these terms limits rights guaranteed by applicable law.",
+              "pt-BR": "Projetos e relatórios poderão ser revisados conforme o desenvolvimento do portfólio. Utilize as versões, metodologia e dados documentados ao reproduzir uma análise. Nada nestes termos limita direitos garantidos pela legislação aplicável."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -2,7 +2,6 @@
  * Responsibility: Arrange the single-page editorial Style Guide and its illustrative specimens.
  * Boundaries: No shared component overrides, new theme values, motion behavior, preference state or consumer layout.
  */
-.guide-layout { padding-inline:var(--ui-page-gutter); max-width:1920px; margin-inline:auto; }
 .guide-section { padding-block:clamp(var(--ui-space-12),8vw,var(--ui-space-24)); scroll-margin-top:var(--ui-sticky-offset,0px); min-width:0; }
 .guide-section + .guide-section { border-top:1px solid var(--ui-color-border); }
 .guide-cover { padding-block:clamp(var(--ui-space-12),9vw,var(--ui-space-24)); }

@@ -19,6 +19,14 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: Inter;
+    src: url("../assets/fonts/inter/Inter-Italic.ttf") format("truetype");
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
 /* Typography and spacing */
 
 :root {
@@ -40,6 +48,15 @@
     --ui-text-3xl: 2rem;
     --ui-text-4xl: 3rem;
 
+    --ui-text-eyebrow: .625rem;
+    --ui-text-section-description: clamp(.75rem, .65rem + .15vw, .875rem);
+    --ui-text-section-heading: clamp(2.25rem, 1.588235rem + 2.941176vw, 3rem);
+    --ui-text-project-title: clamp(2rem, 1.448529rem + 2.450980vw, 2.625rem);
+    --ui-text-project-subtitle: clamp(1.125rem, 1.014706rem + .490196vw, 1.25rem);
+    --ui-text-editorial-heading: clamp(1.5rem, 1.279412rem + .980392vw, 1.75rem);
+    --ui-text-analytical-subheading: 1.25rem;
+    --ui-text-kpi-primary: clamp(2.5rem, 2.058824rem + 1.960784vw, 3rem);
+
     --ui-space-1: 0.25rem;
     --ui-space-2: 0.5rem;
     --ui-space-3: 0.75rem;
@@ -50,7 +67,33 @@
     --ui-space-12: 3rem;
     --ui-space-16: 4rem;
     --ui-space-24: 6rem;
-    --ui-page-gutter: clamp(20px, 3.6vw, 74px);
+
+    --ui-line-body: 1.65;
+    --ui-line-small: 1.5;
+    --ui-line-caption: 1.5;
+}
+
+/* Fluid editorial typography */
+
+@media (min-width: 48rem) {
+    :root {
+        --ui-text-section-heading: clamp(3rem, 1.875rem + 2.34375vw, 3.75rem);
+        --ui-text-project-title: clamp(2.625rem, 1.6875rem + 1.953125vw, 3.25rem);
+        --ui-text-project-subtitle: clamp(1.25rem, 1.0625rem + .390625vw, 1.375rem);
+        --ui-text-editorial-heading: clamp(1.75rem, 1.375rem + .78125vw, 2rem);
+        --ui-text-analytical-subheading: var(--ui-text-project-subtitle);
+        --ui-text-kpi-primary: clamp(3rem, 1.5rem + 3.125vw, 4rem);
+    }
+}
+
+@media (min-width: 80rem) {
+    :root {
+        --ui-text-section-heading: clamp(3.75rem, 1.25rem + 3.125vw, 5rem);
+        --ui-text-project-title: clamp(3.25rem, .75rem + 3.125vw, 4.5rem);
+        --ui-text-project-subtitle: clamp(1.375rem, 1.125rem + .3125vw, 1.5rem);
+        --ui-text-editorial-heading: clamp(2rem, 1rem + 1.25vw, 2.5rem);
+        --ui-text-kpi-primary: clamp(4rem, 2rem + 2.5vw, 5rem);
+    }
 }
 
 /* Theme tokens */
@@ -64,6 +107,7 @@
     --ui-color-border: #4C4945;
     --ui-color-text: #F4F0E9;
     --ui-color-muted: #C5BEB5;
+    --ui-color-caption: #9A948C;
     --ui-color-accent: #C98D62;
     --ui-color-focus: #E3AB82;
     --ui-color-on-accent: #242424;
@@ -82,6 +126,7 @@
     --ui-color-border: #D9D1C7;
     --ui-color-text: #242424;
     --ui-color-muted: #5B554E;
+    --ui-color-caption: #6F6A64;
     --ui-color-accent: #9D603B;
     --ui-color-focus: #9D603B;
     --ui-color-on-accent: #FFFFFF;

@@ -136,8 +136,12 @@ ep-brand-assets/
 │   ├── badges/
 │   ├── fonts/
 │   ├── icons/
+│   ├── images/
 │   ├── logos/
-│   └── vendor/lottie/
+│   │   └── academic/
+│   ├── videos/
+│   ├── vendor/lottie/
+│   └── media-provenance.json
 ├── components/
 │   ├── markdown/
 │   └── web/
@@ -160,6 +164,7 @@ ep-brand-assets/
 ├── config/
 │   ├── badges.json
 │   ├── brand.json
+│   ├── institutional.json
 │   ├── colormaps.json
 │   ├── navigation.json
 │   ├── translations.json
@@ -177,7 +182,8 @@ ep-brand-assets/
 │   ├── animated-icons.js
 │   ├── disclosure.js
 │   ├── artifact-explorer.js
-│   └── plotly.js
+│   ├── plotly.js
+│   └── landing.js
 ├── styles/
 │   ├── foundations.css
 │   ├── motion.css
@@ -193,7 +199,8 @@ ep-brand-assets/
 │   ├── analytical.css
 │   ├── disclosure.css
 │   ├── report-sections.css
-│   └── plotly.css
+│   ├── plotly.css
+│   └── landing.css
 ├── tests/
 │   ├── support.py
 │   └── test_*.py
@@ -203,6 +210,8 @@ ep-brand-assets/
 │   └── report.html
 ├── tools/
 │   ├── builder.py
+│   ├── institutional.py
+│   ├── project_evidence.py
 │   ├── catalog.py
 │   ├── validation.py
 │   ├── routing.py

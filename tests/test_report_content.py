@@ -2,15 +2,13 @@
 Boundaries: Synthetic data only; no real report migration, model execution, or deployment.
 """
 import copy
-import json
 import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from builder import build, render
-from presentation import ROOT
+from builder import build
 from test_builder import fixture, inventory, bilingual, write_json, report_fixture
 from validation import read_json
 

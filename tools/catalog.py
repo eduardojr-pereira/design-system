@@ -11,6 +11,23 @@ COLLECTIONS = {'selected_projects', 'learning_labs', 'independent_experiments'}
 SLUG = re.compile(r'[a-z0-9]+(?:_[a-z0-9]+)*\Z')
 
 
+def split_project_name(name):
+    """Derive a localized display title and optional subtitle from project metadata."""
+    parts = {
+        lang: value.split(' — ', 1)
+        for lang, value in name.items()
+    }
+    if all(
+        len(pair) == 2 and all(part.strip() for part in pair)
+        for pair in parts.values()
+    ):
+        return (
+            {lang: pair[0] for lang, pair in parts.items()},
+            {lang: pair[1] for lang, pair in parts.items()},
+        )
+    return dict(name), None
+
+
 def load_projects(source, badge_data=None):
     """Return validated records in registry order; never discover projects implicitly."""
     root = Path(source).resolve(strict=True)
@@ -32,17 +49,22 @@ def load_projects(source, badge_data=None):
         data = read_json(meta_file)
         base_fields = {'schema_version','name','description','topics','technologies','documentation','notebook'}
         require(isinstance(data, dict) and type(data.get('schema_version')) is int and data['schema_version'] in (1, 2), f'Unsupported project schema: {path}')
-        fields(data, base_fields | ({'sections', 'report'} if data['schema_version'] == 2 else set()), path)
+        fields(data, base_fields | ({'sections', 'report'} | ({'showcase'} if 'showcase' in data else set()) if data['schema_version'] == 2 else set()), path)
+        if 'showcase' in data:
+            fields(data['showcase'], {'frames', 'metrics'}, 'project showcase')
         if data['schema_version'] == 2:
             require(isinstance(data['sections'], list) and data['sections'], 'Report sections required')
             section_ids = set()
-            for section in data['sections']:
+            for index, section in enumerate(data['sections']):
                 fields(section, {'id', 'label', 'title', 'description'}, 'project section')
                 ident = section['id']
                 require(isinstance(ident, str) and re.fullmatch(r'[a-z][a-z0-9_-]*', ident) and ident != 'top' and ident not in section_ids, 'Invalid/duplicate project section ID')
                 section_ids.add(ident)
-                for key in ('label', 'title'):
-                    localized(section[key], ident + '/' + key)
+                localized(section['label'], ident + '/label')
+                if section['title'] is None:
+                    require(index == 0, 'Only the first section may derive its title from the project name')
+                    section['title'] = data['name']
+                localized(section['title'], ident + '/title')
                 if section['description'] is not None:
                     localized(section['description'], ident + '/description')
         for key in ('name', 'description'):

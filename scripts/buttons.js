@@ -17,6 +17,10 @@
         node.toggleAttribute('data-ui-orbit-paused', document.hidden || !orbits.get(node));
     }
     function init() {
+        document.querySelectorAll('button[data-ui-notice]').forEach(button => {
+            button.addEventListener('click', () => window.alert(UI.i18n.format(button.dataset.uiNotice)));
+            button.disabled = false;
+        });
         const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
             entries.forEach(({target, isIntersecting}) => {
                 orbits.set(target, isIntersecting);

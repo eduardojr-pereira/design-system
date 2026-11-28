@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "assets": {
+    "assets/images/portrait.png": {
+      "sha256": "198d17e8401961bec9178d0cf903414a99cc6a37054a36e0b461b3e4c00d11fb",
+      "source_file": "ep_retrato_oculos(2).png",
+      "rights_review": "pending",
+      "previous_sha256": "ca6f1583b45272e20ff38f9605819d1ddaba0728fbcd896a4c46e41bae815809"
+    },
+    "assets/videos/cta-video.mp4": {
+      "sha256": "8e81f0685b886258b5876a368d7910facc8066c901d0b193114ba4721087ab02",
+      "source_study": "ep_cta_preview_02.html",
+      "study_sha256": "d2ec27341c9046adf7282bf60a176a51010821380624d6e5686c56d9f39c88ff",
+      "rights_review": "pending"
+    },
+    "assets/images/cta-poster.jpg": {
+      "sha256": "6c6de794dc6a8fd3a5bcb60814623a61fe73df2486edad21fce7b0bc96c660db",
+      "source_study": "ep_cta_preview_02.html",
+      "study_sha256": "d2ec27341c9046adf7282bf60a176a51010821380624d6e5686c56d9f39c88ff",
+      "rights_review": "pending"
+    },
+    "assets/images/contact-base.webp": {
+      "sha256": "11f09777d869acecf8acbed2f8ca9ae1e968e46855de74e7147eda675594b438",
+      "source_study": "ep_contact_preview_07.html",
+      "study_sha256": "98d8306959a6e8f74924bd76ab2d89c522766cbb0c483382f6833f8840213960",
+      "rights_review": "pending"
+    },
+    "assets/images/contact-lit.webp": {
+      "sha256": "d9018cac20dc0b5d7c6191b5c958f5dd9358ee3c6ed763450f45532a30ea9e00",
+      "source_study": "ep_contact_preview_07.html",
+      "study_sha256": "98d8306959a6e8f74924bd76ab2d89c522766cbb0c483382f6833f8840213960",
+      "rights_review": "pending"
+    },
+    "assets/images/about-journey.jpg": {
+      "sha256": "e215b1fecf803412ee8723b0d561cb3cc37ece26eea9997f09912478c4ab858b",
+      "source_file": "02-trajetoria-canoa(1).jpeg",
+      "rights_review": "pending"
+    },
+    "assets/images/about-approach.jpg": {
+      "sha256": "7a544500b60f650a40a90ac09c458aeddbacfe77dba42995fe33a33cd542c7c4",
+      "source_file": "EduardoPereira-BingAI-alone-6(2).jpg",
+      "rights_review": "pending"
+    },
+    "assets/images/about-knowledge.png": {
+      "sha256": "c4eacef6f9f99b74a543f5b8d684bf0292005d4b4349b74ce493ed9a740f7124",
+      "source_file": "04-knowledge-base-arvore(1).png",
+      "rights_review": "pending"
+    },
+    "assets/logos/academic/ufv-crest.png": {
+      "sha256": "caf8bdb2dbef0523490a8223c6e925bac9e66df72e69f80fd710164b3361adec",
+      "source_file": "ep-brasoes-academicos(1).zip:ufv/brasao-ufv.png",
+      "rights_review": "pending",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_oficial_da_Universidade_Federal_de_Vi%C3%A7osa.gif",
+      "source_note": "Historical crest, PNG conversion from supplied archive; institutional-use review pending."
+    },
+    "assets/logos/academic/puc-crest-black.png": {
+      "sha256": "adc0ae51795ecd86ae95a5b0d11903922122f7405c7294d37866c6127110171b",
+      "source_file": "ep-brasoes-academicos(1).zip:puc-minas/brasao-pucminas-2025_PRETO.png",
+      "rights_review": "pending",
+      "source_url": "https://www.pucminas.br/Documentos/manual-de-marca-pucminas-2025.pdf",
+      "source_note": "2025 identity asset supplied by user; institutional-use review pending."
+    },
+    "assets/logos/academic/puc-crest-white.png": {
+      "sha256": "9fa2aae88fd4eab6ae90da005b0c04df47b497ab99caa22792aa2dead7a85b66",
+      "source_file": "ep-brasoes-academicos(1).zip:puc-minas/brasao-pucminas-2025_BRANCO.png",
+      "rights_review": "pending",
+      "source_url": "https://www.pucminas.br/Documentos/manual-de-marca-pucminas-2025.pdf",
+      "source_note": "2025 identity asset supplied by user; institutional-use review pending."
+    }
+  }
+}

@@ -1,0 +1,106 @@
+/*
+ * Responsibility: Define reusable editorial containers and responsive grids.
+ * Boundaries: No page-specific composition, component typography, theme values
+ * or motion behavior.
+ */
+
+:root {
+    --ui-page-gutter: clamp(1rem, calc(.642857rem + 1.785714vw), 1.5rem);
+    --ui-grid-gutter: var(--ui-space-4);
+    --ui-grid-columns: 4;
+    --ui-wide-width: 120rem;
+    --ui-reading-width: 70ch;
+}
+
+@media (min-width: 48rem) {
+    :root {
+        --ui-page-gutter: clamp(1.5rem, 3.125vw, 2rem);
+        --ui-grid-columns: 8;
+        --ui-grid-gutter: var(--ui-space-5);
+    }
+}
+
+@media (min-width: 64rem) {
+    :root {
+        --ui-page-gutter: clamp(2rem, calc(-2rem + 6.25vw), 3rem);
+        --ui-grid-columns: 12;
+        --ui-grid-gutter: var(--ui-space-6);
+    }
+}
+
+/* Continuous transition between notebook and wide desktop. */
+@media (min-width: 80rem) {
+    :root {
+        --ui-page-gutter: clamp(3rem, calc(-5rem + 10vw), 4rem);
+    }
+}
+
+@media (min-width: 90rem) {
+    :root {
+        --ui-page-gutter: clamp(4rem, calc(-2rem + 6.666667vw), 6rem);
+        --ui-grid-gutter: var(--ui-space-8);
+    }
+}
+
+.ui-container {
+    width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.ui-container--wide {
+    max-width: calc(var(--ui-wide-width) + 2 * var(--ui-page-gutter));
+    padding-inline: var(--ui-page-gutter);
+}
+
+.ui-container--wide .ui-container--wide {
+    padding-inline: 0;
+}
+
+.ui-container--reading {
+    max-width: var(--ui-reading-width);
+    margin-inline: 0;
+}
+
+.ui-container--full-bleed {
+    max-width: none;
+    padding-inline: 0;
+}
+
+.ui-editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--ui-grid-columns), minmax(0, 1fr));
+    gap: var(--ui-grid-gutter);
+    min-width: 0;
+}
+
+.ui-editorial-grid > * {
+    /* A nested grid starts with its own full-width default spans. */
+    --ui-span-tablet: var(--ui-grid-columns);
+    --ui-span-desktop: var(--ui-grid-columns);
+    min-width: 0;
+    grid-column: span var(--ui-grid-columns);
+}
+
+@media (min-width: 48rem) {
+    .ui-editorial-grid > * {
+        grid-column: span var(--ui-span-tablet, var(--ui-grid-columns));
+    }
+}
+
+@media (min-width: 64rem) {
+    .ui-editorial-grid > * {
+        grid-column: span var(--ui-span-desktop, var(--ui-grid-columns));
+    }
+}
+
+/* Shared equal-column compositions. */
+.ui-grid--two > * {
+    --ui-span-tablet: 4;
+    --ui-span-desktop: 6;
+}
+
+.ui-grid--three > * {
+    --ui-span-tablet: 4;
+    --ui-span-desktop: 4;
+}

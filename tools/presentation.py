@@ -27,8 +27,8 @@ def inert_json(data):
     """Encode inert script data; never permit literal HTML terminators or NaN."""
     return json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
 
-def dictionaries(local=None):
-    shared = read_json(ROOT / 'config/translations.json')
+def dictionaries(local=None, *, shared=None):
+    shared = read_json(ROOT / 'config/translations.json') if shared is None else shared
     local = local if local is not None else {locale: {} for locale in LOCALES}
     for source, prefix in [(shared, 'shared.'), (local, 'content.')]:
         if set(source) != set(LOCALES) or set(source['en']) != set(source['pt-BR']):
@@ -50,8 +50,8 @@ def dictionaries(local=None):
     return {locale: {**shared[locale], **local[locale]} for locale in LOCALES}
 
 
-def environment(local=None):
-    data = dictionaries(local)
+def environment(local=None, *, messages=None):
+    data = dictionaries(local) if messages is None else messages
     env = Environment(loader=FileSystemLoader(ROOT), autoescape=select_autoescape(['html'], default_for_string=True))
     def message(key):
         return {'key': key, 'text': static_message(data,key)}
@@ -67,9 +67,9 @@ def environment(local=None):
     return env
 
 
-def validate_bindings(html, local=None):
+def validate_bindings(html, local=None, *, messages=None):
     """Reject missing/invalid static binding keys before publishing generated HTML."""
-    messages = dictionaries(local)
+    messages = dictionaries(local) if messages is None else messages
     targets = {'text', 'aria-label', 'placeholder', 'alt', 'title'}
     class Validator(HTMLParser):
         def handle_starttag(self, tag, attrs):
@@ -86,18 +86,19 @@ def validate_bindings(html, local=None):
     validator.close()
 
 
-def page_config(asset_base, local=None):
+def page_config(asset_base, local=None, *, messages=None):
     """Embed one configuration before synchronous head scripts. Escape script terminators."""
-    data = {'translations': dictionaries(local), 'assetBase': asset_base, 'lottie': DEPENDENCIES['lottie'], 'plotly': DEPENDENCIES['plotly']}
+    data = {'translations': dictionaries(local) if messages is None else messages, 'assetBase': asset_base, 'lottie': DEPENDENCIES['lottie'], 'plotly': DEPENDENCIES['plotly']}
     payload = inert_json(data)
     return Markup('<script type="application/json" id="ui-config">' + payload + '</script>')
 
 
-def head_resources(resource_base, local=None, scripts=True):
+def head_resources(resource_base, local=None, scripts=True, *, messages=None, asset_root=None):
     """Resolve canonical resources at one base; the builder owns that base."""
     base = resource_base.rstrip('/') + '/'
-    asset_root = read_json(ROOT / 'config/brand.json')['asset_root']
-    tags = [page_config(base + asset_root + '/', local)] if scripts else []
+    if asset_root is None:
+        asset_root = read_json(ROOT / 'config/brand.json')['asset_root']
+    tags = [page_config(base + asset_root + '/', local, messages=messages)] if scripts else []
     if scripts:
         tags.extend(Markup('<script src="{}"></script>').format(escape(base + name)) for name in DEPENDENCIES['head_scripts'])
     tags.extend(Markup('<link rel="stylesheet" href="{}">').format(escape(base + name)) for name in DEPENDENCIES['styles'])

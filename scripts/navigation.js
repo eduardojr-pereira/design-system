@@ -100,20 +100,22 @@
 
     function select(group, value, notify = true) {
         const options = [...group.querySelectorAll(option)].filter(el => el.closest(filter) === group);
-        const chosen = options.find(el => el.dataset.uiFilterValue === value);
-        if (!chosen) return false;
+        const multiple=group.hasAttribute('data-ui-multiple');
+        if(multiple && !Array.isArray(value)) return false;
+        const chosen = multiple ? options.filter(el=>value.includes(el.dataset.uiFilterValue)) : options.filter(el=>el.dataset.uiFilterValue===value);
+        if ((!multiple && !chosen.length) || (multiple && chosen.length!==new Set(value).size)) return false;
         let animated = false;
         for (const item of options) {
-            const selected = item === chosen;
+            const selected = chosen.includes(item);
             const changed = item.getAttribute('aria-pressed') !== String(selected);
             item.setAttribute('aria-pressed', String(selected));
             if (changed) animated = animateCheck(item, selected, notify) || animated;
         }
-        group.dataset.uiValue = value;
+        group.dataset.uiValue = multiple ? JSON.stringify(chosen.map(el=>el.dataset.uiFilterValue)) : value;
         if (group.matches(dropdown)) {
-            for (const part of group.querySelector('summary').querySelectorAll('[data-ui-label]'))
-                UI.i18n.bindFrom(part, chosen.querySelector('[data-ui-label]'));
-            group.dataset.uiFiltered = String(value !== (group.dataset.uiDefault || 'all'));
+            if(!multiple) for (const part of group.querySelector('summary').querySelectorAll('[data-ui-label]'))
+                UI.i18n.bindFrom(part, chosen[0].querySelector('[data-ui-label]'));
+            group.dataset.uiFiltered = String(multiple ? chosen.length>0 : value !== (group.dataset.uiDefault || 'all'));
         }
         if (notify) group.dispatchEvent(new CustomEvent('ui:filterchange', {
             bubbles: true, detail: { name: group.dataset.uiFilter, value }
@@ -131,7 +133,8 @@
         reduced.addEventListener('change', () => { for (const item of document.querySelectorAll(`${option}:has([data-ui-check])`)) animateCheck(item,item.getAttribute('aria-pressed') === 'true',false); });
         for (const group of document.querySelectorAll(filter)) {
             const selected = [...group.querySelectorAll(option)].find(el => el.getAttribute('aria-pressed') === 'true');
-            if (selected) select(group, selected.dataset.uiFilterValue, false);
+            if(group.hasAttribute('data-ui-multiple')) select(group,[...group.querySelectorAll(option)].filter(el=>el.closest(filter)===group && el.getAttribute('aria-pressed')==='true').map(el=>el.dataset.uiFilterValue),false);
+            else if (selected) select(group, selected.dataset.uiFilterValue, false);
         }
         document.addEventListener('toggle', event => {
             const el = event.target;
@@ -157,8 +160,10 @@
             if (!target) return;
             const group = target.closest(filter);
             if (group && target.matches(option)) {
-                const result = select(group, target.dataset.uiFilterValue);
-                if (group.matches(dropdown)) {
+                const value=target.dataset.uiFilterValue, multiple=group.hasAttribute('data-ui-multiple');
+                const values=multiple?JSON.parse(group.dataset.uiValue||'[]'):null;
+                const result=select(group,multiple?(values.includes(value)?values.filter(v=>v!==value):[...values,value]):value);
+                if (group.matches(dropdown) && !multiple) {
                     clearTimeout(closeTimers.get(group));
                     if (result?.animated) {
                         closeTimers.set(group, setTimeout(() => closeDisclosure(group, true), checkDuration() + 10));

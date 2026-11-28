@@ -3,34 +3,29 @@
     {
       "id": "home",
       "label": "shared.nav.home",
-      "description": "shared.footer.home_description",
       "animation": "home",
       "role": "home"
     },
     {
       "id": "selected-works",
       "label": "shared.action.selected",
-      "description": "shared.footer.selected_description",
       "animation": "award"
     },
     {
       "id": "all-projects",
       "label": "shared.nav.all_projects",
-      "description": "shared.footer.projects_description",
       "animation": "projects",
       "role": "portfolio"
     },
     {
       "id": "about",
       "label": "shared.nav.about",
-      "description": "shared.footer.about_description",
       "animation": "about",
       "role": "about"
     },
     {
       "id": "contact",
       "label": "shared.nav.contact",
-      "description": "shared.footer.contact_description",
       "animation": "gmail"
     }
   ],
@@ -46,23 +41,6 @@
     {
       "brand_key": "knowledge_base",
       "label": "shared.nav.knowledge"
-    }
-  ],
-  "repositories": [
-    {
-      "brand_key": "portfolio",
-      "label": "shared.footer.portfolio_repository",
-      "description": "shared.footer.portfolio_description"
-    },
-    {
-      "brand_key": "knowledge_base",
-      "label": "shared.nav.knowledge",
-      "description": "shared.footer.knowledge_description"
-    },
-    {
-      "brand_key": "brand_assets",
-      "label": "shared.footer.brand_repository",
-      "description": "shared.footer.brand_description"
     }
   ],
   "social": [
@@ -89,6 +67,20 @@
       "label": "Discord",
       "animation": "discord",
       "fallback": "DC"
+    }
+  ],
+  "resources": [
+    {
+      "brand_key": "portfolio",
+      "label": "shared.footer.portfolio_repository"
+    },
+    {
+      "brand_key": "knowledge_base",
+      "label": "shared.nav.knowledge"
+    },
+    {
+      "label": "shared.footer.blog",
+      "notice": "shared.action.blog_pending"
     }
   ]
 }

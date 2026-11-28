@@ -13,7 +13,7 @@ LOCAL = {
 EXTRA = '''{% import 'components/web/navigation.html' as n %}{% import 'components/web/buttons.html' as b %}
 <script>window.firstPaintContract={lang:document.documentElement.lang,theme:document.documentElement.dataset.theme,visibility:getComputedStyle(document.body).visibility};</script>
 <div id="title-test">{{ n.nav_link(message('shared.nav.projects'),'#catalog') }}</div>
-{{ b.orbit_link('orbit-test',message('shared.action.selected'),message('shared.action.selected_ring'),'#selected') }}
+{{ b.orbit_link('orbit-test',message('shared.action.explore'),message('shared.action.explore_ring'),'#selected') }}
 <form>{{ b.send_action() }}</form>'''
 
 
@@ -34,6 +34,7 @@ def switches(page):
     assert page.title()=='Portfolio test'
     page.locator('.ui-catalog__area summary').click()
     page.get_by_role('button',name='Data Analytics',exact=True).click()
+    page.locator('.ui-catalog__search [data-ui-search-toggle]').click()
     page.get_by_role('searchbox').fill('regression')
     assert page.locator('[data-ui-count]').inner_text()=='1 project'
     page.locator('[data-ui-evidence-toggle]').click()
@@ -45,7 +46,7 @@ def switches(page):
     assert page.title()=='Teste do portfólio'
     assert page.locator('.ui-badges img').first.get_attribute('src').endswith('#pt-br')
     assert page.locator('html').get_attribute('lang')=='pt-BR'
-    assert page.locator('.ui-catalog__area summary .ui-link__regular').inner_text()=='Análise de dados'
+    assert page.locator('[data-ui-area-chip=analytics] > span:nth-child(2)').inner_text()=='Análise de dados'
     assert page.get_by_role('searchbox').input_value()=='regression'
     assert page.get_by_role('searchbox').get_attribute('placeholder')=='Projeto ou tecnologia…'
     assert page.locator('[data-ui-count]').inner_text()=='1 projeto'
@@ -53,7 +54,7 @@ def switches(page):
     assert page.locator('[data-ui-evidence-toggle]').get_attribute('aria-label')=='Reproduzir resultados'
     assert page.locator('[data-ui-send]').get_attribute('data-state')=='success'
     assert page.locator('[data-ui-send] [role=status]').inner_text()=='Entraremos em contato em breve.'
-    assert page.locator('[data-ui-ring-label]').text_content().startswith('PROJETOS SELECIONADOS')
+    assert page.locator('[data-ui-ring-label]').text_content().startswith('EXPLORE OS PROJETOS')
     assert page.locator('[data-ui-frame]').first.get_attribute('alt')=='Figura um'
     assert page.get_by_role('button',name='Reproduzir faixa').is_visible()
     assert page.locator('.ui-marquee__track [data-i18n-text]').count()==1

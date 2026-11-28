@@ -14,13 +14,37 @@
     document.addEventListener('ui:languagechange', () => {
         const next = UI.i18n.current();
         if (next !== locale) {
-            if (hero) UI.motion.replay(hero);
+            if (hero) UI.motion.replay(hero, { deferOffscreenLoad: true, top: headerOffset() });
             // The shared controller replays only reached, visible editorial repeat targets.
             // Contact uses once and keeps its content and form state stable.
             UI.motion.replay(document.body, { visibleEditorial: true, top: headerOffset() });
         }
         locale = next;
     });
+    function heroSpecialties(section) {
+        const control = section.querySelector('[data-landing-specialties]');
+        const phrases = [...control.querySelectorAll('.ui-landing-hero__specialty')];
+        let index = 0;
+        const paused = () => control.getAttribute('aria-pressed') === 'true';
+        let visible = true;
+        function visibility() { control.toggleAttribute('data-landing-suspended', document.hidden || !visible); }
+        UI.motion.observeVisibility(section, value => { visible = value; visibility(); });
+        function preference() { control.disabled = reduced.matches; }
+        control.addEventListener('animationend', event => {
+            if (event.animationName !== 'ui-hero-specialty-cycle' || event.target !== phrases[index] || paused() || reduced.matches) return;
+            phrases[index].removeAttribute('data-landing-active');
+            index = (index + 1) % phrases.length;
+            phrases[index].setAttribute('data-landing-active', '');
+        });
+        // The specialty line itself is the persistent pause/resume action,
+        // with native keyboard and touch activation and no extra visible control.
+        control.addEventListener('click', () => control.setAttribute('aria-pressed', String(!paused())));
+        document.addEventListener('visibilitychange', visibility);
+        reduced.addEventListener('change', preference);
+        preference(); visibility();
+        control.setAttribute('data-landing-enhanced', '');
+    }
+    if (hero) heroSpecialties(hero);
     function cta(section) {
         const stage = section.querySelector('[data-landing-stage]');
         const sticky = section.querySelector('.ui-landing-cta__sticky');
@@ -118,7 +142,7 @@
         const core=section.querySelector('[data-landing-core]');
         const gradient=section.querySelector('#landing-beam-gradient');
         const title=section.querySelector('#landing-contact-title');
-        const touch=matchMedia('(max-width:640px)');
+        const touch=matchMedia('(max-width:760px)');
         let progress=0,target=0,frame=0,last=0,geometry=null,hover=false,keyFocus=false,keyboard=false,touchLit=false;
         const smooth=x=>x*x*(3-2*x);
         function paint(value) {

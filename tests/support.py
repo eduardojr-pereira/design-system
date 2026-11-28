@@ -165,11 +165,12 @@ def validate_contract():
     assert sorted(item['role'] for item in nav['sections'] if 'role' in item) == ['about','home','portfolio']
     assert [item['brand_key'] for item in nav['social']] == ['linkedin','github','email','discord']
     assert brand['website'] != brand['legacy_website']
-    for item in nav['sections']+nav['github']+nav['repositories']+nav['social']:
+    for item in nav['sections']+nav['github']+nav['resources']+nav['social']:
         if 'brand_key' in item: assert item['brand_key'] in brand,item
         if 'animation' in item: assert item['animation'] in DEPENDENCIES['lottie']['animations'],item
         if item['label'].startswith('shared.'): assert item['label'] in labels,item
         if 'description' in item: assert item['description'] in labels,item
+        if 'notice' in item: assert item['notice'] in labels,item
     import hashlib
     lottie = DEPENDENCIES['lottie']
     for path, source in [(lottie['runtime'],'build/player/lottie.min.js'),(lottie['license'],'LICENSE.md')]:

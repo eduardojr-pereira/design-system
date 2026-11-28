@@ -10,14 +10,24 @@
         const links=items.map(item=>item.querySelector('[data-ui-artifact-select]'));
         const control=root.querySelector('[data-ui-search-control]');
         const empty=root.querySelector('[data-ui-artifact-empty]');
-        let selected=0;
+        const groups=[...root.querySelectorAll('[data-ui-artifact-filter]')];
+        let selected=0, query='';
+        function value(name) {
+            const group=groups.find(group=>group.dataset.uiFilter===name);
+            return group?.dataset.uiValue || group?.querySelector('[aria-pressed="true"]')?.dataset.uiFilterValue || 'all';
+        }
         function select(index) {
             selected=index;
             links.forEach((link,i)=>{ if(i===selected) link.setAttribute('aria-current','true');else link.removeAttribute('aria-current'); });
             panels.forEach((panel,i)=>panel.hidden=i!==selected);
         }
-        function filter(query) {
-            items.forEach(item=>item.hidden=!UI.disclosure.matches(item.dataset.search,query));
+        function filter() {
+            const type=value('artifact-type'), category=value('artifact-category');
+            items.forEach(item=>item.hidden=!(
+                (type==='all'||item.dataset.uiArtifactType===type) &&
+                (category==='all'||item.dataset.uiArtifactCategory===category) &&
+                UI.disclosure.matches(item.dataset.search,query)
+            ));
             empty.hidden=items.some(item=>!item.hidden);
             // Keep the current preview and query even when a filter hides its list entry.
         }
@@ -25,12 +35,14 @@
             if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
             event.preventDefault();select(i);
         }));
-        control.addEventListener('ui:searchchange',event=>filter(event.detail.query));
+        control.addEventListener('ui:searchchange',event=>{query=event.detail.query;filter();});
+        root.addEventListener('ui:filterchange',event=>{if(groups.includes(event.target)) filter();});
+        groups.forEach(group=>group.hidden=false);
         root.querySelectorAll('[data-ui-artifact-image]').forEach(image=>{
             const failure=()=>{ image.hidden=true; image.parentElement.querySelector('[data-ui-image-error]').hidden=false; };
             image.addEventListener('error',failure); if(image.complete&&!image.naturalWidth) failure();
         });
-        select(0);filter('');
+        select(0);filter();
         // Static bilingual search metadata and global DOM bindings preserve selection, query and disclosure state.
     }
     const start=()=>document.querySelectorAll('[data-ui-artifact-explorer]').forEach(init);

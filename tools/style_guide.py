@@ -16,7 +16,7 @@ def validate_guide_sections(ids, sections):
     require([len(s['paragraphs']) for s in sections] == [1, 5, 5, 11, 14, 9, 16, 15, 14, 11], 'Incomplete Style Guide demonstration copy')
 
 
-def guide_context(base,local,env):
+def guide_context(base,local,env,*,messages=None):
     extra={}
     groups = {name: [] for name in ('technologies', 'licenses', 'status')}
     for entry in load_catalog()['entries']:
@@ -35,9 +35,9 @@ def guide_context(base,local,env):
     extra['guide_summary']=summary
     figure={'data':[{'type':'scatter','mode':'lines+markers','x':periods,'y':values} for values in series],'layout':{'height':360,'margin':{'l':60,'r':25,'t':65,'b':60}}}
     keys='content.section.7.paragraph.'
-    extra['guide_line']=chart_payload('guide-line',figure,palette='ep-muted-pastel',local=local,translations={'layout':{'title.text':keys+'1','xaxis.title.text':keys+'2','yaxis.title.text':keys+'3'},'traces':[{'index':0,'fields':{'name':keys+'4'}},{'index':1,'fields':{'name':keys+'5'}}]})
+    extra['guide_line']=chart_payload('guide-line',figure,palette='ep-muted-pastel',local=local,messages=messages,translations={'layout':{'title.text':keys+'1','xaxis.title.text':keys+'2','yaxis.title.text':keys+'3'},'traces':[{'index':0,'fields':{'name':keys+'4'}},{'index':1,'fields':{'name':keys+'5'}}]})
     heat={'data':[{'type':'heatmap','z':[[1,2,4],[2,4,6],[4,6,9]]}],'layout':{'height':350,'margin':{'l':55,'r':25,'t':60,'b':45}}}
-    extra['guide_heat']=chart_payload('guide-heat',heat,local=local,colors=[{'trace':0,'path':'colorscale','palette':'nuuk'}],translations={'layout':{'title.text':keys+'7'}})
+    extra['guide_heat']=chart_payload('guide-heat',heat,local=local,messages=messages,colors=[{'trace':0,'path':'colorscale','palette':'nuuk'}],translations={'layout':{'title.text':keys+'7'}})
     files=['style_guide/samples/observations.csv','style_guide/samples/summary.json']
     items=[]
     for name in files:

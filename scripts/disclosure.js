@@ -64,7 +64,7 @@
     }
     function indexedItem(item) {
         const art=item.querySelector(':scope > summary [data-ui-toggle-art]');
-        const update=animate=>toggleArt(art,item.open,animate,'--ui-color-text');
+        const update=animate=>toggleArt(art,item.open,animate,item.dataset.uiDisclosureColor||'--ui-color-text');
         update(false);
         item.addEventListener('toggle',()=>update(true));
         // A required-selection consumer uses native exclusive details, but

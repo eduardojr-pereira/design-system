@@ -104,10 +104,10 @@ class BuilderTests(unittest.TestCase):
         from builder import prepare
         with self.assertRaisesRegex(ValueError, 'actual landing content'):
             prepare(self.source, self.plan, complete_site=True)
-        write_json(self.source / 'landing/content.json', {
-            'schema_version': 1, 'copy': {}, 'about': [], 'media': {},
-            'outlines': {}, 'featured': {}})
-        self.plan['landing_content'] = 'landing/content.json'
+        self.plan['landing_content'] = True
+        for item in self.plan['pages']:
+            if item['kind'] != 'report':
+                item.update(title=None, sections=[])
         report = self.plan['pages'].pop(1)
         with self.assertRaisesRegex(ValueError, 'report for every registered project'):
             prepare(self.source, self.plan, complete_site=True)

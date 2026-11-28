@@ -56,3 +56,33 @@ After initial `newPlot`, theme and text changes use `Plotly.relayout` and `Plotl
 Run `python tests/test_plotly.py` in the existing environment with Plotly, Jinja2, Playwright and a Chromium-compatible browser. The suite loads the actual installed Plotly.js bundle after DOM ready; it covers native modebar translation, localized hover, theme palette, category identities, repeated switches, selection/zoom/menu/visibility, failure isolation, responsive width and no-JS fallback. Run `test_presentation.py` because the shared formatter now excludes native `%{...}` syntax. Validate real Bike Sharing figures, all 16 chart translations and responsive layouts after builder integration; do not claim integrated visual acceptance yet.
 
 The shared optional runtime is `assets/vendor/plotly/plotly.min.js` (4.1.1, exact bytes from Plotly.py 7.1.0). `resource_paths(..., plotly_runtime=True)` selects it; `copy_resources` requires the same selection. Consumers must explicitly include its resolved URL. Builds without charts do not need the runtime. The guide and v2 report chart declarations select it. The existing vendor MIT license matches the tagged upstream license. The adapter normalizes the pinned runtime’s modebar logo link and removes its unreferenced repeated decorative group ID after plots and redraws, without changing vendor code or branding.
+
+
+## Editorial chart composition
+
+Prepared report charts render their localized label as the
+canonical external Analytical Subheading. The adapter suppresses
+the duplicate internal Plotly title for this variant.
+
+The optional editorial argument of chart() enables the same
+presentation in the existing Style Guide.
+
+Editorial charts consume the section background and canonical
+Inter typography. Scientific palettes and all trace data remain
+unchanged.
+
+Initial geometry reserves separate space for the native modebar,
+legend and range/update controls. The adapter does not remove
+native controls or rewrite their arguments.
+
+Axes use automatic margins. Minimum chart widths protect
+legibility when the available viewport is unusually narrow.
+Horizontal overflow is contained within the chart viewport;
+the surrounding document remains unaffected.
+
+Geometry is established at mount time. Existing theme and locale
+updates retain the live Plotly state and do not reset ranges,
+visibility or selections.
+
+Exact control clearance, legend wrapping, localized labels and
+responsive behavior require final integrated visual validation.

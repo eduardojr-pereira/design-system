@@ -18,4 +18,8 @@ Run `python3 tests/test_navigation.py` with Jinja2, Playwright and a Chromium-co
 
 Header consumes the same scroll-navigation controller and disclosure macros. `nav_link(..., menu_arrow=true)` includes the canonical diagonal arrow for compact placement; the Header selects existing link classes based on layout, without duplicating the link or its effects. `disclosure(..., chevron=true)` is optional for GitHub. Nested link activation closes enclosing disclosures. See [Header and Footer](shell.md).
 
-An unlinked transition area may declare `data-ui-nav-neutral`; the same strict majority-of-usable-viewport rule as the footer clears the active section. `ui-underline[data-ui-focus-within]` reuses the underline primitive for a focusable descendant.
+An unlinked transition area may declare `data-ui-nav-neutral`; the same strict majority-of-usable-viewport rule as the footer clears the active section. `ui-underline[data-ui-focus-within]` reuses the underline primitive for a focusable descendant; this opt-in activates on descendant focus, not pointer hover.
+
+A filter disclosure can opt into `multiple=true`: its summary stays static, choices stay open on selection, and `UI.navigation.select(group, values, notify)` accepts an array of stable option keys. `data-ui-value` stores the selected keys as JSON; the controller owns pressed states and checkbox artwork, not consumer filtering. An empty array clears the selection. Single-selection behavior is unchanged.
+
+The compact artwork link consumes the canonical underline and animated icon service without descriptions, arrows or borders. `diagonal` accepts a notice key for a pending destination; it renders a native button with the same text/arrow motion and uses the shared action controller.

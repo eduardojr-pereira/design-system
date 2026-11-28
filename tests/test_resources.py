@@ -64,7 +64,7 @@ class ResourceTests(unittest.TestCase):
         from validation import read_json
         asset = read_json(ROOT / 'config/brand.json')['asset_root']
         images = shell_images(asset)
-        self.assertEqual(set(images), {'logo_src', 'favicon_src'})
+        self.assertEqual(set(images), {'logo_src', 'favicon_src', 'webclip_src'})
         self.assertTrue(set(images.values()).issubset(resource_paths()))
 
     def test_missing_and_traversal(self):

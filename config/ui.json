@@ -1,8 +1,10 @@
 {
   "styles": [
     "styles/foundations.css",
+    "styles/layout.css",
     "styles/motion.css",
     "styles/links.css",
+    "styles/fields.css",
     "styles/buttons.css",
     "styles/editorial.css",
     "styles/badges.css",

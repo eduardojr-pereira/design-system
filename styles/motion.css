@@ -18,6 +18,7 @@
     --ui-duration-section-copy: 850ms;
     --ui-delay-section-copy: 100ms;
     --ui-duration-hero-line: 1650ms;
+    --ui-duration-hero-specialty-cycle: 5s;
     --ui-duration-hero-fade: 1350ms;
     --ui-duration-header-entry: 1350ms;
     --ui-delay-hero-first: 50ms;
@@ -37,6 +38,9 @@
     --ui-speed-marquee-compact: 42;
     --ui-speed-marquee: 66;
     --ui-speed-marquee-secondary: .65;
+    --ui-marquee-ramp: .11;
+    --ui-marquee-scroll-boost: .55;
+    --ui-marquee-scroll-reference: 1400;
     --ui-distance-text: 8px;
     --ui-distance-arrow: 3px;
     --ui-duration-evidence-entry: 850ms;
@@ -47,6 +51,18 @@
     --ui-duration-editorial-reveal: 1150ms;
     --ui-delay-editorial-step: 130ms;
     --ui-scale-reveal: .96;
+    --ui-motion-subtle-distance: 12px;
+    --ui-motion-subtle-duration: 450ms;
+    --ui-motion-subtle-step: 60ms;
+    --ui-motion-editorial-distance: 24px;
+    --ui-motion-editorial-duration: 650ms;
+    --ui-motion-editorial-step: 90ms;
+    --ui-motion-emphasis-distance: 40px;
+    --ui-motion-emphasis-duration: 850ms;
+    --ui-motion-emphasis-step: 120ms;
+    --ui-parallax-hero-distance: 28px;
+    --ui-parallax-media-distance: 24px;
+    --ui-parallax-background-distance: 20px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -114,6 +130,26 @@
 [data-motion-profile="editorial"][data-motion-order="3"] { --ui-motion-delay: calc(var(--ui-delay-editorial-step) * 4); }
 [data-motion-profile="editorial"][data-motion-order="4"] { --ui-motion-delay: calc(var(--ui-delay-editorial-step) * 5); }
 
+/* Landing opts into a shared, restrained editorial rhythm. */
+:root[data-ui-motion-page="landing"] [data-motion-profile="editorial"] {
+    --ui-motion-distance: var(--ui-motion-editorial-distance);
+    --ui-motion-duration: var(--ui-motion-editorial-duration);
+    --ui-delay-editorial-step: var(--ui-motion-editorial-step);
+}
+:root[data-ui-motion-page="landing"] [data-motion-intensity="subtle"] {
+    --ui-motion-distance: var(--ui-motion-subtle-distance);
+    --ui-motion-duration: var(--ui-motion-subtle-duration);
+    --ui-delay-editorial-step: var(--ui-motion-subtle-step);
+}
+:root[data-ui-motion-page="landing"] [data-motion-intensity="emphasis"] {
+    --ui-motion-distance: var(--ui-motion-emphasis-distance);
+    --ui-motion-duration: var(--ui-motion-emphasis-duration);
+    --ui-delay-editorial-step: var(--ui-motion-emphasis-step);
+}
+[data-ui-parallax="hero"] { --ui-parallax-distance: var(--ui-parallax-hero-distance); }
+[data-ui-parallax="media"] { --ui-parallax-distance: var(--ui-parallax-media-distance); }
+[data-ui-parallax="background"] { --ui-parallax-distance: var(--ui-parallax-background-distance); }
+
 /* Progressive enhancement: without the head bootstrap, content stays visible. */
 :root[data-ui-motion="active"] [data-motion]:is([data-scroll-trigger="load"], [data-scroll-trigger="once"], [data-scroll-trigger="repeat"]):not([data-ui-motion-state]) {
     opacity: var(--ui-motion-opacity, var(--ui-motion-from-opacity));
@@ -133,6 +169,16 @@
             scale(var(--ui-motion-from-scale));
     }
     to { opacity: 1; transform: none; }
+}
+
+/* The active specialty enters, settles from copper to the theme ink over
+   1.5s (30% of the five-second cycle), then leaves the clipped line. */
+@keyframes ui-hero-specialty-cycle {
+    0% { opacity:0; transform:translateY(.45em); color:var(--ui-color-accent); }
+    12% { opacity:1; transform:none; color:var(--ui-color-accent); }
+    42% { opacity:1; transform:none; color:var(--ui-color-text); }
+    86% { opacity:1; transform:none; color:var(--ui-color-text); }
+    100% { opacity:0; transform:translateY(-.35em); color:var(--ui-color-text); }
 }
 
 @keyframes ui-motion-fade-out {

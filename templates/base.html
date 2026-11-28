@@ -2,12 +2,13 @@
    Boundaries: No project-specific content, asset selection, preference state or deployment. #}
 {% import 'components/web/localization.html' as t %}
 <!doctype html>
-<html lang="en">
+<html lang="en"{% block html_attributes %}{% endblock %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title{{ t.binding(message(title_key)) }}>{{ t.value(message(title_key)) }}</title>
 <link rel="icon" href="{{ favicon_src }}">
+<link rel="apple-touch-icon" href="{{ webclip_src }}">
 {{ head }}{% block extra_head %}{% endblock %}
 </head>
 <body>

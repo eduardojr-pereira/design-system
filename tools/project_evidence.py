@@ -1,0 +1,119 @@
+"""Responsibility: Load declared project translations, chart inputs and numeric evidence from existing outputs.
+Boundaries: No project-specific calculations, analytics execution, discovery, UI runtime or resource publication.
+"""
+import csv
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+from plotly_presentation import chart_payload
+from presentation import dictionaries, static_message
+from routing import path_name
+from validation import fields, local_file, read_json, require
+
+
+class ProjectEvidence:
+    """One build-local input cache shared by the report and selected-project consumers."""
+    def __init__(self, source, record, *, shared=None):
+        self.root = Path(source) / record['path']
+        self.translations = read_json(local_file(self.root, 'translations.json'))
+        self.shared = dictionaries() if shared is None else shared
+        dictionaries(self.translations, shared=self.shared)
+        meta = record['report']
+        fields(meta, {'files', 'charts', 'badges'} | ({'metrics'} if 'metrics' in meta else set()), 'report metadata')
+        require(all(isinstance(meta[k], list) for k in ('files', 'charts', 'badges')), 'Report fields must be lists')
+        require(all(isinstance(item, dict) and 'path' in item for item in meta['files']), 'Invalid report file fields')
+        self.artifacts = {path_name(item['path']) for item in meta['files'] if item.get('role') == 'artifact'}
+        self.report_metrics = meta.get('metrics', {})
+        require(isinstance(self.report_metrics, dict), 'Report metrics must be a map')
+        self.charts = {}
+        self.specs = {}
+        self.outputs = {}
+        for item in meta['charts']:
+            fields(item, {'id', 'path', 'label', 'fallback'}, 'report chart')
+            ident, path = item['id'], path_name(item['path'])
+            require(isinstance(ident, str) and ident not in self.charts, 'Invalid or duplicate report chart ID')
+            require(path.startswith('content/charts/') and path.endswith('.json'), 'Invalid chart specification path')
+            self.charts[ident] = item
+
+    def merge(self, local):
+        for lang, entries in self.translations.items():
+            require(not set(entries) & set(local[lang]), 'Report translation collides with generated metadata or another project')
+            local[lang].update(entries)
+
+    def bind_report_metrics(self, local):
+        for key, definition in self.report_metrics.items():
+            require(isinstance(key,str) and key.startswith('content.') and all(key not in entries for entries in local.values()), 'Report metric collides with generated metadata or translations')
+            values = self.metric(definition)
+            for lang in local:
+                local[lang][key] = values[lang]
+
+    def chart(self, ident, local, *, mount=None, messages=None):
+        require(ident in self.charts, 'Unknown declared chart: ' + str(ident))
+        item = self.charts[ident]
+        path = item['path']
+        if path not in self.specs:
+            spec = read_json(local_file(self.root, path))
+            fields(spec, {'figure', 'translations', 'colors', 'palette', 'config'}, 'chart specification')
+            self.specs[path] = spec
+        messages = dictionaries(local, shared=self.shared) if messages is None else messages
+        def message(key):
+            return {'key': key, 'text': static_message(messages, key)}
+        mount = mount or ident
+        return {'id': mount, 'label': message(item['label']),
+                'fallback': message(item['fallback']) if item['fallback'] is not None else None,
+                'payload': chart_payload(mount, local=local, messages=messages, **self.specs[path])}
+
+    def operand(self, selector):
+        require(isinstance(selector, dict), 'Invalid metric selector')
+        path = path_name(selector.get('file'))
+        require(path.startswith('outputs/') and path in self.artifacts, 'Metric must reference a declared output artifact')
+        file = local_file(self.root, path)
+        if path.endswith('.json'):
+            fields(selector, {'file', 'keys', 'divisor'}, 'JSON metric selector')
+            keys = selector['keys']
+            require(isinstance(keys, list) and keys and all(isinstance(k, str) for k in keys), 'Invalid JSON metric keys')
+            if path not in self.outputs:
+                self.outputs[path] = read_json(file)
+            value = self.outputs[path]
+            for key in keys:
+                require(isinstance(value, dict) and key in value, 'Missing metric key: ' + key)
+                value = value[key]
+            require(type(value) in (int, float), 'JSON metric must be numeric')
+            divisor = selector['divisor']
+            require(type(divisor) in (int, float) and divisor > 0, 'Invalid metric divisor')
+        elif path.endswith('.csv'):
+            fields(selector, {'file', 'match', 'column'}, 'CSV metric selector')
+            match, column = selector['match'], selector['column']
+            require(isinstance(match, dict) and match and all(isinstance(k,str) and isinstance(v,str) for k,v in match.items()) and isinstance(column,str), 'Invalid CSV selector')
+            if path not in self.outputs:
+                with file.open(encoding='utf-8', newline='') as stream:
+                    self.outputs[path] = list(csv.DictReader(stream))
+            rows = [row for row in self.outputs[path] if all(row.get(k) == v for k,v in match.items())]
+            require(len(rows) == 1 and column in rows[0] and rows[0][column] is not None, 'Metric selector must match one CSV value')
+            value, divisor = rows[0][column], 1
+        else:
+            raise ValueError('Metric inputs must be JSON or CSV')
+        try:
+            number = Decimal(str(value)) / Decimal(str(divisor))
+        except (InvalidOperation, ValueError) as exc:
+            raise ValueError('Invalid numeric metric value') from exc
+        require(number.is_finite(), 'Non-finite metric')
+        return number
+
+    def metric(self, item):
+        fields(item, {'format', 'decimals', 'operation', 'operands'}, 'numeric metric')
+        precision = item['decimals']
+        require(type(precision) is int and 0 <= precision <= 6, 'Invalid metric precision')
+        op, operands = item['operation'], item['operands']
+        require(isinstance(operands, list), 'Metric operands must be a list')
+        if op == 'value' and len(operands) == 1 and item['format'] == 'number':
+            value = self.operand(operands[0]); text = f'{value:,.{precision}f}'
+        elif op == 'relative_change' and len(operands) == 2 and item['format'] == 'signed_percent':
+            current, previous = map(self.operand, operands)
+            require(previous != 0, 'Relative change denominator must not be zero')
+            value = (current / previous - 1) * 100
+            text = f'{value:+.{precision}f}%'
+        else:
+            raise ValueError('Unsupported metric operation or format')
+        text = text.replace('-', '−')
+        return {'en': text, 'pt-BR': text.translate(str.maketrans(',.', '.,'))}
