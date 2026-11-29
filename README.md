@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Overview](#overview) · [Visual Identity](#visual-identity) · [Shared Components](#shared-components) · [Themes and Internationalization](#themes-and-internationalization) · [EP Analytical Colour System](#ep-analytical-colour-system)<br>
+[Overview](#overview) · [Visual Identity](#visual-identity) · [Shared Components](#shared-components) · [Themes and Internationalization](#themes-and-internationalization) · [Colour System](#ep-analytical-colour-system)<br>
 [Directory Structure](#directory-structure) · [Usage and Integration](#usage-and-integration) · [Testing and Validation](#testing-and-validation) · [Related Repositories](#related-repositories) · [License](#license) · [Contact](#contact)
 
 </div>
@@ -101,9 +101,9 @@ The [theme controller](./scripts/theme.js) resolves and persists a single prefer
 
 <a id="ep-analytical-colour-system"></a>
 
-## EP Analytical Colour System
+## Colour System
 
-The EP Analytical Colour System separates visual encoding of data from institutional branding. Choose the class according to the data semantics, then the appropriate representation, contrast and redundant visual encoding.
+The Colour System separates visual encoding of data from institutional branding. Choose the class according to the data semantics, then the appropriate representation, contrast and redundant visual encoding.
 
 | Class | Primary | Secondary | Specialized |
 |---|---|---|---|

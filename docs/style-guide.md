@@ -1,12 +1,30 @@
+<a id="readme-top"></a>
+
+<div align="center">
+
+| [English](./style-guide.md) · Português (coming soon) |
+
 # Style Guide
+
+*Component demonstration, editorial reference and local review.*
+
+</div>
+
+<div align="center">
+
+[Approved editorial source and local review](#approved-editorial-source-and-local-review) · [Contact](#contact)
+
+</div>
+
+---
 
 The Style Guide is a consumer of the canonical builder and shared components, not a second component library. It uses the existing theme, localization, motion and asset services. The guide-only layout stylesheet arranges demonstration samples and displays semantic color tokens; it never defines shared component styles or theme values.
 
-The explicit `style_guide` page kind is reserved for `style-guide/index.html`; it uses the same page plan, route validation, canonical shell and resource copying as other pages. The page uses the ten declared guide sections and their bilingual example text. Its layout resource is selected only when this page is declared. Ordinary builds omit the guide-only specimens, layout, script and optional Plotly.js runtime. They inherit the approved shared changes: bilingual institutional tagline, official logo, native external-link policy, return-link underlines and document-top anchor, footer-aware scroll selection, compact navigation and nested menus, indexed disclosures and Search-to-X artwork, animated icon presentation, report reference layout and the Plotly adapter. The 9C ordinary-build regression verified five fixture pages and 74 canonical resources (80 files total), with changes limited to the audited shared scope. The guide is a single editorial page; its cover, chapter index, specimens and layout reuse the existing visual foundations. No new runtime services are introduced.
+The explicit `style_guide` page kind is reserved for `style-guide/index.html`; it uses the same page plan, route validation, canonical shell and resource copying as other pages. The page uses the ten declared guide sections and their bilingual example text. Its layout resource is selected only when this page is declared. Ordinary builds omit the guide-only specimens, layout and script; selection of the optional Plotly.js runtime depends on the declared consumers. They inherit the approved shared changes: bilingual institutional tagline, official logo, native external-link policy, return-link underlines and document-top anchor, footer-aware scroll selection, compact navigation and nested menus, indexed disclosures and Search-to-X artwork, animated icon presentation, report reference layout and the Plotly adapter. The guide is a single editorial page; its cover, chapter index, specimens and layout reuse the existing visual foundations. No new runtime services are introduced.
 
-The initial guide demonstrates foundations, editorial headings, links and actions, analytical primitives, motion and native disclosure. The link examples use matching guide fragments or corresponding sections of the local landing fixture. Standalone carousel arrows are omitted until the canonical working carousel is composed in the guide. Numbers and text are illustrative. The guide also composes the canonical catalogue, two-slide carousel, evidence controls, marquee and all 56 badge specimens from the active catalog. It copies those SVG files only for an explicitly declared guide, never for ordinary builds. Both language versions of status badges are shown as specimens, not validation outcomes. Artwork rights remain pending. The guide adds real Plotly line and heatmap specimens, the canonical palette preview, synthetic CSV/JSON artifact previews and a local send-state demonstration with no transport. The guide selects the shared optional Plotly.js runtime (4.1.1), sourced from pinned Plotly.py 7.1.0; the tagged upstream MIT license and source digest are recorded in THIRD-PARTY-NOTICES.md. The guide-only adapter calls the existing send-state API and owns no shared behavior. Technical landing/legal fixture routes are for local review only; no actual contact transport or production legal pages are implied.
+The guide demonstrates foundations, editorial headings, links and actions, analytical primitives, motion and native disclosure. The link examples use matching guide fragments or corresponding sections of the local landing fixture. Standalone carousel arrows are omitted until the canonical working carousel is composed in the guide. Numbers and text are illustrative. The guide also composes the canonical catalogue, two-slide carousel, evidence controls, marquee and all 56 badge specimens from the active catalog. It copies those SVG files only for an explicitly declared guide, never for ordinary builds. Both language versions of status badges are shown as specimens, not validation outcomes. Artwork rights remain pending. The guide adds real Plotly line and heatmap specimens, the canonical palette preview, synthetic CSV/JSON artifact previews and a local send-state demonstration with no transport. The guide selects the shared optional Plotly.js runtime (4.1.1), sourced from pinned Plotly.py 7.1.0; the tagged upstream MIT license and source digest are recorded in the [global third-party notices](../THIRD-PARTY-NOTICES.md). The guide-only adapter calls the existing send-state API and owns no shared behavior. Technical landing/legal fixture routes are for local review only; no actual contact transport or production legal pages are implied.
 
-The guide received visual approval and passed the isolated 9C technical regression (16 component suites, 49 build-only unit tests, eight Hangman tests and 14 integrated checks). The validated candidate may be installed on the checkpoint; no production deployment or third-party rights clearance follows from these approvals. Real consumer migration and publication checks remain pending.
+The editorial guide is versioned and has local visual acceptance (see Approved editorial source and local review below). Local approval of the current guide and the integrated Landing and Bike Sharing consumers does not imply production deployment or third-party rights clearance. The public plan excludes the guide.
 
 Canonical web anchors use a non-sticky document-top target. Absolute HTTPS destinations open in a separate tab with noopener and noreferrer; relative routes, fragments, mailto and local downloads preserve native behavior. This policy is rendered by the shared navigation macro, not a runtime listener. The canonical header uses the same official shell image as the footer, with a localized accessible link label.
 
@@ -22,9 +40,15 @@ Specimen observations originate in `style_guide/samples/observations.csv`: the l
 
 The synthetic Selected Projects specimen includes a compact Plotly line/bar sequence using the canonical evidence frame and chart payload; the second specimen retains image variants. Both are demonstrations, not new portfolio projects. Guide JSON inputs use the shared strict reader, and palette images consume the canonical asset macro.
 
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="approved-editorial-source-and-local-review"></a>
+
 ## Approved editorial source and local review
 
-`style_guide/editorial.json` holds the ten-section bilingual editorial page recovered from the approved 9C build and visually accepted with the 08F.4 compact specimens. The file is page content, not a new layout or component implementation. Use this source for editorial review; synthetic plans remain test fixtures only. The ordinary Portfolio publication plan deliberately omits the internal guide.
+`style_guide/editorial.json` holds the ten-section bilingual editorial page with locally accepted compact specimens. The file is page content, not a new layout or component implementation. Use this source for editorial review; synthetic plans remain test fixtures only. The ordinary Portfolio publication plan deliberately omits the internal guide.
 
 From the PUC root, with the existing Python environment active, create an isolated plan in Downloads and build through the canonical builder:
 
@@ -45,3 +69,27 @@ python -B ep-brand-assets/tools/builder.py --source 04_Projetos \
 ```
 
 The guide is available at `style-guide/index.html` within that local build. No public route or deployment is authorized by this command. The legal and contact specimens remain demonstrations, not release approval.
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="contact"></a>
+
+<!-- EP-FOOTER:START -->
+## Contact
+
+<div align="center">
+
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+
+Let's connect and exchange ideas and opportunities.
+
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+
+</div>
+
+<!-- EP-FOOTER:END -->

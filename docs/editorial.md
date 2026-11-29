@@ -1,6 +1,31 @@
+<a id="readme-top"></a>
+
+<div align="center">
+
+| [English](./editorial.md) · Português (coming soon) |
+
 # Editorial components
 
+*Shared editorial hierarchy, typography and project introduction composition.*
+
+</div>
+
+<div align="center">
+
+[Usage](#usage) · [Verification](#verification) · [Approved editorial hierarchy](#approved-editorial-hierarchy)  
+[Project introduction composition](#project-introduction-composition) · [Contact](#contact)
+
+</div>
+
+---
+
 `components/web/editorial.html` owns the shared section heading, category eyebrow, project title/subtitle/description and minor heading. `styles/editorial.css` owns their typography and report introduction geometry. `styles/motion.css` owns the section entry timings. All components use the canonical theme tokens and localization bindings. No page-specific theme, translation controller or script is introduced.
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="usage"></a>
 
 ## Usage
 
@@ -15,10 +40,21 @@
 
 `hero_projects(project, id='project-intro')` expects `category`, `title`, `description` and optionally `subtitle`, `licenses`, `business_context`, `objectives` (list of references), `notebook_href`, `documentation_href`, `documentation_href_pt`, `technologies`. Text values are `message(key)` references unless invariant. The title is h1; use an ID matching the report navigation and a single intro per page. The license list uses the [shared badge contract](badges.md) with actual `href` values; technologies reuse the existing graphical badges. The consumer resolves assets and legal/source destinations, supplies project-specific text and omits unavailable links and optional groups. No independent reproducibility section is needed; instructions belong in the linked documentation. Badge inventory and generation follow the badge library; analytical components and References are handled separately. The intro has no tabs, fixed height or separate language handler. Its title, subtitle, descriptive text, category and minor heading styles are shared with the existing Selected Projects, cards and shell where applicable.
 
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="verification"></a>
+
 ## Verification
 
-`python tests/test_editorial.py` runs the actual shared templates, resources and fonts through the browser fixture: full/minimal intro, heading geometry, shared typography, links and badges, both themes/locales, narrow/short viewport, motion and no-JS fallback. `python tests/support.py` runs the architecture contract and all component suites. Integrated visual acceptance remains reserved for the published GitHub Pages website.
+`python tests/test_editorial.py` runs the actual shared templates, resources and fonts through the browser fixture: full/minimal intro, heading geometry, shared typography, links and badges, both themes/locales, narrow/short viewport, motion and no-JS fallback. `python tests/support.py` runs the architecture contract and all component suites. The current integrated Landing and Bike Sharing compositions have local visual acceptance; public GitHub Pages verification remains separate.
 
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="approved-editorial-hierarchy"></a>
 
 ## Approved editorial hierarchy
 
@@ -53,8 +89,13 @@ local viewport-height typography overrides. Project cards consume
 the canonical project description while retaining their compact
 card-title composition.
 
-These changes do not constitute integrated visual acceptance.
+Fixture tests do not substitute for consumer acceptance or public delivery checks.
 
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="project-introduction-composition"></a>
 
 ## Project introduction composition
 
@@ -86,3 +127,27 @@ metadata and analytical context. No builder branch is
 specific to Bike Sharing.
 
 The optional `section_heading` caller slot places an accessory alongside its title and description within the same canonical divider; narrower screens stack the accessory below. A contextual heading size can be supplied through `--ui-section-heading-size` without duplicating typography.
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="contact"></a>
+
+<!-- EP-FOOTER:START -->
+## Contact
+
+<div align="center">
+
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+
+Let's connect and exchange ideas and opportunities.
+
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+
+</div>
+
+<!-- EP-FOOTER:END -->

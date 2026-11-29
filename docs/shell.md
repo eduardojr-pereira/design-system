@@ -1,4 +1,25 @@
+<a id="readme-top"></a>
+
+<div align="center">
+
+| [English](./shell.md) · Português (coming soon) |
+
 # Header and Footer
+
+*Shared header and footer composition, ownership and validation.*
+
+</div>
+
+<div align="center">
+
+[Ownership](#ownership) · [Usage](#usage) · [Validation](#validation)  
+[Contact](#contact)
+
+</div>
+
+---
+
+<a id="ownership"></a>
 
 ## Ownership
 
@@ -9,6 +30,12 @@
 - `components/web/social.html` and `styles/social.css`: Follow & Connect content, icon-only actions and geometry. The parent controls placement; no separate player or preference state.
 
 Footer headings use the shared [editorial primitives](editorial.md); placement and spacing remain shell responsibilities.
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="usage"></a>
 
 ## Usage
 
@@ -32,6 +59,36 @@ Report composition:
 
 Desktop Landing navigation preserves Home, Selected Projects, All Projects, About Me, Contact and GitHub click disclosure. Report sections are contextual. At insufficient width (including 670px and below), the same tree moves into the compact disclosure; native links remain without JS. The header measures `--ui-sticky-offset`; entry uses shared motion and does not replay for translation. The footer uses an identity column and three equal-width navigation, resources and social columns, with equal gutters; tablet keeps the latter three equal and mobile centers the CV action. Identity is logo/name, two shared bio paragraphs and the canonical CV action; no tagline, About heading or watermark. Navigation uses compact artwork links without descriptions or arrows. Resources contains Portfolio, Knowledge Base and Blog; the latter uses the shared development notice rather than a fabricated destination. The legal links remain beside copyright, with Back to Top only on reports. Tablet and mobile reflow without changing order. Editorial optical scales: Home 136%, Award 100%, All Projects 95%, About Me 180%, Contact 80%. Editorial icons use theme-rest/copper-hover. `logo_src` resolves the canonical logo; legal URLs must be real destinations supplied by the builder, not placeholders. No document migration or legal content is generated here.
 
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="validation"></a>
+
 ## Validation
 
-Run `python3 tests/support.py` with canonical assets and the supported browser. Shell fixtures cover contextual destinations, social placement/order, desktop and compact navigation, themes/locales, native fallback and real shared Lottie playback. Local tests are technical checks only. Final visual acceptance requires integrated GitHub Pages publication.
+Run `python3 tests/support.py` with canonical assets and the supported browser. Shell fixtures cover contextual destinations, social placement/order, desktop and compact navigation, themes/locales, native fallback and real shared Lottie playback. Local tests are technical checks only. The current Landing and Bike Sharing shell compositions have local visual acceptance; integrated GitHub Pages publication and public verification remain separate.
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="contact"></a>
+
+<!-- EP-FOOTER:START -->
+## Contact
+
+<div align="center">
+
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+
+Let's connect and exchange ideas and opportunities.
+
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+
+</div>
+
+<!-- EP-FOOTER:END -->

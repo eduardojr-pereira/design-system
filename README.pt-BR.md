@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Visão Geral](#overview) · [Identidade Visual](#visual-identity) · [Componentes](#shared-components) · [Temas e Idiomas](#themes-and-internationalization) · [Sistema Cromático EP](#ep-analytical-colour-system)<br>
+[Visão Geral](#overview) · [Identidade Visual](#visual-identity) · [Componentes](#shared-components) · [Temas e Idiomas](#themes-and-internationalization) · [Sistema Cromático](#ep-analytical-colour-system)<br>
 [Estrutura de Diretórios](#directory-structure) · [Uso e Integração](#usage-and-integration) · [Testes e Validação](#testing-and-validation) · [Repositórios](#related-repositories) · [Licença](#license) · [Contato](#contact)
 
 </div>
@@ -101,9 +101,9 @@ O [controlador de tema](./scripts/theme.js) resolve e preserva uma preferência 
 
 <a id="ep-analytical-colour-system"></a>
 
-## Sistema Cromático Analítico EP
+## Sistema Cromático
 
-O Sistema Cromático Analítico EP separa a codificação visual dos dados da identidade institucional. Escolha a classe conforme a semântica dos dados e, em seguida, a representação, o contraste e a codificação visual redundante adequados.
+O Sistema Cromático separa a codificação visual dos dados da identidade institucional. Escolha a classe conforme a semântica dos dados e, em seguida, a representação, o contraste e a codificação visual redundante adequados.
 
 | Classe | Principal | Secundária | Especializada |
 |---|---|---|---|
