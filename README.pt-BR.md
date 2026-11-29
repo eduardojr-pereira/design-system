@@ -326,7 +326,7 @@ A licença MIT permite uso, cópia, modificação e redistribuição, inclusive 
 
 <div align="center">
 
-<a href="https://eduardo-pereira.webflow.io/"><img src="./assets/logos/logo_initials.png" alt="Logotipo EP" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="./assets/logos/logo_initials.png" alt="Logotipo EP" height="90"></a>
 
 Vamos nos conectar e trocar ideias e oportunidades.
 

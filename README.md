@@ -326,7 +326,7 @@ The MIT license permits use, copying, modification and redistribution, including
 
 <div align="center">
 
-<a href="https://eduardo-pereira.webflow.io/"><img src="./assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="./assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Let's connect and exchange ideas and opportunities.
 
