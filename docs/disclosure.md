@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./disclosure.md) · Português (coming soon) |
+| [English](./disclosure.md) · [Português](./disclosure.pt-BR.md) |
 
 # Shared disclosure and search
 

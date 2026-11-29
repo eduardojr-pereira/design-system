@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./presentation.md) · Português (coming soon) |
+| [English](./presentation.md) · [Português](./presentation.pt-BR.md) |
 
 # Themes, internationalization and shared assets
 

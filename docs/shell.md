@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./shell.md) · Português (coming soon) |
+| [English](./shell.md) · [Português](./shell.pt-BR.md) |
 
 # Header and Footer
 

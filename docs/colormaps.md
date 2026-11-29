@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./colormaps.md) · Português (coming soon) |
+| [English](./colormaps.md) · [Português](./colormaps.pt-BR.md) |
 
 # Colour System
 

@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./animations.md) · Português (coming soon) |
+| [English](./animations.md) · [Português](./animations.pt-BR.md) |
 
 # Animation authorship and provenance
 

@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./interactive.md) · Português (coming soon) |
+| [English](./interactive.md) · [Português](./interactive.pt-BR.md) |
 
 # Cards & Interactive Components
 

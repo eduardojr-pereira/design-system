@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./report-sections.md) · Português (coming soon) |
+| [English](./report-sections.md) · [Português](./report-sections.pt-BR.md) |
 
 # Report sections
 

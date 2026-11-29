@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./navigation.md) · Português (coming soon) |
+| [English](./navigation.md) · [Português](./navigation.pt-BR.md) |
 
 # Links & Navigation
 

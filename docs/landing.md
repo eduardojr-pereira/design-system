@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./landing.md) · Português (coming soon) |
+| [English](./landing.md) · [Português](./landing.pt-BR.md) |
 
 # Landing integration
 

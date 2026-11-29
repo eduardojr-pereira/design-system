@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./buttons.md) · Português (coming soon) |
+| [English](./buttons.md) · [Português](./buttons.pt-BR.md) |
 
 # Buttons & Actions
 

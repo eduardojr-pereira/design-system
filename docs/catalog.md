@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./catalog.md) · Português (coming soon) |
+| [English](./catalog.md) · [Português](./catalog.pt-BR.md) |
 
 # Project catalog and metadata
 

@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./motion.md) · Português (coming soon) |
+| [English](./motion.md) · [Português](./motion.pt-BR.md) |
 
 # Motion Library
 

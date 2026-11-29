@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./builder.md) · Português (coming soon) |
+| [English](./builder.md) · [Português](./builder.pt-BR.md) |
 
 # Static builder contract
 

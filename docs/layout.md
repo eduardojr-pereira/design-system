@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./layout.md) · Português (coming soon) |
+| [English](./layout.md) · [Português](./layout.pt-BR.md) |
 
 # Canonical editorial layout
 

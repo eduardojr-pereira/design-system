@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./report-content.md) · Português (coming soon) |
+| [English](./report-content.md) · [Português](./report-content.pt-BR.md) |
 
 # Generic report consumer contract (schema v2)
 

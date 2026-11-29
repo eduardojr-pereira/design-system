@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./badges.md) · Português (coming soon) |
+| [English](./badges.md) · [Português](./badges.pt-BR.md) |
 
 # EP Badge Library
 

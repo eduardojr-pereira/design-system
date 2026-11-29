@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./editorial.md) · Português (coming soon) |
+| [English](./editorial.md) · [Português](./editorial.pt-BR.md) |
 
 # Editorial components
 

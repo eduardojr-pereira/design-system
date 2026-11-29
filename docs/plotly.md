@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./plotly.md) · Português (coming soon) |
+| [English](./plotly.md) · [Português](./plotly.pt-BR.md) |
 
 # Plotly presentation adapter
 

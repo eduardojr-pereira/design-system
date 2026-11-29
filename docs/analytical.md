@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./analytical.md) · Português (coming soon) |
+| [English](./analytical.md) · [Português](./analytical.pt-BR.md) |
 
 # Analytical components
 

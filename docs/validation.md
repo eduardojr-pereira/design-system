@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./validation.md) · Português (coming soon) |
+| [English](./validation.md) · [Português](./validation.pt-BR.md) |
 
 # Shared build-time validation
 
