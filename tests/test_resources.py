@@ -16,8 +16,10 @@ class ResourceTests(unittest.TestCase):
         self.assertEqual(paths, sorted(set(paths)))
         for name in DEPENDENCIES['styles'] + DEPENDENCIES['head_scripts'] + DEPENDENCIES['defer_scripts']:
             self.assertIn(name, paths)
-        for name in ('assets/fonts/manrope/OFL.txt', 'assets/fonts/inter/OFL.txt', 'assets/vendor/lottie/LICENSE.md', 'assets/vendor/plotly/LICENSE', 'LICENSE-BRAND.md', 'THIRD-PARTY-NOTICES.md', 'docs/LICENSE-SCIENTIFIC-COLOUR-MAPS.txt'):
+        for name in ('LICENSE.md', 'LICENSE.pt-BR.md'):
             self.assertIn(name, paths)
+        for name in ('assets/fonts/manrope/OFL.txt', 'assets/fonts/inter/OFL.txt', 'assets/vendor/lottie/LICENSE.md', 'assets/vendor/plotly/LICENSE', 'LICENSE-BRAND.md', 'LICENSE-CODE.txt', 'LICENSE-CONTENT.md', 'THIRD-PARTY-NOTICES.md', 'docs/LICENSE-SCIENTIFIC-COLOUR-MAPS.txt'):
+            self.assertNotIn(name, paths)
         self.assertFalse(any(p.startswith(('tools/', 'tests/', 'components/', 'config/')) for p in paths))
         self.assertFalse(any('/originals/' in p for p in paths))
 
@@ -56,9 +58,9 @@ class ResourceTests(unittest.TestCase):
                                 (shared / 'styles').mkdir()
                                 (shared / 'styles/foundations.css').symlink_to(outside / 'missing.css')
                     with self.assertRaises(ValueError):
-                        copy_resources(out, paths=['LICENSE-BRAND.md', 'styles/foundations.css'])
+                        copy_resources(out, paths=['LICENSE.md', 'styles/foundations.css'])
                     self.assertFalse(list(outside.iterdir()))
-                    self.assertFalse((out / 'shared/LICENSE-BRAND.md').exists())
+                    self.assertFalse((out / 'shared/LICENSE.md').exists())
 
     def test_shell_images_are_canonical_resources(self):
         from validation import read_json

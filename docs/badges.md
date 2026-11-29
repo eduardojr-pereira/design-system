@@ -56,7 +56,7 @@ Markdown: `![Python](relative/path/to/assets/badges/technologies/python.svg)` (a
 
 ## Catalog, sources and rights review
 
-The EP badge compositions, layout, typography, colour selection and original adaptations are authored by Eduardo Junior Pereira, as declared by the rights holder. This attribution does not claim the underlying technology marks. The catalog records composition authorship separately from `rights_review`. See [third-party notices](../THIRD-PARTY-NOTICES.md). A source link is provenance, not a redistribution license. Brand names and marks belong to their respective owners. No trademark permission is asserted. Experimental crops, ecosystem mappings, and third-party licenses must be checked before public use.
+The EP badge compositions, layout, typography, colour selection and original adaptations are authored by Eduardo Junior Pereira, as declared by the rights holder. This attribution does not claim the underlying technology marks. The catalog records composition authorship separately from `rights_review`. See [third-party notices](../LICENSE.md#third-party-notices). A source link is provenance, not a redistribution license. Brand names and marks belong to their respective owners. No trademark permission is asserted. Experimental crops, ecosystem mappings, and third-party licenses must be checked before public use.
 
 <details>
 <summary><strong>Badge catalog and rights review</strong></summary>
@@ -148,9 +148,9 @@ Source libraries and license references:
 
 EP repository licenses:
 
-- [Code — MIT](../LICENSE-CODE.txt)
-- [Original documentation — CC BY-NC 4.0](../LICENSE-CONTENT.md)
-- [EP visual identity](../LICENSE-BRAND.md)
+- [Code — MIT](../LICENSE.md#mit)
+- [Original documentation — CC BY-NC 4.0](../LICENSE.md#cc-by-nc-4-0)
+- [EP visual identity](../LICENSE.md#brand-identity)
 
 Third-party artwork is not relicensed under the EP licenses.
 Source attribution does not constitute a grant of additional rights.

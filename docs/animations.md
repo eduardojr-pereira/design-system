@@ -34,7 +34,7 @@ EP animation artwork and integration: Eduardo Junior Pereira. The rights holder 
 
 </details>
 
-The Lottie-web runtime (MIT) is separate from animation artwork. Do not infer an artwork license from an exporter or player. The six useAnimations variants retain the upstream notice in [global third-party notices](../THIRD-PARTY-NOTICES.md). No JSON asset, timing, scale, geometry or colour is altered by this documentation.
+The Lottie-web runtime (MIT) is separate from animation artwork. Do not infer an artwork license from an exporter or player. The six useAnimations variants retain the upstream notice in [global third-party notices](../LICENSE.md#third-party-notices). No JSON asset, timing, scale, geometry or colour is altered by this documentation.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

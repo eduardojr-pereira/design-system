@@ -50,9 +50,9 @@ def report_fixture(source, ident):
     meta = read_json(project / 'project.json')
     meta['schema_version'] = 2
     meta['translation_namespace'] = ident.split('/')[-1]
-    for filename in ('LICENSE-CODE.txt','LICENSE-CONTENT.md'):
-        if not (source/filename).exists():
-            (source/filename).write_text('synthetic fixture', encoding='utf-8')
+    filename = 'LICENSE-CODE.txt'
+    if not (source/filename).exists():
+        (source/filename).write_text('synthetic fixture', encoding='utf-8')
     meta['sections'] = [{'id': 'overview', 'label': bilingual('Overview','Visão geral'), 'title': bilingual('Fixture report','Relatório de teste'), 'description': None}]
     meta['report'] = {'files': [], 'charts': [], 'badges': []}
     write_json(project / 'translations.json', {'en': {}, 'pt-BR': {}})

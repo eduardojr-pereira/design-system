@@ -117,7 +117,7 @@ O Sistema Cromático separa a codificação visual dos dados da identidade insti
 
 > [!WARNING]
 > - **Fonte canônica:** A prévia das paletas é gerada diretamente de [config/colormaps.json](./config/colormaps.json), a configuração cromática canônica.
-> - **Origem e atribuição:** As escalas contínuas utilizam Scientific Colour Maps 9.0.0 de Fabio Crameri. EP LipariS Adapted é uma adaptação própria, não uma escala oficial. Consulte a [metodologia e atribuição](./docs/colormaps.md) e a [licença MIT](./docs/LICENSE-SCIENTIFIC-COLOUR-MAPS.txt).
+> - **Origem e atribuição:** As escalas contínuas utilizam Scientific Colour Maps 9.0.0 de Fabio Crameri. EP LipariS Adapted é uma adaptação própria, não uma escala oficial. Consulte a [metodologia e atribuição](./docs/colormaps.md) e a [licença MIT](./LICENSE.pt-BR.md#scientific-colour-maps).
 > - **Acessibilidade:** As paletas categóricas exigem sinais visuais complementares, como marcadores, estilos de linha, padrões ou rótulos. O contraste cromático isolado não garante acessibilidade.
 > - **Integração técnica:** O [adaptador Plotly](./docs/plotly.md) utiliza a configuração cromática centralizada. Os gráficos reais dos projetos ainda precisam ser integrados.
 
@@ -226,9 +226,8 @@ ep-brand-assets/
 │   └── plotly_presentation.py
 ├── requirements.txt
 ├── requirements-test.txt
-├── LICENSE-BRAND.md
-├── LICENSE-CODE.txt
-├── LICENSE-CONTENT.md
+├── LICENSE.md
+├── LICENSE.pt-BR.md
 ├── README.md
 └── README.pt-BR.md
 ```
@@ -298,9 +297,9 @@ python3 -m venv "$HOME/Downloads/ep-brand-test-env"
 Os termos a seguir aplicam-se somente aos materiais sobre os quais o autor detém os direitos necessários.
 
 <table>
-<tr><td align="center" valign="middle"><a href="./LICENSE-CODE.txt"><img src="./assets/badges/licenses/mit.svg" alt="MIT"></a></td><td valign="middle"><strong>Código-fonte</strong> | Scripts, componentes, renderizadores e testes autorais.</td></tr>
-<tr><td align="center" valign="middle"><a href="./LICENSE-CONTENT.md"><img src="./assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td><td valign="middle"><strong>Documentação</strong> | Conteúdo técnico e editorial autoral.</td></tr>
-<tr><td align="center" valign="middle"><a href="./LICENSE-BRAND.md">Todos os direitos reservados</a></td><td valign="middle"><strong>Identidade visual EP</strong> | Ativos autorais da identidade institucional; sem permissão automática de reutilização ou redistribuição.</td></tr>
+<tr><td align="center" valign="middle"><a href="./LICENSE.pt-BR.md#mit"><img src="./assets/badges/licenses/mit.svg" alt="MIT"></a></td><td valign="middle"><strong>Código-fonte</strong> | Scripts, componentes, renderizadores e testes autorais.</td></tr>
+<tr><td align="center" valign="middle"><a href="./LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="./assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td><td valign="middle"><strong>Documentação</strong> | Conteúdo técnico e editorial autoral.</td></tr>
+<tr><td align="center" valign="middle"><a href="./LICENSE.pt-BR.md#brand-identity">Todos os direitos reservados</a></td><td valign="middle"><strong>Identidade visual EP</strong> | Ativos autorais da identidade institucional; sem permissão automática de reutilização ou redistribuição.</td></tr>
 <tr><td align="center" valign="middle">Termos de terceiros</td><td valign="middle"><strong>Ativos externos</strong> | As licenças e permissões originais permanecem aplicáveis.</td></tr>
 </table>
 
@@ -310,7 +309,7 @@ Os termos a seguir aplicam-se somente aos materiais sobre os quais o autor deté
 |---|---|
 | Obra original | Scientific Colour Maps 9.0.0 — Fabio Crameri |
 | Copyright | Copyright (c) 2026, Fabio Crameri |
-| Licença | [MIT — texto original integral da licença](./docs/LICENSE-SCIENTIFIC-COLOUR-MAPS.txt) |
+| Licença | [MIT — texto original integral da licença](./LICENSE.pt-BR.md#scientific-colour-maps) |
 | Referência | [DOI: 10.5281/zenodo.24343380](https://doi.org/10.5281/zenodo.24343380) |
 | Escalas oficiais utilizadas | Nuuk, Lipari, Vik, Delphi, Ston, Fes e VikO |
 | Paleta derivada | EP LipariS Adapted — adaptação EP, não uma paleta oficial de Scientific Colour Maps. |

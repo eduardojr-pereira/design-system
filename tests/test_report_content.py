@@ -228,16 +228,20 @@ class ReportContentTests(unittest.TestCase):
         self.meta['report']['files'].append({'path':'content/charts/line.json','role':'asset','label':None})
         self.reject('build-only inputs')
 
-    def test_license_links_use_portfolio_root(self):
+    def test_license_links_use_consolidated_bilingual_documents(self):
         self.meta['report']['badges']=[]
         self.save()
-        for filename in ('LICENSE-CODE.txt','LICENSE-CONTENT.md'):
-            (self.source/filename).write_text('synthetic fixture',encoding='utf-8')
+        self.assertTrue((self.source/'LICENSE-CODE.txt').is_file())
+        self.assertFalse((self.source/'LICENSE-CONTENT.md').exists())
         (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{{ b.badges(report.technologies) }}','{{ b.badges(report.licenses) }}'),encoding='utf-8')
         build(self.source,self.plan,self.output)
         html=(self.output/'reports/demo/index.html').read_text(encoding='utf-8')
-        for filename in ('LICENSE-CODE.txt','LICENSE-CONTENT.md'):
-            self.assertIn('href="https://github.com/eduardojr-pereira/data-science-portfolio/blob/main/'+filename+'" target="_blank" rel="noopener noreferrer"',html)
+        base = 'https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/'
+        for section in ('mit', 'cc-by-nc-4-0'):
+            en = base + 'LICENSE.md#' + section
+            pt = base + 'LICENSE.pt-BR.md#' + section
+            self.assertIn(f'href="{en}" target="_blank" rel="noopener noreferrer"', html)
+            self.assertIn(f'data-ui-href-en="{en}" data-ui-href-pt-br="{pt}"', html)
 
     def test_license_exception_is_explicit(self):
         self.meta['report']['license_exceptions']={'cc_by_nc_4_0':'Fixture has no covered editorial material'}
@@ -245,8 +249,10 @@ class ReportContentTests(unittest.TestCase):
         (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{{ b.badges(report.technologies) }}','{{ b.badges(report.licenses) }}'),encoding='utf-8')
         build(self.source,self.plan,self.output)
         html=(self.output/'reports/demo/index.html').read_text(encoding='utf-8')
-        self.assertIn('/blob/main/LICENSE-CODE.txt',html)
-        self.assertNotIn('/blob/main/LICENSE-CONTENT.md',html)
+        self.assertIn('/blob/main/LICENSE.md#mit',html)
+        self.assertIn('/blob/main/LICENSE.pt-BR.md#mit',html)
+        self.assertNotIn('/blob/main/LICENSE.md#cc-by-nc-4-0',html)
+        self.assertNotIn('/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0',html)
 
     def test_conflicting_license_exception(self):
         self.meta['report']['license_exceptions']={'mit':'Fixture exception'}

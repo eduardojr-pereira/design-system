@@ -12,7 +12,7 @@
 
 ---
 
-Scientific Colour Maps 9.0.0 — Fabio Crameri, [aviso MIT](LICENSE-SCIENTIFIC-COLOUR-MAPS.txt). DOI: https://doi.org/10.5281/zenodo.24343380. Método: https://doi.org/10.1038/s41467-020-19160-7.
+Scientific Colour Maps 9.0.0 — Fabio Crameri, [aviso MIT](../LICENSE.pt-BR.md#scientific-colour-maps). DOI: https://doi.org/10.5281/zenodo.24343380. Método: https://doi.org/10.1038/s41467-020-19160-7.
 
 Primeiro, classifique a variável representada por cores: categorias independentes → categórica; magnitude ordenada → sequencial; referência central significativa → divergente; domínios ordenados distintos → multissequencial; valores periódicos → cíclica. Escolha a representação contínua ou discreta conforme o caso. Paletas principais: EP Muted Pastel, Nuuk, Vik, Fes, VikO. Alternativas: LipariS adaptada, Lipari, Delphi; Ston para divergência com centro escuro. Preserve as amostras RGB oficiais e documente limites, direção e ponto médio. Não altere as escalas científicas apenas em função da mudança do tema da interface.
 

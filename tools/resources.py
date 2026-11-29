@@ -35,13 +35,13 @@ def resource_paths(root=ROOT, *, guide=False, plotly_runtime=False, landing=Fals
             raise ValueError(f'Unexpected dependency: {name}')
     # Runtime paths declared by the canonical manifest, plus the shell's identity images.
     lottie = ui['lottie']
-    runtime = [lottie['runtime'], lottie['license'], ui['plotly']['locale'], 'vendor/plotly/LICENSE']
+    runtime = [lottie['runtime'], ui['plotly']['locale']]
     for spec in lottie['animations'].values():
         runtime.extend([spec['file']] if 'file' in spec else spec['variants'].values())
     paths.extend(shell_images(asset).values())
     for name in runtime:
         paths.append(asset + '/' + path_name(name))
-    # Discover local CSS dependencies (currently fonts); preserve matching font notices.
+    # Discover local CSS dependencies (currently fonts); their notices are in the consolidated licenses.
     for name in styles:
         css = local_file(root, name).read_text(encoding='utf-8')
         for raw in re.findall(r'url\(\s*([^)]*?)\s*\)', css):
@@ -55,10 +55,7 @@ def resource_paths(root=ROOT, *, guide=False, plotly_runtime=False, landing=Fals
             if not target.startswith(asset + '/'):
                 raise ValueError(f'CSS resource outside canonical assets: {name}: {ref}')
             paths.append(target)
-            if target.endswith(('.ttf', '.otf', '.woff', '.woff2')):
-                paths.append(posixpath.dirname(target) + '/OFL.txt')
-    paths += ['LICENSE-BRAND.md', 'LICENSE-CODE.txt', 'LICENSE-CONTENT.md',
-              'THIRD-PARTY-NOTICES.md', 'docs/LICENSE-SCIENTIFIC-COLOUR-MAPS.txt']
+    paths += ['LICENSE.md', 'LICENSE.pt-BR.md']
     if plotly_runtime:
         paths.append(PLOTLY_RUNTIME)
     if landing:

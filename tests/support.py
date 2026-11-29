@@ -174,9 +174,17 @@ def validate_contract():
         if 'notice' in item: assert item['notice'] in labels,item
     import hashlib
     lottie = DEPENDENCIES['lottie']
-    for path, source in [(lottie['runtime'],'build/player/lottie.min.js'),(lottie['license'],'LICENSE.md')]:
-        data=(ROOT/'assets'/path).read_bytes()
-        assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==lottie['source_files'][source],path
+    data=(ROOT/'assets'/lottie['runtime']).read_bytes()
+    assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==lottie['source_files']['build/player/lottie.min.js']
+    # Reconstruct the exact pinned upstream notice without storing a duplicate.
+    for filename in (lottie['license'], 'LICENSE.pt-BR.md'):
+        license_text = (ROOT/filename).read_text(encoding='utf-8')
+        section = license_text.split('<a id="mit"></a>', 1)[1].split('<a id=', 1)[0]
+        assert 'Copyright (c) 2015 Bodymovin' in section, filename
+        body = re.search(r'```text\n(Permission is hereby granted,[\s\S]*?)\n```', section)
+        assert body, filename
+        data = ('The MIT License (MIT)\n\nCopyright (c) 2015 Bodymovin\n\n' + body[1]).encode('utf-8')
+        assert hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()==lottie['source_files']['LICENSE.md'],filename
     assert (ROOT/'assets'/DEPENDENCIES['plotly']['locale']).is_file(), 'Missing canonical Plotly locale'
     assert json.loads((ROOT/'assets'/DEPENDENCIES['plotly']['locale']).read_text())['name']=='pt-BR'
     for path in (ROOT/'components/web').rglob('*.html'):

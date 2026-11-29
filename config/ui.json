@@ -38,7 +38,7 @@
     "version": "5.12.2",
     "commit": "846dbf2a5c40df245db4307490cecae02b9dcca4",
     "runtime": "vendor/lottie/lottie.min.js",
-    "license": "vendor/lottie/LICENSE.md",
+    "license": "LICENSE.md",
     "source_files": {
       "build/player/lottie.min.js": "db3599b9c9ebf4a6cf0643bdb58eb3caaafd0832",
       "LICENSE.md": "9c1cd7cb84357f4aa3d57ff961cd37d993055ef5"

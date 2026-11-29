@@ -1,0 +1,252 @@
+<a id="readme-top"></a>
+
+<div align="center">
+
+| [English](./LICENSE.md) · [Português](./LICENSE.pt-BR.md) |
+
+# Licenciamento do ecossistema
+
+*Código, conteúdo, identidade visual e recursos de terceiros.*
+
+</div>
+
+<div align="center">
+
+[Escopo e titularidade](#scope) · [MIT](#mit) · [CC BY-NC 4.0](#cc-by-nc-4-0) · [Identidade visual](#brand-identity) · [SIL OFL 1.1](#sil-ofl-1-1) · [Scientific Colour Maps](#scientific-colour-maps) · [Avisos de terceiros](#third-party-notices)
+
+</div>
+
+---
+
+<a id="scope"></a>
+
+## Escopo e titularidade
+
+Esta licença consolida os termos aplicáveis aos três repositórios. As licenças aplicam-se exclusivamente aos materiais para os quais seus titulares detêm os direitos necessários; a publicação não amplia permissões, nem altera licenças de dados. As licenças MIT locais do Portfolio e da Knowledge Base acompanham o código distribuído independentemente. Os avisos e termos abaixo devem acompanhar as redistribuições pertinentes.
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="mit"></a>
+
+## MIT
+
+O texto integral abaixo aplica-se aos recursos indicados, preservando cada aviso de copyright original.
+
+- **EP Brand Assets, Data Science Portfolio, Data Science Knowledge Base:** Copyright (c) 2026 Eduardo Junior Pereira
+- **Lottie-web 5.12.2:** Copyright (c) 2015 Bodymovin
+- **Plotly.js 4.1.1 / locale:** Copyright (c) 2016-2024 Plotly Technologies Inc.
+- **Scientific Colour Maps 9.0.0:** Copyright (c) 2026, Fabio Crameri
+- **useAnimations:** Copyright (c) 2018-2026 useAnimations (https://useanimations.com)
+- **JavaScript Logo:** Copyright (c) 2011 Christopher Williams `<chris@iterativedesigns.com>`
+- **Devicon:** Copyright (c) 2015 konpa
+
+```text
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="cc-by-nc-4-0"></a>
+
+## CC BY-NC 4.0
+
+Copyright © 2026 Eduardo Junior Pereira.
+
+O conteúdo autoral para o qual o autor detenha os direitos necessários é licenciado sob Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0). É permitido compartilhar e adaptar o material abrangido para fins não comerciais, com crédito adequado, link para a licença e indicação de alterações. Prevalece o texto jurídico oficial, não este resumo.
+
+| Repositório | Material abrangido, quando autoral e devidamente titularizado |
+|---|---|
+| EP Brand Assets | Textos dos READMEs, textos técnicos e editoriais, explicações, explicações metodológicas e diagramas de documentação autorais em `docs/`. |
+| Data Science Portfolio | Textos dos READMEs, narrativa e Markdown autorais dos notebooks, estudos de caso, explicações metodológicas, narrativas de relatórios, diagramas e conteúdo visual autoral. |
+| Data Science Knowledge Base | Textos dos READMEs, narrativa e Markdown autorais dos notebooks, materiais explicativos autorais em PDFs de `reference_materials/` e `cheat_sheets/`, textos didáticos e diagramas. |
+
+Código executável autoral, inclusive scripts, células de código dos notebooks, componentes, renderizadores, implementação de relatórios e testes, segue a MIT. Datasets externos, materiais de terceiros, bibliotecas, marcas, logotipos, ícones, animações e ativos protegidos da identidade EP não são automaticamente abrangidos. Em arquivos mistos, aplica-se a licença pertinente a cada parte, preservando os avisos de terceiros.
+
+Sugestão de atribuição: *Eduardo Junior Pereira — EP Brand Assets / Data Science Portfolio / EP Data Science Knowledge Base*, conforme o caso, com links para a fonte e para CC BY-NC 4.0 e indicação de alterações.
+
+Licença oficial, texto jurídico e resumo em português:
+- https://creativecommons.org/licenses/by-nc/4.0/
+- https://creativecommons.org/licenses/by-nc/4.0/legalcode.en
+- https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="brand-identity"></a>
+
+## Identidade visual
+
+Todos os direitos reservados sobre os ativos autorais da identidade visual EP para os quais Eduardo Junior Pereira detenha os direitos necessários, incluindo o logotipo EP, a arte institucional, as animações originais e as composições e adaptações autorais dos badges, na extensão da proteção legal aplicável. A autoria declarada pelo titular não transfere direitos sobre marcas ou obras preexistentes de terceiros. O acesso público ao repositório não concede automaticamente autorização para reprodução, modificação, redistribuição, reutilização comercial ou indicação de endosso ou vínculo institucional. É necessária autorização específica, salvo quando a legislação aplicável permitir o uso. Códigos e documentação autorais seguem suas respectivas licenças; elementos de terceiros permanecem sujeitos aos seus termos originais. Nenhum direito sobre ativos de terceiros é reivindicado por este aviso.
+
+Copyright © 2026 Eduardo Junior Pereira. Este aviso não restringe direitos já concedidos por licenças de terceiros ou pela legislação aplicável. Veja [MIT](#mit), [CC BY-NC 4.0](#cc-by-nc-4-0), [Scientific Colour Maps](#scientific-colour-maps) e [avisos de terceiros](#third-party-notices).
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="sil-ofl-1-1"></a>
+
+## SIL OFL 1.1
+
+As duas fontes permanecem sob SIL OFL 1.1; o texto original em inglês prevalece.
+
+- Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+- Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+[OFL and FAQ](https://scripts.sil.org/OFL)
+
+```text
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+```
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="scientific-colour-maps"></a>
+
+## Scientific Colour Maps
+
+Scientific Colour Maps 9.0.0 — Fabio Crameri. Copyright (c) 2026, Fabio Crameri. [MIT](#mit). [DOI](https://doi.org/10.5281/zenodo.24343380). Preserve créditos e licença ao distribuir paletas derivadas.
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="third-party-notices"></a>
+
+## Avisos de terceiros
+
+Identidade visual autoral EP, composições de badges, arte de animação original e adaptações: Copyright © 2026 Eduardo Junior Pereira, conforme declaração do titular e o escopo da [identidade visual](#brand-identity). Marcas e obras preexistentes de terceiros mantêm seus direitos e termos. Este aviso e a validação técnica não concedem autorização de uso de marca, não implicam endosso nem resolvem revisões de direitos pendentes. A publicação requer revisão de liberação separada.
+
+### Arte de animações
+
+- Award e Search-to-X: useAnimations, MIT, fonte original na [revisão fixada](https://github.com/useAnimations/react-useanimations/tree/f7af6f53f6f1a97486ad95756b281a34e9f7c670/icons). As seis variantes EP foram comparadas estruturalmente: apenas os valores RGB diferem. As adaptações EP são alterações de cor.
+- Checkbox, Initials, Home, Projects, About, Gmail, GitHub, LinkedIn, Discord e Knowledge: autoria original das animações EP declarada pelo titular em 2026-11-27; arquivos originais de produção não verificados de forma independente. Direitos sobre marcas sociais subjacentes são distintos.
+
+### Arte dos badges
+
+Links individuais das fontes e hashes originais estão preservados em `config/badges.json`. A composição EP é autoral; proveniência não equivale a licença. Estes avisos são mantidos mesmo quando o artefato técnico ainda não inclui os badges.
+
+- Markdown Mark de Dustin Curtis: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), [dedicação do autor](https://github.com/dcurtis/markdown-mark/blob/99572b4a4f71b4ea2b1186a30f440ff2fcf66d27/LICENSE). Blob original correspondente; composição EP usa arte rasterizada.
+- JavaScript Logo de Christopher Williams: MIT, [licença da fonte](https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/LICENSE). Blob original correspondente; composição EP usa arte rasterizada.
+- HTML5 Logo do [W3C](https://www.w3.org/), [fonte e orientação de atribuição](https://www.w3.org/html/logo/faq.html), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Adaptação: rasterizada e incorporada ao badge EP. Fonte registrada; bytes exatos da origem não comparados independentemente.
+- Arte Devicon: [aviso MIT da fonte](https://github.com/devicons/devicon/blob/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/LICENSE); original do Jupyter correspondente. Outras fontes Devicon registradas mudaram na origem ou não foram comparadas. [Termos de marcas](https://devicons.io/legal/) são distintos.
+- Simple Icons: [licença CC0 do projeto e ressalva por ícone](https://github.com/simple-icons/simple-icons/blob/801eaab5b70f4933137069397ebbd2ce5f9ad56e/DISCLAIMER.md). Original do dlib correspondente; direitos individuais pendentes.
+- Logo original Vega-Altair corresponde ao arquivo registrado; [licença do repositório](https://github.com/vega/altair/blob/96393197fd039ae313d4ff772f5471a88c2b2a60/LICENSE) não resolve de forma independente os direitos sobre o logo. Original Polars também corresponde; termos da arte pendentes.
+- Demais marcas e artes externas mantêm a proveniência registrada e revisão pendente. Não há reivindicação genérica de autoria ou redistribuição sobre elas.
+
+### Dependências distribuídas e paletas analíticas
+
+- Manrope e Inter: [SIL OFL 1.1](#sil-ofl-1-1).
+- Lottie-web: [MIT](#mit), versão fixada 5.12.2.
+- Plotly.js e locale: [MIT](#mit); runtime JS 4.1.1 extraído byte a byte do Plotly.py 7.1.0 fixado; [licença na tag de origem](https://github.com/plotly/plotly.js/blob/v4.1.1/LICENSE). Cabeçalho original de copyright JS preservado. SHA-256 do runtime: `3b6e15d45dbb7fca5bd2094291e961ddc5472cd887009e6009a56dab668d721f`. Runtime copiado apenas por seleção explícita; locale português permanece compartilhado.
+- Scientific Colour Maps 9.0.0, Fabio Crameri: [aviso MIT](#scientific-colour-maps), [DOI](https://doi.org/10.5281/zenodo.24343380). Preservar créditos e licença ao distribuir paletas derivadas.
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>

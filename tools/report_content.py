@@ -75,20 +75,24 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
     badges = {}
     require(all(isinstance(i, str) for i in meta['badges']), 'Invalid report badge ID')
     require(len(meta['badges']) == len(set(meta['badges'])), 'Duplicate report badge ID')
-    license_files = {'mit': 'LICENSE-CODE.txt', 'cc_by_nc_4_0': 'LICENSE-CONTENT.md'}
+    license_sections = {'mit': 'mit', 'cc_by_nc_4_0': 'cc-by-nc-4-0'}
     exceptions = meta.get('license_exceptions', {})
-    require(isinstance(exceptions, dict) and set(exceptions) <= set(license_files)
+    require(isinstance(exceptions, dict) and set(exceptions) <= set(license_sections)
             and all(isinstance(reason, str) and reason.strip() for reason in exceptions.values()), 'Invalid general license exceptions')
     require(not set(exceptions) & set(meta['badges']), 'Excluded general license explicitly declared')
-    inherited = [ident for ident in license_files if ident not in exceptions]
+    inherited = [ident for ident in license_sections if ident not in exceptions]
     for ident in dict.fromkeys(record['technologies'] + meta['badges'] + inherited):
         entry = active_entry(ident, catalog)
         badge_files.add(entry['path'])
         badges[ident] = {'src': base + entry['path'], 'label': entry['label']}
-        if ident in license_files:
-            filename = license_files[ident]
-            local_file(Path(source), filename)
-            badges[ident]['href'] = brand['portfolio'].rstrip('/') + '/blob/main/' + filename
+        if ident in license_sections:
+            # Independently distributed portfolio code retains its local MIT notice.
+            if ident == 'mit':
+                local_file(Path(source), 'LICENSE-CODE.txt')
+            license_base = brand['brand_assets'].rstrip('/') + '/blob/main/'
+            section = license_sections[ident]
+            badges[ident]['href'] = license_base + 'LICENSE.md#' + section
+            badges[ident]['href_pt'] = license_base + 'LICENSE.pt-BR.md#' + section
     context = {'title': message('content.page.title'), 'description': message('content.page.description'),
                'intro_title': message('content.project.intro.title'),
                'intro_subtitle': message('content.project.intro.subtitle') if display_subtitle else None,

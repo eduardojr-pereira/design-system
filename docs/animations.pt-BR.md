@@ -34,7 +34,7 @@ Arte de animação EP e integração: Eduardo Junior Pereira. Em 2026-11-27, o t
 
 </details>
 
-O runtime Lottie-web (MIT) é distinto das artes de animação. Não deduza a licença de uma arte a partir do exportador ou do player. As seis variantes de useAnimations preservam o aviso da fonte original nos [avisos globais de terceiros](../THIRD-PARTY-NOTICES.md). Nenhum recurso JSON, temporização, escala, geometria ou cor é alterado por esta documentação.
+O runtime Lottie-web (MIT) é distinto das artes de animação. Não deduza a licença de uma arte a partir do exportador ou do player. As seis variantes de useAnimations preservam o aviso da fonte original nos [avisos globais de terceiros](../LICENSE.pt-BR.md#third-party-notices). Nenhum recurso JSON, temporização, escala, geometria ou cor é alterado por esta documentação.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

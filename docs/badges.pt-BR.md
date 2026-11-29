@@ -56,7 +56,7 @@ Markdown: `![Python](relative/path/to/assets/badges/technologies/python.svg)` (a
 
 ## Catálogo, fontes e revisão de direitos
 
-As composições de badges EP, layout, tipografia, seleção cromática e adaptações originais são de autoria de Eduardo Junior Pereira, conforme declarado pelo titular dos direitos. Essa atribuição não reivindica as marcas de tecnologia subjacentes. O catálogo registra a autoria da composição separadamente de `rights_review`. Consulte [avisos de terceiros](../THIRD-PARTY-NOTICES.md). Um link de origem é proveniência, não licença de redistribuição. Nomes e marcas pertencem a seus respectivos titulares. Nenhuma permissão de marca é declarada. Recortes experimentais, associações de ecossistemas e licenças de terceiros devem ser verificados antes do uso público.
+As composições de badges EP, layout, tipografia, seleção cromática e adaptações originais são de autoria de Eduardo Junior Pereira, conforme declarado pelo titular dos direitos. Essa atribuição não reivindica as marcas de tecnologia subjacentes. O catálogo registra a autoria da composição separadamente de `rights_review`. Consulte [avisos de terceiros](../LICENSE.pt-BR.md#third-party-notices). Um link de origem é proveniência, não licença de redistribuição. Nomes e marcas pertencem a seus respectivos titulares. Nenhuma permissão de marca é declarada. Recortes experimentais, associações de ecossistemas e licenças de terceiros devem ser verificados antes do uso público.
 
 <details>
 <summary><strong>Catálogo de badges e revisão de direitos</strong></summary>
@@ -146,9 +146,9 @@ Bibliotecas de origem e referências de licença:
 
 Licenças do repositório EP:
 
-- [Código — MIT](../LICENSE-CODE.txt)
-- [Documentação autoral — CC BY-NC 4.0](../LICENSE-CONTENT.md)
-- [Identidade visual EP](../LICENSE-BRAND.md)
+- [Código — MIT](../LICENSE.pt-BR.md#mit)
+- [Documentação autoral — CC BY-NC 4.0](../LICENSE.pt-BR.md#cc-by-nc-4-0)
+- [Identidade visual EP](../LICENSE.pt-BR.md#brand-identity)
 
 Artes de terceiros não são relicenciadas sob as licenças EP. A atribuição de origem não constitui concessão de direitos adicionais.
 

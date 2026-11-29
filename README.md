@@ -117,7 +117,7 @@ The Colour System separates visual encoding of data from institutional branding.
 
 > [!WARNING]
 > - **Source of Truth:** The palette preview is generated directly from [config/colormaps.json](./config/colormaps.json), the canonical colour configuration.
-> - **Origin and Attribution:** Continuous scales use Scientific Colour Maps 9.0.0 by Fabio Crameri. EP LipariS Adapted is a custom adaptation, not an official scale. See the [methodology and attribution](./docs/colormaps.md) and [MIT license](./docs/LICENSE-SCIENTIFIC-COLOUR-MAPS.txt).
+> - **Origin and Attribution:** Continuous scales use Scientific Colour Maps 9.0.0 by Fabio Crameri. EP LipariS Adapted is a custom adaptation, not an official scale. See the [methodology and attribution](./docs/colormaps.md) and [MIT license](./LICENSE.md#scientific-colour-maps).
 > - **Accessibility:** Categorical palettes require complementary visual cues, such as markers, line styles, patterns or labels. Colour contrast alone does not guarantee accessibility.
 > - **Technical Integration:** The [Plotly adapter](./docs/plotly.md) consumes the canonical colour configuration. Real project charts still require integration.
 
@@ -226,9 +226,8 @@ ep-brand-assets/
 │   └── plotly_presentation.py
 ├── requirements.txt
 ├── requirements-test.txt
-├── LICENSE-BRAND.md
-├── LICENSE-CODE.txt
-├── LICENSE-CONTENT.md
+├── LICENSE.md
+├── LICENSE.pt-BR.md
 ├── README.md
 └── README.pt-BR.md
 ```
@@ -298,9 +297,9 @@ python3 -m venv "$HOME/Downloads/ep-brand-test-env"
 The following terms apply only to material for which the author holds the necessary rights.
 
 <table>
-<tr><td align="center" valign="middle"><a href="./LICENSE-CODE.txt"><img src="./assets/badges/licenses/mit.svg" alt="MIT"></a></td><td valign="middle"><strong>Source code</strong> | Original scripts, components, renderers and tests.</td></tr>
-<tr><td align="center" valign="middle"><a href="./LICENSE-CONTENT.md"><img src="./assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td><td valign="middle"><strong>Documentation</strong> | Original technical and editorial content.</td></tr>
-<tr><td align="center" valign="middle"><a href="./LICENSE-BRAND.md">All rights reserved</a></td><td valign="middle"><strong>EP visual identity</strong> | Original institutional brand assets; no automatic permission for reuse or redistribution.</td></tr>
+<tr><td align="center" valign="middle"><a href="./LICENSE.md#mit"><img src="./assets/badges/licenses/mit.svg" alt="MIT"></a></td><td valign="middle"><strong>Source code</strong> | Original scripts, components, renderers and tests.</td></tr>
+<tr><td align="center" valign="middle"><a href="./LICENSE.md#cc-by-nc-4-0"><img src="./assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td><td valign="middle"><strong>Documentation</strong> | Original technical and editorial content.</td></tr>
+<tr><td align="center" valign="middle"><a href="./LICENSE.md#brand-identity">All rights reserved</a></td><td valign="middle"><strong>EP visual identity</strong> | Original institutional brand assets; no automatic permission for reuse or redistribution.</td></tr>
 <tr><td align="center" valign="middle">Third-party terms</td><td valign="middle"><strong>External assets</strong> | Original licenses and permissions remain applicable.</td></tr>
 </table>
 
@@ -310,7 +309,7 @@ The following terms apply only to material for which the author holds the necess
 |---|---|
 | Original work | Scientific Colour Maps 9.0.0 — Fabio Crameri |
 | Copyright | Copyright (c) 2026, Fabio Crameri |
-| License | [MIT — full original license text](./docs/LICENSE-SCIENTIFIC-COLOUR-MAPS.txt) |
+| License | [MIT — full original license text](./LICENSE.md#scientific-colour-maps) |
 | Reference | [DOI: 10.5281/zenodo.24343380](https://doi.org/10.5281/zenodo.24343380) |
 | Official scales used | Nuuk, Lipari, Vik, Delphi, Ston, Fes and VikO |
 | Derived palette | EP LipariS Adapted — an EP adaptation, not an official Scientific Colour Maps palette. |

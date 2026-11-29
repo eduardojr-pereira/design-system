@@ -451,12 +451,12 @@
           },
           "paragraphs": [
             {
-              "en": "Original portfolio code is governed by the MIT license and eligible original content by CC BY-NC 4.0, as specified in the repository license files. Third-party datasets, software, marks, artwork and EP Brand resources remain subject to their respective terms. The portfolio licenses do not grant additional rights over third-party materials.",
-              "pt-BR": "O código autoral do portfólio é regido pela licença MIT e o conteúdo autoral elegível pela CC BY-NC 4.0, conforme os arquivos de licença do repositório. Datasets, software, marcas, artes de terceiros e recursos EP Brand permanecem sujeitos aos respectivos termos. As licenças do portfólio não concedem direitos adicionais sobre materiais de terceiros."
+              "en": "Original portfolio code is governed by the MIT license and eligible original content by CC BY-NC 4.0, as specified in the consolidated EP Brand Assets licenses. Third-party datasets, software, marks, artwork and EP Brand resources remain subject to their respective terms. The portfolio licenses do not grant additional rights over third-party materials.",
+              "pt-BR": "O código autoral do portfólio é regido pela licença MIT e o conteúdo autoral elegível pela CC BY-NC 4.0, conforme as licenças consolidadas do EP Brand Assets. Datasets, software, marcas, artes de terceiros e recursos EP Brand permanecem sujeitos aos respectivos termos. As licenças do portfólio não concedem direitos adicionais sobre materiais de terceiros."
             },
             {
-              "en": "Consult the source repository for license texts and project-specific attributions. Shared-resource notices are included in shared/THIRD-PARTY-NOTICES.md.",
-              "pt-BR": "Consulte o repositório de origem para os textos das licenças e atribuições específicas de cada projeto. Os avisos de recursos compartilhados estão em shared/THIRD-PARTY-NOTICES.md."
+              "en": "Consult shared/LICENSE.md for the consolidated terms and shared-resource notices, and the source repository for project-specific attributions.",
+              "pt-BR": "Consulte shared/LICENSE.pt-BR.md para os termos consolidados e avisos de recursos compartilhados, e o repositório de origem para as atribuições específicas de cada projeto."
             }
           ]
         },
