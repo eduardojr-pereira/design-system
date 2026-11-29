@@ -129,6 +129,9 @@ O Sistema Cromático separa a codificação visual dos dados da identidade insti
 
 ## Estrutura de Diretórios
 
+<details>
+<summary><strong>Árvore do repositório</strong></summary>
+
 ```text
 ep-brand-assets/
 ├── assets/
@@ -229,6 +232,8 @@ ep-brand-assets/
 ├── README.md
 └── README.pt-BR.md
 ```
+
+</details>
 
 - `assets/` — Recursos de identidade visual e fontes.
 - `components/` — Rodapés Markdown e macros Jinja canônicas.

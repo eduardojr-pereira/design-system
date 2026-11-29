@@ -21,6 +21,9 @@
 
 Optional primitives for report content; no imposed report grid, data processing, chart engine or builder. Import `components/web/analytical.html` with the canonical Jinja environment. Use the shared resource manifest. A project can also supply ordinary semantic HTML directly. Do not duplicate the shared CSS in project content.
 
+<details>
+<summary><strong>Macro contracts</strong></summary>
+
 | Macro | Contract |
 |---|---|
 | `surface()` | Jinja call block, optional surface for arbitrary content; same 22px padding, 16px radius, border and shadow as All Projects. The catalogue alone adds its interactive hover. |
@@ -32,6 +35,8 @@ Optional primitives for report content; no imposed report grid, data processing,
 | `figure(caption=none)` | Call block for a plot or other figure with optional localized caption. Plot and application code/data remain consumer-owned; no automatic resizing or theme adapter here. |
 | `image_figure(image, caption=none)` | Static figure with required `src`, `alt`, optional paired `light`/`dark` or `en_src`/`pt_br_src`. The central asset service switches variants. |
 | `data_table(caption, columns, rows, note=none, source=none, highlight_rows=none, highlight_cells=none, editorial=true)` | Native semantic table with a localized caption, columns `{label,numeric?,row_header?}` and ordered rows. Optional localized note/source and explicit zero-based row/cell highlights. Editorial heading enabled by default. Numeric formatting is consumer-owned. Empty columns omit the table. |
+
+</details>
 
 The All Projects catalogue consumes `ui-editorial-grid ui-grid--three` and `ui-surface` directly; Selected Projects consumes `metrics(...,true)`. These primitives preserve the approved canonical geometry used by Selected Projects and All Projects. Analytical surfaces do not inherit catalogue hover motion. Figures, tables and prose may be used without a surface; interactive applications can use a surface or free composition. Reuse `interactive.evidence()` for image evidence playback, Navigation for links and Buttons for actions. Do not add separate chart/table/application cards, per-project palettes, independent preference state or duplicate Evidence controls. Plotly, Conclusion and References consume the integrated canonical components documented in their respective contracts.
 

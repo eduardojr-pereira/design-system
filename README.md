@@ -129,6 +129,9 @@ The Colour System separates visual encoding of data from institutional branding.
 
 ## Directory Structure
 
+<details>
+<summary><strong>Repository tree</strong></summary>
+
 ```text
 ep-brand-assets/
 ├── assets/
@@ -229,6 +232,8 @@ ep-brand-assets/
 ├── README.md
 └── README.pt-BR.md
 ```
+
+</details>
 
 - `assets/` — Visual identity resources and fonts.
 - `components/` — Markdown footers and canonical Jinja macros.

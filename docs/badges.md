@@ -58,6 +58,9 @@ Markdown: `![Python](relative/path/to/assets/badges/technologies/python.svg)` (a
 
 The EP badge compositions, layout, typography, colour selection and original adaptations are authored by Eduardo Junior Pereira, as declared by the rights holder. This attribution does not claim the underlying technology marks. The catalog records composition authorship separately from `rights_review`. See [third-party notices](../THIRD-PARTY-NOTICES.md). A source link is provenance, not a redistribution license. Brand names and marks belong to their respective owners. No trademark permission is asserted. Experimental crops, ecosystem mappings, and third-party licenses must be checked before public use.
 
+<details>
+<summary><strong>Badge catalog and rights review</strong></summary>
+
 | Badge | Source | Selection / note | Rights review |
 |---|---|---|---|
 | ![CSS](../assets/badges/technologies/css.svg) | Asset supplied by the author | original; CSS3 symbol supplied by the author; checkerboard background removed; proportions and colours preserved. | pending |
@@ -116,6 +119,8 @@ The EP badge compositions, layout, typography, colour selection and original ada
 | ![Aprovado](../assets/badges/status/passed_pt_br.svg) | — | text; Localized path preserved for README compatibility. | not_applicable |
 | ![Pending](../assets/badges/status/pending_en.svg) | — | text; Localized path preserved for README compatibility. | not_applicable |
 | ![Pendente](../assets/badges/status/pending_pt_br.svg) | — | text; Localized path preserved for README compatibility. | not_applicable |
+
+</details>
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -200,6 +205,9 @@ Resolve `technology_ids(ids)` to deduplicate by canonical ID and stably partitio
 
 ### Maintenance commands
 
+<details>
+<summary><strong>Maintenance commands</strong></summary>
+
 ```sh
 python tools/render_badges.py --check
 python tools/render_badges.py --check --id python
@@ -207,6 +215,8 @@ python tools/render_badges.py --write --id python
 python tools/render_badges.py --write --all
 python tests/test_badges.py
 ```
+
+</details>
 
 The default and `--check` are read-only. Without IDs, checks cover every graphical badge in the catalog. `--write` requires `--id` or `--all`, prevalidates the selected active entries, then writes only those generated SVG paths. It never writes original/prepared artwork or changes the manifest; Topics and Methods are not graphical categories. `--all` explicitly selects the active catalog. No automatic regeneration during a website build. Rendering uses prepared PNG bytes and preserves the approved SVG structure; a mismatch is reported instead of silently overwriting existing artwork. Verification checks metadata, source hashes, embedded PNGs, geometry, contrast, locale pairs and catalog/path parity; visual fit, trademark rights and publication are separate checks. Use the exact generated path, do not maintain copied source assets in consumers.
 

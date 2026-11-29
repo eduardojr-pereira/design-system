@@ -52,6 +52,9 @@ The synthetic Selected Projects specimen includes a compact Plotly line/bar sequ
 
 From the PUC root, with the existing Python environment active, create an isolated plan in Downloads and build through the canonical builder:
 
+<details>
+<summary><strong>Reproduce the local Style Guide build</strong></summary>
+
 ```bash
 WORK=$(mktemp -d "$HOME/Downloads/ep-style-guide-XXXXXX")
 export WORK
@@ -67,6 +70,8 @@ PYCODE
 python -B ep-brand-assets/tools/builder.py --source 04_Projetos \
   --plan "$WORK/editorial-plan.json" --output "$WORK/site" --complete-site
 ```
+
+</details>
 
 The guide is available at `style-guide/index.html` within that local build. No public route or deployment is authorized by this command. The legal and contact specimens remain demonstrations, not release approval.
 

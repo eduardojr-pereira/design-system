@@ -31,6 +31,9 @@
 
 The canonical builder supports one optional, shared Plotly.js runtime per page with graphs. The Style Guide explicitly selects the pinned bundle; real v2 reports select it through declared charts and `p.prepared_chart(spec)` (see [report contract](report-content.md)). Ordinary builds without a declared chart consumer do not copy the runtime. The adapter does not fetch a CDN or introduce another runtime. Use the shared editorial headings and analytical figure/surface primitives outside the mount. Give each chart a unique ID. Example:
 
+<details>
+<summary><strong>Python and Jinja integration example</strong></summary>
+
 ```python
 import json
 from plotly_presentation import chart_payload
@@ -61,6 +64,8 @@ spec = chart_payload(
 {{ p.chart('demand', message('content.chart.accessible_label'), message('content.chart.fallback')) }}
 {{ spec }}
 ```
+
+</details>
 
 `chart_payload` returns safely encoded inert JSON. Supply JSON-compatible figure data and layout, not an arbitrary Plotly HTML export. Animated frames need separate project integration. The runtime discovers the mount on DOM ready, global events, late external script load or an explicit `await UI.plotly.refresh()` after a dynamic mount/runtime load. Keep specs immutable for the lifetime of each mount. Initial rendering uses the already-resolved global language/theme; the fallback remains visible until a successful mount. Fixed input width is removed for responsive containers; authored height is retained.
 

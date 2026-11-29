@@ -66,6 +66,9 @@ Use `--complete-site` for an integrated candidate. The explicit plan opts into i
 
 Local checkouts, plans and generated artifacts used for temporary work belong under `~/Downloads`. The caller pins the full EP Brand Git SHA and verifies the checkout before invoking the builder. The builder does not clone, checkout, install dependencies or perform Git operations. For example, with `EP_REF` set to an approved full 40-character commit and `SOURCE`, `PLAN`, `OUTPUT` set explicitly:
 
+<details>
+<summary><strong>Build and reproduction commands</strong></summary>
+
 ```bash
 checkout="$HOME/Downloads/ep-brand-build-$EP_REF"
 git clone --no-checkout https://github.com/eduardojr-pereira/ep-brand-assets.git "$checkout"
@@ -77,6 +80,8 @@ python3 -m venv "$HOME/Downloads/ep-brand-build-env"
 "$HOME/Downloads/ep-brand-build-env/bin/python" -m pip check
 "$HOME/Downloads/ep-brand-build-env/bin/python" -B "$checkout/tools/builder.py" --source "$SOURCE" --plan "$PLAN" --output "$OUTPUT"
 ```
+
+</details>
 
 Do not consume mutable branches at build time. Do not create a permanent library copy inside the consumer. The Portfolio has a manual publication workflow; the approved immutable EP SHA and explicit deployment authorization are required in the publication stage. Local technical test output is not publication or visual acceptance.
 

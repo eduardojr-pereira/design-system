@@ -23,6 +23,9 @@
 
 ## Ownership and loading contract
 
+<details>
+<summary><strong>Component ownership and responsibilities</strong></summary>
+
 | Owner | Responsibility |
 |---|---|
 | `styles/foundations.css` | Semantic palette and typography, no preference state. |
@@ -33,6 +36,8 @@
 | `scripts/assets.js` | Canonical URL resolution, source/player cache, Lottie lifecycle and visual variants. |
 | `tools/presentation.py` | Validated message references, page configuration and head resource tags for the builder/tests. |
 | `config/ui.json` | Dependency order and pinned animation runtime/asset registry. |
+
+</details>
 
 `head_resources(resource_base, local)` emits configuration and synchronous theme/i18n/motion scripts before the styles, then the deferred component scripts. The resource base must refer to a single version of the canonical library (e.g. `./` or `../`). It is supplied by the [builder](builder.md); do not hardcode a mutable `main` URL. `brand.json` owns the relative `asset_root`. The helper does not build a page or copy assets. `static_message` validates argument-free message references in both languages; `inert_json` safely serializes script data for the page configuration and chart specifications. Publication remains a separate consumer responsibility.
 

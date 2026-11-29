@@ -38,6 +38,9 @@
 
 Keep the seven existing v1 metadata fields (`schema_version`, `name`, `description`, `topics`, `technologies`, `documentation`, `notebook`), set `schema_version` to 2 and add `translation_namespace`, `sections` and `report`. Featured v2 records may additionally declare `showcase` (see below). Example of the three new fields (synthetic data only):
 
+<details>
+<summary><strong>Metadata example</strong></summary>
+
 ```json
 {
   "translation_namespace": "example",
@@ -57,6 +60,8 @@ Keep the seven existing v1 metadata fields (`schema_version`, `name`, `descripti
 }
 ```
 
+</details>
+
 `sections` is nonempty and ordered. A null `title` is permitted only on the first section and derives its value from the project `name`; its navigation label stays explicit. `label` is navigation copy, `title` is heading copy, and `description` is a bilingual string pair or null. `id` is unique, lowercase and portable; `top` is reserved. `report.files`, `report.charts` and `report.badges` are explicit lists (empty is valid). `report.metrics` is an optional map of generated numeric translation keys to the numeric selector contract below. It must not collide with static or generated message keys. Technologies are inherited from the existing metadata, not repeated in `report.badges`; additional graphical badges must be active canonical IDs. A badge declaration is not license or trademark clearance. A site-plan report entry uses `project` equal to the registered project path, `title: null`, and `sections: []`; the latter prevents a second section source. The plan owns the route, not report copy. The `--complete-site` gate rejects v1 text-only report fixtures. V1 metadata remains readable for the existing Landing and technical previews until each consumer is migrated; no legacy renderer is involved. The existing registry schema remains unchanged.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
@@ -68,6 +73,9 @@ Keep the seven existing v1 metadata fields (`schema_version`, `name`, `descripti
 ## Trusted content slot
 
 The file is `content/project_content.html`, relative to the project. Its top-level output must be empty. Define a `content(sections, report)` macro; imports and other macros are allowed. The slot is rendered once within the canonical `<main>`; the ordered `data-ui-section` section IDs must match metadata exactly. The canonical `report_sections.section(section, level=2)` caller macro supplies a localized heading and optional description. Hero has its dedicated introduction composition. Conclusion, Outputs and References accept the same prepared section descriptor and delegate to the canonical report section wrapper. The declared title is the heading source; Outputs uses the shared description only when no description is declared. Style Guide specimens explicitly disable navigation registration. Do not nest another document shell, inject inline JS/CSS or duplicate component markup. This is a trusted first-party authoring contract, not a sandbox for untrusted Jinja, JS, CSS or arbitrary uploaded data.
+
+<details>
+<summary><strong>Jinja content example</strong></summary>
 
 ```jinja
 {# Responsibility: Compose project-owned report content.
@@ -85,6 +93,8 @@ The file is `content/project_content.html`, relative to the project. Its top-lev
   {% endcall %}
 {% endmacro %}
 ```
+
+</details>
 
 The context supplies `report.title`, `report.description` (shared message-reference format), `report.technologies` (ordered canonical badges), `report.badges` (map by ID), `report.links` (repository source, optional notebook, bilingual documentation destinations from the same resolver as the Landing), `report.files` (map of declared project-relative paths to report-relative URLs), `report.artifacts` (prepared bounded previews), and `report.charts` (map by declared chart ID). Section heading/label/description values in `sections` are translation keys; call `message(...)` to obtain a reference. `translations.json` uses the existing locale-first `{"en": {"content.example.key": "..."}, "pt-BR": {"content.example.key": "..."}}` format, including existing argument/plural rules. Generated section and page keys may not be overridden. Shared messages remain in EP. Use stable data identifiers and localized display copy separately.
 
