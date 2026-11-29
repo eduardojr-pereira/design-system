@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portfolio registry v2",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(selected_projects|learning_labs|independent_experiments)/[a-z0-9]+(?:_[a-z0-9]+)*$"
+          },
+          "featured": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path",
+          "featured"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "projects"
+  ],
+  "additionalProperties": false
+}

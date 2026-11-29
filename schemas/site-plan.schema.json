@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Declarative site plan v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "legal": {
+      "type": "object",
+      "properties": {
+        "privacy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "terms": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "privacy",
+        "terms"
+      ],
+      "additionalProperties": false
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "route": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "landing",
+              "plain",
+              "report",
+              "style_guide"
+            ]
+          },
+          "project": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(selected_projects|learning_labs|independent_experiments)/[a-z0-9]+(?:_[a-z0-9]+)*$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/localized"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]*$",
+                  "not": {
+                    "const": "top"
+                  }
+                },
+                "title": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/localized"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "paragraphs": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/localized"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "paragraphs"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "route",
+          "kind",
+          "project",
+          "title",
+          "sections"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "landing_content": {
+      "const": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "legal",
+    "pages"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "pt-BR": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "en",
+        "pt-BR"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -15,6 +15,36 @@
     let active = false;
     let deferredLoad = new WeakSet();
     const visibilityListeners = new Map();
+    let visibilityObserver = null;
+    function observeVisibility(element, listener) {
+        if (!('IntersectionObserver' in window)) {
+            listener(true);
+            return () => {};
+        }
+        if (!visibilityObserver) {
+            visibilityObserver = new IntersectionObserver(entries => {
+                for (const entry of entries) {
+                    for (const callback of visibilityListeners.get(entry.target) || []) {
+                        callback(entry.isIntersecting);
+                    }
+                }
+            });
+        }
+        let listeners = visibilityListeners.get(element);
+        if (!listeners) {
+            listeners = new Set();
+            visibilityListeners.set(element, listeners);
+            visibilityObserver.observe(element);
+        }
+        listeners.add(listener);
+        return () => {
+            listeners.delete(listener);
+            if (!listeners.size && visibilityListeners.get(element) === listeners) {
+                visibilityListeners.delete(element);
+                visibilityObserver.unobserve(element);
+            }
+        };
+    }
     const parallaxMedia = matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine)');
     const parallaxSelector = '[data-ui-parallax]';
     let parallaxTargets = [], parallaxFrame = 0;
@@ -89,7 +119,6 @@
             observer = new IntersectionObserver(entries => {
                 for (const entry of entries) {
                     const element = entry.target;
-                    if (visibilityListeners.has(element)) { visibilityListeners.get(element)(entry.isIntersecting); continue; }
                     if (entry.isIntersecting) {
                         if (element.dataset.motionEntry === 'in-view' && entry.intersectionRatio < inViewThreshold) continue;
                         entered.add(element);
@@ -112,7 +141,6 @@
                     }
                 }
             }, { threshold: [0, inViewThreshold] });
-            for (const element of visibilityListeners.keys()) observer.observe(element);
             for (const element of document.querySelectorAll(selector)) {
                 if (element.matches(':focus-within, :target')) {
                     showImmediately(element);
@@ -162,10 +190,7 @@
     // The caller owns any fade-out and must perform the text change first.
     window.UI ??= {};
     window.UI.motion = Object.freeze({
-        observeVisibility(element, listener) {
-            visibilityListeners.set(element, listener);
-            if (active) observer?.observe(element);
-        },
+        observeVisibility,
         replay(scope, { visibleEditorial = false, deferOffscreenLoad = false, top = 0 } = {}) {
             if (!active || reduced.matches) return;
             const replaySelector = visibleEditorial ? editorialRepeats : '[data-motion][data-scroll-trigger="load"]';

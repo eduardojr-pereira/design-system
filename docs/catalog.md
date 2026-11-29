@@ -13,3 +13,5 @@ Build dependencies are pinned in root `requirements.txt`; `requirements-test.txt
 ## Validation
 
 Run `python3 -B tests/test_catalog.py` from EP Brand (isolated fixtures in `~/Downloads`). For real metadata, call `load_projects` with the consumer root. The architectural validation in `tests/support.py` requires the first-party source header to contain `Responsibility:` and `Boundaries:` in English; JSON ownership is documented here instead of using invalid comments.
+
+Every v2 project declares a unique `translation_namespace` (lowercase slug; `page`, `section`, `project`, `landing` are reserved). The registry rejects duplicate namespaces; project-owned dictionary and metric keys must begin with `content.<namespace>.`. Generated page keys and shared messages retain their existing owners.

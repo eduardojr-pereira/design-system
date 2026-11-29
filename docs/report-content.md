@@ -8,22 +8,23 @@
 
 ## Metadata and site plan
 
-Keep the seven existing v1 metadata fields (`schema_version`, `name`, `description`, `topics`, `technologies`, `documentation`, `notebook`), set `schema_version` to 2 and add `sections` and `report`. Featured v2 records may additionally declare `showcase` (see below). Example of the two new fields (synthetic data only):
+Keep the seven existing v1 metadata fields (`schema_version`, `name`, `description`, `topics`, `technologies`, `documentation`, `notebook`), set `schema_version` to 2 and add `translation_namespace`, `sections` and `report`. Featured v2 records may additionally declare `showcase` (see below). Example of the three new fields (synthetic data only):
 
 ```json
 {
+  "translation_namespace": "example",
   "sections": [
     {"id":"overview","label":{"en":"Overview","pt-BR":"Visão geral"},"title":{"en":"Overview of evidence","pt-BR":"Visão geral das evidências"},"description":null},
     {"id":"results","label":{"en":"Results","pt-BR":"Resultados"},"title":{"en":"Results","pt-BR":"Resultados"},"description":null}
   ],
   "report": {
     "files": [
-      {"path":"outputs/summary.csv","role":"artifact","label":"content.summary.label","title":"content.summary.title","type":"content.artifact.tables","category":"content.artifact.observations"}
+      {"path":"outputs/summary.csv","role":"artifact","label":"content.example.summary.label","title":"content.example.summary.title","type":"content.example.artifact.tables","category":"content.example.artifact.observations"}
     ],
     "charts": [
-      {"id":"observations","path":"content/charts/observations.json","label":"content.chart.label","fallback":"content.chart.fallback"}
+      {"id":"observations","path":"content/charts/observations.json","label":"content.example.chart.label","fallback":"content.example.chart.fallback"}
     ],
-    "badges": ["mit"]
+    "badges": []
   }
 }
 ```
@@ -51,7 +52,7 @@ The file is `content/project_content.html`, relative to the project. Its top-lev
 {% endmacro %}
 ```
 
-The context supplies `report.title`, `report.description` (shared message-reference format), `report.technologies` (ordered canonical badges), `report.badges` (map by ID), `report.links` (repository source, optional notebook, bilingual documentation destinations from the same resolver as the Landing), `report.files` (map of declared project-relative paths to report-relative URLs), `report.artifacts` (prepared bounded previews), and `report.charts` (map by declared chart ID). Section heading/label/description values in `sections` are translation keys; call `message(...)` to obtain a reference. `translations.json` uses the existing locale-first `{"en": {"content.key": "..."}, "pt-BR": {"content.key": "..."}}` format, including existing argument/plural rules. Generated section and page keys may not be overridden. Shared messages remain in EP. Use stable data identifiers and localized display copy separately.
+The context supplies `report.title`, `report.description` (shared message-reference format), `report.technologies` (ordered canonical badges), `report.badges` (map by ID), `report.links` (repository source, optional notebook, bilingual documentation destinations from the same resolver as the Landing), `report.files` (map of declared project-relative paths to report-relative URLs), `report.artifacts` (prepared bounded previews), and `report.charts` (map by declared chart ID). Section heading/label/description values in `sections` are translation keys; call `message(...)` to obtain a reference. `translations.json` uses the existing locale-first `{"en": {"content.example.key": "..."}, "pt-BR": {"content.example.key": "..."}}` format, including existing argument/plural rules. Generated section and page keys may not be overridden. Shared messages remain in EP. Use stable data identifiers and localized display copy separately.
 
 ## Authorized files and charts
 
@@ -75,8 +76,10 @@ Each frame has `chart` (a unique ID from `report.charts`) and `caption` (a proje
 
 Each showcase metric has `label` (translation key), `format`, `decimals` (0–6), `operation`, and `operands`. Operands refer to a declared `outputs/` artifact: JSON selector `{file, keys, divisor}` traverses explicit object keys and divides by a positive numeric normalization factor; CSV selector `{file, match, column}` requires exactly one row matching string-valued columns. `value` with one operand and `number` format renders the value; `relative_change` with two operands (current, previous) and `signed_percent` renders `(current/previous - 1) * 100`, rejecting zero denominators and nonfinite numbers. Locale decimal separators are applied at presentation. No arbitrary expression, Python execution, dataset read, or project-specific business rule is allowed in EP. Project authors own the selection and normalizers, metric meaning and editorial text. Chart inputs and output files remain unchanged; no data regeneration is performed.
 
-The report may additionally declare `report.metrics` keyed by existing `content.*` message identifiers. Its definitions use the same metric schema without `label`. Values are resolved from declared artifacts before template rendering, not stored in translations.json. English uses comma grouping and decimal point; Brazilian Portuguese swaps the separators, and negative values use the typographic minus. Narrative interpretation remains project-authored. `report.links.knowledge_base` supplies the canonical institutional repository base; the project declares its specific reference paths.
+The report may additionally declare `report.metrics` keyed by project-owned `content.<translation_namespace>.*` message identifiers. Its definitions use the same metric schema without `label`. Values are resolved from declared artifacts before template rendering, not stored in translations.json. English uses comma grouping and decimal point; Brazilian Portuguese swaps the separators, and negative values use the typographic minus. Narrative interpretation remains project-authored. `report.links.knowledge_base` supplies the canonical institutional repository base; the project declares its specific reference paths.
 
 Report refinement: Hero technologies and external source links live within the bounded overview. Report section rhythm uses shared foundation tokens; report H1 is larger than section H2. Opt-in `band=true` metrics and `columns=2` conclusions preserve generic defaults. The evidence grid composes chart and vertically centered interpretation at desktop widths, with explicit reverse order per consumer and chart-first stacking below desktop. Two-column conclusions use shorter titles, equal minimum two-line heading space and comments inside the disclosure body. Artifact previews show the original path as an eyebrow above a compact title and description; images preserve original proportions. References separate source and technical links, with a full-width centered methods strip. Hero source links retain the native diagonal motion and theme-neutral bottom rule, with copper on hover and keyboard focus. Code/content license badges resolve the portfolio root license files; dataset licenses remain declared by the source content.
 
 Validation summaries pair prose with integrated metric bands on desktop, with a single external separator and stacked content below the existing desktop breakpoint. Evidence gutters separate chart and prose without additional vertical rules; Artifact Explorer aligns its panels at the top.
+
+General original-code and original-content license badges are inherited from the portfolio root (MIT and CC BY-NC 4.0). `report.licenses` supplies the ordered inherited badges; `report.license_exceptions` optionally maps either general badge ID to a nonempty reason for exclusion. Excluded badges cannot also be explicitly declared. Third-party data, media and trademarks are not licensed by inheritance; their declarations and rights remain independent. Project-owned translation and numeric metric keys use `content.<translation_namespace>.*`; the namespace is declared in v2 metadata and unique in the registry.

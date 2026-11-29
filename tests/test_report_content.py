@@ -36,17 +36,18 @@ APP = '''/* Responsibility: Exercise consumer-only game behavior.\nBoundaries: N
 def upgrade(source, ident, profile='plain'):
     project = source / ident
     meta = report_fixture(source, ident)
-    local = {lang: {'content.play': 'Play' if lang == 'en' else 'Jogar', 'content.chart': 'Observations' if lang == 'en' else 'Observações', 'content.fallback': 'Chart unavailable' if lang == 'en' else 'Gráfico indisponível'} for lang in ('en','pt-BR')}
+    prefix = 'content.' + meta['translation_namespace'] + '.'
+    local = {lang: {prefix+'play': 'Play' if lang == 'en' else 'Jogar', prefix+'chart': 'Observations' if lang == 'en' else 'Observações', prefix+'fallback': 'Chart unavailable' if lang == 'en' else 'Gráfico indisponível'} for lang in ('en','pt-BR')}
     write_json(project/'translations.json', local)
     (project/'content').mkdir(exist_ok=True)
-    (project/'content/project_content.html').write_text(TEMPLATE, encoding='utf-8')
+    (project/'content/project_content.html').write_text(TEMPLATE.replace('content.play',prefix+'play'), encoding='utf-8')
     if profile == 'analytical':
         (project/'outputs').mkdir(exist_ok=True)
         (project/'outputs/table.csv').write_text('x,y\n1,2\n2,3\n')
         (project/'outputs/private.csv').write_text('private,fixture')
         meta['report']['files'].append({'path': 'outputs/table.csv', 'role': 'artifact', 'label': None})
-        write_json(project/'content/charts/line.json', {'figure': {'data': [{'type':'scatter','x':[1,2],'y':[2,3]}], 'layout': {'title':{'text':'Observations'}}}, 'translations': {'layout': {'title.text':'content.chart'}}, 'colors': [], 'palette': 'ep-muted-pastel', 'config': {'responsive': True}})
-        meta['report']['charts'].append({'id':'line-chart','path':'content/charts/line.json','label':'content.chart','fallback':'content.fallback'})
+        write_json(project/'content/charts/line.json', {'figure': {'data': [{'type':'scatter','x':[1,2],'y':[2,3]}], 'layout': {'title':{'text':'Observations'}}}, 'translations': {'layout': {'title.text':prefix+'chart'}}, 'colors': [], 'palette': 'ep-muted-pastel', 'config': {'responsive': True}})
+        meta['report']['charts'].append({'id':'line-chart','path':'content/charts/line.json','label':prefix+'chart','fallback':prefix+'fallback'})
     elif profile == 'app':
         (project/'content/app.js').write_text(APP, encoding='utf-8')
         (project/'content/app.css').write_text('/* Responsibility: Fixture app.\nBoundaries: No global styles. */\n[data-fixture-app] {display: grid;}')
@@ -87,7 +88,7 @@ class ReportContentTests(unittest.TestCase):
                 (project/name).write_text('fixture')
             original = copy.deepcopy(self.meta)
             original['schema_version'] = 1
-            del original['sections'], original['report']
+            del original['sections'], original['report'], original['translation_namespace']
             write_json(project/'project.json', original)
             upgrade(self.source, ident, profile)
             registry['projects'].append({'path':ident,'featured':False})
@@ -116,6 +117,51 @@ class ReportContentTests(unittest.TestCase):
         self.assertEqual(inventory(self.source),original)
         build(self.source,self.plan,self.root/'second')
         self.assertEqual(paths,inventory(self.root/'second'))
+
+    def test_three_featured_namespaces(self):
+        # Real canonical landing composition, synthetic analytical consumers only.
+        registry=read_json(self.source/'config/projects.json')
+        template=copy.deepcopy(self.meta)
+        for ident in ('selected_projects/second_example','independent_experiments/third_example'):
+            project=self.source/ident
+            project.mkdir(parents=True)
+            for name in ('README.md','README.pt-BR.md'):
+                (project/name).write_text('fixture')
+            meta=copy.deepcopy(template)
+            meta['schema_version']=1
+            for key in ('sections','report','translation_namespace'):
+                del meta[key]
+            write_json(project/'project.json',meta)
+            upgrade(self.source,ident,'analytical')
+            registry['projects'].append({'path':ident,'featured':True})
+            self.plan['pages'].append({'route':ident+'/reports/index.html','kind':'report','project':ident,'title':None,'sections':[]})
+        for entry in registry['projects']:
+            entry['featured']=True
+            ident=entry['path']
+            project=self.source/ident
+            meta=read_json(project/'project.json')
+            prefix='content.'+meta['translation_namespace']+'.'
+            meta['showcase']={'frames':[{'chart':'line-chart','caption':prefix+'chart'}],
+                              'metrics':[{'label':prefix+'chart','format':'number','decimals':0,'operation':'value',
+                                          'operands':[{'file':'outputs/table.csv','match':{'x':'1'},'column':'y'}]}]}
+            write_json(project/'project.json',meta)
+        write_json(self.source/'config/projects.json',registry)
+        self.plan['landing_content']=True
+        old_legal=self.plan['legal']
+        self.plan['legal']={'privacy':'legal/privacy.html','terms':'legal/terms.html'}
+        for item in self.plan['pages']:
+            if item['kind']=='report':
+                item.update(route=item['project']+'/reports/index.html',title=None,sections=[])
+            else:
+                for key,route in old_legal.items():
+                    if item['route']==route: item['route']=self.plan['legal'][key]
+                item.update(title=None,sections=[])
+        pages,_=build(self.source,self.plan,self.output,complete_site=True)
+        self.assertEqual(pages,6)
+        html=(self.output/'index.html').read_text(encoding='utf-8')
+        for namespace in ('demo','second_example','third_example'):
+            self.assertIn('content.'+namespace+'.chart',html)
+        self.assertEqual(html.count('data-ui-plotly-compact'),3)
 
     def test_plain_report_needs_no_runtime(self):
         upgrade(self.source,self.ident)
@@ -147,7 +193,7 @@ class ReportContentTests(unittest.TestCase):
         self.reject('duplicate HTML id')
 
     def test_missing_translation(self):
-        local=read_json(self.project/'translations.json');del local['pt-BR']['content.chart']
+        local=read_json(self.project/'translations.json');del local['pt-BR']['content.demo.chart']
         write_json(self.project/'translations.json',local)
         self.reject('Translation keys')
 
@@ -183,18 +229,56 @@ class ReportContentTests(unittest.TestCase):
         self.reject('build-only inputs')
 
     def test_license_links_use_portfolio_root(self):
-        self.meta['report']['badges']=['mit','cc_by_nc_4_0']
+        self.meta['report']['badges']=[]
         self.save()
         for filename in ('LICENSE-CODE.txt','LICENSE-CONTENT.md'):
             (self.source/filename).write_text('synthetic fixture',encoding='utf-8')
-        (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{{ b.badges(report.technologies) }}','{{ b.badges([report.badges.mit, report.badges.cc_by_nc_4_0]) }}'),encoding='utf-8')
+        (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{{ b.badges(report.technologies) }}','{{ b.badges(report.licenses) }}'),encoding='utf-8')
         build(self.source,self.plan,self.output)
         html=(self.output/'reports/demo/index.html').read_text(encoding='utf-8')
         for filename in ('LICENSE-CODE.txt','LICENSE-CONTENT.md'):
             self.assertIn('href="https://github.com/eduardojr-pereira/data-science-portfolio/blob/main/'+filename+'" target="_blank" rel="noopener noreferrer"',html)
 
-    def test_missing_declared_license_file(self):
+    def test_license_exception_is_explicit(self):
+        self.meta['report']['license_exceptions']={'cc_by_nc_4_0':'Fixture has no covered editorial material'}
+        self.save()
+        (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{{ b.badges(report.technologies) }}','{{ b.badges(report.licenses) }}'),encoding='utf-8')
+        build(self.source,self.plan,self.output)
+        html=(self.output/'reports/demo/index.html').read_text(encoding='utf-8')
+        self.assertIn('/blob/main/LICENSE-CODE.txt',html)
+        self.assertNotIn('/blob/main/LICENSE-CONTENT.md',html)
+
+    def test_conflicting_license_exception(self):
+        self.meta['report']['license_exceptions']={'mit':'Fixture exception'}
         self.meta['report']['badges']=['mit']
+        self.reject('Excluded general license')
+
+    def test_generic_translation_rejected(self):
+        local=read_json(self.project/'translations.json')
+        for entries in local.values(): entries['content.title']='Generic'
+        write_json(self.project/'translations.json',local)
+        self.reject('reserved or foreign namespace')
+
+    def test_foreign_translation_rejected(self):
+        local=read_json(self.project/'translations.json')
+        for entries in local.values(): entries['content.other.title']='Foreign'
+        write_json(self.project/'translations.json',local)
+        self.reject('reserved or foreign namespace')
+
+    def test_duplicate_namespace_rejected(self):
+        registry=read_json(self.source/'config/projects.json')
+        ident='independent_experiments/other'
+        project=self.source/ident
+        project.mkdir(parents=True)
+        for name in ('README.md','README.pt-BR.md'):
+            (project/name).write_text('fixture')
+        write_json(project/'project.json',self.meta)
+        registry['projects'].append({'path':ident,'featured':False})
+        write_json(self.source/'config/projects.json',registry)
+        self.reject('duplicate project translation namespace')
+
+    def test_missing_declared_license_file(self):
+        (self.source/'LICENSE-CODE.txt').unlink()
         self.reject('Missing/unsafe file: LICENSE-CODE.txt')
 
     def test_unknown_badge(self):

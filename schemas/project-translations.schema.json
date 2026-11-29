@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project-owned locale dictionaries",
+  "type": "object",
+  "properties": {
+    "en": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^content\\.[a-z0-9]+(?:_[a-z0-9]+)*\\.[A-Za-z0-9_.-]+$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "one": {
+                "type": "string"
+              },
+              "other": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "one",
+              "other"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "pt-BR": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^content\\.[a-z0-9]+(?:_[a-z0-9]+)*\\.[A-Za-z0-9_.-]+$"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "one": {
+                "type": "string"
+              },
+              "other": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "one",
+              "other"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "en",
+    "pt-BR"
+  ],
+  "additionalProperties": false
+}

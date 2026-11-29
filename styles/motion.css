@@ -46,6 +46,10 @@
     --ui-distance-arrow: 3px;
     --ui-duration-evidence-entry: 850ms;
     --ui-duration-slide-entry: 900ms;
+    --ui-duration-slide-title: 950ms;
+    --ui-distance-slide-copy: 16px;
+    --ui-distance-slide-evidence: 12px;
+    --ui-distance-evidence-frame: 1.5%;
     --ui-duration-evidence-cycle: 4500ms;
     --ui-distance-reveal: 24px;
     --ui-distance-editorial-reveal: clamp(30px, 5vh, 52px);

@@ -12,10 +12,12 @@ from landing import landing_data, landing_context, badge_paths
 from badge_catalog import load_catalog
 from project_evidence import ProjectEvidence
 from validation import fields, localized, read_json, require
-from presentation import ROOT, DEPENDENCIES, dictionaries, environment, head_resources, validate_bindings
+from presentation import DEPENDENCIES, dictionaries, environment, head_resources, validate_bindings
 from routing import page_path, project_report_path, relative_href, resource_base, validate_links, validate_page_routes
 from resources import resource_paths, copy_resources, shell_images, PLOTLY_RUNTIME
 from report_content import prepare_report, render_report
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def prepare(source, plan, *, complete_site=False, shared=None, palettes=None):

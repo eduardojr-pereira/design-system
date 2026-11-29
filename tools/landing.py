@@ -1,13 +1,16 @@
 """Responsibility: Project canonical institutional content, validated catalog records and prepared project evidence into landing component inputs.
 Boundaries: No preference state, analytical execution, URL discovery, generic build orchestration or deployment.
 """
+from pathlib import Path
 from validation import fields, localized, require
 from routing import project_report_path, relative_href, project_source_links
 from catalog import split_project_name
 from badge_catalog import active_entry
-from presentation import ROOT, inert_json, dictionaries, static_message
+from presentation import inert_json, dictionaries, static_message
 from institutional import institutional_data, institutional_media_paths
 from markupsafe import Markup
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def landing_data(plan):
@@ -77,7 +80,7 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
             inputs.merge(local)
             messages=dictionaries(local, shared=shared_copy)
             def message(key):
-                return {'key':key,'text':static_message(messages,key)}
+                return inputs.project_message(messages,key)
             # Share the same metadata-derived title hierarchy with reports.
             display_title, display_subtitle = split_project_name(record['name'])
             title = ref(prefix+'.feature.title', display_title)

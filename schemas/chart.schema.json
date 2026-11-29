@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Declared Plotly chart specification",
+  "type": "object",
+  "properties": {
+    "figure": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "layout": {
+          "type": "object"
+        },
+        "frames": {
+          "type": "array",
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "additionalProperties": true
+    },
+    "translations": {
+      "type": "object",
+      "properties": {
+        "layout": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+                }
+              }
+            ]
+          }
+        },
+        "traces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fields": {
+                "type": "object",
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "index",
+              "fields"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "colors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "trace": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "palette": {
+            "type": "string",
+            "minLength": 1
+          },
+          "index": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "trace",
+          "path",
+          "palette"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "palette": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "config": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "figure",
+    "translations",
+    "colors",
+    "palette",
+    "config"
+  ],
+  "additionalProperties": false
+}

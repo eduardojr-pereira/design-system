@@ -26,6 +26,15 @@ if __name__ == '__main__':
         page.locator('#focus button').focus();assert page.locator('#focus').get_attribute('data-ui-motion-state')=='visible'
         page.emulate_media(reduced_motion='reduce');page.wait_for_function("!document.documentElement.hasAttribute('data-ui-motion')")
         assert page.locator('#repeat').evaluate('(e)=>getComputedStyle(e).opacity')=='1'
+        # Visibility must remain current even when the entry observer is stopped.
+        page.evaluate("() => { window.visibilitySamples=[]; window.unsubscribeVisibility=UI.motion.observeVisibility(document.querySelector('#hero'), value=>window.visibilitySamples.push(value)); }")
+        page.evaluate('window.scrollTo(0,0)')
+        page.wait_for_function('window.visibilitySamples.at(-1)===true')
+        page.evaluate('window.scrollTo(0,document.documentElement.scrollHeight)')
+        page.wait_for_function('window.visibilitySamples.at(-1)===false')
+        page.evaluate('window.unsubscribeVisibility(); window.visibilityCount=window.visibilitySamples.length; window.scrollTo(0,0)')
+        page.wait_for_timeout(150)
+        assert page.evaluate('window.visibilitySamples.length===window.visibilityCount')
 
         print('PASS: initial style, load, scroll once, repeat/reentry, replay, focus, runtime reduced motion')
         page.evaluate('window.scrollTo(0,0)')

@@ -76,7 +76,12 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
     require(all(isinstance(i, str) for i in meta['badges']), 'Invalid report badge ID')
     require(len(meta['badges']) == len(set(meta['badges'])), 'Duplicate report badge ID')
     license_files = {'mit': 'LICENSE-CODE.txt', 'cc_by_nc_4_0': 'LICENSE-CONTENT.md'}
-    for ident in dict.fromkeys(record['technologies'] + meta['badges']):
+    exceptions = meta.get('license_exceptions', {})
+    require(isinstance(exceptions, dict) and set(exceptions) <= set(license_files)
+            and all(isinstance(reason, str) and reason.strip() for reason in exceptions.values()), 'Invalid general license exceptions')
+    require(not set(exceptions) & set(meta['badges']), 'Excluded general license explicitly declared')
+    inherited = [ident for ident in license_files if ident not in exceptions]
+    for ident in dict.fromkeys(record['technologies'] + meta['badges'] + inherited):
         entry = active_entry(ident, catalog)
         badge_files.add(entry['path'])
         badges[ident] = {'src': base + entry['path'], 'label': entry['label']}
@@ -89,6 +94,7 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
                'intro_subtitle': message('content.project.intro.subtitle') if display_subtitle else None,
                'files': files, 'artifacts': artifacts, 'charts': charts, 'badges': badges,
                'technologies': [badges[i] for i in record['technologies']],
+               'licenses': [badges[i] for i in inherited],
                'links': {**project_source_links(brand['portfolio'], record), 'knowledge_base': brand['knowledge_base'].rstrip('/')}}
     return {'template': template, 'context': context, 'sections': sections, 'scripts': scripts,
             'styles': styles, 'files': {record['path'] + '/' + path for path in files}, 'badges': badge_files}

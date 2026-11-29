@@ -2,12 +2,11 @@
 Boundaries: No shared UI implementation, project analysis or publication orchestration.
 """
 import csv
-import json
 from pathlib import Path
 from badge_catalog import load_catalog
 from plotly_presentation import chart_payload
 from artifact_preview import prepare_artifact
-from validation import require
+from validation import read_json, require
 from resources import PLOTLY_RUNTIME
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -31,14 +30,27 @@ def guide_context(base,local,env,*,messages=None,badge_data=None,palettes=None):
     periods=[int(row[fields[0]]) for row in observations]
     series=[[int(row[field]) for row in observations] for field in fields[1:]]
     summary={'synthetic':True,'observations':len(periods),'series':len(series)}
-    require(json.loads((ROOT/'style_guide/samples/summary.json').read_text(encoding='utf-8'))==summary, 'Stale specimen summary; regenerate derived artifacts from the CSV')
+    require(read_json(ROOT/'style_guide/samples/summary.json')==summary, 'Stale specimen summary; regenerate derived artifacts from the CSV')
     extra['guide_summary']=summary
     figure={'data':[{'type':'scatter','mode':'lines+markers','x':periods,'y':values} for values in series],'layout':{'height':360,'margin':{'l':60,'r':25,'t':65,'b':60}}}
-    palettes = json.loads((ROOT/'config/colormaps.json').read_text(encoding='utf-8'))['palettes'] if palettes is None else palettes
+    palettes = read_json(ROOT/'config/colormaps.json')['palettes'] if palettes is None else palettes
     keys='content.section.7.paragraph.'
     extra['guide_line']=chart_payload('guide-line',figure,palette='ep-muted-pastel',local=local,messages=messages,palettes=palettes,translations={'layout':{'title.text':keys+'1','xaxis.title.text':keys+'2','yaxis.title.text':keys+'3'},'traces':[{'index':0,'fields':{'name':keys+'4'}},{'index':1,'fields':{'name':keys+'5'}}]})
     heat={'data':[{'type':'heatmap','z':[[1,2,4],[2,4,6],[4,6,9]]}],'layout':{'height':350,'margin':{'l':55,'r':25,'t':60,'b':45}}}
     extra['guide_heat']=chart_payload('guide-heat',heat,local=local,messages=messages,palettes=palettes,colors=[{'trace':0,'path':'colorscale','palette':'nuuk'}],translations={'layout':{'title.text':keys+'7'}})
+    # Use the same evidence frame and Plotly payload contract as real projects.
+    # Synthetic figures have unique mounts and share the source observations.
+    compact_frames=[]
+    for kind, caption_index in (('line',9),('bar',10)):
+        ident='guide-compact-'+kind
+        traces=[{'type':'scatter','mode':'lines+markers','x':periods,'y':v} if kind=='line'
+                else {'type':'bar','x':periods,'y':v} for v in series]
+        chart={'data':traces,'layout':{'margin':{'l':45,'r':15,'t':20,'b':40}}}
+        caption=env.globals['message'](f'content.section.6.paragraph.{caption_index}')
+        payload=chart_payload(ident,chart,palette='ep-muted-pastel',local=local,messages=messages,palettes=palettes,
+            translations={'traces':[{'index':i,'fields':{'name':keys+str(i+4)}} for i in range(len(traces))]})
+        compact_frames.append({'chart':{'id':ident,'label':caption,'fallback':env.globals['message'](keys+'9'),'payload':payload},'caption':caption})
+    extra['guide_compact_frames']=compact_frames
     files=['style_guide/samples/observations.csv','style_guide/samples/summary.json']
     items=[]
     for name in files:

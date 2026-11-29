@@ -4,12 +4,14 @@ Boundaries: No chart calculation, runtime distribution or page building.
 import re
 from pathlib import Path
 from markupsafe import Markup
-from presentation import ROOT, dictionaries, static_message, inert_json
+from presentation import dictionaries, static_message, inert_json
 from validation import read_json
 
 LAYOUT_TEXT = re.compile(r'(?:title\.text|legend\.title\.text|[xy]axis\d*\.(?:title\.text|ticktext|ticksuffix|tickprefix)|(?:coloraxis\d*\.colorbar|scene\d*\.[xyz]axis)\.(?:title\.text|ticktext)|annotations\[\d+\]\.text|updatemenus\[\d+\]\.buttons\[\d+\]\.label|sliders\[\d+\]\.(?:steps\[\d+\]\.label|currentvalue\.prefix|currentvalue\.suffix)|[xy]axis\d*\.rangeselector\.buttons\[\d+\]\.label)')
 TRACE_TEXT = re.compile(r'(?:name|text|hovertext|hovertemplate|texttemplate|(?:marker\.)?colorbar\.title\.text|(?:marker\.)?colorbar\.ticktext|legendgrouptitle\.text)')
 TRACE_COLOR = re.compile(r'(?:marker\.color|marker\.line\.color|line\.color|fillcolor|(?:marker\.)?colorscale)')
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def chart_payload(ident, figure, *, translations=None, colors=(), palette=None, config=None, local=None, root=ROOT, messages=None, palettes=None):

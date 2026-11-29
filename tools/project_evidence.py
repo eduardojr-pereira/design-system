@@ -19,13 +19,16 @@ class ProjectEvidence:
         self.shared = dictionaries() if shared is None else shared
         self.palettes = palettes
         dictionaries(self.translations, shared=self.shared)
+        self.prefix = 'content.' + record['translation_namespace'] + '.'
+        require(all(key.startswith(self.prefix) and len(key) > len(self.prefix) for key in self.translations['en']), 'Project translation collides with reserved or foreign namespace')
         meta = record['report']
-        fields(meta, {'files', 'charts', 'badges'} | ({'metrics'} if 'metrics' in meta else set()), 'report metadata')
+        fields(meta, {'files', 'charts', 'badges'} | (set(meta) & {'metrics', 'license_exceptions'}), 'report metadata')
         require(all(isinstance(meta[k], list) for k in ('files', 'charts', 'badges')), 'Report fields must be lists')
         require(all(isinstance(item, dict) and 'path' in item for item in meta['files']), 'Invalid report file fields')
         self.artifacts = {path_name(item['path']) for item in meta['files'] if item.get('role') == 'artifact'}
         self.report_metrics = meta.get('metrics', {})
         require(isinstance(self.report_metrics, dict), 'Report metrics must be a map')
+        require(all(isinstance(key,str) and key.startswith(self.prefix) and len(key)>len(self.prefix) for key in self.report_metrics), 'Report metric outside project namespace')
         self.charts = {}
         self.specs = {}
         self.outputs = {}
@@ -37,8 +40,8 @@ class ProjectEvidence:
             self.charts[ident] = item
 
     def merge(self, local):
+        require(all(not set(entries) & set(local[lang]) for lang, entries in self.translations.items()), 'Report translation collides with generated metadata or another project')
         for lang, entries in self.translations.items():
-            require(not set(entries) & set(local[lang]), 'Report translation collides with generated metadata or another project')
             local[lang].update(entries)
 
     def bind_report_metrics(self, local):
@@ -47,6 +50,10 @@ class ProjectEvidence:
             values = self.metric(definition)
             for lang in local:
                 local[lang][key] = values[lang]
+
+    def project_message(self, messages, key):
+        require(isinstance(key, str) and (key.startswith(self.prefix) or key.startswith('shared.')), 'Project message outside its namespace')
+        return {'key': key, 'text': static_message(messages, key)}
 
     def chart(self, ident, local, *, mount=None, messages=None):
         require(ident in self.charts, 'Unknown declared chart: ' + str(ident))
@@ -58,7 +65,12 @@ class ProjectEvidence:
             self.specs[path] = spec
         messages = dictionaries(local, shared=self.shared) if messages is None else messages
         def message(key):
-            return {'key': key, 'text': static_message(messages, key)}
+            return self.project_message(messages, key)
+        # The combined landing dictionary may include other featured projects.
+        # Never resolve a chart's declarations against those foreign messages.
+        messages = {lang: {key: value for key, value in entries.items()
+                           if key.startswith(self.prefix) or key.startswith('shared.')}
+                    for lang, entries in messages.items()}
         mount = mount or ident
         return {'id': mount, 'label': message(item['label']),
                 'fallback': message(item['fallback']) if item['fallback'] is not None else None,

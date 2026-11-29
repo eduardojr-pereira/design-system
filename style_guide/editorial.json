@@ -1,0 +1,505 @@
+{
+  "route": "style-guide/index.html",
+  "kind": "style_guide",
+  "project": null,
+  "title": {
+    "en": "Style Guide",
+    "pt-BR": "Guia de estilo"
+  },
+  "sections": [
+    {
+      "id": "guide-intro",
+      "title": {
+        "en": "Style Guide",
+        "pt-BR": "Guia de estilo"
+      },
+      "paragraphs": [
+        {
+          "en": "One visual language for economics, data science and business intelligence. Illustrative examples, not project results.",
+          "pt-BR": "Uma linguagem visual para economia, ciência de dados e inteligência de negócios. Exemplos ilustrativos, não resultados de projetos."
+        }
+      ]
+    },
+    {
+      "id": "foundations",
+      "title": {
+        "en": "Foundations",
+        "pt-BR": "Fundamentos"
+      },
+      "paragraphs": [
+        {
+          "en": "Semantic colors, typography and spacing from the shared foundations.",
+          "pt-BR": "Cores semânticas, tipografia e espaçamento dos fundamentos compartilhados."
+        },
+        {
+          "en": "Editorial hierarchy",
+          "pt-BR": "Hierarquia editorial"
+        },
+        {
+          "en": "Project subtitle",
+          "pt-BR": "Subtítulo do projeto"
+        },
+        {
+          "en": "Inter and Manrope share the visual system.",
+          "pt-BR": "Inter e Manrope compõem o sistema visual."
+        },
+        {
+          "en": "Weight",
+          "pt-BR": "Peso"
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": {
+        "en": "Links & actions",
+        "pt-BR": "Links e ações"
+      },
+      "paragraphs": [
+        {
+          "en": "Native navigation, disclosures and canonical interactive actions.",
+          "pt-BR": "Navegação nativa, expansões e ações interativas canônicas."
+        },
+        {
+          "en": "Explore analytical content",
+          "pt-BR": "Explorar conteúdo analítico"
+        },
+        {
+          "en": "Explore motion",
+          "pt-BR": "Explorar movimento"
+        },
+        {
+          "en": "Explore sections",
+          "pt-BR": "Explorar seções"
+        },
+        {
+          "en": "Portfolio actions open the corresponding sections of the local demonstration page.",
+          "pt-BR": "As ações do portfólio abrem as seções correspondentes da página de demonstração local."
+        }
+      ]
+    },
+    {
+      "id": "analytical",
+      "title": {
+        "en": "Analytical content",
+        "pt-BR": "Conteúdo analítico"
+      },
+      "paragraphs": [
+        {
+          "en": "Optional surfaces, responsive grids, metrics, figures and semantic tables.",
+          "pt-BR": "Superfícies opcionais, grids responsivos, métricas, figuras e tabelas semânticas."
+        },
+        {
+          "en": "Illustrative observations",
+          "pt-BR": "Observações ilustrativas"
+        },
+        {
+          "en": "Illustrative groups",
+          "pt-BR": "Grupos ilustrativos"
+        },
+        {
+          "en": "Sample table",
+          "pt-BR": "Tabela de exemplo"
+        },
+        {
+          "en": "Category",
+          "pt-BR": "Categoria"
+        },
+        {
+          "en": "Value",
+          "pt-BR": "Valor"
+        },
+        {
+          "en": "Group A",
+          "pt-BR": "Grupo A"
+        },
+        {
+          "en": "Group B",
+          "pt-BR": "Grupo B"
+        },
+        {
+          "en": "Synthetic analytical figure",
+          "pt-BR": "Figura analítica sintética"
+        },
+        {
+          "en": "Interpretation",
+          "pt-BR": "Interpretação"
+        },
+        {
+          "en": "These numbers are examples only.",
+          "pt-BR": "Estes números são apenas exemplos."
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "title": {
+        "en": "Motion & disclosure",
+        "pt-BR": "Movimento e expansão"
+      },
+      "paragraphs": [
+        {
+          "en": "Shared motion primitives, with reduced-motion and native fallback.",
+          "pt-BR": "Primitivas de movimento compartilhadas, com movimento reduzido e fallback nativo."
+        },
+        {
+          "en": "Reveal upwards",
+          "pt-BR": "Entrada para cima"
+        },
+        {
+          "en": "Reveal from the left",
+          "pt-BR": "Entrada pela esquerda"
+        },
+        {
+          "en": "Reveal from the right",
+          "pt-BR": "Entrada pela direita"
+        },
+        {
+          "en": "Scale in",
+          "pt-BR": "Entrada por escala"
+        },
+        {
+          "en": "Fade",
+          "pt-BR": "Aparecimento gradual"
+        },
+        {
+          "en": "Expandable content",
+          "pt-BR": "Conteúdo expansível"
+        },
+        {
+          "en": "This example uses the shared disclosure component.",
+          "pt-BR": "Este exemplo usa o componente compartilhado de expansão."
+        },
+        {
+          "en": "Exclusive expansion",
+          "pt-BR": "Expansão exclusiva"
+        },
+        {
+          "en": "Independent expansion",
+          "pt-BR": "Expansão independente"
+        },
+        {
+          "en": "First topic",
+          "pt-BR": "Primeiro tópico"
+        },
+        {
+          "en": "Second topic",
+          "pt-BR": "Segundo tópico"
+        },
+        {
+          "en": "Opening another item closes the previous one.",
+          "pt-BR": "Abrir outro item fecha o anterior."
+        },
+        {
+          "en": "Several items can remain open.",
+          "pt-BR": "Vários itens podem permanecer abertos."
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "title": {
+        "en": "Badges & identity",
+        "pt-BR": "Badges e identidade"
+      },
+      "paragraphs": [
+        {
+          "en": "The canonical badge collection. Samples only; artwork rights remain subject to publication review.",
+          "pt-BR": "Coleção canônica de badges. Apenas amostras; direitos de uso sujeitos à revisão de publicação."
+        },
+        {
+          "en": "Technologies",
+          "pt-BR": "Tecnologias"
+        },
+        {
+          "en": "Licenses",
+          "pt-BR": "Licenças"
+        },
+        {
+          "en": "Status specimens",
+          "pt-BR": "Amostras de status"
+        },
+        {
+          "en": "Method labels",
+          "pt-BR": "Rótulos de métodos"
+        },
+        {
+          "en": "Time-series validation",
+          "pt-BR": "Validação temporal"
+        },
+        {
+          "en": "Exploratory analysis",
+          "pt-BR": "Análise exploratória"
+        },
+        {
+          "en": "English",
+          "pt-BR": "Inglês"
+        },
+        {
+          "en": "Portuguese",
+          "pt-BR": "Português"
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "title": {
+        "en": "Project composition",
+        "pt-BR": "Composição de projetos"
+      },
+      "paragraphs": [
+        {
+          "en": "Illustrative content to demonstrate real catalogue, carousel and evidence controls. No project results are claimed.",
+          "pt-BR": "Conteúdo ilustrativo para demonstrar catálogo, carrossel e controles de evidências reais. Não representa resultados de projetos."
+        },
+        {
+          "en": "Analytical specimen",
+          "pt-BR": "Amostra analítica"
+        },
+        {
+          "en": "Metrics, tables and figures",
+          "pt-BR": "Métricas, tabelas e figuras"
+        },
+        {
+          "en": "Explore the analytical content in this guide.",
+          "pt-BR": "Explore o conteúdo analítico deste guia."
+        },
+        {
+          "en": "Motion specimen",
+          "pt-BR": "Amostra de movimento"
+        },
+        {
+          "en": "Motion and disclosure",
+          "pt-BR": "Movimento e expansão"
+        },
+        {
+          "en": "Explore the shared motion primitives and disclosure.",
+          "pt-BR": "Explore as primitivas de movimento e expansão compartilhadas."
+        },
+        {
+          "en": "Editorial specimen",
+          "pt-BR": "Amostra editorial"
+        },
+        {
+          "en": "Explore the visual foundations of the guide.",
+          "pt-BR": "Explore os fundamentos visuais do guia."
+        },
+        {
+          "en": "Synthetic observations by period",
+          "pt-BR": "Observações sintéticas por período"
+        },
+        {
+          "en": "Synthetic comparison by group",
+          "pt-BR": "Comparação sintética por grupo"
+        },
+        {
+          "en": "Analytical content",
+          "pt-BR": "Conteúdo analítico"
+        },
+        {
+          "en": "Motion",
+          "pt-BR": "Movimento"
+        },
+        {
+          "en": "Foundations",
+          "pt-BR": "Fundamentos"
+        },
+        {
+          "en": "Observations",
+          "pt-BR": "Observações"
+        },
+        {
+          "en": "Series",
+          "pt-BR": "Séries"
+        }
+      ]
+    },
+    {
+      "id": "visualization",
+      "title": {
+        "en": "Data visualization",
+        "pt-BR": "Visualização de dados"
+      },
+      "paragraphs": [
+        {
+          "en": "Interactive charts using the canonical analytical palettes and bilingual presentation. All values are synthetic.",
+          "pt-BR": "Gráficos interativos com paletas analíticas canônicas e apresentação bilíngue. Todos os valores são sintéticos."
+        },
+        {
+          "en": "Sample observations",
+          "pt-BR": "Observações de exemplo"
+        },
+        {
+          "en": "Period",
+          "pt-BR": "Período"
+        },
+        {
+          "en": "Value",
+          "pt-BR": "Valor"
+        },
+        {
+          "en": "Series A",
+          "pt-BR": "Série A"
+        },
+        {
+          "en": "Series B",
+          "pt-BR": "Série B"
+        },
+        {
+          "en": "Illustrative line chart",
+          "pt-BR": "Gráfico de linhas ilustrativo"
+        },
+        {
+          "en": "Illustrative heatmap",
+          "pt-BR": "Mapa de calor ilustrativo"
+        },
+        {
+          "en": "Scientific palettes",
+          "pt-BR": "Paletas científicas"
+        },
+        {
+          "en": "Interactive charts require JavaScript. The examples are not project results.",
+          "pt-BR": "Os gráficos interativos exigem JavaScript. Os exemplos não são resultados de projetos."
+        },
+        {
+          "en": "Categorical",
+          "pt-BR": "Categórica"
+        },
+        {
+          "en": "Sequential",
+          "pt-BR": "Sequencial"
+        },
+        {
+          "en": "Diverging",
+          "pt-BR": "Divergente"
+        },
+        {
+          "en": "Multi-sequential",
+          "pt-BR": "Multissequencial"
+        },
+        {
+          "en": "Cyclic",
+          "pt-BR": "Cíclica"
+        }
+      ]
+    },
+    {
+      "id": "report-content",
+      "title": {
+        "en": "Report composition",
+        "pt-BR": "Composição de relatórios"
+      },
+      "paragraphs": [
+        {
+          "en": "Conclusion, references and authorized file previews, using synthetic content only.",
+          "pt-BR": "Conclusão, referências e prévias de arquivos autorizados, usando apenas conteúdo sintético."
+        },
+        {
+          "en": "Example conclusion",
+          "pt-BR": "Conclusão de exemplo"
+        },
+        {
+          "en": "The sample values illustrate the presentation, not an empirical finding.",
+          "pt-BR": "Os valores de exemplo ilustram a apresentação, não um resultado empírico."
+        },
+        {
+          "en": "No dataset or model was evaluated.",
+          "pt-BR": "Nenhum conjunto de dados ou modelo foi avaliado."
+        },
+        {
+          "en": "Synthetic example files",
+          "pt-BR": "Arquivos sintéticos de exemplo"
+        },
+        {
+          "en": "Guide foundations",
+          "pt-BR": "Fundamentos do guia"
+        },
+        {
+          "en": "Exploratory analysis",
+          "pt-BR": "Análise exploratória"
+        },
+        {
+          "en": "Five periods and two illustrative series, generated exclusively for this guide.",
+          "pt-BR": "Cinco períodos e duas séries ilustrativas, gerados exclusivamente para este guia."
+        },
+        {
+          "en": "Observations",
+          "pt-BR": "Observações"
+        },
+        {
+          "en": "Series",
+          "pt-BR": "Séries"
+        },
+        {
+          "en": "Visualization",
+          "pt-BR": "Visualização"
+        },
+        {
+          "en": "Descriptive analysis",
+          "pt-BR": "Análise descritiva"
+        },
+        {
+          "en": "Synthetic data — no external source or license claimed.",
+          "pt-BR": "Dados sintéticos — sem fonte externa ou licença atribuída."
+        },
+        {
+          "en": "Next steps: explore the sample files and chart interactions.",
+          "pt-BR": "Próximos passos: explore os arquivos de exemplo e as interações dos gráficos."
+        }
+      ]
+    },
+    {
+      "id": "contact-states",
+      "title": {
+        "en": "Contact & feedback",
+        "pt-BR": "Contato e feedback"
+      },
+      "paragraphs": [
+        {
+          "en": "Local demonstration of the existing action states. No message is sent and no personal data is collected.",
+          "pt-BR": "Demonstração local dos estados existentes da ação. Nenhuma mensagem é enviada e nenhum dado pessoal é coletado."
+        },
+        {
+          "en": "Ready",
+          "pt-BR": "Pronto"
+        },
+        {
+          "en": "Pending",
+          "pt-BR": "Em processamento"
+        },
+        {
+          "en": "Success (simulated)",
+          "pt-BR": "Sucesso (simulado)"
+        },
+        {
+          "en": "Error (simulated)",
+          "pt-BR": "Erro (simulado)"
+        },
+        {
+          "en": "Choose a demonstration state",
+          "pt-BR": "Escolha um estado de demonstração"
+        },
+        {
+          "en": "Animated links",
+          "pt-BR": "Links animados"
+        },
+        {
+          "en": "Knowledge Base",
+          "pt-BR": "Base de conhecimento"
+        },
+        {
+          "en": "Brand identity",
+          "pt-BR": "Identidade da marca"
+        },
+        {
+          "en": "Browse study materials and notebooks.",
+          "pt-BR": "Consulte materiais de estudo e notebooks."
+        },
+        {
+          "en": "Explore the visual foundations of the brand.",
+          "pt-BR": "Explore os fundamentos visuais da marca."
+        }
+      ]
+    }
+  ]
+}

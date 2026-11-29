@@ -36,7 +36,7 @@ def load_projects(source, badge_data=None):
     require(type(registry['schema_version']) is int and registry['schema_version'] == 2, 'Unsupported registry schema')
     require(isinstance(registry['projects'], list), 'Projects must be an ordered list')
     badge_data = load_catalog() if badge_data is None else badge_data
-    seen, topics, records = set(), {}, []
+    seen, topics, records, namespaces = set(), {}, [], set()
     for entry in registry['projects']:
         fields(entry, {'path', 'featured'}, 'registry entry')
         path = entry['path']
@@ -49,10 +49,13 @@ def load_projects(source, badge_data=None):
         data = read_json(meta_file)
         base_fields = {'schema_version','name','description','topics','technologies','documentation','notebook'}
         require(isinstance(data, dict) and type(data.get('schema_version')) is int and data['schema_version'] in (1, 2), f'Unsupported project schema: {path}')
-        fields(data, base_fields | ({'sections', 'report'} | ({'showcase'} if 'showcase' in data else set()) if data['schema_version'] == 2 else set()), path)
+        fields(data, base_fields | ({'sections', 'report', 'translation_namespace'} | ({'showcase'} if 'showcase' in data else set()) if data['schema_version'] == 2 else set()), path)
         if 'showcase' in data:
             fields(data['showcase'], {'frames', 'metrics'}, 'project showcase')
         if data['schema_version'] == 2:
+            namespace = data['translation_namespace']
+            require(isinstance(namespace, str) and SLUG.fullmatch(namespace) and namespace not in {'page', 'section', 'project', 'landing'} and namespace not in namespaces, 'Invalid, reserved or duplicate project translation namespace')
+            namespaces.add(namespace)
             require(isinstance(data['sections'], list) and data['sections'], 'Report sections required')
             section_ids = set()
             for index, section in enumerate(data['sections']):

@@ -19,3 +19,29 @@ The guide presents both native independent and exclusive indexed disclosures. Th
 Badge specimens use a compact editorial grid with aligned locale groups. Only section links in the compact Header menu use the corner variant of the canonical arrow primitive; editorial links, radial actions and all other links keep their original diagonal artwork. Both variants share the existing motion. Nested disclosures use the native top layer for lateral placement when sufficient room exists, otherwise the same menu tree supports drilldown and return. Search-to-X fallback SVGs are removed from rendering whenever the player is ready.
 
 Specimen observations originate in `style_guide/samples/observations.csv`: the line chart and displayed observation/series counts are derived from it. The summary JSON and evidence SVGs are generated specimen outputs; regenerate them when changing the CSV. The build rejects a stale summary. The heatmap and the analytical table are separate illustrative examples. The send fixture is outside a form and has no transport; its success state is a local, explicitly selected fixture acknowledgement, never a real server confirmation.
+
+The synthetic Selected Projects specimen includes a compact Plotly line/bar sequence using the canonical evidence frame and chart payload; the second specimen retains image variants. Both are demonstrations, not new portfolio projects. Guide JSON inputs use the shared strict reader, and palette images consume the canonical asset macro.
+
+## Approved editorial source and local review
+
+`style_guide/editorial.json` holds the ten-section bilingual editorial page recovered from the approved 9C build and visually accepted with the 08F.4 compact specimens. The file is page content, not a new layout or component implementation. Use this source for editorial review; synthetic plans remain test fixtures only. The ordinary Portfolio publication plan deliberately omits the internal guide.
+
+From the PUC root, with the existing Python environment active, create an isolated plan in Downloads and build through the canonical builder:
+
+```bash
+WORK=$(mktemp -d "$HOME/Downloads/ep-style-guide-XXXXXX")
+export WORK
+python -B - <<'PYCODE'
+import json, os
+from pathlib import Path
+plan = json.loads(Path('04_Projetos/config/site-plan.json').read_text(encoding='utf-8'))
+page = json.loads(Path('ep-brand-assets/style_guide/editorial.json').read_text(encoding='utf-8'))
+assert not any(p['kind'] == 'style_guide' for p in plan['pages'])
+plan['pages'].append(page)
+(Path(os.environ['WORK']) / 'editorial-plan.json').write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding='utf-8')
+PYCODE
+python -B ep-brand-assets/tools/builder.py --source 04_Projetos \
+  --plan "$WORK/editorial-plan.json" --output "$WORK/site" --complete-site
+```
+
+The guide is available at `style-guide/index.html` within that local build. No public route or deployment is authorized by this command. The legal and contact specimens remain demonstrations, not release approval.

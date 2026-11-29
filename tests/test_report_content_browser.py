@@ -30,7 +30,7 @@ def main():
             (app/name).write_text('fixture')
         original = copy.deepcopy(read_json(source/ident/'project.json'))
         original['schema_version'] = 1
-        del original['sections'], original['report']
+        del original['sections'], original['report'], original['translation_namespace']
         write_json(app/'project.json',original)
         upgrade(source,app_ident,'app')
         registry = read_json(source/'config/projects.json')
