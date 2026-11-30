@@ -39,7 +39,7 @@ Os títulos do rodapé usam as [primitivas editoriais](editorial.pt-BR.md) compa
 
 ## Uso
 
-Carregue brand e navigation da mesma versão imutável do EP Brand. O destino canônico da Landing é `brand.website`; o antigo endereço Webflow (https://eduardo-pereira.webflow.io/) é apenas histórico e não faz parte da configuração em execução. Os papéis de seção home/about/portfolio resolvem IDs em `navigation.sections` por meio de `navigation.landing_href`. Não codifique fragmentos diretamente nem repita URLs. O builder deve verificar as seções de destino reais antes da publicação.
+Carregue brand e navigation da mesma versão imutável do EP Brand. O destino canônico da Landing é `brand.website`; o antigo endereço Webflow foi desativado e não faz parte da configuração em execução. Os papéis de seção home/about/portfolio resolvem IDs em `navigation.sections` por meio de `navigation.landing_href`. Não codifique fragmentos diretamente nem repita URLs. O builder deve verificar as seções de destino reais antes da publicação.
 
 ```jinja
 {% import 'components/web/header.html' as h %}

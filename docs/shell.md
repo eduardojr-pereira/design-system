@@ -39,7 +39,7 @@ Footer headings use the shared [editorial primitives](editorial.md); placement a
 
 ## Usage
 
-Load brand and navigation from the same immutable EP Brand version. The canonical landing destination is `brand.website`; The former Webflow address (https://eduardo-pereira.webflow.io/) is historical only and is not part of the runtime configuration. Section roles home/about/portfolio resolve to IDs in `navigation.sections` through `navigation.landing_href`. Do not hardcode fragments or repeat URLs. The builder must verify actual target sections before publication.
+Load brand and navigation from the same immutable EP Brand version. The canonical landing destination is `brand.website`; the former Webflow address is retired and is not part of the runtime configuration. Section roles home/about/portfolio resolve to IDs in `navigation.sections` through `navigation.landing_href`. Do not hardcode fragments or repeat URLs. The builder must verify actual target sections before publication.
 
 ```jinja
 {% import 'components/web/header.html' as h %}
