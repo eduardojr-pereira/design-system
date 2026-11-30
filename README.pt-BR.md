@@ -12,10 +12,8 @@
 
 <div align="center">
 
-[Visão Geral](#overview) · [Identidade Visual](#visual-identity) · [Componentes](#shared-components) · [Temas e Idiomas](#themes-and-internationalization) · [Sistema Cromático](#ep-analytical-colour-system)  
-
-[Documentação do Ecossistema](#ecosystem-documentation) · [Estrutura de Diretórios](#directory-structure) · [Uso e Integração](#usage-and-integration) · [Testes e Validação](#testing-and-validation) · [Repositórios](#related-repositories)  
-[Licença](#license) · [Contato](#contact)
+[Visão Geral](#overview) · [Identidade Visual](#visual-identity) · [Estrutura de Diretórios](#directory-structure) · [Uso e Integração](#usage-and-integration)  
+[Testes e Validação](#testing-and-validation) · [Repositórios](#related-repositories) · [Licença](#license) · [Contato](#contact)
 
 </div>
 
@@ -35,149 +33,120 @@ Os projetos consumidores mantêm seus próprios dados, análises e conteúdos es
 
 ## Identidade Visual
 
-A identidade utiliza o logotipo EP, a paleta institucional grafite e cobre, tipografia compartilhada, ícones sociais e animações Lottie. A paleta institucional é distinta do sistema cromático analítico.
+A identidade institucional reúne o logotipo EP, grafite e cobre, tipografia Manrope e Inter, ícones e animações. O sistema cromático analítico é independente da marca.
 
-| Recurso | Prévia | Arquivo |
-|---|---|---|
-| Logotipo EP | <img src="assets/logos/logo_initials.png" width="64" alt="Logotipo EP" /> | [`logo_initials.png`](./assets/logos/logo_initials.png) |
-| GitHub | <img src="assets/icons/github_icon.svg" width="26" alt="GitHub" /> | [`github_icon.svg`](./assets/icons/github_icon.svg) |
-| LinkedIn | <img src="assets/icons/linkedin_icon.svg" width="26" alt="LinkedIn" /> | [`linkedin_icon.svg`](./assets/icons/linkedin_icon.svg) |
-| E-mail | <img src="assets/icons/gmail_icon.svg" width="26" alt="E-mail" /> | [`gmail_icon.svg`](./assets/icons/gmail_icon.svg) |
-| Discord | <img src="assets/icons/discord_icon.svg" width="26" alt="Discord" /> | [`discord_icon.svg`](./assets/icons/discord_icon.svg) |
+<div align="center">
 
-Consulte as [animações](./assets/animations/) e [tokens de tema](./styles/foundations.css).
+<img src="./assets/logos/logo_initials.png" width="64" alt="EP logo" />
 
-A biblioteca de animações inclui os seguintes recursos Lottie utilizados pelo layout editorial:
+</div>
 
-| Animação | Aplicação | Variantes |
-|---|---|---|
-| Award | Projetos Selecionados | [Grafite](./assets/animations/lottie_award_graphite.json) · [Branco](./assets/animations/lottie_award_white.json) · [Cobre](./assets/animations/lottie_award_copper.json) |
-| Search-to-X | Controles dos painéis Sobre Mim | [Grafite](./assets/animations/lottie_search_to_x_graphite.json) · [Branco](./assets/animations/lottie_search_to_x_white.json) · [Cobre](./assets/animations/lottie_search_to_x_copper.json) |
-
-### Biblioteca de Badges
-
-A biblioteca centralizada contém 56 badges SVG: 47 de tecnologias, 3 de licenças e 6 de status. Novos relatórios usam links textuais de Topics e tags informativas de Methods. O gerador canônico é `tools/render_badges.py`. Consulte a [documentação da biblioteca](./docs/badges.pt-BR.md).
-
-> [!NOTE]
-> A Landing e o relatório Bike Sharing utilizam a infraestrutura compartilhada. A integração local foi aprovada, e a migração integrada do licenciamento passou nos testes de build e navegador. O deploy da revisão atual do site e a validação pública permanecem pendentes. A revisão dos direitos de terceiros é independente do aceite técnico.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="shared-components"></a>
-
-## Componentes Compartilhados
-
-Os componentes são mantidos no EP Brand e reutilizados quando pertinentes. O [builder canônico](./docs/builder.pt-BR.md) e os templates estruturais compõem a Landing e o relatório Bike Sharing. O conteúdo específico dos consumidores permanece no repositório Portfolio.
-
-| Componente | Fonte |
-|---|---|
-| Configuração institucional | [`config/brand.json`](./config/brand.json) |
-| Componentes web: cards, botões, links, navegação e controles | [`components/web/`](./components/web/) |
-| Rodapés Markdown bilíngues | [`components/markdown/`](./components/markdown/) |
-| Scripts e interações compartilhados | [`scripts/`](./scripts/) |
-| Ordem de dependências | [`config/ui.json`](./config/ui.json) |
-| Traduções compartilhadas | [`config/translations.json`](./config/translations.json) |
-| Preparação da apresentação | [`tools/presentation.py`](./tools/presentation.py) |
-| Validação compartilhada de build | [`tools/validation.py`](./tools/validation.py) |
-| Adaptador Plotly | [Integração e validação](./docs/plotly.pt-BR.md) |
-| Expansão e busca | [Contrato compartilhado](./docs/disclosure.pt-BR.md) |
-| Testes de regressão | [`tests/`](./tests/) |
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="themes-and-internationalization"></a>
-
-## Temas e Internacionalização
-
-A paleta e a tipografia estão centralizadas em [Foundations](./styles/foundations.css). Os temas claro e escuro são definidos por tokens CSS. A biblioteca de movimento, incluindo tokens e animações genéricas, está em [Motion](./styles/motion.css). A ordem de carregamento é definida em [config/ui.json](./config/ui.json).
-
-O [controlador de tema](./scripts/theme.js) resolve e preserva uma preferência única. O [i18n](./scripts/i18n.js) traduz texto, atributos acessíveis, SVG e mensagens dinâmicas por meio de [chaves compartilhadas](./config/translations.json) e traduções locais validadas. O [carregador de ativos](./scripts/assets.js) resolve caminhos, variantes e animações a partir da mesma versão da biblioteca. Os estados dos componentes não são reinicializados pela tradução. Consulte o [contrato técnico](./docs/presentation.pt-BR.md). O [Header e Footer canônicos](./docs/shell.pt-BR.md) consomem os mesmos serviços e componentes compartilhados. O [adaptador Plotly](./docs/plotly.pt-BR.md) está integrado ao relatório Bike Sharing.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="ep-analytical-colour-system"></a>
-
-## Sistema Cromático
-
-O Sistema Cromático separa a codificação visual dos dados da identidade institucional. Escolha a classe conforme a semântica dos dados e, em seguida, a representação, o contraste e a codificação visual redundante adequados.
-
-| Classe | Principal | Secundária | Especializada |
-|---|---|---|---|
-| Categórica | EP Muted Pastel | EP LipariS Adapted | — |
-| Sequencial | Nuuk | Lipari | — |
-| Divergente | Vik | Delphi | Ston |
-| Multissequencial | Fes | — | — |
-| Cíclica | VikO | — | — |
-
-![Nove paletas analíticas; variantes categóricas nos dois temas e sete escalas contínuas](./docs/colormaps-preview.svg)
-
-> [!WARNING]
-> - **Fonte canônica:** A prévia das paletas é gerada diretamente de [config/colormaps.json](./config/colormaps.json), a configuração cromática canônica.
-> - **Origem e atribuição:** As escalas contínuas utilizam Scientific Colour Maps 9.0.0 de Fabio Crameri. EP LipariS Adapted é uma adaptação própria, não uma escala oficial. Consulte a [metodologia e atribuição](./docs/colormaps.pt-BR.md) e a [licença MIT](./LICENSE.pt-BR.md#scientific-colour-maps).
-> - **Acessibilidade:** As paletas categóricas exigem sinais visuais complementares, como marcadores, estilos de linha, padrões ou rótulos. O contraste cromático isolado não garante acessibilidade.
-> - **Integração técnica:** O [adaptador Plotly](./docs/plotly.pt-BR.md) utiliza a configuração cromática centralizada nos 16 gráficos do relatório Bike Sharing.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
+Consulte os [tokens de identidade e tipografia](./styles/foundations.css).
 
 <a id="ecosystem-documentation"></a>
 
-## Documentação do Ecossistema
+<a id="shared-components"></a>
 
-Os contratos técnicos são mantidos neste repositório. Cada documento descreve sua própria responsabilidade e possui uma versão no outro idioma.
+<details>
+<summary><strong>Componentes e Infraestrutura</strong></summary>
 
-### Arquitetura e build
+| Componente | Fonte | Responsabilidade |
+|---|---|---|
+| [Layout](./docs/layout.pt-BR.md) | [`layout.css`](./styles/layout.css) | Grid e contêineres responsivos. |
+| [Editorial](./docs/editorial.pt-BR.md) | [`editorial.html`](./components/web/editorial.html) · [`editorial.css`](./styles/editorial.css) | Tipografia, hierarquia e introdução de projetos. |
+| [Navegação](./docs/navigation.pt-BR.md) | [`navigation.html`](./components/web/navigation.html) · [`links.css`](./styles/links.css) · [`navigation.js`](./scripts/navigation.js) | Links, menus e estados de navegação. |
+| [Botões e Ações](./docs/buttons.pt-BR.md) | [`buttons.html`](./components/web/buttons.html) · [`buttons.css`](./styles/buttons.css) · [`buttons.js`](./scripts/buttons.js) | Controles de ação e avisos localizados. |
+| [Cards e Interações](./docs/interactive.pt-BR.md) | [`interactive.html`](./components/web/interactive.html) · [`interactive.css`](./styles/interactive.css) · [`interactive.js`](./scripts/interactive.js) | Cards, filtros e interação do catálogo. |
+| [Header e Footer](./docs/shell.pt-BR.md) | [`header.html`](./components/web/header.html) · [`footer.html`](./components/web/footer.html) · [`social.html`](./components/web/social.html) · [`header.css`](./styles/header.css) · [`footer.css`](./styles/footer.css) · [`social.css`](./styles/social.css) · [`header.js`](./scripts/header.js) · [`components/markdown/`](./components/markdown/) | Shell compartilhado, navegação social e rodapés Markdown. |
+| [Movimento](./docs/motion.pt-BR.md) | [`motion.html`](./components/web/motion.html) · [`motion.css`](./styles/motion.css) · [`scroll-trigger.js`](./scripts/scroll-trigger.js) | Transições, animações de entrada e movimento reduzido. |
+| [Expansão e Busca](./docs/disclosure.pt-BR.md) | [`disclosure.html`](./components/web/disclosure.html) · [`disclosure.css`](./styles/disclosure.css) · [`fields.css`](./styles/fields.css) · [`disclosure.js`](./scripts/disclosure.js) | Controles reutilizáveis de expansão e busca. |
+| [Analítico](./docs/analytical.pt-BR.md) | [`analytical.html`](./components/web/analytical.html) · [`analytical.css`](./styles/analytical.css) | Métricas, composições de evidências e tabelas. |
+| [Seções de Relatório](./docs/report-sections.pt-BR.md) | [`report_sections.html`](./components/web/report_sections.html) · [`report-sections.css`](./styles/report-sections.css) · [`artifact-explorer.js`](./scripts/artifact-explorer.js) · [`artifact_preview.py`](./tools/artifact_preview.py) | Conclusões, outputs e referências. |
+| [Plotly](./docs/plotly.pt-BR.md) | [`plotly.html`](./components/web/plotly.html) · [`plotly.css`](./styles/plotly.css) · [`plotly.js`](./scripts/plotly.js) · [`plotly_presentation.py`](./tools/plotly_presentation.py) | Apresentação e localização de gráficos. |
+| [Badges](./docs/badges.pt-BR.md) | [`badges.html`](./components/web/badges.html) · [`badges.css`](./styles/badges.css) · [`render_badges.py`](./tools/render_badges.py) · [`badges.json`](./config/badges.json) | Identificação de tecnologias, licenças e status. |
+| [Ícones Animados](./docs/animations.pt-BR.md) | [`animated_icons.html`](./components/web/animated_icons.html) · [`animated-icons.css`](./styles/animated-icons.css) · [`animated-icons.js`](./scripts/animated-icons.js) · [`assets/animations/`](./assets/animations/) | Artes animadas e estados de interação. |
+| [Apresentação](./docs/presentation.pt-BR.md) | [`presentation.py`](./tools/presentation.py) · [`ui.json`](./config/ui.json) · [`localization.html`](./components/web/localization.html) · [`assets.html`](./components/web/assets.html) · [`theme.js`](./scripts/theme.js) · [`i18n.js`](./scripts/i18n.js) · [`assets.js`](./scripts/assets.js) | Serviços compartilhados de tema, idioma e recursos. |
+| [Sistema Cromático](./docs/colormaps.pt-BR.md) | [`colormaps.json`](./config/colormaps.json) | Paletas analíticas canônicas e classificação. |
+| [Builder](./docs/builder.pt-BR.md) | [`builder.py`](./tools/builder.py) · [`resources.py`](./tools/resources.py) · [`routing.py`](./tools/routing.py) · [`base.html`](./templates/base.html) | Composição estática, recursos e rotas. |
+| [Catálogo](./docs/catalog.pt-BR.md) | [`catalog.py`](./tools/catalog.py) · [`schemas/`](./schemas/) | Registro e metadados de projetos. |
+| [Validação](./docs/validation.pt-BR.md) | [`validation.py`](./tools/validation.py) · [`check_schemas.py`](./tools/check_schemas.py) | Contratos de build e validação de schemas. |
+| [Landing](./docs/landing.pt-BR.md) | [`landing.py`](./tools/landing.py) · [`landing.html`](./templates/landing.html) · [`landing_content.html`](./templates/landing_content.html) · [`landing.css`](./styles/landing.css) · [`landing.js`](./scripts/landing.js) | Composição da página institucional. |
+| [Conteúdo de Relatório](./docs/report-content.pt-BR.md) | [`report_content.py`](./tools/report_content.py) · [`report.html`](./templates/report.html) · [`hero_projects.html`](./components/web/hero_projects.html) | Conteúdo dos projetos e evidências autorizadas. |
+| [Guia de Estilo](./docs/style-guide.pt-BR.md) | [`style_guide.py`](./tools/style_guide.py) · [`style_guide.html`](./templates/style_guide.html) · [`style_guide/`](./style_guide/) | Demonstração dos componentes canônicos. |
 
-| Documento | Responsabilidade |
+</details>
+
+<details>
+<summary><strong>Biblioteca de Animações</strong></summary>
+
+A biblioteca contém 12 identidades e 32 arquivos JSON registrados em [config/ui.json](./config/ui.json). A tabela distingue aplicações e artes disponíveis na biblioteca.
+
+| Animação | Aplicação |
 |---|---|
-| [Contrato do builder estático](./docs/builder.pt-BR.md) | Composição de páginas estáticas, distribuição de recursos e validação estrutural. |
-| [Catálogo de projetos e metadados](./docs/catalog.pt-BR.md) | Registro de projetos, metadados e validação do catálogo. |
-| [Validação compartilhada durante o build](./docs/validation.pt-BR.md) | Verificações estruturais compartilhadas, validação de schemas e contratos de build. |
-| [Temas, internacionalização e recursos compartilhados](./docs/presentation.pt-BR.md) | Serviços canônicos de tema, idioma e recursos compartilhados. |
+| [Início](./assets/animations/lottie_home_graphite.json) | Navegação para Início |
+| [Award](./assets/animations/lottie_award_graphite.json) | Projetos Selecionados |
+| [Projetos](./assets/animations/lottie_projects_graphite.json) | Todos os Projetos |
+| [Sobre](./assets/animations/lottie_about_graphite.json) | Sobre Mim |
+| [Gmail](./assets/animations/lottie_gmail_graphite.json) | Contato e navegação social |
+| [LinkedIn](./assets/animations/lottie_linkedin_graphite.json) | Navegação social |
+| [GitHub](./assets/animations/lottie_github_graphite.json) | Navegação social |
+| [Discord](./assets/animations/lottie_discord_graphite.json) | Navegação social |
+| [Knowledge](./assets/animations/lottie_knowledge_graphite.json) | Arte da Knowledge Base na biblioteca |
+| [Search-to-X](./assets/animations/lottie_search_to_x_graphite.json) | Controles de busca e expansão |
+| [Checkbox](./assets/animations/lottie-checkbox-v1-orange.json) | Arte de controle Checkbox |
+| [Initials](./assets/animations/lottie_initials.json) | Arte das iniciais institucionais |
 
-### Sistema de design
+**Variantes cromáticas:** dez identidades têm Grafite, Branco e Cobre; Checkbox e Initials possuem um arquivo cada. Os links das animações com variantes apontam para a versão grafite; todas as versões estão em [assets/animations/](./assets/animations/). Autoria e proveniência: [documentação técnica](./docs/animations.pt-BR.md).
 
-| Documento | Responsabilidade |
-|---|---|
-| [Guia de Estilo](./docs/style-guide.pt-BR.md) | Demonstração de componentes, referência editorial e revisão local. |
-| [Layout editorial canônico](./docs/layout.pt-BR.md) | Contêineres editoriais responsivos, grids e recursos tipográficos. |
-| [Biblioteca de Movimento](./docs/motion.pt-BR.md) | Animações de entrada, transições e preferências de movimento compartilhadas. |
-| [Autoria e proveniência das animações](./docs/animations.pt-BR.md) | Autoria, proveniência e integração das artes de animação compartilhadas. |
-| [Biblioteca de Badges EP](./docs/badges.pt-BR.md) | Especificações visuais, uso, proveniência e manutenção da biblioteca compartilhada de badges. |
+</details>
 
-### Componentes compartilhados
+<details>
+<summary><strong>Biblioteca de Badges</strong></summary>
 
-| Documento | Responsabilidade |
-|---|---|
-| [Cabeçalho e Rodapé](./docs/shell.pt-BR.md) | Composição compartilhada do cabeçalho e rodapé, responsabilidades e validação. |
-| [Links e Navegação](./docs/navigation.pt-BR.md) | Links compartilhados, controles de navegação e estados contextuais de interação. |
-| [Botões e Ações](./docs/buttons.pt-BR.md) | Controles de ação compartilhados, contratos de interação e avisos localizados. |
-| [Cards e Componentes Interativos](./docs/interactive.pt-BR.md) | Cards de projetos, interações do catálogo e integração dos consumidores. |
-| [Expansíveis e busca compartilhados](./docs/disclosure.pt-BR.md) | Linhas expansíveis reutilizáveis, controles de busca e estados contextuais de interação. |
-| [Componentes editoriais](./docs/editorial.pt-BR.md) | Hierarquia editorial compartilhada, tipografia e composição da introdução de projetos. |
+56 SVGs: 47 tecnologias, 3 licenças e 6 status. Novos relatórios utilizam links textuais de Topics e tags informativas de Methods. Gerador: [`render_badges.py`](./tools/render_badges.py). [Documentação](./docs/badges.pt-BR.md).
 
-### Apresentação analítica
+</details>
 
-| Documento | Responsabilidade |
-|---|---|
-| [Componentes analíticos](./docs/analytical.pt-BR.md) | Primitivas compartilhadas de relatório para métricas, composições de evidências e tabelas editoriais. |
-| [Sistema Cromático](./docs/colormaps.pt-BR.md) | Classificação semântica das cores, seleção de paletas e aplicações analíticas. |
-| [Adaptador de apresentação Plotly](./docs/plotly.pt-BR.md) | Integração de gráficos, localização, adaptação de temas e validação. |
+<a id="themes-and-internationalization"></a>
 
-### Integração dos consumidores
+<details>
+<summary><strong>Temas e Internacionalização</strong></summary>
 
-| Documento | Responsabilidade |
-|---|---|
-| [Integração da Landing](./docs/landing.pt-BR.md) | Composição da página institucional, configuração e contratos compartilhados de interação. |
-| [Contrato genérico do consumidor de relatório (schema v2)](./docs/report-content.pt-BR.md) | Conteúdo de relatório, metadados e recursos de evidência autorizados sob responsabilidade do projeto. |
-| [Seções de relatório](./docs/report-sections.pt-BR.md) | Seções reutilizáveis de relatório, conclusões, referências e navegação de evidências. |
+- **Temas:** claro e escuro, com tokens semânticos compartilhados em [Foundations](./styles/foundations.css).
+- **Persistência:** o [controlador de tema](./scripts/theme.js) preserva uma preferência única.
+- **Internacionalização:** inglês e português brasileiro, via [i18n](./scripts/i18n.js) e [chaves compartilhadas](./config/translations.json), com traduções locais validadas.
+- **Localização:** textos, atributos acessíveis, SVG e mensagens dinâmicas; a tradução preserva o estado dos componentes.
+- **Recursos:** o [carregador](./scripts/assets.js) resolve caminhos, variantes e animações da mesma versão.
+- **Gráficos:** o [adaptador Plotly](./docs/plotly.pt-BR.md) integra tema e idioma sem alterar valores analíticos.
+- **Contrato técnico:** [serviços de apresentação](./docs/presentation.pt-BR.md).
+
+</details>
+
+<a id="ep-analytical-colour-system"></a>
+
+<details>
+<summary><strong>Sistema Cromático</strong></summary>
+
+Escolha a classe pela semântica dos dados, depois a representação e o contraste adequados.
+
+| Nome | Classe | Paleta |
+|---|---|---|
+| EP Muted Pastel | Categórica<br><sub>Principal</sub> | Claro<br><img src="./style_guide/samples/palette-ep-muted-pastel-light.svg" width="200" alt="EP Muted Pastel (light)" /><br>Escuro<br><img src="./style_guide/samples/palette-ep-muted-pastel-dark.svg" width="200" alt="EP Muted Pastel (dark)" /> |
+| EP LipariS Adapted | Categórica<br><sub>Secundária</sub> | Claro<br><img src="./style_guide/samples/palette-ep-lipari-adapted-light.svg" width="200" alt="EP LipariS Adapted (light)" /><br>Escuro<br><img src="./style_guide/samples/palette-ep-lipari-adapted-dark.svg" width="200" alt="EP LipariS Adapted (dark)" /> |
+| Nuuk | Sequencial<br><sub>Principal</sub> | <img src="./style_guide/samples/palette-nuuk-shared.svg" width="200" alt="Nuuk (shared)" /> |
+| Lipari | Sequencial<br><sub>Secundária</sub> | <img src="./style_guide/samples/palette-lipari-shared.svg" width="200" alt="Lipari (shared)" /> |
+| Vik | Divergente<br><sub>Principal</sub> | <img src="./style_guide/samples/palette-vik-shared.svg" width="200" alt="Vik (shared)" /> |
+| Delphi | Divergente<br><sub>Secundária</sub> | <img src="./style_guide/samples/palette-delphi-shared.svg" width="200" alt="Delphi (shared)" /> |
+| Ston | Divergente<br><sub>Especializada</sub> | <img src="./style_guide/samples/palette-ston-shared.svg" width="200" alt="Ston (shared)" /> |
+| Fes | Multissequencial<br><sub>Principal</sub> | <img src="./style_guide/samples/palette-fes-shared.svg" width="200" alt="Fes (shared)" /> |
+| VikO | Cíclica<br><sub>Principal</sub> | <img src="./style_guide/samples/palette-vikO-shared.svg" width="200" alt="VikO (shared)" /> |
+
+**Fonte e uso:** as amostras existentes do Style Guide representam [config/colormaps.json](./config/colormaps.json). As duas paletas categóricas adaptam-se ao tema; as sete escalas contínuas mantêm os valores originais. Utilize marcadores, estilos de linha, padrões ou rótulos como codificação complementar; contraste isolado não garante acessibilidade. As escalas contínuas são Scientific Colour Maps 9.0.0 de Fabio Crameri; EP LipariS Adapted é uma adaptação própria, não oficial. Consulte [metodologia](./docs/colormaps.pt-BR.md) · [MIT](./LICENSE.pt-BR.md#scientific-colour-maps).
+
+</details>
+
+> [!NOTE]
+> A Landing e o relatório Bike Sharing utilizam a infraestrutura compartilhada. A integração local foi aprovada, e a migração integrada do licenciamento passou nos testes de build e navegador. O deploy da revisão atual do site e a validação pública permanecem pendentes. A revisão dos direitos de terceiros é independente do aceite técnico.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -628,9 +597,12 @@ ep-brand-assets/
 
 ## Uso e Integração
 
-A configuração [brand.json](./config/brand.json) define `asset_root` como caminho relativo à versão do EP Brand consumida. O builder resolve os recursos a partir do mesmo checkout ou referência imutável que fornece os componentes, sem dependência de uma branch mutável.
-
-Os templates de `components/web/` são macros Jinja com escape HTML. O módulo [`tools/presentation.py`](./tools/presentation.py) prepara o ambiente Jinja, as referências de mensagens e os recursos do head na ordem de `config/ui.json`. O [builder](./docs/builder.pt-BR.md) reutiliza esse contrato para páginas estáticas explicitamente declaradas, incluindo a Landing e o relatório Bike Sharing integrados. Os templates de rodapé Markdown seguem a convenção editorial compartilhada, independentemente da composição das páginas web. Não renomeie ativos compartilhados sem verificar os consumidores. Nenhuma geração local publica mudanças.
+- **Versionamento:** consuma a biblioteca por checkout ou referência Git imutável. [brand.json](./config/brand.json) define `asset_root` relativo à versão consumida.
+- **Componentes:** as macros Jinja de [components/web/](./components/web/) utilizam escape HTML; os [rodapés Markdown](./components/markdown/) são independentes da composição web.
+- **Apresentação:** [`presentation.py`](./tools/presentation.py) prepara o ambiente Jinja, mensagens e recursos na ordem de [config/ui.json](./config/ui.json).
+- **Build e distribuição:** o [builder canônico](./docs/builder.pt-BR.md) compõe as páginas declaradas e resolve recursos da mesma versão, incluindo Landing e Bike Sharing.
+- **Integração de projetos:** respeite o [contrato de catálogo](./docs/catalog.pt-BR.md) e mantenha dados, análises e conteúdo específico no consumidor.
+- **Publicação:** verifique consumidores antes de renomear recursos; geração local não publica mudanças.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -640,21 +612,68 @@ Os templates de `components/web/` são macros Jinja com escape HTML. O módulo [
 
 ## Testes e Validação
 
-Use um ambiente isolado fora do repositório (referência de validação: Python 3.14.4). Instale as versões fixadas de build/testes; um navegador compatível com Chromium é uma dependência de sistema separada. A partir da raiz:
+Execute os procedimentos a partir da raiz do EP Brand Assets. A validação de referência utilizou Python 3.14.4 e um navegador compatível com Chromium, instalado separadamente.
 
-<details>
-<summary><strong>Reproduzir a validação</strong></summary>
+**1. Prepare um ambiente isolado**
+
+Crie um ambiente virtual fora do repositório e ative-o.
 
 ```bash
 python3 -m venv "$HOME/Downloads/ep-brand-test-env"
-"$HOME/Downloads/ep-brand-test-env/bin/python" -m pip install -r requirements-test.txt
-"$HOME/Downloads/ep-brand-test-env/bin/python" -m pip check
-"$HOME/Downloads/ep-brand-test-env/bin/python" -B tests/support.py
+source "$HOME/Downloads/ep-brand-test-env/bin/activate"
 ```
 
-</details>
+**2. Instale as dependências fixadas**
 
-`UI_TEST_BROWSER` permite informar o executável do navegador. Registre sua versão efetiva para reprodutibilidade; o binário do navegador não é fixado pelo pip. A suíte completa confere as versões instaladas nos dois manifestos. A suíte utiliza o manifesto de dependências, os componentes canônicos e as fontes reais do repositório. Os testes de componentes não substituem o aceite visual e funcional integrado no GitHub Pages. A suíte exige o player Lottie real, fixado em `config/ui.json`, e testa os serviços globais. O transporte real do formulário, o deploy da revisão atual do site e o aceite público permanecem pendentes.
+O manifesto de testes inclui o de build; verifique as dependências instaladas.
+
+```bash
+python -m pip install -r requirements-test.txt
+python -m pip check
+```
+
+**3. Execute os testes automatizados**
+
+A suíte completa utiliza as fontes reais, componentes canônicos, runtime Lottie fixado e serviços de apresentação.
+
+```bash
+python -B tests/support.py
+```
+
+**4. Verifique os contratos estruturais**
+
+Execute o teste direcionado de validação; a suíte completa também verifica esses contratos.
+
+```bash
+python -B tests/test_validation.py
+```
+
+**5. Valide a integração visual**
+
+O [Guia de Estilo](./docs/style-guide.pt-BR.md) contém o procedimento reproduzível de build integrado, com plano explícito e saída isolada. Requer o Portfolio disponível localmente. Inspecione a composição gerada, sem publicar.
+
+Ajuste `PORTFOLIO_ROOT` para o checkout local e mantenha a saída fora dos repositórios. O comando acrescenta o Guia de Estilo a uma cópia temporária do plano, sem alterar o original.
+
+```bash
+export PORTFOLIO_ROOT="../data-science-portfolio"
+WORK=$(mktemp -d "$HOME/Downloads/ep-style-guide-XXXXXX") &&
+export WORK &&
+python -B - <<'PYCODE' &&
+import json, os
+from pathlib import Path
+source = Path(os.environ['PORTFOLIO_ROOT'])
+plan = json.loads((source / 'config/site-plan.json').read_text(encoding='utf-8'))
+page = json.loads(Path('style_guide/editorial.json').read_text(encoding='utf-8'))
+assert not any(p['kind'] == 'style_guide' for p in plan['pages'])
+plan['pages'].append(page)
+(Path(os.environ['WORK']) / 'editorial-plan.json').write_text(
+    json.dumps(plan, ensure_ascii=False, indent=2), encoding='utf-8')
+PYCODE
+python -B tools/builder.py --source "$PORTFOLIO_ROOT" \
+  --plan "$WORK/editorial-plan.json" --output "$WORK/site" --complete-site
+```
+
+**Observações:** `UI_TEST_BROWSER` permite selecionar o executável; registre a versão real do navegador, não fixada pelo pip. A suíte confere as versões dos dois manifestos. Os testes não substituem o aceite visual e funcional no GitHub Pages. O transporte real do formulário, deploy da revisão atual e aceite público permanecem pendentes.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

@@ -12,10 +12,8 @@
 
 <div align="center">
 
-[Overview](#overview) · [Visual Identity](#visual-identity) · [Shared Components](#shared-components) · [Themes and Internationalization](#themes-and-internationalization) · [Colour System](#ep-analytical-colour-system)  
-
-[Ecosystem Documentation](#ecosystem-documentation) · [Directory Structure](#directory-structure) · [Usage and Integration](#usage-and-integration) · [Testing and Validation](#testing-and-validation) · [Related Repositories](#related-repositories)  
-[License](#license) · [Contact](#contact)
+[Overview](#overview) · [Visual Identity](#visual-identity) · [Directory Structure](#directory-structure) · [Usage and Integration](#usage-and-integration)  
+[Testing and Validation](#testing-and-validation) · [Related Repositories](#related-repositories) · [License](#license) · [Contact](#contact)
 
 </div>
 
@@ -35,149 +33,120 @@ Consuming projects retain their own data, analyses and project-specific content.
 
 ## Visual Identity
 
-The identity uses the EP logo, institutional graphite and copper palette, shared typography, social icons and Lottie animations. The institutional palette is distinct from the analytical colour system.
+The institutional identity combines the EP logo, graphite and copper, Manrope and Inter typography, icons and animation. Analytical colour encoding is independent of branding.
 
-| Asset | Preview | File |
-|---|---|---|
-| EP logo | <img src="assets/logos/logo_initials.png" width="64" alt="EP logo" /> | [`logo_initials.png`](./assets/logos/logo_initials.png) |
-| GitHub | <img src="assets/icons/github_icon.svg" width="26" alt="GitHub" /> | [`github_icon.svg`](./assets/icons/github_icon.svg) |
-| LinkedIn | <img src="assets/icons/linkedin_icon.svg" width="26" alt="LinkedIn" /> | [`linkedin_icon.svg`](./assets/icons/linkedin_icon.svg) |
-| Email | <img src="assets/icons/gmail_icon.svg" width="26" alt="Email" /> | [`gmail_icon.svg`](./assets/icons/gmail_icon.svg) |
-| Discord | <img src="assets/icons/discord_icon.svg" width="26" alt="Discord" /> | [`discord_icon.svg`](./assets/icons/discord_icon.svg) |
+<div align="center">
 
-See [animations](./assets/animations/) and [theme tokens](./styles/foundations.css).
+<img src="./assets/logos/logo_initials.png" width="64" alt="EP logo" />
 
-The animation library includes the following Lottie assets used by the editorial layout:
+</div>
 
-| Animation | Application | Variants |
-|---|---|---|
-| Award | Selected Projects | [Graphite](./assets/animations/lottie_award_graphite.json) · [White](./assets/animations/lottie_award_white.json) · [Copper](./assets/animations/lottie_award_copper.json) |
-| Search-to-X | About Me panel controls | [Graphite](./assets/animations/lottie_search_to_x_graphite.json) · [White](./assets/animations/lottie_search_to_x_white.json) · [Copper](./assets/animations/lottie_search_to_x_copper.json) |
-
-### Badge Library
-
-The centralized library contains 56 SVGs: 47 technologies, 3 licenses and 6 statuses. New reports use Topic text links and informational Method tags. The canonical generator is `tools/render_badges.py`. See the [badge library documentation](./docs/badges.md).
-
-> [!NOTE]
-> The Landing and the Bike Sharing report use the shared infrastructure. Their local integration has been accepted, and the integrated licensing migration passed build and browser tests. Deployment of the current site revision and public validation remain pending. Third-party rights reviews remain separate from technical acceptance.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="shared-components"></a>
-
-## Shared Components
-
-Components are maintained in EP Brand and reused where relevant. The canonical [builder](./docs/builder.md) and structural templates compose the Landing and the Bike Sharing report. Consumer-specific content remains in the Portfolio repository.
-
-| Component | Source |
-|---|---|
-| Institutional configuration | [`config/brand.json`](./config/brand.json) |
-| Web components: cards, buttons, links, navigation and controls | [`components/web/`](./components/web/) |
-| Bilingual Markdown footers | [`components/markdown/`](./components/markdown/) |
-| Shared scripts and interactions | [`scripts/`](./scripts/) |
-| Dependency order | [`config/ui.json`](./config/ui.json) |
-| Shared translations | [`config/translations.json`](./config/translations.json) |
-| Presentation preparation | [`tools/presentation.py`](./tools/presentation.py) |
-| Shared build-time validation | [`tools/validation.py`](./tools/validation.py) |
-| Plotly adapter | [Integration and validation](./docs/plotly.md) |
-| Disclosure and search | [Shared control contract](./docs/disclosure.md) |
-| Regression tests | [`tests/`](./tests/) |
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="themes-and-internationalization"></a>
-
-## Themes and Internationalization
-
-The palette and typography are centralized in [Foundations](./styles/foundations.css). Light and dark themes are defined by CSS tokens. Shared motion tokens and generic animations live in [Motion](./styles/motion.css). Loading order is declared in [config/ui.json](./config/ui.json).
-
-The [theme controller](./scripts/theme.js) resolves and persists a single preference. [Internationalization](./scripts/i18n.js) binds text, accessible attributes, SVG labels and dynamic messages using [shared keys](./config/translations.json) and validated local translations. The [asset loader](./scripts/assets.js) resolves paths, variants and animations from the same library version. Translation does not reset component state. See the [technical contract](./docs/presentation.md). The [canonical Header and Footer](./docs/shell.md) consume these same services and shared components. The [Plotly adapter](./docs/plotly.md) is integrated into the Bike Sharing report.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="ep-analytical-colour-system"></a>
-
-## Colour System
-
-The Colour System separates visual encoding of data from institutional branding. Choose the class according to the data semantics, then the appropriate representation, contrast and redundant visual encoding.
-
-| Class | Primary | Secondary | Specialized |
-|---|---|---|---|
-| Categorical | EP Muted Pastel | EP LipariS Adapted | — |
-| Sequential | Nuuk | Lipari | — |
-| Diverging | Vik | Delphi | Ston |
-| Multi-sequential | Fes | — | — |
-| Cyclic | VikO | — | — |
-
-![Nine analytical palettes; categorical variants in both themes and seven continuous scales](./docs/colormaps-preview.svg)
-
-> [!WARNING]
-> - **Source of Truth:** The palette preview is generated directly from [config/colormaps.json](./config/colormaps.json), the canonical colour configuration.
-> - **Origin and Attribution:** Continuous scales use Scientific Colour Maps 9.0.0 by Fabio Crameri. EP LipariS Adapted is a custom adaptation, not an official scale. See the [methodology and attribution](./docs/colormaps.md) and [MIT license](./LICENSE.md#scientific-colour-maps).
-> - **Accessibility:** Categorical palettes require complementary visual cues, such as markers, line styles, patterns or labels. Colour contrast alone does not guarantee accessibility.
-> - **Technical Integration:** The [Plotly adapter](./docs/plotly.md) consumes the canonical colour configuration for the 16 charts in the Bike Sharing report.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
+See the [identity and typography tokens](./styles/foundations.css).
 
 <a id="ecosystem-documentation"></a>
 
-## Ecosystem Documentation
+<a id="shared-components"></a>
 
-Technical contracts are maintained in this repository. Each document describes its own responsibility and has a counterpart in the other language.
+<details>
+<summary><strong>Shared Components and Infrastructure</strong></summary>
 
-### Architecture and build
+| Component | Source | Responsibility |
+|---|---|---|
+| [Layout](./docs/layout.md) | [`layout.css`](./styles/layout.css) | Responsive grid and containers. |
+| [Editorial](./docs/editorial.md) | [`editorial.html`](./components/web/editorial.html) · [`editorial.css`](./styles/editorial.css) | Typography, hierarchy and project introduction. |
+| [Navigation](./docs/navigation.md) | [`navigation.html`](./components/web/navigation.html) · [`links.css`](./styles/links.css) · [`navigation.js`](./scripts/navigation.js) | Links, menus and navigation states. |
+| [Buttons & Actions](./docs/buttons.md) | [`buttons.html`](./components/web/buttons.html) · [`buttons.css`](./styles/buttons.css) · [`buttons.js`](./scripts/buttons.js) | Action controls and localized notices. |
+| [Cards & Interactive](./docs/interactive.md) | [`interactive.html`](./components/web/interactive.html) · [`interactive.css`](./styles/interactive.css) · [`interactive.js`](./scripts/interactive.js) | Cards, filters and catalogue interaction. |
+| [Header & Footer](./docs/shell.md) | [`header.html`](./components/web/header.html) · [`footer.html`](./components/web/footer.html) · [`social.html`](./components/web/social.html) · [`header.css`](./styles/header.css) · [`footer.css`](./styles/footer.css) · [`social.css`](./styles/social.css) · [`header.js`](./scripts/header.js) · [`components/markdown/`](./components/markdown/) | Shared shell, social navigation and Markdown footers. |
+| [Motion](./docs/motion.md) | [`motion.html`](./components/web/motion.html) · [`motion.css`](./styles/motion.css) · [`scroll-trigger.js`](./scripts/scroll-trigger.js) | Transitions, entry animations and reduced motion. |
+| [Disclosure & Search](./docs/disclosure.md) | [`disclosure.html`](./components/web/disclosure.html) · [`disclosure.css`](./styles/disclosure.css) · [`fields.css`](./styles/fields.css) · [`disclosure.js`](./scripts/disclosure.js) | Reusable disclosure and search controls. |
+| [Analytical](./docs/analytical.md) | [`analytical.html`](./components/web/analytical.html) · [`analytical.css`](./styles/analytical.css) | Metrics, evidence compositions and tables. |
+| [Report Sections](./docs/report-sections.md) | [`report_sections.html`](./components/web/report_sections.html) · [`report-sections.css`](./styles/report-sections.css) · [`artifact-explorer.js`](./scripts/artifact-explorer.js) · [`artifact_preview.py`](./tools/artifact_preview.py) | Conclusions, outputs and references. |
+| [Plotly](./docs/plotly.md) | [`plotly.html`](./components/web/plotly.html) · [`plotly.css`](./styles/plotly.css) · [`plotly.js`](./scripts/plotly.js) · [`plotly_presentation.py`](./tools/plotly_presentation.py) | Chart presentation and localization. |
+| [Badges](./docs/badges.md) | [`badges.html`](./components/web/badges.html) · [`badges.css`](./styles/badges.css) · [`render_badges.py`](./tools/render_badges.py) · [`badges.json`](./config/badges.json) | Technology, licence and status identification. |
+| [Animated Icons](./docs/animations.md) | [`animated_icons.html`](./components/web/animated_icons.html) · [`animated-icons.css`](./styles/animated-icons.css) · [`animated-icons.js`](./scripts/animated-icons.js) · [`assets/animations/`](./assets/animations/) | Animated artwork and interactive states. |
+| [Presentation](./docs/presentation.md) | [`presentation.py`](./tools/presentation.py) · [`ui.json`](./config/ui.json) · [`localization.html`](./components/web/localization.html) · [`assets.html`](./components/web/assets.html) · [`theme.js`](./scripts/theme.js) · [`i18n.js`](./scripts/i18n.js) · [`assets.js`](./scripts/assets.js) | Shared theme, locale and resource services. |
+| [Colour System](./docs/colormaps.md) | [`colormaps.json`](./config/colormaps.json) | Canonical analytical palettes and classification. |
+| [Builder](./docs/builder.md) | [`builder.py`](./tools/builder.py) · [`resources.py`](./tools/resources.py) · [`routing.py`](./tools/routing.py) · [`base.html`](./templates/base.html) | Static composition, resources and routes. |
+| [Catalogue](./docs/catalog.md) | [`catalog.py`](./tools/catalog.py) · [`schemas/`](./schemas/) | Project registration and metadata. |
+| [Validation](./docs/validation.md) | [`validation.py`](./tools/validation.py) · [`check_schemas.py`](./tools/check_schemas.py) | Build contracts and schema validation. |
+| [Landing](./docs/landing.md) | [`landing.py`](./tools/landing.py) · [`landing.html`](./templates/landing.html) · [`landing_content.html`](./templates/landing_content.html) · [`landing.css`](./styles/landing.css) · [`landing.js`](./scripts/landing.js) | Institutional page composition. |
+| [Report Content](./docs/report-content.md) | [`report_content.py`](./tools/report_content.py) · [`report.html`](./templates/report.html) · [`hero_projects.html`](./components/web/hero_projects.html) | Project-owned content and authorized evidence. |
+| [Style Guide](./docs/style-guide.md) | [`style_guide.py`](./tools/style_guide.py) · [`style_guide.html`](./templates/style_guide.html) · [`style_guide/`](./style_guide/) | Demonstration of canonical components. |
 
-| Document | Responsibility |
+</details>
+
+<details>
+<summary><strong>Animation Library</strong></summary>
+
+The library contains 12 identities and 32 JSON files registered in [config/ui.json](./config/ui.json). The table distinguishes applications and artwork available in the library.
+
+| Animation | Application |
 |---|---|
-| [Static builder contract](./docs/builder.md) | Static page composition, resource distribution and structural validation. |
-| [Project catalog and metadata](./docs/catalog.md) | Project registration, metadata and catalog validation. |
-| [Shared build-time validation](./docs/validation.md) | Shared structural checks, schema validation and build-time contracts. |
-| [Themes, internationalization and shared assets](./docs/presentation.md) | Canonical theme, locale and shared resource services. |
+| [Home](./assets/animations/lottie_home_graphite.json) | Home navigation |
+| [Award](./assets/animations/lottie_award_graphite.json) | Selected Projects |
+| [Projects](./assets/animations/lottie_projects_graphite.json) | All Projects |
+| [About](./assets/animations/lottie_about_graphite.json) | About Me |
+| [Gmail](./assets/animations/lottie_gmail_graphite.json) | Contact and social navigation |
+| [LinkedIn](./assets/animations/lottie_linkedin_graphite.json) | Social navigation |
+| [GitHub](./assets/animations/lottie_github_graphite.json) | Social navigation |
+| [Discord](./assets/animations/lottie_discord_graphite.json) | Social navigation |
+| [Knowledge](./assets/animations/lottie_knowledge_graphite.json) | Knowledge Base artwork in the library |
+| [Search-to-X](./assets/animations/lottie_search_to_x_graphite.json) | Search and disclosure controls |
+| [Checkbox](./assets/animations/lottie-checkbox-v1-orange.json) | Checkbox control artwork |
+| [Initials](./assets/animations/lottie_initials.json) | Institutional initials artwork |
 
-### Design system
+**Colour variants:** ten identities have Graphite, White and Copper versions; Checkbox and Initials have one file each. Links for variant-based animations point to the graphite version; all versions are in [assets/animations/](./assets/animations/). Authorship and provenance: [technical documentation](./docs/animations.md).
 
-| Document | Responsibility |
-|---|---|
-| [Style Guide](./docs/style-guide.md) | Component demonstration, editorial reference and local review. |
-| [Canonical editorial layout](./docs/layout.md) | Responsive editorial containers, grids and typography resources. |
-| [Motion Library](./docs/motion.md) | Shared entry animations, transitions and motion preferences. |
-| [Animation authorship and provenance](./docs/animations.md) | Authorship, provenance and integration of shared animation artwork. |
-| [EP Badge Library](./docs/badges.md) | Visual specifications, usage, provenance and maintenance of the shared badge library. |
+</details>
 
-### Shared components
+<details>
+<summary><strong>Badge Library</strong></summary>
 
-| Document | Responsibility |
-|---|---|
-| [Header and Footer](./docs/shell.md) | Shared header and footer composition, ownership and validation. |
-| [Links & Navigation](./docs/navigation.md) | Shared links, navigation controls and contextual interaction states. |
-| [Buttons & Actions](./docs/buttons.md) | Shared action controls, interaction contracts and localized notices. |
-| [Cards & Interactive Components](./docs/interactive.md) | Project cards, catalog interactions and consumer integration. |
-| [Shared disclosure and search](./docs/disclosure.md) | Reusable disclosure rows, search controls and contextual interaction states. |
-| [Editorial components](./docs/editorial.md) | Shared editorial hierarchy, typography and project introduction composition. |
+56 SVGs: 47 technologies, 3 licences and 6 statuses. New reports use Topic text links and informational Method tags. Generator: [`render_badges.py`](./tools/render_badges.py). [Documentation](./docs/badges.md).
 
-### Analytical presentation
+</details>
 
-| Document | Responsibility |
-|---|---|
-| [Analytical components](./docs/analytical.md) | Shared report primitives for metrics, evidence compositions and editorial tables. |
-| [Colour System](./docs/colormaps.md) | Semantic colour classification, palette selection and analytical applications. |
-| [Plotly presentation adapter](./docs/plotly.md) | Chart integration, localization, theme adaptation and validation. |
+<a id="themes-and-internationalization"></a>
 
-### Consumer integration
+<details>
+<summary><strong>Themes and Internationalization</strong></summary>
 
-| Document | Responsibility |
-|---|---|
-| [Landing integration](./docs/landing.md) | Institutional page composition, configuration and shared interaction contracts. |
-| [Generic report consumer contract (schema v2)](./docs/report-content.md) | Project-owned report content, metadata and authorized evidence resources. |
-| [Report sections](./docs/report-sections.md) | Reusable report sections, conclusions, references and evidence navigation. |
+- **Themes:** light and dark, with shared semantic tokens in [Foundations](./styles/foundations.css).
+- **Persistence:** the [theme controller](./scripts/theme.js) preserves a single preference.
+- **Internationalization:** English and Brazilian Portuguese, via [i18n](./scripts/i18n.js) and [shared keys](./config/translations.json), with validated local translations.
+- **Localization:** text, accessible attributes, SVG and dynamic messages; translation preserves component state.
+- **Assets:** the [loader](./scripts/assets.js) resolves paths, variants and animations from the same version.
+- **Charts:** the [Plotly adapter](./docs/plotly.md) integrates theme and locale without changing analytical values.
+- **Technical contract:** [presentation services](./docs/presentation.md).
+
+</details>
+
+<a id="ep-analytical-colour-system"></a>
+
+<details>
+<summary><strong>Colour System</strong></summary>
+
+Choose the class according to data semantics, then the appropriate representation and contrast.
+
+| Name | Class | Palette |
+|---|---|---|
+| EP Muted Pastel | Categorical<br><sub>Primary</sub> | Light<br><img src="./style_guide/samples/palette-ep-muted-pastel-light.svg" width="200" alt="EP Muted Pastel (light)" /><br>Dark<br><img src="./style_guide/samples/palette-ep-muted-pastel-dark.svg" width="200" alt="EP Muted Pastel (dark)" /> |
+| EP LipariS Adapted | Categorical<br><sub>Secondary</sub> | Light<br><img src="./style_guide/samples/palette-ep-lipari-adapted-light.svg" width="200" alt="EP LipariS Adapted (light)" /><br>Dark<br><img src="./style_guide/samples/palette-ep-lipari-adapted-dark.svg" width="200" alt="EP LipariS Adapted (dark)" /> |
+| Nuuk | Sequential<br><sub>Primary</sub> | <img src="./style_guide/samples/palette-nuuk-shared.svg" width="200" alt="Nuuk (shared)" /> |
+| Lipari | Sequential<br><sub>Secondary</sub> | <img src="./style_guide/samples/palette-lipari-shared.svg" width="200" alt="Lipari (shared)" /> |
+| Vik | Diverging<br><sub>Primary</sub> | <img src="./style_guide/samples/palette-vik-shared.svg" width="200" alt="Vik (shared)" /> |
+| Delphi | Diverging<br><sub>Secondary</sub> | <img src="./style_guide/samples/palette-delphi-shared.svg" width="200" alt="Delphi (shared)" /> |
+| Ston | Diverging<br><sub>Specialized</sub> | <img src="./style_guide/samples/palette-ston-shared.svg" width="200" alt="Ston (shared)" /> |
+| Fes | Multi-sequential<br><sub>Primary</sub> | <img src="./style_guide/samples/palette-fes-shared.svg" width="200" alt="Fes (shared)" /> |
+| VikO | Cyclic<br><sub>Primary</sub> | <img src="./style_guide/samples/palette-vikO-shared.svg" width="200" alt="VikO (shared)" /> |
+
+**Source and use:** the existing Style Guide samples represent [config/colormaps.json](./config/colormaps.json). Both categorical palettes adapt to the theme; the seven continuous scales retain their original values. Use markers, line styles, patterns or labels as complementary encoding; contrast alone does not guarantee accessibility. Continuous scales are Scientific Colour Maps 9.0.0 by Fabio Crameri; EP LipariS Adapted is a custom, unofficial adaptation. See [methodology](./docs/colormaps.md) · [MIT](./LICENSE.md#scientific-colour-maps).
+
+</details>
+
+> [!NOTE]
+> The Landing and the Bike Sharing report use the shared infrastructure. Their local integration has been accepted, and the integrated licensing migration passed build and browser tests. Deployment of the current site revision and public validation remain pending. Third-party rights reviews remain separate from technical acceptance.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -628,9 +597,12 @@ ep-brand-assets/
 
 ## Usage and Integration
 
-[brand.json](./config/brand.json) declares `asset_root` relative to the consumed EP Brand version. The builder resolves resources from the same checkout or immutable reference as the components, not a mutable branch.
-
-The templates in `components/web/` are HTML-autoescaped Jinja macros. [`tools/presentation.py`](./tools/presentation.py) prepares the Jinja environment, message references and head resources in the order declared by `config/ui.json`. The [builder](./docs/builder.md) reuses this contract for explicitly declared static pages, including the integrated Landing and Bike Sharing report. Markdown footer templates follow the shared editorial convention independently of web page composition. Do not rename shared assets without checking consumers. Local generation does not publish changes.
+- **Versioning:** consume the library through an immutable Git reference or checkout. [brand.json](./config/brand.json) defines `asset_root` relative to the consumed version.
+- **Components:** Jinja macros in [components/web/](./components/web/) use HTML autoescaping; [Markdown footers](./components/markdown/) are independent of web composition.
+- **Presentation:** [`presentation.py`](./tools/presentation.py) prepares the Jinja environment, messages and resources in the order declared in [config/ui.json](./config/ui.json).
+- **Build and distribution:** the [canonical builder](./docs/builder.md) composes declared pages and resolves resources from the same version, including Landing and Bike Sharing.
+- **Project integration:** follow the [catalogue contract](./docs/catalog.md) and keep data, analysis and project-specific content in the consumer.
+- **Publication:** check consumers before renaming assets; local generation does not publish changes.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -640,21 +612,68 @@ The templates in `components/web/` are HTML-autoescaped Jinja macros. [`tools/pr
 
 ## Testing and Validation
 
-Use an isolated environment outside the repository (reference validation: Python 3.14.4). Install the exact build/test pins; a Chromium-compatible browser is a separate system dependency. From the repository root:
+Run the following procedures from the EP Brand Assets root. Reference validation used Python 3.14.4 and a Chromium-compatible browser installed separately.
 
-<details>
-<summary><strong>Reproduce the validation</strong></summary>
+**1. Prepare an isolated environment**
+
+Create a virtual environment outside the repository and activate it.
 
 ```bash
 python3 -m venv "$HOME/Downloads/ep-brand-test-env"
-"$HOME/Downloads/ep-brand-test-env/bin/python" -m pip install -r requirements-test.txt
-"$HOME/Downloads/ep-brand-test-env/bin/python" -m pip check
-"$HOME/Downloads/ep-brand-test-env/bin/python" -B tests/support.py
+source "$HOME/Downloads/ep-brand-test-env/bin/activate"
 ```
 
-</details>
+**2. Install pinned dependencies**
 
-`UI_TEST_BROWSER` can specify the browser executable. Record its actual version for reproducibility; the browser binary is not pinned by pip. The full suite checks installed package versions against both manifests. The suite uses the dependency manifest, canonical components and the actual repository fonts. Component tests do not replace integrated visual and functional acceptance on GitHub Pages. The suite requires the real Lottie player pinned in `config/ui.json` and tests the global presentation services. The real contact transport, deployment of the current site revision and public acceptance remain pending.
+The test manifest includes the build manifest; verify installed dependencies.
+
+```bash
+python -m pip install -r requirements-test.txt
+python -m pip check
+```
+
+**3. Run automated tests**
+
+The full suite uses the actual fonts, canonical components, pinned Lottie runtime and presentation services.
+
+```bash
+python -B tests/support.py
+```
+
+**4. Check structural contracts**
+
+Run the targeted validation test; the full suite also checks these contracts.
+
+```bash
+python -B tests/test_validation.py
+```
+
+**5. Validate visual integration**
+
+The [Style Guide](./docs/style-guide.md) provides the reproducible integrated build procedure, with an explicit plan and isolated output. It requires a local Portfolio checkout. Inspect the generated composition without publishing.
+
+Adjust `PORTFOLIO_ROOT` to the local checkout and keep output outside both repositories. This command adds the Style Guide to a temporary copy of the plan without modifying the original.
+
+```bash
+export PORTFOLIO_ROOT="../data-science-portfolio"
+WORK=$(mktemp -d "$HOME/Downloads/ep-style-guide-XXXXXX") &&
+export WORK &&
+python -B - <<'PYCODE' &&
+import json, os
+from pathlib import Path
+source = Path(os.environ['PORTFOLIO_ROOT'])
+plan = json.loads((source / 'config/site-plan.json').read_text(encoding='utf-8'))
+page = json.loads(Path('style_guide/editorial.json').read_text(encoding='utf-8'))
+assert not any(p['kind'] == 'style_guide' for p in plan['pages'])
+plan['pages'].append(page)
+(Path(os.environ['WORK']) / 'editorial-plan.json').write_text(
+    json.dumps(plan, ensure_ascii=False, indent=2), encoding='utf-8')
+PYCODE
+python -B tools/builder.py --source "$PORTFOLIO_ROOT" \
+  --plan "$WORK/editorial-plan.json" --output "$WORK/site" --complete-site
+```
+
+**Notes:** `UI_TEST_BROWSER` can select the executable; record the actual browser version, which is not pinned by pip. The suite checks versions against both manifests. Tests do not replace visual and functional acceptance on GitHub Pages. Real contact transport, deployment of the current revision and public acceptance remain pending.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
