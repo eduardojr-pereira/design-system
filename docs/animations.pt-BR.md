@@ -12,24 +12,24 @@
 
 ---
 
-Arte de animação EP e integração: Eduardo Junior Pereira. Em 2026-11-27, o titular dos direitos declarou a autoria original da arte de animação criada pelo EP. Trata-se de uma declaração de autoria, não de uma verificação independente dos arquivos originais de design ou dos direitos sobre marcas de terceiros. O registro canônico de execução é `config/ui.json`; suas 12 identidades e seus 32 arquivos JSON permanecem inalterados.
+Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem informada das animações de terceiros é LottieFiles; Award e Search-to-X conservam a fonte MIT comprovada de useAnimations. As demais páginas individuais de origem não foram verificadas. O registro canônico de execução é `config/ui.json`; suas 12 identidades e seus 32 arquivos JSON permanecem inalterados.
 
 <details>
 <summary><strong>Autoria das animações e evidências das fontes</strong></summary>
 
 | ID | Autoria / evidência da fonte | Escopo |
 |---|---|---|
-| `checkbox` | EP — Eduardo Junior Pereira (declarada pelo titular dos direitos) | Autoria original da arte declarada; arquivos originais do projeto não revisados de forma independente. |
-| `initials` | EP — Eduardo Junior Pereira (declarada pelo titular dos direitos) | Autoria original da arte declarada; arquivos originais do projeto não revisados de forma independente. |
-| `home` | EP — Eduardo Junior Pereira (declarada pelo titular dos direitos) | Autoria original da arte declarada; arquivos originais do projeto não revisados de forma independente. |
+| `checkbox` | LottieFiles — origem informada; adaptação/integração EP | Página e licença individuais não verificadas. |
+| `initials` | LottieFiles — origem informada; adaptação/integração EP | Página e licença individuais não verificadas. |
+| `home` | LottieFiles — origem informada; adaptação/integração EP | Página e licença individuais não verificadas. |
 | `award` | [useAnimations](https://github.com/useAnimations/react-useanimations/blob/f7af6f53f6f1a97486ad95756b281a34e9f7c670/icons/award.json) — MIT; adaptação cromática EP | As três variantes diferem da fonte original apenas nos valores RGB estáticos; a animação original é creditada a useAnimations. |
-| `projects` | EP — Eduardo Junior Pereira (declarada pelo titular dos direitos) | Autoria original da arte declarada; arquivos originais do projeto não revisados de forma independente. |
-| `about` | EP — Eduardo Junior Pereira (declarada pelo titular dos direitos) | Autoria original da arte declarada; arquivos originais do projeto não revisados de forma independente. |
-| `gmail` | EP — Eduardo Junior Pereira (declarada pelo titular dos direitos) | Autoria original da animação declarada; os direitos sobre as marcas de terceiros subjacentes são distintos. |
-| `github` | EP — Eduardo Junior Pereira (declarada pelo titular dos direitos) | Autoria original da animação declarada; os direitos sobre as marcas de terceiros subjacentes são distintos. |
-| `linkedin` | EP — Eduardo Junior Pereira (declarada pelo titular dos direitos) | Autoria original da animação declarada; os direitos sobre as marcas de terceiros subjacentes são distintos. |
-| `discord` | EP — Eduardo Junior Pereira (declarada pelo titular dos direitos) | Autoria original da animação declarada; os direitos sobre as marcas de terceiros subjacentes são distintos. |
-| `knowledge` | EP — Eduardo Junior Pereira (declarada pelo titular dos direitos) | Autoria original da arte declarada; arquivos originais do projeto não revisados de forma independente. Os metadados do exportador LottieFiles não identificam uma licença. |
+| `projects` | LottieFiles — origem informada; adaptação/integração EP | Página e licença individuais não verificadas. |
+| `about` | LottieFiles — origem informada; adaptação/integração EP | Página e licença individuais não verificadas. |
+| `gmail` | LottieFiles — origem informada; adaptação/integração EP | Licença individual não verificada; direitos de marca separados. |
+| `github` | LottieFiles — origem informada; adaptação/integração EP | Licença individual não verificada; direitos de marca separados. |
+| `linkedin` | LottieFiles — origem informada; adaptação/integração EP | Licença individual não verificada; direitos de marca separados. |
+| `discord` | LottieFiles — origem informada; adaptação/integração EP | Licença individual não verificada; direitos de marca separados. |
+| `knowledge` | LottieFiles — origem informada; adaptação/integração EP | Página e licença individuais não verificadas. |
 | `search_to_x` | [useAnimations](https://github.com/useAnimations/react-useanimations/blob/f7af6f53f6f1a97486ad95756b281a34e9f7c670/icons/searchToX.json) — MIT; adaptação cromática EP | As três variantes diferem da fonte original apenas nos valores RGB estáticos; a animação original é creditada a useAnimations. |
 
 </details>

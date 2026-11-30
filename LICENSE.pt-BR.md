@@ -228,7 +228,14 @@ Identidade visual autoral EP, composições de badges, arte de animação origin
 ### Arte de animações
 
 - Award e Search-to-X: useAnimations, MIT, fonte original na [revisão fixada](https://github.com/useAnimations/react-useanimations/tree/f7af6f53f6f1a97486ad95756b281a34e9f7c670/icons). As seis variantes EP foram comparadas estruturalmente: apenas os valores RGB diferem. As adaptações EP são alterações de cor.
-- Checkbox, Initials, Home, Projects, About, Gmail, GitHub, LinkedIn, Discord e Knowledge: autoria original das animações EP declarada pelo titular em 2026-11-27; arquivos originais de produção não verificados de forma independente. Direitos sobre marcas sociais subjacentes são distintos.
+- Checkbox, Initials, Home, Projects, About, Gmail, GitHub, LinkedIn, Discord e Knowledge: origem informada LottieFiles; integração e adaptações EP. A [Lottie Simple License](https://lottiefiles.com/page/license) aplica-se aos recursos públicos gratuitos abrangidos por ela; páginas e licenças individuais não foram verificadas. Os direitos das marcas sociais são distintos.
+
+### Imagens e mídias
+
+- Retrato, duas imagens do farol do Contact e três imagens editoriais do About: produção própria do projeto, incluindo produção assistida por IA. A classificação de origem não implica exclusividade autoral sobre material de terceiros.
+- Brasão UFV: [fonte registrada](https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_oficial_da_Universidade_Federal_de_Vi%C3%A7osa.gif). Brasões PUC Minas: [manual de marca 2025](https://www.pucminas.br/Documentos/manual-de-marca-pucminas-2025.pdf). Uso identificativo da formação acadêmica, sujeito às condições institucionais; sem reivindicação de direitos sobre os brasões.
+- Vídeo e poster do CTA: origem e direitos de uso/redistribuição não comprovados. Recursos preservados; este aviso não concede autorização de publicação.
+- Gráficos Bike Sharing: produção analítica própria baseada no [Bike Sharing Dataset — Hadi Fanaee-T, UCI](https://doi.org/10.24432/C5W894), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ### Arte dos badges
 
@@ -241,6 +248,8 @@ Links individuais das fontes e hashes originais estão preservados em `config/ba
 - Simple Icons: [licença CC0 do projeto e ressalva por ícone](https://github.com/simple-icons/simple-icons/blob/801eaab5b70f4933137069397ebbd2ce5f9ad56e/DISCLAIMER.md). Original do dlib correspondente; direitos individuais pendentes.
 - Logo original Vega-Altair corresponde ao arquivo registrado; [licença do repositório](https://github.com/vega/altair/blob/96393197fd039ae313d4ff772f5471a88c2b2a60/LICENSE) não resolve de forma independente os direitos sobre o logo. Original Polars também corresponde; termos da arte pendentes.
 - Demais marcas e artes externas mantêm a proveniência registrada e revisão pendente. Não há reivindicação genérica de autoria ou redistribuição sobre elas.
+
+Os nomes e logotipos tecnológicos e sociais são usados para identificação de tecnologias e canais de contato, não para indicar afiliação, patrocínio ou endosso. Permanecem aplicáveis as políticas de cada titular, inclusive restrições sobre ícones [Adobe](https://www.adobe.com/legal/permissions/icons-web-logos.html), combinação de marca [VS Code](https://code.visualstudio.com/brand), e alterações de símbolos sociais ([LinkedIn](https://brand.linkedin.com/in-logo), [Discord](https://discord.com/branding), [GitHub](https://brand.github.com/foundations/logo), [Google](https://about.google/brand-resource-center/guidance/)). O escudo CSS3 e variantes recortadas ou modificadas sem licença específica comprovada permanecem pendentes. A declaração de ausência de afiliação não substitui direitos de uso ou redistribuição.
 
 ### Dependências distribuídas e paletas analíticas
 

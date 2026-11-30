@@ -238,7 +238,14 @@ EP original visual identity, badge compositions, original animation artwork and 
 ### Animation artwork
 
 - Award and Search-to-X: useAnimations, MIT, original source at [pinned upstream revision](https://github.com/useAnimations/react-useanimations/tree/f7af6f53f6f1a97486ad95756b281a34e9f7c670/icons). All six EP variants were compared structurally: only RGB values differ. EP adaptations are colour changes.
-- Checkbox, Initials, Home, Projects, About, Gmail, GitHub, LinkedIn, Discord and Knowledge: EP original animation authorship declared by the rights holder on 2026-11-27; original production files not independently verified. Rights in underlying social marks are separate.
+- Checkbox, Initials, Home, Projects, About, Gmail, GitHub, LinkedIn, Discord and Knowledge: reported source LottieFiles; EP integration and adaptations. The [Lottie Simple License](https://lottiefiles.com/page/license) applies to qualifying public free assets; individual source pages and licenses have not been verified. Underlying social trademark rights are separate.
+
+### Images and media
+
+- Portrait, two Contact lighthouse images and three About editorial images: own project production, including AI-assisted production. Source classification does not assert exclusive rights over third-party material.
+- UFV crest: [recorded source](https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_oficial_da_Universidade_Federal_de_Vi%C3%A7osa.gif). PUC Minas crests: [2025 brand manual](https://www.pucminas.br/Documentos/manual-de-marca-pucminas-2025.pdf). Used to identify academic credentials, subject to institutional terms; no ownership of the crests is claimed.
+- CTA video and poster: origin and use/redistribution rights not established. Assets retained; this notice does not authorize publication.
+- Bike Sharing charts: original analytical production based on the [Bike Sharing Dataset — Hadi Fanaee-T, UCI](https://doi.org/10.24432/C5W894), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ### Badge artwork
 
@@ -251,6 +258,8 @@ The individual source links and original source hashes are retained in the sourc
 - Simple Icons: [CC0 project license and icon-specific disclaimer](https://github.com/simple-icons/simple-icons/blob/801eaab5b70f4933137069397ebbd2ce5f9ad56e/DISCLAIMER.md). dlib original matches; individual rights remain pending.
 - Vega-Altair original logo matches the recorded upstream file; [repository license](https://github.com/vega/altair/blob/96393197fd039ae313d4ff772f5471a88c2b2a60/LICENSE) does not independently resolve logo rights. Polars original also matches; artwork terms remain pending.
 - All other external badge marks/artwork retain their recorded provenance and pending review. No blanket authorship or redistribution claim is made over them.
+
+Technology and social names and logos identify technologies and contact channels, not affiliation, sponsorship or endorsement. Individual owners’ policies remain applicable, including restrictions on [Adobe](https://www.adobe.com/legal/permissions/icons-web-logos.html) product icons, [VS Code](https://code.visualstudio.com/brand) lockups and social-symbol adaptations ([LinkedIn](https://brand.linkedin.com/in-logo), [Discord](https://discord.com/branding), [GitHub](https://brand.github.com/foundations/logo), [Google](https://about.google/brand-resource-center/guidance/)). The CSS3 shield and cropped or modified variants lacking asset-specific evidence remain pending. Non-affiliation does not replace use or redistribution rights.
 
 ### Distributed dependencies and analytical palettes
 
