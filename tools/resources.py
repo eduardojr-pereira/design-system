@@ -24,9 +24,10 @@ def resource_paths(root=ROOT, *, guide=False, plotly_runtime=False, landing=Fals
     ui = read_json(local_file(root, 'config/ui.json')) if ui_data is None else ui_data
     brand = read_json(local_file(root, 'config/brand.json')) if brand_data is None else brand_data
     asset = path_name(brand['asset_root'])
-    landing_dependencies = ui['conditional']['landing']
-    styles = ui['styles'] + (landing_dependencies['styles'] if landing else [])
-    paths = styles + ui['head_scripts'] + ui['defer_scripts'] + (landing_dependencies['defer_scripts'] if landing else [])
+    # Institutional builds include both declared legal destinations.
+    conditional = [ui['conditional'][name] for name in ('landing', 'legal')] if landing else []
+    styles = ui['styles'] + [name for spec in conditional for name in spec['styles']]
+    paths = styles + ui['head_scripts'] + ui['defer_scripts'] + [name for spec in conditional for name in spec['defer_scripts']]
     if len(paths) != len(set(paths)):
         raise ValueError('Duplicate canonical dependencies')
     for name in paths:

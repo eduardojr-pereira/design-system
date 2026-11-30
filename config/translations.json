@@ -102,7 +102,9 @@
     "shared.footer.resources": "Resources",
     "shared.footer.blog": "Blog",
     "shared.action.cv_pending": "Under construction",
-    "shared.action.blog_pending": "Under development"
+    "shared.action.blog_pending": "Under development",
+    "shared.legal.contents": "Contents",
+    "shared.legal.updated": "Last updated"
   },
   "pt-BR": {
     "shared.nav.submenu_back": "Voltar",
@@ -207,6 +209,8 @@
     "shared.footer.resources": "Recursos",
     "shared.footer.blog": "Blog",
     "shared.action.cv_pending": "Em construção",
-    "shared.action.blog_pending": "Em desenvolvimento"
+    "shared.action.blog_pending": "Em desenvolvimento",
+    "shared.legal.contents": "Sumário",
+    "shared.legal.updated": "Última atualização"
   }
 }

@@ -363,17 +363,26 @@
         "en": "Privacy Policy",
         "pt-BR": "Política de Privacidade"
       },
+      "subtitle": {
+        "en": "Transparency, privacy and personal data protection.",
+        "pt-BR": "Transparência, privacidade e proteção de dados pessoais."
+      },
+      "updated": "2026-11-30",
       "sections": [
         {
           "id": "privacy",
           "title": {
-            "en": "Scope and contact",
-            "pt-BR": "Escopo e contato"
+            "en": "Scope and controller",
+            "pt-BR": "Escopo e responsável"
           },
           "paragraphs": [
             {
-              "en": "This personal portfolio presents educational and analytical projects. Privacy enquiries may be directed to Eduardo Junior Pereira using the email address in the Contact section.",
-              "pt-BR": "Este portfólio pessoal apresenta projetos educacionais e analíticos. Dúvidas sobre privacidade podem ser encaminhadas a Eduardo Junior Pereira pelo endereço de e-mail da seção Contact."
+              "en": "This Privacy Policy describes how personal data is processed within the professional portfolio of Eduardo Junior Pereira, dedicated to presenting projects, studies and applications in Economics, Data Science and related fields.",
+              "pt-BR": "Esta Política de Privacidade descreve como os dados pessoais são tratados no portfólio profissional de Eduardo Junior Pereira, dedicado à apresentação de projetos, estudos e aplicações em Economia, Ciência de Dados e áreas relacionadas."
+            },
+            {
+              "en": "Eduardo Junior Pereira is the controller responsible for personal data processing under his control within the context of this website.",
+              "pt-BR": "Eduardo Junior Pereira é o responsável pelo tratamento de dados pessoais sob seu controle no contexto deste website."
             }
           ]
         },
@@ -385,34 +394,117 @@
           },
           "paragraphs": [
             {
-              "en": "The site is hosted on GitHub Pages. GitHub records visitors’ IP addresses for security purposes and processes technical data according to its own privacy statement. External services may have their own privacy practices.",
-              "pt-BR": "O site é hospedado no GitHub Pages. O GitHub registra endereços IP dos visitantes para fins de segurança e trata dados técnicos conforme sua própria política de privacidade. Serviços externos podem ter práticas de privacidade próprias."
+              "en": "This website is hosted on GitHub Pages. During browsing, GitHub records IP addresses for security purposes and may process other technical information necessary to operate its services, in accordance with its own privacy statement.",
+              "pt-BR": "O website é hospedado no GitHub Pages. Durante a navegação, o GitHub registra endereços IP para fins de segurança e pode tratar outras informações técnicas necessárias à operação de seus serviços, conforme sua própria política de privacidade."
+            },
+            {
+              "en": "The website does not use user accounts, its own authentication systems or its own advertising tracking tools.",
+              "pt-BR": "O website não utiliza contas de usuários, sistemas próprios de autenticação ou ferramentas próprias de rastreamento publicitário."
             }
           ]
         },
         {
           "id": "preferences",
           "title": {
-            "en": "Local preferences",
-            "pt-BR": "Preferências locais"
+            "en": "Local preferences and cookies",
+            "pt-BR": "Preferências locais e cookies"
           },
           "paragraphs": [
             {
-              "en": "Language and theme preferences may be stored locally in your browser so that they persist between visits. You can clear these preferences using your browser settings.",
-              "pt-BR": "As preferências de idioma e tema podem ser armazenadas localmente no navegador para permanecerem entre visitas. Você pode apagá-las pelas configurações do navegador."
+              "en": "Language and appearance preferences may be stored locally in your browser to preserve your browsing experience between visits.",
+              "pt-BR": "As preferências de idioma e aparência podem ser armazenadas localmente no navegador para preservar a experiência de navegação entre visitas."
+            },
+            {
+              "en": "This storage is intended for interface personalization, not behavioral or advertising profiling.",
+              "pt-BR": "Esse armazenamento é destinado à personalização da interface, não à criação de perfis comportamentais ou publicitários."
+            },
+            {
+              "en": "These preferences can be removed through your browser settings.",
+              "pt-BR": "As preferências podem ser removidas pelas configurações do navegador."
             }
           ]
         },
         {
           "id": "messages",
           "title": {
-            "en": "Messages",
-            "pt-BR": "Mensagens"
+            "en": "Communications and personal data",
+            "pt-BR": "Comunicações e dados pessoais"
           },
           "paragraphs": [
             {
-              "en": "The contact form currently validates entries locally and does not send messages. If you contact me by email, the information you choose to provide may be used to respond to your enquiry and manage the resulting correspondence. Avoid sending unnecessary sensitive information.",
-              "pt-BR": "O formulário de contato atualmente valida os campos localmente e não envia mensagens. Caso entre em contato por e-mail, as informações que você decidir fornecer poderão ser usadas para responder à solicitação e administrar a correspondência decorrente. Evite enviar informações sensíveis desnecessárias."
+              "en": "When contacting the controller by email, you may voluntarily provide information such as your name, email address and message content.",
+              "pt-BR": "Ao entrar em contato por e-mail, você poderá fornecer voluntariamente informações como nome, endereço eletrônico e conteúdo da mensagem."
+            },
+            {
+              "en": "This information is used to respond to enquiries, establish professional communication and manage related correspondence.",
+              "pt-BR": "Essas informações são utilizadas para responder a solicitações, estabelecer comunicação profissional e administrar a correspondência relacionada."
+            },
+            {
+              "en": "The contact form currently performs local validation only and does not transmit messages. This policy will be updated when the submission service becomes available.",
+              "pt-BR": "O formulário de contato atualmente realiza apenas validações locais, sem transmitir mensagens. Esta política será atualizada quando o serviço de envio estiver disponível."
+            },
+            {
+              "en": "Avoid sharing unnecessary or sensitive personal information.",
+              "pt-BR": "Evite compartilhar informações pessoais sensíveis ou desnecessárias."
+            }
+          ]
+        },
+        {
+          "id": "purposes",
+          "title": {
+            "en": "Purposes and legal bases",
+            "pt-BR": "Finalidades e bases legais"
+          },
+          "paragraphs": [
+            {
+              "en": "Personal data processing shall be limited to legitimate purposes related to professional communication, website operation, security and compliance with legal obligations.",
+              "pt-BR": "O tratamento de dados pessoais deverá estar limitado às finalidades legítimas relacionadas à comunicação profissional, ao funcionamento do website, à segurança e ao cumprimento de obrigações legais."
+            },
+            {
+              "en": "Depending on the nature of the processing, applicable legal bases under the Brazilian General Data Protection Law (LGPD) may include legitimate interests, pre-contractual procedures requested by the data subject and compliance with legal obligations.",
+              "pt-BR": "Conforme a natureza do tratamento, poderão ser aplicáveis as bases legais previstas na Lei Geral de Proteção de Dados Pessoais — LGPD, incluindo legítimo interesse, procedimentos preliminares relacionados a contratos solicitados pelo titular e cumprimento de obrigações legais."
+            }
+          ]
+        },
+        {
+          "id": "sharing",
+          "title": {
+            "en": "Sharing and international transfers",
+            "pt-BR": "Compartilhamento e transferências internacionais"
+          },
+          "paragraphs": [
+            {
+              "en": "Hosting and communication services may involve technology providers that process personal data in other countries.",
+              "pt-BR": "A hospedagem e os serviços de comunicação utilizados podem envolver fornecedores de tecnologia que tratam dados pessoais em outros países."
+            },
+            {
+              "en": "These services are subject to their respective privacy policies and applicable legal requirements for international data transfers.",
+              "pt-BR": "Esses serviços estão sujeitos às respectivas políticas de privacidade e aos requisitos legais aplicáveis às transferências internacionais de dados."
+            },
+            {
+              "en": "Personal data received directly by the controller is not intended for sale or behavioral advertising.",
+              "pt-BR": "Os dados pessoais recebidos diretamente pelo responsável não são destinados à comercialização ou à publicidade comportamental."
+            }
+          ]
+        },
+        {
+          "id": "retention",
+          "title": {
+            "en": "Retention and security",
+            "pt-BR": "Retenção e segurança"
+          },
+          "paragraphs": [
+            {
+              "en": "Personal information received through communications will be retained for as long as necessary to fulfill the purposes for which it was processed, except where retention is permitted or required by law.",
+              "pt-BR": "As informações pessoais recebidas em comunicações serão mantidas pelo período necessário ao atendimento das finalidades que motivaram seu tratamento, ressalvadas as hipóteses de conservação autorizadas ou exigidas pela legislação."
+            },
+            {
+              "en": "Protective measures proportionate to the nature of the information and associated risks will be adopted.",
+              "pt-BR": "Serão adotadas medidas de proteção proporcionais à natureza das informações tratadas e aos riscos envolvidos."
+            },
+            {
+              "en": "However, no digital environment can guarantee absolute security.",
+              "pt-BR": "Nenhum ambiente digital, entretanto, oferece garantia absoluta de segurança."
             }
           ]
         },
@@ -420,80 +512,315 @@
           "id": "rights",
           "title": {
             "en": "Your privacy rights",
-            "pt-BR": "Seus direitos de privacidade"
+            "pt-BR": "Direitos do titular"
           },
           "paragraphs": [
             {
-              "en": "You may use the contact email to request information about processing of your personal data and exercise applicable rights, including access, correction and deletion where appropriate, under Brazilian data protection law (LGPD).",
-              "pt-BR": "Você pode utilizar o e-mail de contato para solicitar informações sobre o tratamento de seus dados pessoais e exercer os direitos aplicáveis, incluindo acesso, correção e eliminação quando cabível, nos termos da Lei Geral de Proteção de Dados (LGPD)."
+              "en": "Under the LGPD, you may request, where applicable, confirmation of processing, access, correction, anonymization, blocking, deletion, portability and information about data sharing.",
+              "pt-BR": "Nos termos da LGPD, você poderá solicitar, conforme aplicável, a confirmação do tratamento, o acesso aos dados, sua correção, anonimização, bloqueio, eliminação, portabilidade e informações sobre compartilhamento."
+            },
+            {
+              "en": "You may also exercise rights relating to objection, withdrawal of consent and review of solely automated decisions in circumstances provided for by law.",
+              "pt-BR": "Também poderá exercer os direitos de oposição, revogação do consentimento e revisão de decisões exclusivamente automatizadas, nas hipóteses previstas em lei."
+            },
+            {
+              "en": "If you are unable to exercise your rights with the controller, you may submit a petition to the Brazilian data protection authority (ANPD) through its official channels.",
+              "pt-BR": "Caso não consiga exercer seus direitos perante o responsável, poderá apresentar uma petição à ANPD pelos canais oficiais."
+            }
+          ]
+        },
+        {
+          "id": "contact",
+          "title": {
+            "en": "Updates and contact",
+            "pt-BR": "Atualizações e contato"
+          },
+          "paragraphs": [
+            {
+              "en": "This policy may be revised to reflect changes in website functionality, services or applicable legislation.",
+              "pt-BR": "Esta política poderá ser revisada para refletir alterações no funcionamento do website, nos serviços utilizados ou na legislação aplicável."
+            },
+            {
+              "en": "Privacy and personal data protection enquiries may be addressed to:",
+              "pt-BR": "Solicitações relacionadas à privacidade e à proteção de dados pessoais podem ser encaminhadas ao responsável:"
             }
           ]
         }
-      ]
+      ],
+      "references": {
+        "hosting": [
+          {
+            "label": {
+              "en": "GitHub Privacy Statement",
+              "pt-BR": "Política de Privacidade do GitHub"
+            },
+            "url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+          }
+        ],
+        "purposes": [
+          {
+            "label": {
+              "en": "Brazilian General Data Protection Law (LGPD)",
+              "pt-BR": "Lei Geral de Proteção de Dados Pessoais (LGPD)"
+            },
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm"
+          }
+        ],
+        "rights": [
+          {
+            "label": {
+              "en": "ANPD — Privacy rights",
+              "pt-BR": "ANPD — Direitos dos titulares"
+            },
+            "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares"
+          },
+          {
+            "label": {
+              "en": "ANPD — Submit a petition",
+              "pt-BR": "ANPD — Petição de titular"
+            },
+            "url": "https://www.gov.br/anpd/pt-br/canais_atendimento/cidadao-titular-de-dados/denuncia-peticao-de-titular-referente-lgpd"
+          }
+        ]
+      }
     },
     "terms": {
       "title": {
         "en": "Terms of Use",
         "pt-BR": "Termos de Uso"
       },
+      "subtitle": {
+        "en": "Responsible use, knowledge and intellectual property.",
+        "pt-BR": "Utilização responsável, conhecimento e propriedade intelectual."
+      },
+      "updated": "2026-11-30",
       "sections": [
         {
           "id": "terms",
           "title": {
-            "en": "Purpose",
-            "pt-BR": "Finalidade"
+            "en": "Scope and purpose",
+            "pt-BR": "Escopo e finalidade"
           },
           "paragraphs": [
             {
-              "en": "This portfolio presents personal educational and analytical work. Its reports describe methods, data, results and limitations for informational purposes. They are not guarantees of future results or professional advice.",
-              "pt-BR": "Este portfólio apresenta trabalhos pessoais educacionais e analíticos. Seus relatórios descrevem métodos, dados, resultados e limitações para fins informativos. Não constituem garantia de resultados futuros nem aconselhamento profissional."
+              "en": "This website is the professional portfolio of Eduardo Junior Pereira, dedicated to presenting projects, studies, technical documentation and analytical applications.",
+              "pt-BR": "Este website constitui um portfólio profissional de Eduardo Junior Pereira, destinado à apresentação de projetos, estudos, documentação técnica e aplicações analíticas."
+            },
+            {
+              "en": "The materials are provided for informational, educational and illustrative purposes, reflecting methodologies, results and experiences developed throughout his academic and professional career.",
+              "pt-BR": "Os materiais disponibilizados possuem finalidade informativa, educacional e demonstrativa, refletindo metodologias, resultados e experiências desenvolvidos ao longo de sua trajetória acadêmica e profissional."
+            }
+          ]
+        },
+        {
+          "id": "ownership",
+          "title": {
+            "en": "Intellectual property",
+            "pt-BR": "Propriedade intelectual"
+          },
+          "paragraphs": [
+            {
+              "en": "Original materials presented on this website are protected under applicable intellectual property laws, subject to the licenses expressly assigned to each resource.",
+              "pt-BR": "Os materiais autorais apresentados neste website são protegidos pela legislação aplicável à propriedade intelectual, observadas as licenças expressamente atribuídas a cada recurso."
+            },
+            {
+              "en": "The EP visual identity, its graphic elements and other original brand assets are subject to the specific conditions established in the EP Brand Assets repository.",
+              "pt-BR": "A identidade visual EP, seus elementos gráficos e demais recursos autorais de marca estão sujeitos às condições específicas estabelecidas no repositório EP Brand Assets."
+            },
+            {
+              "en": "Public availability does not place a material in the public domain.",
+              "pt-BR": "A disponibilidade pública de um material não implica sua transferência ao domínio público."
             }
           ]
         },
         {
           "id": "licensing",
           "title": {
-            "en": "Licenses and third-party rights",
-            "pt-BR": "Licenças e direitos de terceiros"
+            "en": "Licenses and reuse",
+            "pt-BR": "Licenças e reutilização"
           },
           "paragraphs": [
             {
-              "en": "Original portfolio code is governed by the MIT license and eligible original content by CC BY-NC 4.0, as specified in the consolidated EP Brand Assets licenses. Third-party datasets, software, marks, artwork and EP Brand resources remain subject to their respective terms. The portfolio licenses do not grant additional rights over third-party materials.",
-              "pt-BR": "O código autoral do portfólio é regido pela licença MIT e o conteúdo autoral elegível pela CC BY-NC 4.0, conforme as licenças consolidadas do EP Brand Assets. Datasets, software, marcas, artes de terceiros e recursos EP Brand permanecem sujeitos aos respectivos termos. As licenças do portfólio não concedem direitos adicionais sobre materiais de terceiros."
+              "en": "Eligible original code is distributed under the MIT license, while eligible original content is subject to the Creative Commons Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0).",
+              "pt-BR": "O código autoral elegível é disponibilizado sob a licença MIT, enquanto o conteúdo autoral elegível está sujeito à licença Creative Commons Attribution-NonCommercial 4.0 International — CC BY-NC 4.0."
             },
             {
-              "en": "Consult shared/LICENSE.md for the consolidated terms and shared-resource notices, and the source repository for project-specific attributions.",
-              "pt-BR": "Consulte shared/LICENSE.pt-BR.md para os termos consolidados e avisos de recursos compartilhados, e o repositório de origem para as atribuições específicas de cada projeto."
+              "en": "Reuse must comply with the applicable license conditions, including attribution and preservation of required notices.",
+              "pt-BR": "A reutilização deverá respeitar as condições da licença correspondente, incluindo atribuição de autoria e preservação dos avisos exigidos."
+            },
+            {
+              "en": "Consolidated licensing terms are available in the EP Brand Assets repository. Project-specific information is provided in the corresponding documentation and references.",
+              "pt-BR": "Os termos consolidados de licenciamento estão disponíveis no repositório EP Brand Assets. Informações específicas de cada projeto encontram-se em sua documentação e referências."
+            }
+          ]
+        },
+        {
+          "id": "third-party",
+          "title": {
+            "en": "Third-party materials and rights",
+            "pt-BR": "Materiais e direitos de terceiros"
+          },
+          "paragraphs": [
+            {
+              "en": "Third-party datasets, libraries, fonts, trademarks, images and other resources remain subject to the licenses and conditions established by their respective rights holders.",
+              "pt-BR": "Datasets, bibliotecas, fontes tipográficas, marcas, imagens e demais recursos de terceiros permanecem sujeitos às licenças e condições estabelecidas por seus respectivos titulares."
+            },
+            {
+              "en": "The licenses governing original portfolio materials do not grant additional rights over third-party resources.",
+              "pt-BR": "As licenças dos materiais autorais deste portfólio não concedem direitos adicionais sobre recursos de terceiros."
+            },
+            {
+              "en": "References to institutions, technologies, trademarks or services do not imply affiliation, sponsorship or endorsement.",
+              "pt-BR": "A referência a instituições, tecnologias, marcas ou serviços não implica afiliação, patrocínio ou endosso."
+            }
+          ]
+        },
+        {
+          "id": "permitted-use",
+          "title": {
+            "en": "Permitted use",
+            "pt-BR": "Uso permitido"
+          },
+          "paragraphs": [
+            {
+              "en": "The website and its materials may be accessed and used for legitimate purposes, subject to applicable licensing conditions.",
+              "pt-BR": "O website e seus materiais podem ser consultados e utilizados para finalidades legítimas, respeitadas as condições de licenciamento aplicáveis."
+            },
+            {
+              "en": "The website must not be used for unlawful activities, false claims of authorship, interference with its operation or infringement of third-party rights.",
+              "pt-BR": "Não é permitido utilizar o website para atividades ilícitas, apresentar falsamente a autoria dos materiais, interferir em seu funcionamento ou violar direitos de terceiros."
+            },
+            {
+              "en": "These conditions do not restrict permissions expressly granted by applicable licenses.",
+              "pt-BR": "Estas condições não restringem permissões expressamente concedidas pelas licenças aplicáveis."
+            }
+          ]
+        },
+        {
+          "id": "methodology",
+          "title": {
+            "en": "Methodology and analytical limitations",
+            "pt-BR": "Metodologia e limitações analíticas"
+          },
+          "paragraphs": [
+            {
+              "en": "The projects presented are developed using documented data sources, statistical methods, computational models and assumptions.",
+              "pt-BR": "Os projetos apresentados são desenvolvidos a partir de fontes de dados, métodos estatísticos, modelos computacionais e hipóteses documentadas."
+            },
+            {
+              "en": "Results should be interpreted in light of the context, data quality, methodological assumptions and limitations of each analysis.",
+              "pt-BR": "Seus resultados devem ser interpretados considerando o contexto, a qualidade dos dados, as premissas metodológicas e as limitações de cada análise."
+            },
+            {
+              "en": "The information provided does not constitute individualized professional advice, a guarantee of future performance or an investment recommendation.",
+              "pt-BR": "As informações disponibilizadas não constituem aconselhamento profissional individualizado, garantia de desempenho futuro ou recomendação de investimento."
+            },
+            {
+              "en": "Reproduction of results should follow the versions, dependencies and procedures documented for each project.",
+              "pt-BR": "A reprodução de resultados deve considerar as versões, dependências e procedimentos documentados em cada projeto."
             }
           ]
         },
         {
           "id": "external",
           "title": {
-            "en": "External links",
-            "pt-BR": "Links externos"
+            "en": "External links and services",
+            "pt-BR": "Links e serviços externos"
           },
           "paragraphs": [
             {
-              "en": "External sites and data sources operate under their own terms and policies. References to technologies and third-party services do not imply endorsement or affiliation.",
-              "pt-BR": "Sites externos e fontes de dados seguem seus próprios termos e políticas. Referências a tecnologias e serviços de terceiros não implicam endosso ou afiliação."
+              "en": "The website may provide links to repositories, documentation, data sources, professional platforms and other external resources.",
+              "pt-BR": "O website poderá disponibilizar links para repositórios, documentação, fontes de dados, plataformas profissionais e outros recursos externos."
+            },
+            {
+              "en": "These services are operated by their respective providers and are subject to their own terms of use and privacy policies.",
+              "pt-BR": "Esses serviços são administrados por seus respectivos responsáveis e estão sujeitos às suas próprias condições de utilização e políticas de privacidade."
             }
           ]
         },
         {
           "id": "availability",
           "title": {
-            "en": "Availability and updates",
-            "pt-BR": "Disponibilidade e atualizações"
+            "en": "Availability and responsibility",
+            "pt-BR": "Disponibilidade e responsabilidade"
           },
           "paragraphs": [
             {
-              "en": "Projects and reports may be revised as the portfolio develops. Use the documented versions, methodology and source data when reproducing an analysis. Nothing in these terms limits rights guaranteed by applicable law.",
-              "pt-BR": "Projetos e relatórios poderão ser revisados conforme o desenvolvimento do portfólio. Utilize as versões, metodologia e dados documentados ao reproduzir uma análise. Nada nestes termos limita direitos garantidos pela legislação aplicável."
+              "en": "Content, projects and resources may be revised, corrected, expanded or discontinued as the portfolio evolves.",
+              "pt-BR": "Os conteúdos, projetos e recursos apresentados poderão ser revisados, corrigidos, ampliados ou descontinuados conforme a evolução do portfólio."
+            },
+            {
+              "en": "Uninterrupted website availability or suitability of the materials for a particular purpose is not guaranteed.",
+              "pt-BR": "Não há garantia de disponibilidade ininterrupta do website ou de adequação dos materiais a uma finalidade específica."
+            },
+            {
+              "en": "Use of analytical results in contexts other than those documented requires an independent assessment of their suitability.",
+              "pt-BR": "A utilização dos resultados em contextos distintos daqueles documentados exige avaliação independente de sua adequação."
+            },
+            {
+              "en": "Nothing in these terms excludes liabilities or restricts rights protected by applicable law.",
+              "pt-BR": "Nada nestes termos exclui responsabilidades ou restringe direitos cuja proteção seja assegurada pela legislação aplicável."
+            }
+          ]
+        },
+        {
+          "id": "applicable-law",
+          "title": {
+            "en": "Applicable law and updates",
+            "pt-BR": "Legislação aplicável e atualizações"
+          },
+          "paragraphs": [
+            {
+              "en": "These Terms of Use are interpreted in accordance with applicable Brazilian law, respecting users' legally protected rights.",
+              "pt-BR": "Estes Termos de Uso são interpretados de acordo com a legislação brasileira aplicável, respeitados os direitos legalmente assegurados aos usuários."
+            },
+            {
+              "en": "This document may be updated to reflect changes in the website, its materials or applicable legal requirements.",
+              "pt-BR": "O documento poderá ser atualizado para acompanhar alterações no website, em seus materiais ou nas condições legais aplicáveis."
+            },
+            {
+              "en": "Enquiries concerning use, licensing or intellectual property may be addressed to:",
+              "pt-BR": "Dúvidas sobre utilização, licenciamento ou propriedade intelectual podem ser encaminhadas a:"
             }
           ]
         }
-      ]
+      ],
+      "references": {
+        "ownership": [
+          {
+            "label": {
+              "en": "EP brand identity",
+              "pt-BR": "Identidade visual EP"
+            },
+            "license_anchor": "brand-identity"
+          }
+        ],
+        "licensing": [
+          {
+            "label": {
+              "en": "MIT license",
+              "pt-BR": "Licença MIT"
+            },
+            "license_anchor": "mit"
+          },
+          {
+            "label": {
+              "en": "CC BY-NC 4.0 license",
+              "pt-BR": "Licença CC BY-NC 4.0"
+            },
+            "license_anchor": "cc-by-nc-4-0"
+          }
+        ],
+        "third-party": [
+          {
+            "label": {
+              "en": "Third-party notices",
+              "pt-BR": "Avisos de terceiros"
+            },
+            "license_anchor": "third-party-notices"
+          }
+        ]
+      }
     }
   }
 }

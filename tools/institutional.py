@@ -1,8 +1,10 @@
 """Responsibility: Load canonical institutional page content and validate declared institutional media.
-Boundaries: No project evidence, catalog discovery, rendering, runtime state or publication.
+Boundaries: No project evidence, catalog discovery, template rendering, runtime state or publication.
 """
 from pathlib import PurePosixPath
-from validation import fields, read_json, require, local_file
+from datetime import date
+from urllib.parse import urlsplit
+from validation import fields, read_json, require, local_file, localized, LOCALES
 
 
 def institutional_data(root):
@@ -11,7 +13,28 @@ def institutional_data(root):
     require(type(data['schema_version']) is int and data['schema_version'] == 1, 'Unsupported institutional content')
     fields(data['legal'], {'privacy', 'terms'}, 'institutional legal content')
     for page in data['legal'].values():
-        fields(page, {'title', 'sections'}, 'institutional legal page')
+        fields(page, {'title', 'subtitle', 'updated', 'sections', 'references'}, 'institutional legal page')
+        localized(page['subtitle'], 'legal subtitle')
+        updated = page['updated']
+        require(isinstance(updated, str) and date.fromisoformat(updated).isoformat() == updated, 'Invalid legal revision date')
+        require(isinstance(page['sections'], list) and page['sections'], 'Missing legal sections')
+        ids = {section['id'] for section in page['sections']}
+        require(isinstance(page['references'], dict) and set(page['references']).issubset(ids), 'Unknown legal reference section')
+        for links in page['references'].values():
+            require(isinstance(links, list) and links, 'Missing legal references')
+            for link in links:
+                fields(link, {'label', 'url'} if 'url' in link else {'label', 'license_anchor'}, 'legal reference')
+                localized(link['label'], 'legal reference label')
+                if 'url' in link:
+                    url = link['url']
+                    require(isinstance(url, str) and url == url.strip() and not any(ord(c) < 32 for c in url), 'Invalid legal reference URL')
+                    target = urlsplit(url)
+                    require(target.scheme == 'https' and target.hostname and not target.username and not target.password, 'Unsafe legal reference URL')
+                else:
+                    anchor = link['license_anchor']
+                    require(isinstance(anchor, str) and anchor.isascii() and anchor.replace('-', '').isalnum(), 'Invalid license anchor')
+                    for filename in ('LICENSE.md', 'LICENSE.pt-BR.md'):
+                        require(f'<a id="{anchor}">' in local_file(root, filename).read_text(encoding='utf-8'), 'Unknown license anchor')
     return data
 
 
@@ -43,3 +66,30 @@ def institutional_cv_paths(root, data):
         require(content.startswith(b'%PDF-') and content.rstrip().endswith(b'%%EOF'), 'Invalid CV PDF')
         require(not cv['ready'] or b'CV_PLACEHOLDER' not in content, 'Provisional CV cannot be published')
     return dict(cv['files']) if cv['ready'] else {}
+
+
+def legal_context(page, local, brand):
+    """Project approved institutional legal metadata into canonical page bindings."""
+    def bind(key, value):
+        key = 'content.legal.' + key
+        localized(value, key)
+        for locale in LOCALES:
+            require(key not in local[locale], 'Duplicate legal binding')
+            local[locale][key] = value[locale]
+        return key
+
+    references = {}
+    for section_id, links in page['references'].items():
+        references[section_id] = []
+        for index, link in enumerate(links):
+            label = bind(f'reference.{section_id}.{index}', link['label'])
+            if 'url' in link:
+                href, href_pt = link['url'], None
+            else:
+                prefix = brand['brand_assets'].rstrip('/') + '/blob/main/'
+                anchor = '#' + link['license_anchor']
+                href = prefix + 'LICENSE.md' + anchor
+                href_pt = prefix + 'LICENSE.pt-BR.md' + anchor
+            references[section_id].append({'label': label, 'href': href, 'href_pt': href_pt})
+    return {'subtitle': bind('subtitle', page['subtitle']), 'updated': page['updated'],
+            'references': references}

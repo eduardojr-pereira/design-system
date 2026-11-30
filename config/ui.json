@@ -126,6 +126,12 @@
     "locale": "vendor/plotly/pt-BR.json"
   },
   "conditional": {
+    "legal": {
+      "styles": [
+        "styles/legal.css"
+      ],
+      "defer_scripts": []
+    },
     "landing": {
       "styles": [
         "styles/landing.css"

@@ -93,7 +93,7 @@ def page_config(asset_base, local=None, *, messages=None):
     return Markup('<script type="application/json" id="ui-config">' + payload + '</script>')
 
 
-def head_resources(resource_base, local=None, scripts=True, *, messages=None, asset_root=None, landing=False):
+def head_resources(resource_base, local=None, scripts=True, *, messages=None, asset_root=None, landing=False, legal=False):
     """Resolve canonical resources at one base; the builder owns that base."""
     base = resource_base.rstrip('/') + '/'
     if asset_root is None:
@@ -101,7 +101,11 @@ def head_resources(resource_base, local=None, scripts=True, *, messages=None, as
     tags = [page_config(base + asset_root + '/', local, messages=messages)] if scripts else []
     if scripts:
         tags.extend(Markup('<script src="{}"></script>').format(escape(base + name)) for name in DEPENDENCIES['head_scripts'])
-    conditional = DEPENDENCIES['conditional']['landing'] if landing else {'styles': [], 'defer_scripts': []}
+    conditional = {'styles': [], 'defer_scripts': []}
+    for enabled, name in ((landing, 'landing'), (legal, 'legal')):
+        if enabled:
+            for kind in conditional:
+                conditional[kind].extend(DEPENDENCIES['conditional'][name][kind])
     tags.extend(Markup('<link rel="stylesheet" href="{}">').format(escape(base + name)) for name in DEPENDENCIES['styles'] + conditional['styles'])
     if scripts:
         tags.extend(Markup('<script defer src="{}"></script>').format(escape(base + name)) for name in DEPENDENCIES['defer_scripts'] + conditional['defer_scripts'])

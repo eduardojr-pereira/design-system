@@ -9,7 +9,7 @@ from pathlib import Path
 from catalog import load_projects
 from style_guide import guide_context, validate_guide_sections
 from landing import landing_data, landing_context, badge_paths
-from institutional import institutional_cv_paths
+from institutional import institutional_cv_paths, legal_context
 from badge_catalog import load_catalog
 from project_evidence import ProjectEvidence
 from validation import fields, localized, read_json, require
@@ -144,6 +144,10 @@ def _render(source, plan, *, complete_site=False):
         if kind == 'landing' and landing is not None:
             landing_plotly = any(p['frames'] for p in extra['landing']['selected'])
             extra['landing_plotly_href'] = base + PLOTLY_RUNTIME if landing_plotly else None
+        is_legal = landing is not None and route in legal.values()
+        if is_legal:
+            page = landing['legal'][next(key for key, value in legal.items() if value == route)]
+            extra = {'legal_page': legal_context(page, local, brand)}
         messages = dictionaries(local, shared=shared)
         env = environment(local, messages=messages)
         env.globals['cv_download'] = {locale: base + path for locale, path in cv_paths.items()}
@@ -153,9 +157,10 @@ def _render(source, plan, *, complete_site=False):
             report = reports[route]
             extra = {'report_content': render_report(env, report), 'report_scripts': report['scripts'],
                      'report_styles': report['styles'], 'report_plotly_href': base + PLOTLY_RUNTIME if report['context']['charts'] else None}
-        html = env.get_template('templates/' + ('base' if kind == 'plain' else kind) + '.html').render(
+        template = 'legal' if is_legal else 'base' if kind == 'plain' else kind
+        html = env.get_template('templates/' + template + '.html').render(
             brand=brand, navigation=navigation, title_key=title_key, sections=sections, **extra,
-            head=head_resources(base, local, messages=messages, asset_root=brand['asset_root'], landing=kind == 'landing' and landing is not None),
+            head=head_resources(base, local, messages=messages, asset_root=brand['asset_root'], landing=kind == 'landing' and landing is not None, legal=is_legal),
             **{key: base + path for key, path in shell_images(brand['asset_root']).items()},
             landing_href=relative_href(route, 'index.html'),
             privacy_href=relative_href(route, legal['privacy']), terms_href=relative_href(route, legal['terms']),

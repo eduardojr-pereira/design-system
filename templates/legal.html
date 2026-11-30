@@ -1,0 +1,40 @@
+{# Responsibility: Compose the common institutional legal document shell and reading layout.
+   Boundaries: No legal copy, preference service, project configuration or hardcoded destinations. #}
+{% extends 'templates/base.html' %}
+{% import 'components/web/header.html' as h %}
+{% import 'components/web/footer.html' as f %}
+{% import 'components/web/navigation.html' as n %}
+{% block header %}{{ h.report_header(brand,navigation,[],landing_href,logo_src) }}{% endblock %}
+{% block html_attributes %} data-ui-legal{% endblock %}
+{% block content %}
+<div class="ui-container ui-container--wide ui-legal">
+  <header class="ui-legal__intro">
+    <span class="ui-minor-heading"{{ t.binding(message('shared.footer.legal')) }}>{{ t.value(message('shared.footer.legal')) }}</span>
+    <h1 class="ui-project-title"{{ t.binding(message(title_key)) }}>{{ t.value(message(title_key)) }}</h1>
+    <p class="ui-section-heading__description"{{ t.binding(message(legal_page.subtitle)) }}>{{ t.value(message(legal_page.subtitle)) }}</p>
+    <p class="ui-legal__date"><span{{ t.binding(message('shared.legal.updated')) }}>{{ t.value(message('shared.legal.updated')) }}</span> · <time datetime="{{ legal_page.updated }}">{{ legal_page.updated }}</time></p>
+  </header>
+</div>
+<div class="ui-legal__scroll" data-ui-scroll-root tabindex="0" aria-label="{{ t.value(message(title_key)) }}"{{ t.binding(message(title_key),'aria-label') }}>
+  <div class="ui-container ui-container--wide ui-legal__layout">
+    <nav class="ui-legal__contents" data-ui-scroll-nav data-ui-responsive-disclosure="(max-width: 760px)" aria-label="{{ t.value(message('shared.legal.contents')) }}"{{ t.binding(message('shared.legal.contents'),'aria-label') }}>
+      <h2 class="ui-minor-heading ui-legal__contents-title"{{ t.binding(message('shared.legal.contents')) }}>{{ t.value(message('shared.legal.contents')) }}</h2>
+      {% call n.disclosure(message('shared.legal.contents'),chevron=true) %}
+      <ol>{% for section in sections %}<li><span class="ui-legal__number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>{{ n.text_link(message(section.label),'#'+section.id) }}</li>{% endfor %}</ol>
+      {% endcall %}
+    </nav>
+    <article class="ui-container--reading ui-legal__article" aria-label="{{ t.value(message(title_key)) }}"{{ t.binding(message(title_key),'aria-label') }}>
+      {% for section in sections %}
+      <section class="ui-legal__section" id="{{ section.id }}" data-ui-section>
+        <span class="ui-legal__number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
+        <h2{{ t.binding(message(section.label)) }}>{{ t.value(message(section.label)) }}</h2>
+        {% for key in section.paragraphs %}<p{{ t.binding(message(key)) }}>{{ t.value(message(key)) }}</p>{% endfor %}
+        {% if section.id in legal_page.references %}<ul class="ui-legal__references">{% for ref in legal_page.references[section.id] %}<li>{{ n.diagonal(message(ref.label),ref.href,href_pt=ref.href_pt) }}</li>{% endfor %}</ul>{% endif %}
+        {% if loop.last %}<p class="ui-legal__contact"><strong>{{ brand.name }}</strong>{{ n.text_link(brand.email,'mailto:'+brand.email,muted=false) }}</p>{% endif %}
+      </section>
+      {% endfor %}
+    </article>
+  </div>
+  {{ f.footer(brand,navigation,landing_href,logo_src,privacy_href,terms_href,report=true) }}
+</div>
+{% endblock %}

@@ -186,6 +186,25 @@
             const el = event.target.closest(`${dropdown}[open]`);
             if (el) { event.preventDefault(); closeDisclosure(el, true); }
         });
+        // A responsive disclosure may be a permanent list at wider widths.
+        for (const root of document.querySelectorAll('[data-ui-responsive-disclosure]')) {
+            const menu = root.querySelector(':scope > details');
+            if (!menu) continue;
+            const media = matchMedia(root.dataset.uiResponsiveDisclosure);
+            const sync = () => {
+                menu.open = !media.matches;
+                menu.toggleAttribute('data-ui-dropdown', media.matches);
+            };
+            media.addEventListener('change', sync);
+            sync();
+        }
+        for (const root of document.querySelectorAll('[data-ui-scroll-root]')) {
+            root.addEventListener('click', event => {
+                const link = event.target.closest('a[href="#top"]');
+                if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                root.scrollTo({top: 0});
+            });
+        }
         const groups = [...document.querySelectorAll('[data-ui-scroll-nav]')].map(root => {
             const items = [...root.querySelectorAll('a[href^="#"]')].flatMap(link => {
                 let section;
@@ -193,7 +212,7 @@
                 catch { return []; }
                 return section ? [{ link, section }] : [];
             });
-            return { root, items };
+            return { root, items, scrollRoot: root.closest('[data-ui-scroll-root]') };
         }).filter(group => group.items.length);
         if (!groups.length) return;
         let frame = 0, locked = null, timer = 0;
@@ -228,6 +247,16 @@
             const neutralActive = neutralDominates(top);
             const transitionVisible = neutralAreas.some(area => area.hasAttribute('data-ui-nav-neutral') && visibleHeight(area, top) > 0);
             for (const group of groups) {
+                if (group.scrollRoot) {
+                    const viewport = group.scrollRoot.getBoundingClientRect();
+                    const footer = neutralAreas.find(area => group.scrollRoot.contains(area) && visibleHeight(area, viewport.top) > viewport.height / 2);
+                    if (footer) { activate(group, null); continue; }
+                    const match = locked && group.items.find(entry => entry.section === locked);
+                    const offset = parseFloat(getComputedStyle(group.items[0].section).scrollMarginTop) || 0;
+                    const sorted = [...group.items].sort((a,b) => a.section.getBoundingClientRect().top - b.section.getBoundingClientRect().top);
+                    activate(group, match || sorted.filter(entry => entry.section.getBoundingClientRect().top <= viewport.top + offset + 2).at(-1) || sorted[0]);
+                    continue;
+                }
                 if (neutralActive) { activate(group, null); continue; }
                 if (locked) {
                     const match = group.items.find(entry => entry.section === locked);
@@ -260,6 +289,10 @@
             });
         }
         window.addEventListener('scroll', schedule, { passive: true });
+        for (const root of new Set(groups.map(group => group.scrollRoot).filter(Boolean))) {
+            root.addEventListener('scroll', schedule, { passive: true });
+            root.addEventListener('scrollend', unlock);
+        }
         window.addEventListener('resize', schedule);
         document.addEventListener('ui:languagechange', schedule);
         document.addEventListener('ui:themechange', schedule);
