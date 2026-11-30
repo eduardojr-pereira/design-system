@@ -147,6 +147,38 @@
     "about.completed": {
       "en": "Completed in",
       "pt-BR": "Concluído em"
+    },
+    "contact.length": {
+      "en": "This field exceeds the allowed length.",
+      "pt-BR": "Este campo excede o limite permitido."
+    },
+    "contact.characters": {
+      "en": "Remove unsupported characters.",
+      "pt-BR": "Remova os caracteres não permitidos."
+    },
+    "contact.verify": {
+      "en": "Complete the security verification to send your message.",
+      "pt-BR": "Conclua a verificação de segurança para enviar sua mensagem."
+    },
+    "contact.privacy": {
+      "en": "Privacy Policy",
+      "pt-BR": "Política de Privacidade"
+    },
+    "contact.unavailable": {
+      "en": "Messaging is not enabled in this environment. No message was sent.",
+      "pt-BR": "O envio não está habilitado neste ambiente. Nenhuma mensagem foi enviada."
+    },
+    "contact.rateLimited": {
+      "en": "Too many attempts. Please try again later.",
+      "pt-BR": "Muitas tentativas. Tente novamente mais tarde."
+    },
+    "contact.verificationFailed": {
+      "en": "Security verification failed. Please try again.",
+      "pt-BR": "Falha na verificação de segurança. Tente novamente."
+    },
+    "contact.transportFailed": {
+      "en": "Sending could not be confirmed. Please try again later.",
+      "pt-BR": "Não foi possível confirmar o envio. Tente novamente mais tarde."
     }
   },
   "about": [
@@ -400,6 +432,10 @@
             {
               "en": "The website does not use user accounts, its own authentication systems or its own advertising tracking tools.",
               "pt-BR": "O website não utiliza contas de usuários, sistemas próprios de autenticação ou ferramentas próprias de rastreamento publicitário."
+            },
+            {
+              "en": "When the enabled contact form requests verification, Turnstile may process IP addresses and browser or device signals to detect abuse. The Worker uses a keyed derivative of the IP address for request limiting; this is not anonymous data.",
+              "pt-BR": "Quando o formulário habilitado solicita verificação, o Turnstile pode tratar endereços IP e sinais do navegador ou dispositivo para detectar abusos. O Worker usa um derivado do IP com chave para limitar solicitações; esse dado não é anônimo."
             }
           ]
         },
@@ -440,8 +476,8 @@
               "pt-BR": "Essas informações são utilizadas para responder a solicitações, estabelecer comunicação profissional e administrar a correspondência relacionada."
             },
             {
-              "en": "The contact form currently performs local validation only and does not transmit messages. This policy will be updated when the submission service becomes available.",
-              "pt-BR": "O formulário de contato atualmente realiza apenas validações locais, sem transmitir mensagens. Esta política será atualizada quando o serviço de envio estiver disponível."
+              "en": "When the contact service is enabled, the form sends your name, email address, subject and message through Cloudflare Workers and Google Apps Script to the controller’s Gmail mailbox. Cloudflare Turnstile verifies requests against automated abuse. A disabled form performs local validation only.",
+              "pt-BR": "Quando o serviço de contato estiver habilitado, o formulário envia nome, e-mail, assunto e mensagem por meio de Cloudflare Workers e Google Apps Script à caixa postal Gmail do responsável. O Cloudflare Turnstile verifica as solicitações para prevenir abuso automatizado. Quando desabilitado, o formulário realiza apenas validação local."
             },
             {
               "en": "Avoid sharing unnecessary or sensitive personal information.",
@@ -461,8 +497,8 @@
               "pt-BR": "O tratamento de dados pessoais deverá estar limitado às finalidades legítimas relacionadas à comunicação profissional, ao funcionamento do website, à segurança e ao cumprimento de obrigações legais."
             },
             {
-              "en": "Depending on the nature of the processing, applicable legal bases under the Brazilian General Data Protection Law (LGPD) may include legitimate interests, pre-contractual procedures requested by the data subject and compliance with legal obligations.",
-              "pt-BR": "Conforme a natureza do tratamento, poderão ser aplicáveis as bases legais previstas na Lei Geral de Proteção de Dados Pessoais — LGPD, incluindo legítimo interesse, procedimentos preliminares relacionados a contratos solicitados pelo titular e cumprimento de obrigações legais."
+              "en": "Ordinary professional correspondence and protection against abuse are based on legitimate interests, subject to necessity and the rights of data subjects. When requested by you, steps towards a contract may rely on the pre-contractual legal basis. Compliance with legal obligations and the regular exercise of rights apply where necessary under the LGPD.",
+              "pt-BR": "A correspondência profissional comum e a proteção contra abusos fundamentam-se no legítimo interesse, observadas a necessidade e os direitos dos titulares. Quando solicitadas por você, medidas preparatórias de contrato podem fundamentar-se na base legal pré-contratual. O cumprimento de obrigações legais e o exercício regular de direitos aplicam-se quando necessários, nos termos da LGPD."
             }
           ]
         },
@@ -484,6 +520,14 @@
             {
               "en": "Personal data received directly by the controller is not intended for sale or behavioral advertising.",
               "pt-BR": "Os dados pessoais recebidos diretamente pelo responsável não são destinados à comercialização ou à publicidade comportamental."
+            },
+            {
+              "en": "When enabled, the Worker processes and forwards the message to Google Apps Script for email delivery. Cloudflare also processes verification signals for its own bot-detection purposes as described in its Turnstile privacy addendum. Google processes communications and technical data under its applicable terms. Provider roles depend on the specific operation.",
+              "pt-BR": "Quando habilitado, o Worker processa e encaminha a mensagem ao Google Apps Script para envio por e-mail. A Cloudflare também trata sinais de verificação para suas próprias finalidades de detecção de bots, conforme seu adendo de privacidade do Turnstile. O Google trata comunicações e dados técnicos conforme seus termos aplicáveis. Os papéis dos fornecedores dependem da operação específica."
+            },
+            {
+              "en": "These operations may involve processing outside Brazil. Public form submission remains disabled until the applicable international transfer safeguards have been established for the actual services and accounts. The provider policies below do not, by themselves, establish a lawful transfer mechanism.",
+              "pt-BR": "Essas operações podem envolver tratamento fora do Brasil. O envio público pelo formulário permanece desabilitado até que sejam estabelecidas as garantias aplicáveis às transferências internacionais para os serviços e contas efetivamente utilizados. As políticas dos fornecedores abaixo não estabelecem, por si sós, um mecanismo de transferência válido."
             }
           ]
         },
@@ -495,8 +539,16 @@
           },
           "paragraphs": [
             {
-              "en": "Personal information received through communications will be retained for as long as necessary to fulfill the purposes for which it was processed, except where retention is permitted or required by law.",
-              "pt-BR": "As informações pessoais recebidas em comunicações serão mantidas pelo período necessário ao atendimento das finalidades que motivaram seu tratamento, ressalvadas as hipóteses de conservação autorizadas ou exigidas pela legislação."
+              "en": "The controller will review correspondence monthly and delete closed professional messages within 180 days after the matter ends, or earlier if no longer needed. Ongoing matters may be retained as necessary; lawful preservation for obligations or the exercise of rights is an exception. Spam and irrelevant messages are removed when identified. Provider backup and deletion periods may differ.",
+              "pt-BR": "O responsável revisará mensalmente a correspondência e excluirá mensagens profissionais encerradas em até 180 dias após o encerramento do assunto, ou antes, se desnecessárias. Assuntos em andamento poderão ser conservados enquanto necessários; a conservação lícita para obrigações ou exercício de direitos constitui exceção. Spam e mensagens irrelevantes serão excluídos quando identificados. Prazos de backup e exclusão dos fornecedores podem ser diferentes."
+            },
+            {
+              "en": "Messages are retained in the Gmail mailbox, not in a separate form-message database. The service keeps temporary replay identifiers and daily counters, not message bodies, in script properties. Expired replay identifiers may remain until a later eligible request triggers cleanup. Providers may retain technical records under their own policies.",
+              "pt-BR": "As mensagens são mantidas na caixa postal Gmail, não em um banco de mensagens separado do formulário. O serviço mantém identificadores temporários contra repetição e contadores diários, não o conteúdo das mensagens, nas propriedades do script. Identificadores expirados podem permanecer até que uma solicitação elegível posterior acione a limpeza. Os fornecedores podem conservar registros técnicos conforme suas políticas."
+            },
+            {
+              "en": "The service uses encrypted transport, request verification, authenticated forwarding, access restrictions and quotas. These measures reduce risk but do not eliminate it.",
+              "pt-BR": "O serviço utiliza transporte criptografado, verificação de solicitações, encaminhamento autenticado, restrições de acesso e cotas. Essas medidas reduzem riscos, mas não os eliminam."
             },
             {
               "en": "Protective measures proportionate to the nature of the information and associated risks will be adopted.",
@@ -522,6 +574,10 @@
             {
               "en": "You may also exercise rights relating to objection, withdrawal of consent and review of solely automated decisions in circumstances provided for by law.",
               "pt-BR": "Também poderá exercer os direitos de oposição, revogação do consentimento e revisão de decisões exclusivamente automatizadas, nas hipóteses previstas em lei."
+            },
+            {
+              "en": "Requests may be sent to the institutional email address below, even when the form is unavailable. Only information proportionate to verifying identity will be requested. Responses follow applicable statutory deadlines.",
+              "pt-BR": "Solicitações podem ser encaminhadas ao e-mail institucional indicado abaixo, mesmo quando o formulário estiver indisponível. Serão solicitadas apenas informações proporcionais à verificação de identidade. As respostas observarão os prazos legais aplicáveis."
             },
             {
               "en": "If you are unable to exercise your rights with the controller, you may submit a petition to the Brazilian data protection authority (ANPD) through its official channels.",
@@ -580,6 +636,36 @@
               "pt-BR": "ANPD — Petição de titular"
             },
             "url": "https://www.gov.br/anpd/pt-br/canais_atendimento/cidadao-titular-de-dados/denuncia-peticao-de-titular-referente-lgpd"
+          }
+        ],
+        "sharing": [
+          {
+            "label": {
+              "en": "Cloudflare Privacy Policy",
+              "pt-BR": "Política de Privacidade da Cloudflare"
+            },
+            "url": "https://www.cloudflare.com/privacypolicy/"
+          },
+          {
+            "label": {
+              "en": "Turnstile Privacy Addendum",
+              "pt-BR": "Adendo de Privacidade do Turnstile"
+            },
+            "url": "https://www.cloudflare.com/turnstile-privacy-policy/"
+          },
+          {
+            "label": {
+              "en": "Google Privacy Policy",
+              "pt-BR": "Política de Privacidade do Google"
+            },
+            "url": "https://policies.google.com/privacy"
+          },
+          {
+            "label": {
+              "en": "ANPD — International data transfers",
+              "pt-BR": "ANPD — Transferência internacional de dados"
+            },
+            "url": "https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados"
           }
         ]
       }
@@ -691,6 +777,10 @@
               "pt-BR": "Não é permitido utilizar o website para atividades ilícitas, apresentar falsamente a autoria dos materiais, interferir em seu funcionamento ou violar direitos de terceiros."
             },
             {
+              "en": "Use the contact form for legitimate communication. Do not send spam, malicious content, impersonation attempts, passwords, confidential documents or sensitive personal data, or attempt to bypass verification or request limits. Do not provide third-party personal data without a lawful basis.",
+              "pt-BR": "Utilize o formulário para comunicações legítimas. Não envie spam, conteúdo malicioso, tentativas de falsidade de identidade, senhas, documentos confidenciais ou dados pessoais sensíveis, nem tente contornar a verificação ou os limites de solicitações. Não forneça dados pessoais de terceiros sem fundamento legal."
+            },
+            {
               "en": "These conditions do not restrict permissions expressly granted by applicable licenses.",
               "pt-BR": "Estas condições não restringem permissões expressamente concedidas pelas licenças aplicáveis."
             }
@@ -735,6 +825,10 @@
             {
               "en": "These services are operated by their respective providers and are subject to their own terms of use and privacy policies.",
               "pt-BR": "Esses serviços são administrados por seus respectivos responsáveis e estão sujeitos às suas próprias condições de utilização e políticas de privacidade."
+            },
+            {
+              "en": "The contact service, when enabled, depends on Cloudflare verification and processing and Google email delivery. Consult the Privacy Policy for purposes, retention, provider processing and your rights. Use of the form does not constitute blanket consent to personal data processing or international transfers.",
+              "pt-BR": "O serviço de contato, quando habilitado, depende da verificação e do processamento da Cloudflare e do envio de e-mail pelo Google. Consulte a Política de Privacidade para finalidades, retenção, tratamento pelos fornecedores e seus direitos. O uso do formulário não constitui consentimento genérico para tratamento de dados pessoais ou transferências internacionais."
             }
           ]
         },
@@ -752,6 +846,10 @@
             {
               "en": "Uninterrupted website availability or suitability of the materials for a particular purpose is not guaranteed.",
               "pt-BR": "Não há garantia de disponibilidade ininterrupta do website ou de adequação dos materiais a uma finalidade específica."
+            },
+            {
+              "en": "Contact submissions may be blocked, delayed or unavailable due to verification, quotas, maintenance or provider failures. Confirmation of acceptance by the sending service does not guarantee inbox delivery or a reply. You may use the institutional email address as an alternative.",
+              "pt-BR": "Envios pelo formulário podem ser bloqueados, atrasados ou indisponíveis devido à verificação, cotas, manutenção ou falhas dos fornecedores. A confirmação de aceitação pelo serviço de envio não garante entrega na caixa de entrada nem resposta. O e-mail institucional pode ser utilizado como alternativa."
             },
             {
               "en": "Use of analytical results in contexts other than those documented requires an independent assessment of their suitability.",
@@ -821,6 +919,18 @@
           }
         ]
       }
+    }
+  },
+  "contact": {
+    "ready": false,
+    "endpoint": "https://ep-portfolio-contact.eduardojr-pereira.workers.dev/contact",
+    "site_key": "0x4AAAAAAGZI_qkLRZzIP2t2",
+    "origin": "https://eduardojr-pereira.github.io",
+    "limits": {
+      "name": 120,
+      "email": 254,
+      "subject": 160,
+      "message": 4000
     }
   }
 }

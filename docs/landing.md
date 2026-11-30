@@ -36,7 +36,7 @@ The publication plan explicitly opts into the canonical institutional landing wi
 
 `components/web/assets.html` and `scripts/assets.js` support independent theme and locale image variants. The combined four-image matrix was retired with the old evidence SVGs; obsolete URL attributes are rejected by routing validation. The navigation primitive supports explicitly localized documentation links, whose destinations are validated by `tools/routing.py`; no per-page preference controller is added. The builder copies only declared institutional media, catalog-referenced technology badges and declared report artifacts for this mode.
 
-The current Landing composition is integrated and has local visual acceptance. The source is versioned; GitHub Pages deployment and public verification remain pending. No delivery service is configured; the current legal drafts, third-party rights and real contact delivery require review before publication. Reports and analytical evidence are unchanged by this institutional migration.
+The current Landing composition is integrated and has local visual acceptance. The source is versioned; GitHub Pages deployment and public verification remain pending. External delivery infrastructure has been configured and tested separately; contact transport remains disabled in the candidate. The legal notice, third-party rights and complete browser delivery require review before publication. Reports and analytical evidence are unchanged by this institutional migration.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -67,7 +67,9 @@ The CTA uses the full usable viewport video stage, scroll runway, reversible mas
 
 ### Contact and footer
 
-Contact uses shared focus-only underlines, high-contrast text selection, contextual invalid states, local validation, illustration and scrims. The form grows naturally beyond the minimum usable viewport, with compact vertical spacing on short notebooks, one-column fields at form content widths of 430px or less, and stacked art/form layout through 760px. Illustration measurement uses the same 760px breakpoint. Only the decorative plates clip overflow. The common landing rhythm is compact on short desktop viewports, with a 5% heading reduction and no fixed content heights. The contact endpoint is not configured; the institutional email remains in `config/brand.json` and the marquee, not in the form. Form feedback is contextual and never claims delivery. The shared footer owns social links and the same pending CV action used by the Hero. No landing-local notice copy or handler is required.
+Contact uses shared focus-only underlines, high-contrast text selection, contextual invalid states, local validation, illustration and scrims. The form grows naturally beyond the minimum usable viewport, with compact vertical spacing on short notebooks, one-column fields at form content widths of 430px or less, and stacked art/form layout through 760px. Illustration measurement uses the same 760px breakpoint. Only the decorative plates clip overflow. The common landing rhythm is compact on short desktop viewports, with a 5% heading reduction and no fixed content heights. The public contact endpoint is declared but disabled pending release; the institutional email remains in `config/brand.json` and the marquee, not in the form. Feedback never claims delivery without confirmed transport acceptance. The shared footer owns social links and the same pending CV action used by the Hero. No landing-local notice copy or handler is required.
+
+The `scripts/contact.js` controller owns validation, deferred Turnstile verification and transport; `scripts/landing.js` retains illustration behavior. Reserved error, feedback and CAPTCHA slots preserve the approved geometry. See the [contact service documentation](./contact.md) for configuration, security, tests and release.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

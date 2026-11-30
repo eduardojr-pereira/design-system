@@ -27,6 +27,8 @@ EP Brand Assets is the canonical source of visual identity and shared presentati
 
 Consuming projects retain their own data, analyses and project-specific content. Shared components are maintained here rather than duplicated across repositories.
 
+Institutional infrastructure includes the contact service, with implementation and deployment independent of static page composition.
+
 ---
 
 <a id="visual-identity"></a>
@@ -71,6 +73,7 @@ See the [identity and typography tokens](./styles/foundations.css).
 | [Catalogue](./docs/catalog.md) | [`catalog.py`](./tools/catalog.py) · [`schemas/`](./schemas/) | Project registration and metadata. |
 | [Validation](./docs/validation.md) | [`validation.py`](./tools/validation.py) · [`check_schemas.py`](./tools/check_schemas.py) | Build contracts and schema validation. |
 | [Landing](./docs/landing.md) | [`landing.py`](./tools/landing.py) · [`landing.html`](./templates/landing.html) · [`landing_content.html`](./templates/landing_content.html) · [`landing.css`](./styles/landing.css) · [`landing.js`](./scripts/landing.js) | Institutional page composition. |
+| [Contact Service](./docs/contact.md) | [`contact.js`](./scripts/contact.js) · [`services/contact/`](./services/contact/) | Form validation, abuse prevention and authenticated message delivery. |
 | [Report Content](./docs/report-content.md) | [`report_content.py`](./tools/report_content.py) · [`report.html`](./templates/report.html) · [`hero_projects.html`](./components/web/hero_projects.html) | Project-owned content and authorized evidence. |
 | [Style Guide](./docs/style-guide.md) | [`style_guide.py`](./tools/style_guide.py) · [`style_guide.html`](./templates/style_guide.html) · [`style_guide/`](./style_guide/) | Demonstration of canonical components. |
 
@@ -257,6 +260,9 @@ ep-brand-assets/
 │   │       ├── surprise.svg
 │   │       ├── tensorflow.svg
 │   │       └── visual_studio_code.svg
+│   ├── cv/
+│   │   ├── cv_eduardo_en.pdf
+│   │   └── cv_eduardo_pt.pdf
 │   ├── fonts/
 │   │   ├── inter/
 │   │   │   ├── Inter-Italic.ttf
@@ -435,6 +441,8 @@ ep-brand-assets/
 │   ├── colormaps-preview.svg
 │   ├── colormaps.md
 │   ├── colormaps.pt-BR.md
+│   ├── contact.md
+│   ├── contact.pt-BR.md
 │   ├── disclosure.md
 │   ├── disclosure.pt-BR.md
 │   ├── editorial.md
@@ -474,6 +482,7 @@ ep-brand-assets/
 │   ├── artifact-explorer.js
 │   ├── assets.js
 │   ├── buttons.js
+│   ├── contact.js
 │   ├── disclosure.js
 │   ├── header.js
 │   ├── i18n.js
@@ -483,6 +492,14 @@ ep-brand-assets/
 │   ├── plotly.js
 │   ├── scroll-trigger.js
 │   └── theme.js
+├── services/
+│   └── contact/
+│       ├── apps-script/
+│       │   ├── appsscript.json
+│       │   └── Code.gs
+│       └── cloudflare/
+│           ├── worker.js
+│           └── wrangler.jsonc
 ├── style_guide/
 │   ├── samples/
 │   │   ├── evidence-bar-dark.svg
@@ -519,6 +536,7 @@ ep-brand-assets/
 │   ├── interactive.css
 │   ├── landing.css
 │   ├── layout.css
+│   ├── legal.css
 │   ├── links.css
 │   ├── motion.css
 │   ├── plotly.css
@@ -528,6 +546,7 @@ ep-brand-assets/
 │   ├── base.html
 │   ├── landing.html
 │   ├── landing_content.html
+│   ├── legal.html
 │   ├── report.html
 │   └── style_guide.html
 ├── tests/
@@ -537,8 +556,13 @@ ep-brand-assets/
 │   ├── test_builder.py
 │   ├── test_buttons.py
 │   ├── test_catalog.py
+│   ├── test_contact_backend.cjs
+│   ├── test_contact_layout.py
+│   ├── test_contact_runtime.cjs
+│   ├── test_cv.py
 │   ├── test_editorial.py
 │   ├── test_interactive.py
+│   ├── test_legal.py
 │   ├── test_motion.py
 │   ├── test_navigation.py
 │   ├── test_plotly.py
@@ -587,6 +611,7 @@ ep-brand-assets/
 - `schemas/` — JSON contracts for catalogs, project metadata, translations, charts and site plans.
 - `templates/` and `tools/` — Static composition and build-time infrastructure.
 - `style_guide/` — Demonstration content and samples.
+- `services/` — External service implementations and deployment contracts.
 - `tests/` — Component tests with shared infrastructure.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
@@ -602,6 +627,7 @@ ep-brand-assets/
 - **Presentation:** [`presentation.py`](./tools/presentation.py) prepares the Jinja environment, messages and resources in the order declared in [config/ui.json](./config/ui.json).
 - **Build and distribution:** the [canonical builder](./docs/builder.md) composes declared pages and resolves resources from the same version, including Landing and Bike Sharing.
 - **Project integration:** follow the [catalogue contract](./docs/catalog.md) and keep data, analysis and project-specific content in the consumer.
+- **Contact service:** the [contact service documentation](./docs/contact.md) describes the serverless architecture, security controls, configuration, deployment and maintenance. External services are deployed independently of the builder.
 - **Publication:** check consumers before renaming assets; local generation does not publish changes.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
@@ -634,7 +660,7 @@ python -m pip check
 
 **3. Run automated tests**
 
-The full suite uses the actual fonts, canonical components, pinned Lottie runtime and presentation services.
+The component suite uses the actual fonts, canonical components, pinned Lottie runtime and presentation services. Contact runtime/backend mocks run when Node.js is already available; otherwise the runner reports an explicit skip. To include the integrated Contact layout, supply `--contact-site PATH_TO_BUILT_SITE` after an isolated complete build (see the [contact service guide](./docs/contact.md)).
 
 ```bash
 python -B tests/support.py
@@ -673,7 +699,7 @@ python -B tools/builder.py --source "$PORTFOLIO_ROOT" \
   --plan "$WORK/editorial-plan.json" --output "$WORK/site" --complete-site
 ```
 
-**Notes:** `UI_TEST_BROWSER` can select the executable; record the actual browser version, which is not pinned by pip. The suite checks versions against both manifests. Tests do not replace visual and functional acceptance on GitHub Pages. Real contact transport, deployment of the current revision and public acceptance remain pending.
+**Notes:** `UI_TEST_BROWSER` can select the executable; record the actual browser version, which is not pinned by pip. The suite checks versions against both manifests. Tests do not replace visual and functional acceptance on GitHub Pages. Contact layout and simulated runtime/backend tests are documented in the [contact service guide](./docs/contact.md). Live validation of the revised backend, deployment and public acceptance remain pending.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

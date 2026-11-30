@@ -1,5 +1,5 @@
 /*
- * Responsibility: Coordinate landing-specific hero replay, scroll-driven CTA media and contact illustration/validation.
+ * Responsibility: Coordinate landing-specific hero replay, scroll-driven CTA media and contact illustration.
  * Boundaries: No duplicated theme, locale, shared component state, analytics, backend, or simulated delivery success.
  */
 (() => {
@@ -127,26 +127,6 @@
         resize(); playback();
     }
     function contact(section) {
-        const form=section.querySelector('[data-landing-form]');
-        const inputs=[...form.querySelectorAll('input,textarea')];
-        const status=form.querySelector('[data-landing-form-status]');
-        let attempted=false;
-        function validate(input) {
-            const error=document.getElementById(input.id+'-error');
-            const key=!input.value.trim()?'required':input.validity.typeMismatch?'invalid':null;
-            if(key) UI.i18n.bind(error,'text','content.landing.contact.'+key); else UI.i18n.clear(error);
-            input.setAttribute('aria-invalid',String(Boolean(key)));
-            return !key;
-        }
-        form.addEventListener('submit', event=>{
-            event.preventDefault(); attempted=true;
-            const invalid=inputs.filter(input=>!validate(input));
-            if(!invalid.length) UI.i18n.bind(status,'text','content.landing.contact.valid');
-            else { UI.i18n.clear(status); invalid[0].focus(); }
-        });
-        inputs.forEach(input=>input.addEventListener('input',()=>{if(attempted)validate(input);UI.i18n.clear(status);}));
-        // Enable only after cancellation is installed. No field names or network endpoint.
-        form.querySelector('[data-landing-form-fields]').disabled=false;
         const plate=section.querySelector('.ui-landing-contact__plates');
         const beam=section.querySelector('[data-landing-beam]');
         const cone=section.querySelector('[data-landing-cone]');

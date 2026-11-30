@@ -137,7 +137,8 @@
         "styles/landing.css"
       ],
       "defer_scripts": [
-        "scripts/landing.js"
+        "scripts/landing.js",
+        "scripts/contact.js"
       ]
     }
   }

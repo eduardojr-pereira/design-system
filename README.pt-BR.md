@@ -27,6 +27,8 @@ EP Brand Assets é a fonte canônica da identidade visual e da infraestrutura co
 
 Os projetos consumidores mantêm seus próprios dados, análises e conteúdos específicos. Os componentes compartilhados são mantidos neste repositório, evitando duplicação entre repositórios.
 
+A infraestrutura institucional inclui o serviço de contato, com implementação e implantação independentes da composição estática.
+
 ---
 
 <a id="visual-identity"></a>
@@ -71,6 +73,7 @@ Consulte os [tokens de identidade e tipografia](./styles/foundations.css).
 | [Catálogo](./docs/catalog.pt-BR.md) | [`catalog.py`](./tools/catalog.py) · [`schemas/`](./schemas/) | Registro e metadados de projetos. |
 | [Validação](./docs/validation.pt-BR.md) | [`validation.py`](./tools/validation.py) · [`check_schemas.py`](./tools/check_schemas.py) | Contratos de build e validação de schemas. |
 | [Landing](./docs/landing.pt-BR.md) | [`landing.py`](./tools/landing.py) · [`landing.html`](./templates/landing.html) · [`landing_content.html`](./templates/landing_content.html) · [`landing.css`](./styles/landing.css) · [`landing.js`](./scripts/landing.js) | Composição da página institucional. |
+| [Contact Service](./docs/contact.pt-BR.md) | [`contact.js`](./scripts/contact.js) · [`services/contact/`](./services/contact/) | Validação do formulário, prevenção de abuso e envio autenticado. |
 | [Conteúdo de Relatório](./docs/report-content.pt-BR.md) | [`report_content.py`](./tools/report_content.py) · [`report.html`](./templates/report.html) · [`hero_projects.html`](./components/web/hero_projects.html) | Conteúdo dos projetos e evidências autorizadas. |
 | [Guia de Estilo](./docs/style-guide.pt-BR.md) | [`style_guide.py`](./tools/style_guide.py) · [`style_guide.html`](./templates/style_guide.html) · [`style_guide/`](./style_guide/) | Demonstração dos componentes canônicos. |
 
@@ -257,6 +260,9 @@ ep-brand-assets/
 │   │       ├── surprise.svg
 │   │       ├── tensorflow.svg
 │   │       └── visual_studio_code.svg
+│   ├── cv/
+│   │   ├── cv_eduardo_en.pdf
+│   │   └── cv_eduardo_pt.pdf
 │   ├── fonts/
 │   │   ├── inter/
 │   │   │   ├── Inter-Italic.ttf
@@ -435,6 +441,8 @@ ep-brand-assets/
 │   ├── colormaps-preview.svg
 │   ├── colormaps.md
 │   ├── colormaps.pt-BR.md
+│   ├── contact.md
+│   ├── contact.pt-BR.md
 │   ├── disclosure.md
 │   ├── disclosure.pt-BR.md
 │   ├── editorial.md
@@ -474,6 +482,7 @@ ep-brand-assets/
 │   ├── artifact-explorer.js
 │   ├── assets.js
 │   ├── buttons.js
+│   ├── contact.js
 │   ├── disclosure.js
 │   ├── header.js
 │   ├── i18n.js
@@ -483,6 +492,14 @@ ep-brand-assets/
 │   ├── plotly.js
 │   ├── scroll-trigger.js
 │   └── theme.js
+├── services/
+│   └── contact/
+│       ├── apps-script/
+│       │   ├── appsscript.json
+│       │   └── Code.gs
+│       └── cloudflare/
+│           ├── worker.js
+│           └── wrangler.jsonc
 ├── style_guide/
 │   ├── samples/
 │   │   ├── evidence-bar-dark.svg
@@ -519,6 +536,7 @@ ep-brand-assets/
 │   ├── interactive.css
 │   ├── landing.css
 │   ├── layout.css
+│   ├── legal.css
 │   ├── links.css
 │   ├── motion.css
 │   ├── plotly.css
@@ -528,6 +546,7 @@ ep-brand-assets/
 │   ├── base.html
 │   ├── landing.html
 │   ├── landing_content.html
+│   ├── legal.html
 │   ├── report.html
 │   └── style_guide.html
 ├── tests/
@@ -537,8 +556,13 @@ ep-brand-assets/
 │   ├── test_builder.py
 │   ├── test_buttons.py
 │   ├── test_catalog.py
+│   ├── test_contact_backend.cjs
+│   ├── test_contact_layout.py
+│   ├── test_contact_runtime.cjs
+│   ├── test_cv.py
 │   ├── test_editorial.py
 │   ├── test_interactive.py
+│   ├── test_legal.py
 │   ├── test_motion.py
 │   ├── test_navigation.py
 │   ├── test_plotly.py
@@ -587,6 +611,7 @@ ep-brand-assets/
 - `schemas/` — Contratos JSON para catálogos, metadados de projetos, traduções, gráficos e planos de site.
 - `templates/` e `tools/` — Composição estática e infraestrutura de build.
 - `style_guide/` — Conteúdo de demonstração e amostras.
+- `services/` — Implementações de serviços externos e contratos de implantação.
 - `tests/` — Testes de componentes com infraestrutura comum.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
@@ -602,6 +627,7 @@ ep-brand-assets/
 - **Apresentação:** [`presentation.py`](./tools/presentation.py) prepara o ambiente Jinja, mensagens e recursos na ordem de [config/ui.json](./config/ui.json).
 - **Build e distribuição:** o [builder canônico](./docs/builder.pt-BR.md) compõe as páginas declaradas e resolve recursos da mesma versão, incluindo Landing e Bike Sharing.
 - **Integração de projetos:** respeite o [contrato de catálogo](./docs/catalog.pt-BR.md) e mantenha dados, análises e conteúdo específico no consumidor.
+- **Serviço de contato:** a [documentação do serviço de contato](./docs/contact.pt-BR.md) descreve a arquitetura serverless, os controles de segurança, a configuração, a implantação e a manutenção. A implantação dos serviços externos é independente do builder.
 - **Publicação:** verifique consumidores antes de renomear recursos; geração local não publica mudanças.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
@@ -640,6 +666,8 @@ A suíte completa utiliza as fontes reais, componentes canônicos, runtime Lotti
 python -B tests/support.py
 ```
 
+Os testes simulados de runtime/backend do contato são executados quando o Node.js já está disponível; caso contrário, o executor informa explicitamente a omissão. Para incluir o layout integrado do Contact, informe `--contact-site CAMINHO_DO_SITE_GERADO` após um build completo isolado (consulte o [guia do serviço de contato](./docs/contact.pt-BR.md)).
+
 **4. Verifique os contratos estruturais**
 
 Execute o teste direcionado de validação; a suíte completa também verifica esses contratos.
@@ -673,7 +701,7 @@ python -B tools/builder.py --source "$PORTFOLIO_ROOT" \
   --plan "$WORK/editorial-plan.json" --output "$WORK/site" --complete-site
 ```
 
-**Observações:** `UI_TEST_BROWSER` permite selecionar o executável; registre a versão real do navegador, não fixada pelo pip. A suíte confere as versões dos dois manifestos. Os testes não substituem o aceite visual e funcional no GitHub Pages. O transporte real do formulário, deploy da revisão atual e aceite público permanecem pendentes.
+**Observações:** `UI_TEST_BROWSER` permite selecionar o executável; registre a versão real do navegador, não fixada pelo pip. A suíte confere as versões dos dois manifestos. Os testes não substituem o aceite visual e funcional no GitHub Pages. Os testes de layout e simulações de runtime/backend do contato estão documentados no [guia do serviço de contato](./docs/contact.pt-BR.md). A validação real do backend revisado, a implantação e o aceite público permanecem pendentes.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

@@ -208,11 +208,32 @@ def validate_contract():
 
 
 if __name__ == '__main__':
+    import argparse
     import subprocess
-    import sys
+    parser = argparse.ArgumentParser(description='Run canonical component and optional integrated Contact suites.')
+    parser.add_argument('--contact-site', type=Path, help='Existing isolated complete-site build for Contact layout checks')
+    args = parser.parse_args()
+    if args.contact_site is not None and not (args.contact_site / 'index.html').is_file():
+        parser.error('--contact-site must contain the built index.html')
     validate_test_environment()
     validate_contract()
     for path in sorted((ROOT / 'tests').glob('test_*.py')):
         print(f'=== {path.name} ===', flush=True)
-        subprocess.run([sys.executable, str(path)], cwd=ROOT, check=True)
-    print('PASS: all component suites', flush=True)
+        if path.name == 'test_contact_layout.py':
+            if args.contact_site is None:
+                print('SKIP: integrated Contact layout requires --contact-site', flush=True)
+                continue
+            command = [sys.executable, '-B', str(path), str(args.contact_site.resolve())]
+        elif path.name in {'test_cv.py', 'test_legal.py'}:
+            command = [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', path.name]
+        else:
+            command = [sys.executable, '-B', str(path)]
+        subprocess.run(command, cwd=ROOT, check=True)
+    node = shutil.which('node')
+    if node:
+        for path in sorted((ROOT / 'tests').glob('test_contact_*.cjs')):
+            print(f'=== {path.name} ===', flush=True)
+            subprocess.run([node, str(path)], cwd=ROOT, check=True)
+    else:
+        print('SKIP: Contact runtime/backend mocks require an existing Node.js executable', flush=True)
+    print('PASS: executed component suites; see explicit skips above', flush=True)

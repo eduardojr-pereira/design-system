@@ -82,15 +82,17 @@
   <div class="ui-landing-contact__grid">
     <div class="ui-landing-contact__form">
       <h2 id="landing-contact-title"{{ motion.section(trigger='once',intensity='subtle') }}{{ t.binding(c['contact.title']) }}>{{ t.value(c['contact.title']) }}</h2><p class="ui-landing-contact__intro"{{ motion.section(order=1,trigger='once',intensity='subtle') }}{{ t.binding(c['contact.intro']) }}>{{ t.value(c['contact.intro']) }}</p>
-      {# This preview validates inputs locally; no endpoint and no confirmed delivery state. #}
-      <form method="post" data-landing-form novalidate>
+      {# The controller owns all submission; no native field names or action URL. #}
+      <form method="post" data-landing-form data-contact-ready="{{ 'true' if landing.contact.ready else 'false' }}" data-contact-origin="{{ landing.contact.origin }}" data-contact-endpoint="{{ landing.contact.endpoint }}" data-contact-site-key="{{ landing.contact.site_key }}" novalidate>
         <fieldset disabled data-landing-form-fields>
-          {% for key,typ,limit in [('name','text',120),('email','email',254),('subject','text',160),('message','textarea',4000)] %}
-          <div class="ui-landing-contact__field ui-field"{{ motion.section(order=loop.index0,trigger='once',intensity='subtle') }}><label for="landing-{{ key }}"{{ t.binding(c['contact.'+key]) }}>{{ t.value(c['contact.'+key]) }}</label><div class="ui-field__control ui-underline" data-ui-focus-within>{% if typ=='textarea' %}<textarea id="landing-{{ key }}" required maxlength="{{ limit }}" placeholder="{{ t.value(c['contact.'+key+'Ph']) }}"{{ t.binding(c['contact.'+key+'Ph'],'placeholder') }} aria-describedby="landing-{{ key }}-error" rows="4"></textarea>{% else %}<input id="landing-{{ key }}" type="{{ typ }}" required maxlength="{{ limit }}"{% if key in ['name','email'] %} autocomplete="{{ key }}"{% endif %} placeholder="{{ t.value(c['contact.'+key+'Ph']) }}"{{ t.binding(c['contact.'+key+'Ph'],'placeholder') }} aria-describedby="landing-{{ key }}-error">{% endif %}</div><span id="landing-{{ key }}-error" class="ui-landing-contact__error"></span></div>
+          {% for key,typ in [('name','text'),('email','email'),('subject','text'),('message','textarea')] %}{% set limit = landing.contact.limits[key] %}
+          <div class="ui-landing-contact__field ui-field"{{ motion.section(order=loop.index0,trigger='once',intensity='subtle') }}><label for="landing-{{ key }}"{{ t.binding(c['contact.'+key]) }}>{{ t.value(c['contact.'+key]) }}</label><div class="ui-field__control ui-underline" data-ui-focus-within>{% if typ=='textarea' %}<textarea id="landing-{{ key }}" data-contact-field="{{ key }}" required maxlength="{{ limit }}" placeholder="{{ t.value(c['contact.'+key+'Ph']) }}"{{ t.binding(c['contact.'+key+'Ph'],'placeholder') }} aria-describedby="landing-{{ key }}-error" rows="4"></textarea>{% else %}<input id="landing-{{ key }}" data-contact-field="{{ key }}" type="{{ typ }}" required maxlength="{{ limit }}"{% if key in ['name','email'] %} autocomplete="{{ key }}"{% endif %} placeholder="{{ t.value(c['contact.'+key+'Ph']) }}"{{ t.binding(c['contact.'+key+'Ph'],'placeholder') }} aria-describedby="landing-{{ key }}-error">{% endif %}</div><span id="landing-{{ key }}-error" class="ui-landing-contact__error"></span></div>
           {% endfor %}
+          <div class="ui-landing-contact__verification" data-contact-verification hidden></div>
           <div class="ui-landing-contact__send"{{ motion.section(order=4,trigger='once',intensity='subtle') }}>{{ b.send_action() }}</div>
         </fieldset>
         <p data-landing-form-status role="status" aria-live="polite"></p>
+        {% if landing.contact.ready %}<p class="ui-landing-contact__privacy"><a href="{{ privacy_href }}"{{ t.binding(c['contact.privacy']) }}>{{ t.value(c['contact.privacy']) }}</a></p>{% endif %}
 
       </form>
     </div>

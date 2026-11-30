@@ -141,18 +141,19 @@
 }
 .ui-landing-contact__form h2 { font-size:clamp(38px,min(6vw,10vh),96px); font-weight:var(--ui-weight-regular); letter-spacing:-.062em; line-height:.95; margin:0 0 clamp(10px,2vh,24px); }
 .ui-landing-contact__intro { font-size:clamp(15px,1.3vw,19px); line-height:1.6; max-width:42ch; color:var(--ui-contact-muted,var(--ui-color-muted)); margin:0 0 clamp(12px,2.7vh,30px); }
-.ui-landing-contact__form fieldset { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(10px,2vh,22px) 24px; border:0; padding:0; margin:0; min-width:0; }
-.ui-landing-contact__field { display:grid; gap:clamp(3px,.7vh,8px); min-width:0; }
+.ui-landing-contact__form fieldset { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(4px,.8vh,9px) 24px; border:0; padding:0; margin:0; min-width:0; }
+.ui-landing-contact__field { display:grid; align-content:start; grid-template-rows:auto auto auto; gap:3px; min-width:0; }
 .ui-landing-contact__field:nth-child(n+3),.ui-landing-contact__send { grid-column:1/-1; }
 .ui-landing-contact__field { --ui-field-ink:var(--ui-contact-ink,var(--ui-color-text)); --ui-field-muted:var(--ui-contact-muted,var(--ui-color-muted)); --ui-field-line:var(--ui-contact-line,var(--ui-color-muted)); --ui-field-accent:var(--ui-contact-accent,var(--ui-color-accent)); --ui-field-danger:var(--ui-contact-danger,var(--ui-color-danger)); --ui-field-padding:clamp(4px,1vh,9px) 0 clamp(6px,1.15vh,12px); }
 .ui-landing-contact__field :is(input,textarea) { scroll-margin-block-start:calc(var(--ui-sticky-offset,70px) + 16px); scroll-margin-block-end:16px; }
 .ui-landing-contact__field textarea { height:clamp(76px,13svh,120px); min-height:76px; resize:vertical; }
 .ui-landing-contact__field:focus-within, .ui-landing-contact__send:focus-within { opacity:1!important; transform:none!important; }
-.ui-landing-contact__error:empty,.ui-landing-contact [data-landing-form-status]:empty { display:none; }
-
-.ui-landing-contact__error { font-size:12px; color:var(--ui-contact-danger,var(--ui-color-danger)); }
+.ui-landing-contact__error { display:block; font-size:12px; line-height:1.35; min-block-size:2.7em; overflow-wrap:anywhere; color:var(--ui-contact-danger,var(--ui-color-danger)); }
+@container (min-width:601px) {
+  .ui-landing-contact__error { min-block-size:1.35em; }
+}
 .ui-landing-contact__send { display:flex; justify-content:center; }
-.ui-landing-contact [data-landing-form-status] { font-size:var(--ui-text-xs); line-height:1.5; color:var(--ui-contact-muted,var(--ui-color-muted)); text-align:center; margin:clamp(6px,1vh,12px) 0; }
+.ui-landing-contact [data-landing-form-status] { font-size:var(--ui-text-xs); line-height:1.5; color:var(--ui-contact-muted,var(--ui-color-muted)); text-align:center; min-block-size:3em; overflow-wrap:anywhere; margin:clamp(6px,1vh,12px) 0; }
 @container (max-width:430px) {
   .ui-landing-contact__form fieldset { grid-template-columns:minmax(0,1fr); }
 }
@@ -163,7 +164,7 @@
   .ui-landing-contact__grid { padding-block:clamp(16px,3svh,24px); }
   .ui-landing-contact__form h2 { font-size:clamp(38px,9svh,64px); margin-bottom:12px; }
   .ui-landing-contact__intro { margin-bottom:14px; }
-  .ui-landing-contact__form fieldset { gap:12px 20px; }
+  .ui-landing-contact__form fieldset { gap:5px 20px; }
   .ui-landing-contact__field textarea { height:76px; }
 }
 /* Compact laptops retain a comfortable two-column composition without viewport-height locks. */
@@ -214,3 +215,18 @@
   .ui-landing-cta[data-landing-enhanced] .ui-landing-cta__title { width:auto; height:auto; clip-path:none; white-space:normal; }
   .ui-landing-cta[data-landing-enhanced] .ui-landing-cta__curtain { display:none; }
 }
+
+/* Contact verification geometry; no overrides of shared actions or field tokens. */
+.ui-landing-contact__verification { grid-column:1/-1; min-width:0; width:100%; max-width:300px; justify-self:center; }
+.ui-landing-contact__verification[hidden] { display:none; }
+/* Reserve the production widget slot before interaction; no challenge in disabled previews. */
+[data-contact-ready="true"] .ui-landing-contact__verification { min-block-size:65px; display:grid; place-items:center; }
+[data-contact-ready="true"] .ui-landing-contact__verification[hidden] { visibility:hidden; }
+@container (max-width:299px) {
+  [data-contact-ready="true"] .ui-landing-contact__verification { min-block-size:140px; }
+}
+@container (max-width:239px) {
+  .ui-landing-contact__error { min-block-size:4.05em; }
+  .ui-landing-contact [data-landing-form-status] { min-block-size:4.5em; }
+}
+.ui-landing-contact__privacy { font-size:var(--ui-text-xs); text-align:center; margin:8px 0 0; }

@@ -129,4 +129,4 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
     for label,shape in outlines.items():
         fields(shape,{'d','width','focus'},'CTA outline')
         require(isinstance(shape['d'],str) and all(isinstance(shape[k],(int,float)) and shape[k]>0 for k in ('width','focus')),'Invalid CTA geometry')
-    return {'landing':{'copy':copy,'hero_specialties':hero_specialties,'projects':projects,'selected':selected,'areas':[{'value':k,'label':v} for k,v in areas.items()],'about':panels,'media':media,'outlines':Markup(inert_json(outlines))}}
+    return {'landing':{'copy':copy,'hero_specialties':hero_specialties,'projects':projects,'selected':selected,'areas':[{'value':k,'label':v} for k,v in areas.items()],'about':panels,'media':media,'contact':data['contact'],'outlines':Markup(inert_json(outlines))}}

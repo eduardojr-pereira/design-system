@@ -1,6 +1,7 @@
 """Responsibility: Load canonical institutional page content and validate declared institutional media.
 Boundaries: No project evidence, catalog discovery, template rendering, runtime state or publication.
 """
+import re
 from pathlib import PurePosixPath
 from datetime import date
 from urllib.parse import urlsplit
@@ -9,7 +10,7 @@ from validation import fields, read_json, require, local_file, localized, LOCALE
 
 def institutional_data(root):
     data = read_json(local_file(root, 'config/institutional.json'))
-    fields(data, {'schema_version', 'copy', 'about', 'media', 'outlines', 'page_title', 'legal', 'cv'}, 'institutional content')
+    fields(data, {'schema_version', 'copy', 'about', 'media', 'outlines', 'page_title', 'legal', 'cv', 'contact'}, 'institutional content')
     require(type(data['schema_version']) is int and data['schema_version'] == 1, 'Unsupported institutional content')
     fields(data['legal'], {'privacy', 'terms'}, 'institutional legal content')
     for page in data['legal'].values():
@@ -35,6 +36,16 @@ def institutional_data(root):
                     require(isinstance(anchor, str) and anchor.isascii() and anchor.replace('-', '').isalnum(), 'Invalid license anchor')
                     for filename in ('LICENSE.md', 'LICENSE.pt-BR.md'):
                         require(f'<a id="{anchor}">' in local_file(root, filename).read_text(encoding='utf-8'), 'Unknown license anchor')
+    contact = data['contact']
+    fields(contact, {'ready', 'endpoint', 'site_key', 'origin', 'limits'}, 'contact transport')
+    require(type(contact['ready']) is bool, 'Invalid contact release state')
+    website = urlsplit(read_json(local_file(root, 'config/brand.json'))['website'])
+    require(contact['origin'] == f'https://{website.netloc}' and website.scheme == 'https', 'Invalid contact origin')
+    endpoint = urlsplit(contact['endpoint'])
+    require(endpoint.scheme == 'https' and endpoint.hostname and endpoint.hostname.endswith('.workers.dev') and endpoint.netloc == endpoint.hostname and endpoint.path == '/contact' and not endpoint.query and not endpoint.fragment and contact['endpoint'] == endpoint.geturl(), 'Invalid contact endpoint')
+    fields(contact['limits'], {'name', 'email', 'subject', 'message'}, 'contact limits')
+    require(all(type(n) is int and 0 < n <= 4000 for n in contact['limits'].values()), 'Invalid contact field limit')
+    require(isinstance(contact['site_key'], str) and re.fullmatch(r'[A-Za-z0-9_-]{20,100}', contact['site_key']) is not None, 'Invalid contact site key')
     return data
 
 
