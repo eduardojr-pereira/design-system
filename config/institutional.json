@@ -1,5 +1,12 @@
 {
   "schema_version": 1,
+  "cv": {
+    "ready": false,
+    "files": {
+      "en": "assets/cv/cv_eduardo_en.pdf",
+      "pt-BR": "assets/cv/cv_eduardo_pt.pdf"
+    }
+  },
   "copy": {
     "hero.description": {
       "en": "Making sense of complexity.",

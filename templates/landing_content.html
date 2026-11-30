@@ -24,7 +24,7 @@
     {% if landing.selected %}<div class="ui-landing-hero__orbit" data-motion="fade" data-scroll-trigger="load">{{ b.orbit_link('hero-selected',message('shared.action.explore'),message('shared.action.explore_ring'),'#selected-works') }}</div>{% endif %}
   </div>
   <div class="ui-landing-hero__bottom" data-motion="fade" data-scroll-trigger="load">
-    <div class="ui-landing-hero__cv">{{ b.pending_cv() }}</div>
+    <div class="ui-landing-hero__cv">{{ b.cv_action() }}</div>
     <p>{% for key in ['hero.description','hero.description2'] %}<span{{ t.binding(c[key]) }}>{{ t.value(c[key]) }}</span>{{ ' ' if not loop.last else '' }}{% endfor %}</p>
   </div>
 </section>

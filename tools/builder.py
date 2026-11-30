@@ -9,6 +9,7 @@ from pathlib import Path
 from catalog import load_projects
 from style_guide import guide_context, validate_guide_sections
 from landing import landing_data, landing_context, badge_paths
+from institutional import institutional_cv_paths
 from badge_catalog import load_catalog
 from project_evidence import ProjectEvidence
 from validation import fields, localized, read_json, require
@@ -136,6 +137,7 @@ def _render(source, plan, *, complete_site=False):
     report_routes = {item['project']: item['route'] for item in plan['pages'] if item['kind'] == 'report'}
     rendered = {}
     landing_plotly = False
+    cv_paths = institutional_cv_paths(ROOT, landing) if landing is not None else {}
     for route, (kind, local, title_key, sections) in pages.items():
         base = resource_base(route)
         extra = landing_context(landing, base, local, brand, report_routes, records.values(), catalog, evidence, shared_messages=shared) if kind == 'landing' else {}
@@ -144,6 +146,7 @@ def _render(source, plan, *, complete_site=False):
             extra['landing_plotly_href'] = base + PLOTLY_RUNTIME if landing_plotly else None
         messages = dictionaries(local, shared=shared)
         env = environment(local, messages=messages)
+        env.globals['cv_download'] = {locale: base + path for locale, path in cv_paths.items()}
         if kind == 'style_guide':
             extra = guide_context(base,local,env,messages=messages,badge_data=catalog,palettes=palettes)
         if route in reports:
@@ -159,7 +162,7 @@ def _render(source, plan, *, complete_site=False):
             report_sections=[{'label': s['label'], 'href': '#' + s['id']} for s in sections])
         validate_bindings(html, local, messages=messages)
         rendered[route] = html
-    return rendered, reports, {'landing': landing is not None, 'plotly': landing_plotly, 'badges': badge_paths(records.values(),catalog) if landing is not None else [], 'brand_data': brand, 'institutional': landing, 'badge_data': catalog}
+    return rendered, reports, {'landing': landing is not None, 'plotly': landing_plotly, 'badges': badge_paths(records.values(),catalog) if landing is not None else [], 'brand_data': brand, 'institutional': landing, 'cv_paths': cv_paths, 'badge_data': catalog}
 
 
 def render(source, plan, *, complete_site=False):
@@ -181,7 +184,7 @@ def build(source, plan, output, *, complete_site=False):
     badges = landing['badges']
     report_badges = sorted(set().union(*(r['badges'] for r in reports.values())))
     plotly_runtime = guide or landing['plotly'] or any(r['context']['charts'] for r in reports.values())
-    resource_inputs = {key: landing[key] for key in ('brand_data', 'institutional', 'badge_data')}
+    resource_inputs = {key: landing[key] for key in ('brand_data', 'institutional', 'cv_paths', 'badge_data')}
     resource_inputs['ui_data'] = DEPENDENCIES
     paths = resource_paths(guide=guide, plotly_runtime=plotly_runtime, landing=landing['landing'], badges=badges, report_badges=report_badges, **resource_inputs)
     site_base = landing['brand_data']['website'] if complete_site else None

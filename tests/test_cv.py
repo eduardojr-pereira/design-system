@@ -1,0 +1,53 @@
+"""Responsibility: Verify the institutional CV release and shared action contract.
+Boundaries: No production content, deployment or analytical execution.
+"""
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from support import ROOT
+from institutional import institutional_cv_paths, institutional_data
+from presentation import environment
+
+
+class CVTests(unittest.TestCase):
+    def test_pending_and_release(self):
+        data = institutional_data(ROOT)
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for path in data['cv']['files'].values():
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b'%PDF-1.4\nCV_PLACEHOLDER\n%%EOF\n')
+            data['cv']['ready'] = False
+            self.assertEqual(institutional_cv_paths(root, data), {})
+            data['cv']['ready'] = True
+            with self.assertRaisesRegex(ValueError, 'Provisional CV'):
+                institutional_cv_paths(root, data)
+            for path in data['cv']['files'].values():
+                (root / path).write_bytes(b'%PDF-1.4\nfixture\n%%EOF\n')
+            self.assertEqual(institutional_cv_paths(root, data), data['cv']['files'])
+            alternative = 'assets/cv/alternate_en.pdf'
+            (root / alternative).write_bytes(b'%PDF-1.4\nfixture\n%%EOF\n')
+            data['cv']['files']['en'] = alternative
+            self.assertEqual(institutional_cv_paths(root, data)['en'], alternative)
+            data['cv']['files']['en'] = data['cv']['files']['pt-BR']
+            with self.assertRaisesRegex(ValueError, 'Duplicate CV paths'):
+                institutional_cv_paths(root, data)
+            data['cv']['files']['en'] = '../unsafe.pdf'
+            with self.assertRaises(ValueError):
+                institutional_cv_paths(root, data)
+
+    def test_action(self):
+        env = environment()
+        template = env.from_string("{% import 'components/web/buttons.html' as b %}{{ b.cv_action() }}")
+        env.globals['cv_download'] = {}
+        html = template.render()
+        self.assertIn('data-ui-notice="shared.action.cv_pending"', html)
+        self.assertNotIn('href=', html)
+        env = environment()
+        template = env.from_string("{% import 'components/web/buttons.html' as b %}{{ b.cv_action() }}")
+        env.globals['cv_download'] = {'en':'../shared/assets/cv/cv_eduardo_en.pdf','pt-BR':'../shared/assets/cv/cv_eduardo_pt.pdf'}
+        html = template.render()
+        self.assertIn('data-ui-href-pt-br="../shared/assets/cv/cv_eduardo_pt.pdf"', html)
+        self.assertIn(' download>', html)
+        self.assertNotIn('data-ui-notice', html)

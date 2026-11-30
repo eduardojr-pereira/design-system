@@ -14,7 +14,9 @@
 {% macro radial_button(label, with_arrow=false, icon=none, disabled=false, notice=none) -%}
 <button type="button" class="ui-action ui-action--pill{% if icon == 'download' %} ui-action--download{% elif with_arrow %} ui-link ui-link--diagonal{% endif %}"{% if disabled or notice %} disabled{% endif %}{% if notice %} data-ui-notice="{{ notice }}"{% endif %}>{{ radial_body(label,with_arrow,icon) }}</button>
 {%- endmacro %}
-{% macro pending_cv() -%}{{ radial_button(message('shared.action.download_cv'),icon='download',notice='shared.action.cv_pending') }}{%- endmacro %}
+{% macro cv_action() -%}
+{% if cv_download %}<a class="ui-action ui-action--pill ui-action--download" href="{{ cv_download['en'] }}" data-ui-href-en="{{ cv_download['en'] }}" data-ui-href-pt-br="{{ cv_download['pt-BR'] }}" download>{{ radial_body(message('shared.action.download_cv'),false,'download') }}</a>{% else %}{{ radial_button(message('shared.action.download_cv'),icon='download',notice='shared.action.cv_pending') }}{% endif %}
+{%- endmacro %}
 {% macro carousel_arrow(label, direction='next', disabled=false) -%}
 <button type="button" class="ui-action ui-action--carousel" aria-label="{{ t.value(label) }}"{{ t.binding(label,"aria-label") }} data-ui-carousel-action="{{ 'previous' if direction == 'previous' else 'next' }}"{% if disabled %} disabled{% endif %}><span class="ui-action__body">{{ fill() }}<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16m-6-6 6 6-6 6"{% if direction == 'previous' %} transform="translate(24 0) scale(-1 1)"{% endif %}/></svg></span></button>
 {%- endmacro %}

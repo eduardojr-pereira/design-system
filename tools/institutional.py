@@ -7,7 +7,7 @@ from validation import fields, read_json, require, local_file
 
 def institutional_data(root):
     data = read_json(local_file(root, 'config/institutional.json'))
-    fields(data, {'schema_version', 'copy', 'about', 'media', 'outlines', 'page_title', 'legal'}, 'institutional content')
+    fields(data, {'schema_version', 'copy', 'about', 'media', 'outlines', 'page_title', 'legal', 'cv'}, 'institutional content')
     require(type(data['schema_version']) is int and data['schema_version'] == 1, 'Unsupported institutional content')
     fields(data['legal'], {'privacy', 'terms'}, 'institutional legal content')
     for page in data['legal'].values():
@@ -26,3 +26,20 @@ def institutional_media_paths(root, data):
         local_file(root, path)
     require(len(set(media.values())) == len(media), 'Duplicate institutional media')
     return sorted(media.values())
+
+
+def institutional_cv_paths(root, data):
+    """Validate both files; return publishable paths only after explicit release."""
+    cv = data['cv']
+    fields(cv, {'ready', 'files'}, 'institutional CV')
+    require(type(cv['ready']) is bool, 'Invalid CV release state')
+    fields(cv['files'], {'en', 'pt-BR'}, 'localized CV files')
+    require(all(isinstance(path, str) for path in cv['files'].values()), 'Invalid CV path')
+    require(len(set(cv['files'].values())) == 2, 'Duplicate CV paths')
+    for path in cv['files'].values():
+        parts = PurePosixPath(path).parts
+        require(len(parts) == 3 and parts[:2] == ('assets', 'cv') and path == '/'.join(parts) and PurePosixPath(path).suffix == '.pdf', 'Unsafe CV path')
+        content = local_file(root, path).read_bytes()
+        require(content.startswith(b'%PDF-') and content.rstrip().endswith(b'%%EOF'), 'Invalid CV PDF')
+        require(not cv['ready'] or b'CV_PLACEHOLDER' not in content, 'Provisional CV cannot be published')
+    return dict(cv['files']) if cv['ready'] else {}

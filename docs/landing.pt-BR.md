@@ -29,7 +29,7 @@ O plano de publicação opta explicitamente pela Landing institucional canônica
 
 ## Configuração institucional e contratos de mídia
 
-- **Responsabilidade — `config/institutional.json`:** schema v1 com `copy`, `about`, `media`, `outlines`, `page_title` e `legal` (privacy e terms, cada um com título e seções). Preserve valores bilíngues, IDs de responsabilidade da navegação e caminhos inertes de CTA. **Limites:** sem métricas de projetos, evidências, registro, rotas de deploy ou preferências de runtime.
+- **Responsabilidade — `config/institutional.json`:** schema v1 com `copy`, `about`, `media`, `outlines`, `page_title`, `cv` e `legal` (privacy e terms, cada um com título e seções). Preserve valores bilíngues, IDs de responsabilidade da navegação e caminhos inertes de CTA. **Limites:** sem métricas de projetos, evidências, registro, rotas de deploy ou preferências de runtime.
 - **Responsabilidade — `assets/media-provenance.json`:** schema v1, `assets` indexado por caminhos de recursos relativos à raiz do EP com SHA-256 original e metadados de origem/direitos. **Limites:** sem declaração de permissão, evidência analítica ou dados de runtime. Os onze arquivos de mídia são preservados byte a byte; `assets/images/` é responsável por retrato, fundos, poster e texturas; `assets/logos/academic/` pelos brasões acadêmicos; `assets/videos/` pelo vídeo. O `assets/logos/` existente também é responsável pelo favicon e webclip; `icons/` é independente.
 - O serviço de recursos publica mídia institucional explicitamente selecionada uma vez em `shared/`, e o contexto da Landing resolve os mesmos caminhos compartilhados. A proveniência é documentação de build, não conteúdo de runtime. O plano do Portfolio é responsável pelas rotas das páginas e publicação; não pelo texto institucional. O texto atual de privacy/terms é realocado sem alterações, não aprovado juridicamente.
 - Projetos selecionados são escolhidos somente pela flag `featured` do registro. Sua declaração opcional `showcase` no `project.json` v2 seleciona IDs de gráficos de `report.charts`, legendas das traduções do projeto e seletores numéricos dos artefatos de saída declarados. `tools/project_evidence.py` carrega as mesmas entradas originais de gráficos e traduções para ambos os consumidores em um build; não permanecem imagens de estudos, valores paralelos de métricas ou diretório da Landing do Portfolio. A montagem compacta de gráficos usa o runtime Plotly existente e o estado de idioma/tema, apresentação estática e os controles existentes de slideshow. As especificações originais de gráficos permanecem privadas às entradas do build; o payload inerte por página é uma representação de renderização, não uma segunda fonte.
@@ -42,7 +42,10 @@ A composição atual da Landing está integrada e possui aceite visual local. A 
 
 ---
 
+A ação compartilhada de currículo usa `config/institutional.json` (`cv.ready`, `cv.files`). Os caminhos canônicos são `assets/cv/cv_eduardo_en.pdf` e `assets/cv/cv_eduardo_pt.pdf`. Enquanto `ready` for falso, o aviso localizado existente é preservado e nenhum PDF é copiado para o site. Substitua os dois arquivos provisórios por currículos revisados antes de definir `ready` como verdadeiro; o validador institucional rejeita o marcador provisório gerado. O builder resolve os links relativos de download por idioma para a Hero e o Footer compartilhado, usando o serviço de navegação existente.
+
 <a id="section-composition"></a>
+
 
 ## Composição das seções
 

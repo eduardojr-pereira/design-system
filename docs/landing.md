@@ -29,7 +29,7 @@ The publication plan explicitly opts into the canonical institutional landing wi
 
 ## Institutional configuration and media contracts
 
-- **Responsibility — `config/institutional.json`:** schema v1 with `copy`, `about`, `media`, `outlines`, `page_title` and `legal` (privacy and terms, each title and sections). Preserve bilingual values, navigation-owned IDs, and inert CTA paths. **Boundaries:** no project metrics, evidence, registry, deployment routes or runtime preferences.
+- **Responsibility — `config/institutional.json`:** schema v1 with `copy`, `about`, `media`, `outlines`, `page_title`, `cv` and `legal` (privacy and terms, each title and sections). Preserve bilingual values, navigation-owned IDs, and inert CTA paths. **Boundaries:** no project metrics, evidence, registry, deployment routes or runtime preferences.
 - **Responsibility — `assets/media-provenance.json`:** schema v1, `assets` keyed by EP-root-relative resource paths with original SHA-256 and source/rights metadata. **Boundaries:** no claim of permission, no analytical evidence and no runtime data. The eleven media files are byte-preserved; `assets/images/` owns portrait, backgrounds, poster and textures; `assets/logos/academic/` owns academic crests; `assets/videos/` owns video. Existing `assets/logos/` also owns the favicon and webclip; `icons/` is independent.
 - The resource service publishes explicitly selected institutional media once under `shared/`, and the landing context resolves the same shared paths. Provenance is build documentation, not runtime content. The Portfolio plan owns page routes and publication; it does not own institutional copy. Current privacy/terms copy is relocated unchanged, not legally approved.
 - Selected projects are selected only by the registry's `featured` flag. Their optional v2 `project.json` `showcase` declaration selects chart IDs from `report.charts`, captions from project translations and numeric selectors from declared output artifacts. `tools/project_evidence.py` loads the same original chart inputs and translations for both consumers in one build; no study images, parallel metric values or Portfolio landing directory remain. The compact chart mount uses the existing Plotly runtime and language/theme state, static presentation and the existing slideshow controls. Original chart specifications stay private to build inputs; the per-page inert payload is a rendering representation, not a second source.
@@ -42,7 +42,10 @@ The current Landing composition is integrated and has local visual acceptance. T
 
 ---
 
+The shared CV action uses `config/institutional.json` (`cv.ready`, `cv.files`). The canonical paths are `assets/cv/cv_eduardo_en.pdf` and `assets/cv/cv_eduardo_pt.pdf`. While `ready` is false, the existing localized notice is preserved and neither PDF is copied into the site. Replace both provisional files with reviewed CVs before setting `ready` to true; the institutional validator rejects the generated placeholder marker. The builder resolves localized relative download links for the Hero and shared Footer, using the existing navigation service.
+
 <a id="section-composition"></a>
+
 
 ## Section composition
 
