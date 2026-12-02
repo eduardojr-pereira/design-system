@@ -535,10 +535,10 @@ ep-brand-assets/
 │   └── validation.pt-BR.md
 ├── schemas/
 │   ├── chart.schema.json
-│   ├── project-translations.schema.json
+│   ├── project_translations.schema.json
 │   ├── project.schema.json
 │   ├── registry.schema.json
-│   └── site-plan.schema.json
+│   └── site_plan.schema.json
 ├── scripts/
 │   ├── animated-icons.js
 │   ├── artifact-explorer.js
