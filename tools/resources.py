@@ -19,7 +19,7 @@ def shell_images(asset_root):
     return {key: asset + "/" + path_name(name) for key, name in _SHELL_IMAGES.items()}
 
 
-def resource_paths(root=ROOT, *, guide=False, plotly_runtime=False, landing=False, badges=(), report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None):
+def resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=(), report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None):
     root = Path(root)
     ui = read_json(local_file(root, 'config/ui.json')) if ui_data is None else ui_data
     brand = read_json(local_file(root, 'config/brand.json')) if brand_data is None else brand_data
@@ -74,18 +74,14 @@ def resource_paths(root=ROOT, *, guide=False, plotly_runtime=False, landing=Fals
         if not set(report_badges).issubset(permitted):
             raise ValueError('Unexpected report badge')
         paths.extend(report_badges)
-    if guide:
-        paths.extend(['style_guide/layout.css','style_guide/demo.js','style_guide/samples/observations.csv','style_guide/samples/summary.json'])
-        paths.extend(entry['path'] for entry in (load_catalog(root) if badge_data is None else badge_data)['entries'])
-        paths.extend(['style_guide/samples/palette-nuuk-shared.svg', 'style_guide/samples/palette-lipari-shared.svg', 'style_guide/samples/palette-vik-shared.svg', 'style_guide/samples/palette-delphi-shared.svg', 'style_guide/samples/palette-ston-shared.svg', 'style_guide/samples/palette-fes-shared.svg', 'style_guide/samples/palette-vikO-shared.svg', 'style_guide/samples/palette-ep-muted-pastel-dark.svg', 'style_guide/samples/palette-ep-muted-pastel-light.svg', 'style_guide/samples/palette-ep-lipari-adapted-dark.svg', 'style_guide/samples/palette-ep-lipari-adapted-light.svg', 'style_guide/samples/evidence-line-dark.svg', 'style_guide/samples/evidence-bar-dark.svg', 'style_guide/samples/evidence-line-light.svg', 'style_guide/samples/evidence-bar-light.svg'])
     result = sorted(set(paths))
     for name in result:
         local_file(root, name)
     return result
 
 
-def copy_resources(output, root=ROOT, paths=None, *, guide=False, plotly_runtime=False, landing=False, badges=(), report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None):
-    allowed = resource_paths(root, guide=guide, plotly_runtime=plotly_runtime, landing=landing, badges=badges, report_badges=report_badges, brand_data=brand_data, institutional=institutional, cv_paths=cv_paths, badge_data=badge_data, ui_data=ui_data)
+def copy_resources(output, root=ROOT, paths=None, *, plotly_runtime=False, landing=False, badges=(), report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None):
+    allowed = resource_paths(root, plotly_runtime=plotly_runtime, landing=landing, badges=badges, report_badges=report_badges, brand_data=brand_data, institutional=institutional, cv_paths=cv_paths, badge_data=badge_data, ui_data=ui_data)
     paths = allowed if paths is None else list(paths)
     if len(paths) != len(set(paths)) or not set(paths).issubset(allowed):
         raise ValueError("Unexpected or duplicate canonical resource")

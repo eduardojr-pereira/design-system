@@ -63,7 +63,7 @@ No page-specific styles or independent theme tokens belong here.
 
 ## Consumer integration
 
-Landing editorial sections, Style Guide chapters and report
+Landing editorial sections and report
 sections consume the Wide container. Immersive Landing compositions use contextual consumer layout rather than imposing viewport geometry on shared primitives.
 
 Analytical grids and the All Projects catalogue use the same

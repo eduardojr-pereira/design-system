@@ -75,7 +75,6 @@ See the [identity and typography tokens](./styles/foundations.css).
 | [Landing](./docs/landing.md) | [`landing.py`](./tools/landing.py) · [`landing.html`](./templates/landing.html) · [`landing_content.html`](./templates/landing_content.html) · [`landing.css`](./styles/landing.css) · [`landing.js`](./scripts/landing.js) | Institutional page composition. |
 | [Contact Service](./docs/contact.md) | [`contact.js`](./scripts/contact.js) · [`services/contact/`](./services/contact/) | Form validation, abuse prevention and authenticated message delivery. |
 | [Report Content](./docs/report_content.md) | [`report_content.py`](./tools/report_content.py) · [`report.html`](./templates/report.html) · [`hero_projects.html`](./components/web/hero_projects.html) | Project-owned content and authorized evidence. |
-| [Style Guide](./docs/style_guide.md) | [`style_guide.py`](./tools/style_guide.py) · [`style_guide.html`](./templates/style_guide.html) · [`style_guide/`](./style_guide/) | Demonstration of canonical components. |
 
 </details>
 
@@ -134,17 +133,17 @@ Choose the class according to data semantics, then the appropriate representatio
 
 | Name | Class | Palette |
 |---|---|---|
-| EP Muted Pastel | Categorical<br><sub>Primary</sub> | Light<br><img src="./style_guide/samples/palette-ep-muted-pastel-light.svg" width="200" alt="EP Muted Pastel (light)" /><br>Dark<br><img src="./style_guide/samples/palette-ep-muted-pastel-dark.svg" width="200" alt="EP Muted Pastel (dark)" /> |
-| EP LipariS Adapted | Categorical<br><sub>Secondary</sub> | Light<br><img src="./style_guide/samples/palette-ep-lipari-adapted-light.svg" width="200" alt="EP LipariS Adapted (light)" /><br>Dark<br><img src="./style_guide/samples/palette-ep-lipari-adapted-dark.svg" width="200" alt="EP LipariS Adapted (dark)" /> |
-| Nuuk | Sequential<br><sub>Primary</sub> | <img src="./style_guide/samples/palette-nuuk-shared.svg" width="200" alt="Nuuk (shared)" /> |
-| Lipari | Sequential<br><sub>Secondary</sub> | <img src="./style_guide/samples/palette-lipari-shared.svg" width="200" alt="Lipari (shared)" /> |
-| Vik | Diverging<br><sub>Primary</sub> | <img src="./style_guide/samples/palette-vik-shared.svg" width="200" alt="Vik (shared)" /> |
-| Delphi | Diverging<br><sub>Secondary</sub> | <img src="./style_guide/samples/palette-delphi-shared.svg" width="200" alt="Delphi (shared)" /> |
-| Ston | Diverging<br><sub>Specialized</sub> | <img src="./style_guide/samples/palette-ston-shared.svg" width="200" alt="Ston (shared)" /> |
-| Fes | Multi-sequential<br><sub>Primary</sub> | <img src="./style_guide/samples/palette-fes-shared.svg" width="200" alt="Fes (shared)" /> |
-| VikO | Cyclic<br><sub>Primary</sub> | <img src="./style_guide/samples/palette-vikO-shared.svg" width="200" alt="VikO (shared)" /> |
+| EP Muted Pastel | Categorical<br><sub>Primary</sub> | Light<br><img src="./assets/colormaps/palette_ep_muted_pastel_light.svg" width="200" alt="EP Muted Pastel (light)" /><br>Dark<br><img src="./assets/colormaps/palette_ep_muted_pastel_dark.svg" width="200" alt="EP Muted Pastel (dark)" /> |
+| EP LipariS Adapted | Categorical<br><sub>Secondary</sub> | Light<br><img src="./assets/colormaps/palette_ep_lipari_adapted_light.svg" width="200" alt="EP LipariS Adapted (light)" /><br>Dark<br><img src="./assets/colormaps/palette_ep_lipari_adapted_dark.svg" width="200" alt="EP LipariS Adapted (dark)" /> |
+| Nuuk | Sequential<br><sub>Primary</sub> | <img src="./assets/colormaps/palette_nuuk_shared.svg" width="200" alt="Nuuk (shared)" /> |
+| Lipari | Sequential<br><sub>Secondary</sub> | <img src="./assets/colormaps/palette_lipari_shared.svg" width="200" alt="Lipari (shared)" /> |
+| Vik | Diverging<br><sub>Primary</sub> | <img src="./assets/colormaps/palette_vik_shared.svg" width="200" alt="Vik (shared)" /> |
+| Delphi | Diverging<br><sub>Secondary</sub> | <img src="./assets/colormaps/palette_delphi_shared.svg" width="200" alt="Delphi (shared)" /> |
+| Ston | Diverging<br><sub>Specialized</sub> | <img src="./assets/colormaps/palette_ston_shared.svg" width="200" alt="Ston (shared)" /> |
+| Fes | Multi-sequential<br><sub>Primary</sub> | <img src="./assets/colormaps/palette_fes_shared.svg" width="200" alt="Fes (shared)" /> |
+| VikO | Cyclic<br><sub>Primary</sub> | <img src="./assets/colormaps/palette_viko_shared.svg" width="200" alt="VikO (shared)" /> |
 
-**Source and use:** the existing Style Guide samples represent [config/colormaps.json](./config/colormaps.json). Both categorical palettes adapt to the theme; the seven continuous scales retain their original values. Use markers, line styles, patterns or labels as complementary encoding; contrast alone does not guarantee accessibility. Continuous scales are Scientific Colour Maps 9.0.0 by Fabio Crameri; EP LipariS Adapted is a custom, unofficial adaptation. See [methodology](./docs/colormaps.md) · [MIT](./LICENSE.md#scientific-colour-maps).
+**Source and use:** the palette previews represent [config/colormaps.json](./config/colormaps.json). Both categorical palettes adapt to the theme; the seven continuous scales retain their original values. Use markers, line styles, patterns or labels as complementary encoding; contrast alone does not guarantee accessibility. Continuous scales are Scientific Colour Maps 9.0.0 by Fabio Crameri; EP LipariS Adapted is a custom, unofficial adaptation. See [methodology](./docs/colormaps.md) · [MIT](./LICENSE.md#scientific-colour-maps).
 
 </details>
 
@@ -261,6 +260,18 @@ ep-brand-assets/
 │   │       ├── surprise.svg
 │   │       ├── tensorflow.svg
 │   │       └── visual_studio_code.svg
+│   ├── colormaps/
+│   │   ├── palette_delphi_shared.svg
+│   │   ├── palette_ep_lipari_adapted_dark.svg
+│   │   ├── palette_ep_lipari_adapted_light.svg
+│   │   ├── palette_ep_muted_pastel_dark.svg
+│   │   ├── palette_ep_muted_pastel_light.svg
+│   │   ├── palette_fes_shared.svg
+│   │   ├── palette_lipari_shared.svg
+│   │   ├── palette_nuuk_shared.svg
+│   │   ├── palette_ston_shared.svg
+│   │   ├── palette_vik_shared.svg
+│   │   └── palette_viko_shared.svg
 │   ├── cv/
 │   │   ├── cv_eduardo_en.pdf
 │   │   └── cv_eduardo_pt.pdf
@@ -520,8 +531,6 @@ ep-brand-assets/
 │   ├── report_sections.pt-BR.md
 │   ├── shell.md
 │   ├── shell.pt-BR.md
-│   ├── style_guide.md
-│   ├── style_guide.pt-BR.md
 │   ├── validation.md
 │   └── validation.pt-BR.md
 ├── schemas/
@@ -553,28 +562,6 @@ ep-brand-assets/
 │       └── cloudflare/
 │           ├── worker.js
 │           └── wrangler.jsonc
-├── style_guide/
-│   ├── samples/
-│   │   ├── evidence-bar-dark.svg
-│   │   ├── evidence-bar-light.svg
-│   │   ├── evidence-line-dark.svg
-│   │   ├── evidence-line-light.svg
-│   │   ├── observations.csv
-│   │   ├── palette-delphi-shared.svg
-│   │   ├── palette-ep-lipari-adapted-dark.svg
-│   │   ├── palette-ep-lipari-adapted-light.svg
-│   │   ├── palette-ep-muted-pastel-dark.svg
-│   │   ├── palette-ep-muted-pastel-light.svg
-│   │   ├── palette-fes-shared.svg
-│   │   ├── palette-lipari-shared.svg
-│   │   ├── palette-nuuk-shared.svg
-│   │   ├── palette-ston-shared.svg
-│   │   ├── palette-vik-shared.svg
-│   │   ├── palette-vikO-shared.svg
-│   │   └── summary.json
-│   ├── demo.js
-│   ├── editorial.json
-│   └── layout.css
 ├── styles/
 │   ├── analytical.css
 │   ├── animated-icons.css
@@ -600,8 +587,7 @@ ep-brand-assets/
 │   ├── landing.html
 │   ├── landing_content.html
 │   ├── legal.html
-│   ├── report.html
-│   └── style_guide.html
+│   └── report.html
 ├── tests/
 │   ├── support.py
 │   ├── test_analytical.py
@@ -642,7 +628,6 @@ ep-brand-assets/
 │   ├── report_content.py
 │   ├── resources.py
 │   ├── routing.py
-│   ├── style_guide.py
 │   └── validation.py
 ├── .gitignore
 ├── LICENSE.md
@@ -663,7 +648,6 @@ ep-brand-assets/
 - `scripts/` and `styles/` — Shared behavior and presentation.
 - `schemas/` — JSON contracts for catalogs, project metadata, translations, charts and site plans.
 - `templates/` and `tools/` — Static composition and build-time infrastructure.
-- `style_guide/` — Demonstration content and samples.
 - `services/` — External service implementations and deployment contracts.
 - `tests/` — Component tests with shared infrastructure.
 
@@ -732,27 +716,13 @@ python -B tests/test_validation.py
 
 **5. Validate visual integration**
 
-The [Style Guide](./docs/style_guide.md) provides the reproducible integrated build procedure, with an explicit plan and isolated output. It requires a local Portfolio checkout. Inspect the generated composition without publishing.
-
-Adjust `PORTFOLIO_ROOT` to the local checkout and keep output outside both repositories. This command adds the Style Guide to a temporary copy of the plan without modifying the original.
+Build the Portfolio into an isolated output without modifying either repository or publishing. Adjust `PORTFOLIO_ROOT` to the local checkout.
 
 ```bash
 export PORTFOLIO_ROOT="../data-science-portfolio"
-WORK=$(mktemp -d "$HOME/Downloads/ep-style-guide-XXXXXX") &&
-export WORK &&
-python -B - <<'PYCODE' &&
-import json, os
-from pathlib import Path
-source = Path(os.environ['PORTFOLIO_ROOT'])
-plan = json.loads((source / 'config/site-plan.json').read_text(encoding='utf-8'))
-page = json.loads(Path('style_guide/editorial.json').read_text(encoding='utf-8'))
-assert not any(p['kind'] == 'style_guide' for p in plan['pages'])
-plan['pages'].append(page)
-(Path(os.environ['WORK']) / 'editorial-plan.json').write_text(
-    json.dumps(plan, ensure_ascii=False, indent=2), encoding='utf-8')
-PYCODE
+WORK=$(mktemp -d "$HOME/Downloads/ep-portfolio-XXXXXX") &&
 python -B tools/builder.py --source "$PORTFOLIO_ROOT" \
-  --plan "$WORK/editorial-plan.json" --output "$WORK/site" --complete-site
+  --plan "$PORTFOLIO_ROOT/config/site-plan.json" --output "$WORK/site" --complete-site
 ```
 
 **Notes:** `UI_TEST_BROWSER` can select the executable; record the actual browser version, which is not pinned by pip. The suite checks versions against both manifests. Tests do not replace visual and functional acceptance on GitHub Pages. Contact layout and simulated runtime/backend tests are documented in the [contact service guide](./docs/contact.md). Live validation of the revised backend, deployment and public acceptance remain pending.

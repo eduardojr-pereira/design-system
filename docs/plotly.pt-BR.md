@@ -29,7 +29,7 @@
 
 ## Contrato de integração
 
-O builder canônico suporta um runtime Plotly.js compartilhado opcional por página com gráficos. O Style Guide seleciona explicitamente o bundle fixado; relatórios v2 reais o selecionam por meio de gráficos declarados e `p.prepared_chart(spec)` (consulte [contrato de relatório](report_content.pt-BR.md)). Builds comuns sem consumidor declarado de gráficos não copiam o runtime. O adaptador não consulta uma CDN nem introduz outro runtime. Use os títulos editoriais compartilhados e as primitivas de figuras/superfícies analíticas fora do ponto de montagem. Forneça um ID único a cada gráfico. Exemplo:
+O builder canônico suporta um runtime Plotly.js compartilhado opcional por página com gráficos. Relatórios v2 o selecionam por meio de gráficos declarados e `p.prepared_chart(spec)` (consulte [contrato de relatório](report_content.pt-BR.md)). Builds comuns sem consumidor declarado de gráficos não copiam o runtime. O adaptador não consulta uma CDN nem introduz outro runtime. Use os títulos editoriais compartilhados e as primitivas de figuras/superfícies analíticas fora do ponto de montagem. Forneça um ID único a cada gráfico. Exemplo:
 
 <details>
 <summary><strong>Exemplo de integração Python e Jinja</strong></summary>
@@ -115,7 +115,7 @@ O runtime compartilhado opcional é `assets/vendor/plotly/plotly.min.js` (4.1.1,
 
 Gráficos preparados de relatório renderizam seu rótulo localizado como o Analytical Subheading externo canônico. O adaptador suprime o título interno duplicado de Plotly para essa variante.
 
-O argumento editorial opcional de chart() habilita a mesma apresentação no Style Guide existente.
+O argumento editorial opcional de chart() habilita a mesma apresentação em outras composições.
 
 Gráficos editoriais consomem o fundo da seção e a tipografia Inter canônica. Paletas científicas e todos os dados de traces permanecem inalterados.
 

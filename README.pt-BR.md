@@ -75,7 +75,6 @@ Consulte os [tokens de identidade e tipografia](./styles/foundations.css).
 | [Landing](./docs/landing.pt-BR.md) | [`landing.py`](./tools/landing.py) · [`landing.html`](./templates/landing.html) · [`landing_content.html`](./templates/landing_content.html) · [`landing.css`](./styles/landing.css) · [`landing.js`](./scripts/landing.js) | Composição da página institucional. |
 | [Contact Service](./docs/contact.pt-BR.md) | [`contact.js`](./scripts/contact.js) · [`services/contact/`](./services/contact/) | Validação do formulário, prevenção de abuso e envio autenticado. |
 | [Conteúdo de Relatório](./docs/report_content.pt-BR.md) | [`report_content.py`](./tools/report_content.py) · [`report.html`](./templates/report.html) · [`hero_projects.html`](./components/web/hero_projects.html) | Conteúdo dos projetos e evidências autorizadas. |
-| [Guia de Estilo](./docs/style_guide.pt-BR.md) | [`style_guide.py`](./tools/style_guide.py) · [`style_guide.html`](./templates/style_guide.html) · [`style_guide/`](./style_guide/) | Demonstração dos componentes canônicos. |
 
 </details>
 
@@ -134,17 +133,17 @@ Escolha a classe pela semântica dos dados, depois a representação e o contras
 
 | Nome | Classe | Paleta |
 |---|---|---|
-| EP Muted Pastel | Categórica<br><sub>Principal</sub> | Claro<br><img src="./style_guide/samples/palette-ep-muted-pastel-light.svg" width="200" alt="EP Muted Pastel (light)" /><br>Escuro<br><img src="./style_guide/samples/palette-ep-muted-pastel-dark.svg" width="200" alt="EP Muted Pastel (dark)" /> |
-| EP LipariS Adapted | Categórica<br><sub>Secundária</sub> | Claro<br><img src="./style_guide/samples/palette-ep-lipari-adapted-light.svg" width="200" alt="EP LipariS Adapted (light)" /><br>Escuro<br><img src="./style_guide/samples/palette-ep-lipari-adapted-dark.svg" width="200" alt="EP LipariS Adapted (dark)" /> |
-| Nuuk | Sequencial<br><sub>Principal</sub> | <img src="./style_guide/samples/palette-nuuk-shared.svg" width="200" alt="Nuuk (shared)" /> |
-| Lipari | Sequencial<br><sub>Secundária</sub> | <img src="./style_guide/samples/palette-lipari-shared.svg" width="200" alt="Lipari (shared)" /> |
-| Vik | Divergente<br><sub>Principal</sub> | <img src="./style_guide/samples/palette-vik-shared.svg" width="200" alt="Vik (shared)" /> |
-| Delphi | Divergente<br><sub>Secundária</sub> | <img src="./style_guide/samples/palette-delphi-shared.svg" width="200" alt="Delphi (shared)" /> |
-| Ston | Divergente<br><sub>Especializada</sub> | <img src="./style_guide/samples/palette-ston-shared.svg" width="200" alt="Ston (shared)" /> |
-| Fes | Multissequencial<br><sub>Principal</sub> | <img src="./style_guide/samples/palette-fes-shared.svg" width="200" alt="Fes (shared)" /> |
-| VikO | Cíclica<br><sub>Principal</sub> | <img src="./style_guide/samples/palette-vikO-shared.svg" width="200" alt="VikO (shared)" /> |
+| EP Muted Pastel | Categórica<br><sub>Principal</sub> | Claro<br><img src="./assets/colormaps/palette_ep_muted_pastel_light.svg" width="200" alt="EP Muted Pastel (light)" /><br>Escuro<br><img src="./assets/colormaps/palette_ep_muted_pastel_dark.svg" width="200" alt="EP Muted Pastel (dark)" /> |
+| EP LipariS Adapted | Categórica<br><sub>Secundária</sub> | Claro<br><img src="./assets/colormaps/palette_ep_lipari_adapted_light.svg" width="200" alt="EP LipariS Adapted (light)" /><br>Escuro<br><img src="./assets/colormaps/palette_ep_lipari_adapted_dark.svg" width="200" alt="EP LipariS Adapted (dark)" /> |
+| Nuuk | Sequencial<br><sub>Principal</sub> | <img src="./assets/colormaps/palette_nuuk_shared.svg" width="200" alt="Nuuk (shared)" /> |
+| Lipari | Sequencial<br><sub>Secundária</sub> | <img src="./assets/colormaps/palette_lipari_shared.svg" width="200" alt="Lipari (shared)" /> |
+| Vik | Divergente<br><sub>Principal</sub> | <img src="./assets/colormaps/palette_vik_shared.svg" width="200" alt="Vik (shared)" /> |
+| Delphi | Divergente<br><sub>Secundária</sub> | <img src="./assets/colormaps/palette_delphi_shared.svg" width="200" alt="Delphi (shared)" /> |
+| Ston | Divergente<br><sub>Especializada</sub> | <img src="./assets/colormaps/palette_ston_shared.svg" width="200" alt="Ston (shared)" /> |
+| Fes | Multissequencial<br><sub>Principal</sub> | <img src="./assets/colormaps/palette_fes_shared.svg" width="200" alt="Fes (shared)" /> |
+| VikO | Cíclica<br><sub>Principal</sub> | <img src="./assets/colormaps/palette_viko_shared.svg" width="200" alt="VikO (shared)" /> |
 
-**Fonte e uso:** as amostras existentes do Style Guide representam [config/colormaps.json](./config/colormaps.json). As duas paletas categóricas adaptam-se ao tema; as sete escalas contínuas mantêm os valores originais. Utilize marcadores, estilos de linha, padrões ou rótulos como codificação complementar; contraste isolado não garante acessibilidade. As escalas contínuas são Scientific Colour Maps 9.0.0 de Fabio Crameri; EP LipariS Adapted é uma adaptação própria, não oficial. Consulte [metodologia](./docs/colormaps.pt-BR.md) · [MIT](./LICENSE.pt-BR.md#scientific-colour-maps).
+**Fonte e uso:** as prévias das paletas representam [config/colormaps.json](./config/colormaps.json). As duas paletas categóricas adaptam-se ao tema; as sete escalas contínuas mantêm os valores originais. Utilize marcadores, estilos de linha, padrões ou rótulos como codificação complementar; contraste isolado não garante acessibilidade. As escalas contínuas são Scientific Colour Maps 9.0.0 de Fabio Crameri; EP LipariS Adapted é uma adaptação própria, não oficial. Consulte [metodologia](./docs/colormaps.pt-BR.md) · [MIT](./LICENSE.pt-BR.md#scientific-colour-maps).
 
 </details>
 
@@ -261,6 +260,18 @@ ep-brand-assets/
 │   │       ├── surprise.svg
 │   │       ├── tensorflow.svg
 │   │       └── visual_studio_code.svg
+│   ├── colormaps/
+│   │   ├── palette_delphi_shared.svg
+│   │   ├── palette_ep_lipari_adapted_dark.svg
+│   │   ├── palette_ep_lipari_adapted_light.svg
+│   │   ├── palette_ep_muted_pastel_dark.svg
+│   │   ├── palette_ep_muted_pastel_light.svg
+│   │   ├── palette_fes_shared.svg
+│   │   ├── palette_lipari_shared.svg
+│   │   ├── palette_nuuk_shared.svg
+│   │   ├── palette_ston_shared.svg
+│   │   ├── palette_vik_shared.svg
+│   │   └── palette_viko_shared.svg
 │   ├── cv/
 │   │   ├── cv_eduardo_en.pdf
 │   │   └── cv_eduardo_pt.pdf
@@ -520,8 +531,6 @@ ep-brand-assets/
 │   ├── report_sections.pt-BR.md
 │   ├── shell.md
 │   ├── shell.pt-BR.md
-│   ├── style_guide.md
-│   ├── style_guide.pt-BR.md
 │   ├── validation.md
 │   └── validation.pt-BR.md
 ├── schemas/
@@ -553,28 +562,6 @@ ep-brand-assets/
 │       └── cloudflare/
 │           ├── worker.js
 │           └── wrangler.jsonc
-├── style_guide/
-│   ├── samples/
-│   │   ├── evidence-bar-dark.svg
-│   │   ├── evidence-bar-light.svg
-│   │   ├── evidence-line-dark.svg
-│   │   ├── evidence-line-light.svg
-│   │   ├── observations.csv
-│   │   ├── palette-delphi-shared.svg
-│   │   ├── palette-ep-lipari-adapted-dark.svg
-│   │   ├── palette-ep-lipari-adapted-light.svg
-│   │   ├── palette-ep-muted-pastel-dark.svg
-│   │   ├── palette-ep-muted-pastel-light.svg
-│   │   ├── palette-fes-shared.svg
-│   │   ├── palette-lipari-shared.svg
-│   │   ├── palette-nuuk-shared.svg
-│   │   ├── palette-ston-shared.svg
-│   │   ├── palette-vik-shared.svg
-│   │   ├── palette-vikO-shared.svg
-│   │   └── summary.json
-│   ├── demo.js
-│   ├── editorial.json
-│   └── layout.css
 ├── styles/
 │   ├── analytical.css
 │   ├── animated-icons.css
@@ -600,8 +587,7 @@ ep-brand-assets/
 │   ├── landing.html
 │   ├── landing_content.html
 │   ├── legal.html
-│   ├── report.html
-│   └── style_guide.html
+│   └── report.html
 ├── tests/
 │   ├── support.py
 │   ├── test_analytical.py
@@ -642,7 +628,6 @@ ep-brand-assets/
 │   ├── report_content.py
 │   ├── resources.py
 │   ├── routing.py
-│   ├── style_guide.py
 │   └── validation.py
 ├── .gitignore
 ├── LICENSE.md
@@ -663,7 +648,6 @@ ep-brand-assets/
 - `scripts/` e `styles/` — Comportamento e apresentação compartilhados.
 - `schemas/` — Contratos JSON para catálogos, metadados de projetos, traduções, gráficos e planos de site.
 - `templates/` e `tools/` — Composição estática e infraestrutura de build.
-- `style_guide/` — Conteúdo de demonstração e amostras.
 - `services/` — Implementações de serviços externos e contratos de implantação.
 - `tests/` — Testes de componentes com infraestrutura comum.
 
@@ -734,27 +718,13 @@ python -B tests/test_validation.py
 
 **5. Valide a integração visual**
 
-O [Guia de Estilo](./docs/style_guide.pt-BR.md) contém o procedimento reproduzível de build integrado, com plano explícito e saída isolada. Requer o Portfolio disponível localmente. Inspecione a composição gerada, sem publicar.
-
-Ajuste `PORTFOLIO_ROOT` para o checkout local e mantenha a saída fora dos repositórios. O comando acrescenta o Guia de Estilo a uma cópia temporária do plano, sem alterar o original.
+Gere o Portfolio em uma saída isolada, sem alterar os repositórios ou publicar. Ajuste `PORTFOLIO_ROOT` para o checkout local.
 
 ```bash
 export PORTFOLIO_ROOT="../data-science-portfolio"
-WORK=$(mktemp -d "$HOME/Downloads/ep-style-guide-XXXXXX") &&
-export WORK &&
-python -B - <<'PYCODE' &&
-import json, os
-from pathlib import Path
-source = Path(os.environ['PORTFOLIO_ROOT'])
-plan = json.loads((source / 'config/site-plan.json').read_text(encoding='utf-8'))
-page = json.loads(Path('style_guide/editorial.json').read_text(encoding='utf-8'))
-assert not any(p['kind'] == 'style_guide' for p in plan['pages'])
-plan['pages'].append(page)
-(Path(os.environ['WORK']) / 'editorial-plan.json').write_text(
-    json.dumps(plan, ensure_ascii=False, indent=2), encoding='utf-8')
-PYCODE
+WORK=$(mktemp -d "$HOME/Downloads/ep-portfolio-XXXXXX") &&
 python -B tools/builder.py --source "$PORTFOLIO_ROOT" \
-  --plan "$WORK/editorial-plan.json" --output "$WORK/site" --complete-site
+  --plan "$PORTFOLIO_ROOT/config/site-plan.json" --output "$WORK/site" --complete-site
 ```
 
 **Observações:** `UI_TEST_BROWSER` permite selecionar o executável; registre a versão real do navegador, não fixada pelo pip. A suíte confere as versões dos dois manifestos. Os testes não substituem o aceite visual e funcional no GitHub Pages. Os testes de layout e simulações de runtime/backend do contato estão documentados no [guia do serviço de contato](./docs/contact.pt-BR.md). A validação real do backend revisado, a implantação e o aceite público permanecem pendentes.

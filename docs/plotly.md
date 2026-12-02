@@ -29,7 +29,7 @@
 
 ## Integration contract
 
-The canonical builder supports one optional, shared Plotly.js runtime per page with graphs. The Style Guide explicitly selects the pinned bundle; real v2 reports select it through declared charts and `p.prepared_chart(spec)` (see [report contract](report_content.md)). Ordinary builds without a declared chart consumer do not copy the runtime. The adapter does not fetch a CDN or introduce another runtime. Use the shared editorial headings and analytical figure/surface primitives outside the mount. Give each chart a unique ID. Example:
+The canonical builder supports one optional, shared Plotly.js runtime per page with graphs. V2 reports select it through declared charts and `p.prepared_chart(spec)` (see [report contract](report_content.md)). Ordinary builds without a declared chart consumer do not copy the runtime. The adapter does not fetch a CDN or introduce another runtime. Use the shared editorial headings and analytical figure/surface primitives outside the mount. Give each chart a unique ID. Example:
 
 <details>
 <summary><strong>Python and Jinja integration example</strong></summary>
@@ -118,7 +118,7 @@ canonical external Analytical Subheading. The adapter suppresses
 the duplicate internal Plotly title for this variant.
 
 The optional editorial argument of chart() enables the same
-presentation in the existing Style Guide.
+presentation in other compositions.
 
 Editorial charts consume the section background and canonical
 Inter typography. Scientific palettes and all trace data remain

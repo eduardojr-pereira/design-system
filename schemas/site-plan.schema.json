@@ -37,8 +37,7 @@
             "enum": [
               "landing",
               "plain",
-              "report",
-              "style_guide"
+              "report"
             ]
           },
           "project": {
