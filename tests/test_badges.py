@@ -13,7 +13,7 @@ LOCAL={'en':{'content.method':'Time-series CV'},'pt-BR':{'content.method':'Valid
 
 def catalog_checks():
     entries=CAT['entries']; counts=Counter(e['category'] for e in entries)
-    assert counts['technologies']==47 and counts['licenses']==3 and counts['status']==6,counts
+    assert counts['technologies']==47 and counts['licenses']==4 and counts['status']==6,counts
     assert set(counts)=={'technologies','licenses','status'}
     assert all('legacy_only' not in e for e in entries)
     assert technology_ids(['surprise','python','pyspark','apache_spark','python'])==['python','pyspark','apache_spark','surprise']

@@ -202,6 +202,7 @@ ep-brand-assets/
 │   │   └── lottie_search_to_x_white.json
 │   ├── badges/
 │   │   ├── licenses/
+│   │   │   ├── cc0_1_0_data.svg
 │   │   │   ├── cc_by_4_0_data.svg
 │   │   │   ├── cc_by_nc_4_0.svg
 │   │   │   └── mit.svg

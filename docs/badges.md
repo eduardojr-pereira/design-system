@@ -24,7 +24,7 @@
 
 This library supports educational documentation, technology identification and noncommercial portfolio projects.
 
-56 SVGs: 47 technologies, 3 licenses and 6 localized statuses. Topics use text links and Methods use informational HTML/CSS tags; neither category requires SVG assets. The 43 prepared PNG icons live in `assets/icons/technologies/`; original source files are preserved in its `originals/` subdirectory for provenance and future regeneration. They are not additional badge libraries.
+57 SVGs: 47 technologies, 4 licenses and 6 localized statuses. Topics use text links and Methods use informational HTML/CSS tags; neither category requires SVG assets. The 43 prepared PNG icons live in `assets/icons/technologies/`; original source files are preserved in its `originals/` subdirectory for provenance and future regeneration. They are not additional badge libraries.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -113,6 +113,7 @@ The EP badge compositions, layout, typography, colour selection and original ada
 | ![MIT](../assets/badges/licenses/mit.svg) | — | license_split; Mineral blue identifier and theme-adaptive monochrome prefix. | not_applicable |
 | ![CC BY-NC 4.0](../assets/badges/licenses/cc_by_nc_4_0.svg) | — | license_split; Mineral blue identifier and theme-adaptive monochrome prefix. | not_applicable |
 | ![CC BY 4.0](../assets/badges/licenses/cc_by_4_0_data.svg) | — | license_split; dataset attribution license, same approved theme palette. | not_applicable |
+| [![CC0 1.0](../assets/badges/licenses/cc0_1_0_data.svg)](https://creativecommons.org/publicdomain/zero/1.0/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | license_split; public domain dedication for verified datasets only. | not_applicable |
 | ![Partial](../assets/badges/status/partial_en.svg) | — | text; Localized path preserved for README compatibility. | not_applicable |
 | ![Parcial](../assets/badges/status/partial_pt_br.svg) | — | text; Localized path preserved for README compatibility. | not_applicable |
 | ![Passed](../assets/badges/status/passed_en.svg) | — | text; Localized path preserved for README compatibility. | not_applicable |
@@ -163,7 +164,7 @@ Source attribution does not constitute a grant of additional rights.
 
 ## Website integration
 
-The library contains 56 SVGs; the catalog above records their canonical graphical paths.
+The library contains 57 SVGs; the catalog above records their canonical graphical paths.
 
 The shared `badges(items)` and `method_badges(items)` macros in `components/web/badges.html` consume canonical paths and localized labels. The shared asset service applies explicit image variants. The canonical structural builder and resource allowlist are implemented. Consumer-specific badge selection, resolved catalog paths and any required standalone embedding remain explicit integration tasks; they are not automatically published by the current builder.
 
@@ -183,11 +184,11 @@ Local visual review covers direct artwork (including PyTorch), generic PyPI icon
 | Category | READMEs | New report/showcase composition | Preserved SVGs |
 |---|---|---|---:|
 | Technologies | Yes | Graphical badges; report Hero | 47 |
-| Licenses | Yes | Graphical links; code/content in Hero, data in Data Source | 3 |
+| Licenses | Yes | Graphical links; code/content in Hero, data in Data Source | 4 |
 | Status | Yes | Graphical badges only for evidenced status | 6 |
 | Topics | No | Text links to Knowledge Base, without arrows | 0 |
 | Methods | No | Informational text tags via canonical HTML/CSS | 0 |
-| Total | | | 56 |
+| Total | | | 57 |
 
 The eleven Knowledge Base areas (00–10) remain the source of Topic links. Topics and Methods have no active SVG entries. Verify actual published consumers before release.
 

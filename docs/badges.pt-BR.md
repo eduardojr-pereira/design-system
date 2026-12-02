@@ -24,7 +24,7 @@
 
 Esta biblioteca oferece suporte à documentação educacional, identificação de tecnologias e projetos de Portfolio não comerciais.
 
-56 SVGs: 47 tecnologias, 3 licenças e 6 estados localizados. Topics usa links de texto e Methods usa etiquetas informativas HTML/CSS; nenhuma categoria exige recursos SVG. Os 43 ícones PNG preparados ficam em `assets/icons/technologies/`; arquivos originais de origem são preservados em seu subdiretório `originals/` para proveniência e futura regeneração. Não são bibliotecas de badges adicionais.
+57 SVGs: 47 tecnologias, 4 licenças e 6 estados localizados. Topics usa links de texto e Methods usa etiquetas informativas HTML/CSS; nenhuma categoria exige recursos SVG. Os 43 ícones PNG preparados ficam em `assets/icons/technologies/`; arquivos originais de origem são preservados em seu subdiretório `originals/` para proveniência e futura regeneração. Não são bibliotecas de badges adicionais.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -113,6 +113,7 @@ As composições de badges EP, layout, tipografia, seleção cromática e adapta
 | ![MIT](../assets/badges/licenses/mit.svg) | — | license_split; Identificador azul mineral e prefixo monocromático adaptável ao tema. | not_applicable |
 | ![CC BY-NC 4.0](../assets/badges/licenses/cc_by_nc_4_0.svg) | — | license_split; Identificador azul mineral e prefixo monocromático adaptável ao tema. | not_applicable |
 | ![CC BY 4.0](../assets/badges/licenses/cc_by_4_0_data.svg) | — | license_split; licença de atribuição de dados, mesma paleta de tema aprovada. | not_applicable |
+| [![CC0 1.0](../assets/badges/licenses/cc0_1_0_data.svg)](https://creativecommons.org/publicdomain/zero/1.0/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | license_split; dedicação ao domínio público apenas para dados com proveniência verificada. | not_applicable |
 | ![Partial](../assets/badges/status/partial_en.svg) | — | text; Caminho localizado preservado para compatibilidade com README. | not_applicable |
 | ![Parcial](../assets/badges/status/partial_pt_br.svg) | — | text; Caminho localizado preservado para compatibilidade com README. | not_applicable |
 | ![Passed](../assets/badges/status/passed_en.svg) | — | text; Caminho localizado preservado para compatibilidade com README. | not_applicable |
@@ -160,7 +161,7 @@ Artes de terceiros não são relicenciadas sob as licenças EP. A atribuição d
 
 ## Integração ao site
 
-A biblioteca contém 56 SVGs; o catálogo acima registra seus caminhos gráficos canônicos.
+A biblioteca contém 57 SVGs; o catálogo acima registra seus caminhos gráficos canônicos.
 
 As macros compartilhadas `badges(items)` e `method_badges(items)` em `components/web/badges.html` consomem caminhos canônicos e rótulos localizados. O serviço compartilhado de recursos aplica variantes explícitas de imagem. O builder estrutural canônico e a lista de recursos permitidos estão implementados. Seleção de badges específica do consumidor, caminhos resolvidos do catálogo e qualquer incorporação independente necessária permanecem tarefas explícitas de integração; não são automaticamente publicados pelo builder atual.
 
@@ -179,11 +180,11 @@ A revisão visual local cobre artes diretas (incluindo PyTorch), ícones genéri
 | Categoria | READMEs | Nova composição de relatório/vitrine | SVGs preservados |
 |---|---|---|---:|
 | Tecnologias | Sim | Badges gráficos; Hero do relatório | 47 |
-| Licenças | Sim | Links gráficos; código/conteúdo no Hero, dados em Data Source | 3 |
+| Licenças | Sim | Links gráficos; código/conteúdo no Hero, dados em Data Source | 4 |
 | Status | Sim | Badges gráficos somente para estados comprovados | 6 |
 | Topics | Não | Links de texto para Knowledge Base, sem setas | 0 |
 | Methods | Não | Etiquetas informativas de texto via HTML/CSS canônico | 0 |
-| Total | | | 56 |
+| Total | | | 57 |
 
 As onze áreas da Knowledge Base (00–10) permanecem a fonte dos links de Topics. Topics e Methods não possuem entradas SVG ativas. Verifique os consumidores efetivamente publicados antes do lançamento.
 
