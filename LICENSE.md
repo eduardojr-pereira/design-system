@@ -22,7 +22,7 @@
 
 ## Scope and ownership
 
-This document consolidates the terms applicable to all three repositories. Licenses apply only to materials the respective holders have the right to license; publication neither expands permissions nor changes dataset licenses. The local MIT notices in Portfolio and Knowledge Base accompany independently distributed code. The applicable notices and terms below must accompany redistribution.
+This document consolidates the terms applicable to the three core repositories and records the applicable notices for the GitHub Profile as a consumer of EP Brand Assets. Licenses apply only to materials the respective holders have the right to license; publication neither expands permissions nor changes dataset licenses. The local MIT notices in Portfolio and Knowledge Base accompany independently distributed code. The applicable notices and terms below must accompany redistribution.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -246,6 +246,14 @@ EP original visual identity, badge compositions, original animation artwork and 
 - UFV crest: [recorded source](https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_oficial_da_Universidade_Federal_de_Vi%C3%A7osa.gif). PUC Minas crests: [2025 brand manual](https://www.pucminas.br/Documentos/manual-de-marca-pucminas-2025.pdf). Used to identify academic credentials, subject to institutional terms; no ownership of the crests is claimed.
 - CTA video and poster: origin and use/redistribution rights not established. Assets retained; this notice does not authorize publication.
 - Bike Sharing charts: original analytical production based on the [Bike Sharing Dataset — Hadi Fanaee-T, UCI](https://doi.org/10.24432/C5W894), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+### GitHub Profile compositions
+
+The 43 SVG compositions in `assets/github-profile/` were transferred from the approved profile repository without changing their content. Original EP components remain subject to the existing brand-identity terms.
+
+The academic SVGs embed the canonical UFV and PUC Minas PNG crests from `assets/logos/academic/`. Their recorded sources and hashes are retained in `assets/media-provenance.json`. Embedding and theme-specific presentation do not create additional rights over the institutional marks.
+
+Technology and social artwork retains its respective third-party terms. The existing badge catalogue and third-party notices remain relevant where applicable. Unverified asset-specific provenance or rights remain pending. Centralization does not grant additional permissions or resolve pending rights reviews.
 
 ### Badge artwork
 

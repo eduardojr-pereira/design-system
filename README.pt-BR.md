@@ -106,7 +106,7 @@ A biblioteca contém 12 identidades e 32 arquivos JSON registrados em [config/ui
 <details>
 <summary><strong>Biblioteca de Badges</strong></summary>
 
-56 SVGs: 47 tecnologias, 3 licenças e 6 status. Novos relatórios utilizam links textuais de Topics e tags informativas de Methods. Gerador: [`render_badges.py`](./tools/render_badges.py). [Documentação](./docs/badges.pt-BR.md).
+57 SVGs: 47 tecnologias, 4 licenças e 6 status. Novos relatórios utilizam links textuais de Topics e tags informativas de Methods. Gerador: [`render_badges.py`](./tools/render_badges.py). [Documentação](./docs/badges.pt-BR.md).
 
 </details>
 
@@ -270,6 +270,58 @@ ep-brand-assets/
 │   │   │   └── Inter.ttf
 │   │   └── manrope/
 │   │       └── Manrope.ttf
+│   ├── github-profile/
+│   │   ├── education/
+│   │   │   ├── academic-puc.svg
+│   │   │   └── academic-ufv.svg
+│   │   ├── hero/
+│   │   │   ├── email.svg
+│   │   │   ├── intro-r04.svg
+│   │   │   ├── linkedin.svg
+│   │   │   ├── orbital-en-r02.svg
+│   │   │   └── website.svg
+│   │   ├── knowledge-base/
+│   │   │   ├── badge-apache-spark.svg
+│   │   │   ├── badge-git.svg
+│   │   │   ├── badge-python.svg
+│   │   │   ├── badge-scikit-learn-r02.svg
+│   │   │   ├── badge-sql.svg
+│   │   │   ├── badge-tensorflow.svg
+│   │   │   └── overview-kpis.svg
+│   │   ├── mindset/
+│   │   │   ├── badge-analytical-thinking.svg
+│   │   │   ├── badge-communication.svg
+│   │   │   ├── badge-problem-solving.svg
+│   │   │   ├── signature-en-dark-r02.svg
+│   │   │   └── signature-en-light-r02.svg
+│   │   ├── motion/
+│   │   │   ├── decision-flow-en-dark-r03.svg
+│   │   │   ├── decision-flow-en-light-r03.svg
+│   │   │   ├── divider-en-dark.svg
+│   │   │   ├── divider-en-light.svg
+│   │   │   └── divider-static.svg
+│   │   ├── navigation/
+│   │   │   ├── browse-independent-experiments-en.svg
+│   │   │   ├── browse-learning-labs-en.svg
+│   │   │   ├── projects-empty-status-en.svg
+│   │   │   ├── study-area-00-en.svg
+│   │   │   ├── study-area-01-en.svg
+│   │   │   ├── study-area-02-en.svg
+│   │   │   ├── study-area-03-en.svg
+│   │   │   ├── study-area-04-en.svg
+│   │   │   ├── study-area-05-en.svg
+│   │   │   ├── study-area-06-en.svg
+│   │   │   ├── study-area-07-en.svg
+│   │   │   ├── study-area-08-en.svg
+│   │   │   ├── study-area-09-en.svg
+│   │   │   └── study-area-10-en.svg
+│   │   ├── portfolio/
+│   │   │   ├── language-proficiency-en-dark-r02.svg
+│   │   │   ├── language-proficiency-en-light-r02.svg
+│   │   │   ├── projects-by-domain-en-dark-r02.svg
+│   │   │   └── projects-by-domain-en-light-r02.svg
+│   │   └── selected-projects/
+│   │       └── bike-sharing-profile-r03.svg
 │   ├── icons/
 │   │   ├── technologies/
 │   │   │   ├── originals/
@@ -623,6 +675,9 @@ ep-brand-assets/
 
 ## Uso e Integração
 
+- **GitHub Profile:** o [repositório do perfil](https://github.com/eduardojr-pereira/eduardojr-pereira) contém somente seu README. As 43 composições SVG ativas são mantidas em [assets/github-profile/](./assets/github-profile/), independentemente do catálogo institucional de badges. As URLs das imagens são fixadas em um commit imutável da EP.
+- **Manutenção dos assets do Profile:** preservar links independentes, variantes claro/escuro aprovadas, animações, layout responsivo e textos alternativos. As composições acadêmicas incorporam os brasões PNG canônicos para permanecerem autossuficientes. Os brasões originais e seus registros de proveniência permanecem inalterados.
+- **Recuperação do Profile:** verificar URLs e o commit fixado antes de alterar referências. Em caso de falha persistente de renderização, a baseline autossuficiente aprovada pode ser recuperada do commit `ac4cb816ef7b1b440f1c8a7777f4da7a75788dfb` do repositório do perfil. Não é mantido um README reserva paralelo.
 - **Versionamento:** consuma a biblioteca por checkout ou referência Git imutável. [brand.json](./config/brand.json) define `asset_root` relativo à versão consumida.
 - **Componentes:** as macros Jinja de [components/web/](./components/web/) utilizam escape HTML; os [rodapés Markdown](./components/markdown/) são independentes da composição web.
 - **Apresentação:** [`presentation.py`](./tools/presentation.py) prepara o ambiente Jinja, mensagens e recursos na ordem de [config/ui.json](./config/ui.json).
@@ -716,6 +771,7 @@ python -B tools/builder.py --source "$PORTFOLIO_ROOT" \
 |---|---|
 | [Data Science Portfolio](https://github.com/eduardojr-pereira/data-science-portfolio) | Projetos aplicados, portfólio interativo e relatórios de projetos. |
 | [Data Science Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base) | Notebooks de estudo, guias e materiais técnicos de referência. |
+| [GitHub Profile](https://github.com/eduardojr-pereira/eduardojr-pereira) | Apresentação profissional com assets canônicos EP. |
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

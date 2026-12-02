@@ -22,7 +22,7 @@
 
 ## Escopo e titularidade
 
-Esta licença consolida os termos aplicáveis aos três repositórios. As licenças aplicam-se exclusivamente aos materiais para os quais seus titulares detêm os direitos necessários; a publicação não amplia permissões, nem altera licenças de dados. As licenças MIT locais do Portfolio e da Knowledge Base acompanham o código distribuído independentemente. Os avisos e termos abaixo devem acompanhar as redistribuições pertinentes.
+Esta licença consolida os termos aplicáveis aos três repositórios principais e registra os avisos pertinentes ao GitHub Profile como consumidor da EP Brand Assets. As licenças aplicam-se exclusivamente aos materiais para os quais seus titulares detêm os direitos necessários; a publicação não amplia permissões, nem altera licenças de dados. As licenças MIT locais do Portfolio e da Knowledge Base acompanham o código distribuído independentemente. Os avisos e termos abaixo devem acompanhar as redistribuições pertinentes.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -236,6 +236,14 @@ Identidade visual autoral EP, composições de badges, arte de animação origin
 - Brasão UFV: [fonte registrada](https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_oficial_da_Universidade_Federal_de_Vi%C3%A7osa.gif). Brasões PUC Minas: [manual de marca 2025](https://www.pucminas.br/Documentos/manual-de-marca-pucminas-2025.pdf). Uso identificativo da formação acadêmica, sujeito às condições institucionais; sem reivindicação de direitos sobre os brasões.
 - Vídeo e poster do CTA: origem e direitos de uso/redistribuição não comprovados. Recursos preservados; este aviso não concede autorização de publicação.
 - Gráficos Bike Sharing: produção analítica própria baseada no [Bike Sharing Dataset — Hadi Fanaee-T, UCI](https://doi.org/10.24432/C5W894), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+### Composições do GitHub Profile
+
+As 43 composições SVG em `assets/github-profile/` foram transferidas do repositório do perfil aprovado sem alterar seu conteúdo. Os componentes autorais EP permanecem sujeitos aos termos existentes da identidade visual.
+
+Os SVGs acadêmicos incorporam os brasões PNG canônicos da UFV e da PUC Minas, mantidos em `assets/logos/academic/`. As fontes registradas e os hashes permanecem em `assets/media-provenance.json`. A incorporação e a apresentação adaptada ao tema não conferem direitos adicionais sobre as marcas institucionais.
+
+Artes tecnológicas e sociais mantêm os respectivos termos de terceiros. O catálogo de badges e os avisos existentes permanecem pertinentes quando aplicáveis. Proveniência específica ou direitos ainda não verificados permanecem pendentes. A centralização não amplia permissões nem resolve revisões de direitos pendentes.
 
 ### Arte dos badges
 
