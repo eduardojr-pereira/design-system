@@ -491,7 +491,7 @@ ep-brand-assets/
 │   ├── buttons.pt-BR.md
 │   ├── catalog.md
 │   ├── catalog.pt-BR.md
-│   ├── colormaps-preview.svg
+│   ├── colormaps_preview.svg
 │   ├── colormaps.md
 │   ├── colormaps.pt-BR.md
 │   ├── contact.md
