@@ -93,7 +93,7 @@ Do not consume mutable branches at build time. Do not create a permanent library
 
 ## Validation
 
-From EP Brand, run `python -B tests/test_routing.py`, `python -B tests/test_resources.py` and `python -B tests/test_builder.py`. Tests use temporary fixtures under Downloads and actual canonical resources when run in the repository. The existing architecture checks enforce `Responsibility:` and `Boundaries:`. Full browser regression uses the separate `requirements-test.txt` environment; integrated build review and release approval are distinct steps. The Python package pins do not fix the OS, browser binary or wheel hashes.
+From EP Brand, run `python -B tests/test_routing.py`, `python -B tests/test_resources.py` and `python -B tests/test_builder.py`. Tests use temporary fixtures under Downloads and actual canonical resources when run in the repository. The existing architecture checks enforce `Responsibility:` and `Boundaries:`. Full browser regression uses the separate `requirements_test.txt` environment; integrated build review and release approval are distinct steps. The Python package pins do not fix the OS, browser binary or wheel hashes.
 
 The orchestrator shares one validated registry and badge catalog with Landing and reports; a build-local project evidence cache reads declared translations and chart inputs once. The Landing selects compact chart mounts from the project metadata rather than copying consumer evidence images. The original report artifacts are published once at their declared paths.
 

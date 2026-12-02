@@ -93,7 +93,7 @@ Não consuma branches mutáveis no momento do build. Não crie cópia permanente
 
 ## Validação
 
-A partir do EP Brand, execute `python -B tests/test_routing.py`, `python -B tests/test_resources.py` e `python -B tests/test_builder.py`. Os testes usam cenários temporários em Downloads e recursos canônicos reais quando executados no repositório. As verificações de arquitetura existentes exigem `Responsibility:` e `Boundaries:`. A regressão completa no navegador utiliza o ambiente separado `requirements-test.txt`; revisão do build integrado e aprovação de lançamento são etapas distintas. As versões fixadas de pacotes Python não fixam o SO, binário do navegador ou hashes das wheels.
+A partir do EP Brand, execute `python -B tests/test_routing.py`, `python -B tests/test_resources.py` e `python -B tests/test_builder.py`. Os testes usam cenários temporários em Downloads e recursos canônicos reais quando executados no repositório. As verificações de arquitetura existentes exigem `Responsibility:` e `Boundaries:`. A regressão completa no navegador utiliza o ambiente separado `requirements_test.txt`; revisão do build integrado e aprovação de lançamento são etapas distintas. As versões fixadas de pacotes Python não fixam o SO, binário do navegador ou hashes das wheels.
 
 O orquestrador compartilha um único registro e catálogo de badges validados com a Landing e relatórios; um cache de evidências de projeto limitado ao build lê traduções declaradas e entradas de gráficos uma vez. A Landing seleciona montagens compactas de gráficos dos metadados do projeto em vez de copiar imagens de evidências do consumidor. Os artefatos originais do relatório são publicados uma vez em seus caminhos declarados.
 

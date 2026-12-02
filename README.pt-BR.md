@@ -649,7 +649,7 @@ ep-brand-assets/
 ├── LICENSE.pt-BR.md
 ├── README.md
 ├── README.pt-BR.md
-├── requirements-test.txt
+├── requirements_test.txt
 └── requirements.txt
 ```
 
@@ -658,7 +658,7 @@ ep-brand-assets/
 - `assets/` — Recursos de identidade visual e fontes.
 - `components/` — Rodapés Markdown e macros Jinja canônicas.
 - `config/` — Dados institucionais, catálogos e ordem de dependências.
-- Registro e metadados individuais: consulte o [contrato do catálogo](./docs/catalog.pt-BR.md). As dependências Python de build estão fixadas em [`requirements.txt`](./requirements.txt); as dependências de testes de navegador estão fixadas separadamente em [`requirements-test.txt`](./requirements-test.txt); as dependências analíticas pertencem aos projetos.
+- Registro e metadados individuais: consulte o [contrato do catálogo](./docs/catalog.pt-BR.md). As dependências Python de build estão fixadas em [`requirements.txt`](./requirements.txt); as dependências de testes de navegador estão fixadas separadamente em [`requirements_test.txt`](./requirements_test.txt); as dependências analíticas pertencem aos projetos.
 - `docs/` — Contratos técnicos bilíngues e prévia das paletas analíticas.
 - `scripts/` e `styles/` — Comportamento e apresentação compartilhados.
 - `schemas/` — Contratos JSON para catálogos, metadados de projetos, traduções, gráficos e planos de site.
@@ -710,7 +710,7 @@ source "$HOME/Downloads/ep-brand-test-env/bin/activate"
 O manifesto de testes inclui o de build; verifique as dependências instaladas.
 
 ```bash
-python -m pip install -r requirements-test.txt
+python -m pip install -r requirements_test.txt
 python -m pip check
 ```
 

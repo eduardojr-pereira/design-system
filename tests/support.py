@@ -79,10 +79,10 @@ def validate_test_environment():
     from importlib.metadata import version, PackageNotFoundError
     import re
     pins = {}
-    for filename in ('requirements.txt', 'requirements-test.txt'):
+    for filename in ('requirements.txt', 'requirements_test.txt'):
         for raw in (ROOT / filename).read_text(encoding='utf-8').splitlines():
             line = raw.strip()
-            if not line or line.startswith('#') or (filename == 'requirements-test.txt' and line == '-r requirements.txt'):
+            if not line or line.startswith('#') or (filename == 'requirements_test.txt' and line == '-r requirements.txt'):
                 continue
             match = re.fullmatch(r'([A-Za-z0-9_-]+)==([A-Za-z0-9.]+)', line)
             if not match:

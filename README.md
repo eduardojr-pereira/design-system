@@ -649,7 +649,7 @@ ep-brand-assets/
 ├── LICENSE.pt-BR.md
 ├── README.md
 ├── README.pt-BR.md
-├── requirements-test.txt
+├── requirements_test.txt
 └── requirements.txt
 ```
 
@@ -658,7 +658,7 @@ ep-brand-assets/
 - `assets/` — Visual identity resources and fonts.
 - `components/` — Markdown footers and canonical Jinja macros.
 - `config/` — Institutional data, catalogues and dependency order.
-- Project registry and per-project metadata: see [catalog contract](./docs/catalog.md). Build-time Python dependencies are pinned in [`requirements.txt`](./requirements.txt); browser-test dependencies are pinned separately in [`requirements-test.txt`](./requirements-test.txt); analytical dependencies remain project-owned.
+- Project registry and per-project metadata: see [catalog contract](./docs/catalog.md). Build-time Python dependencies are pinned in [`requirements.txt`](./requirements.txt); browser-test dependencies are pinned separately in [`requirements_test.txt`](./requirements_test.txt); analytical dependencies remain project-owned.
 - `docs/` — Bilingual technical contracts and the analytical palette preview.
 - `scripts/` and `styles/` — Shared behavior and presentation.
 - `schemas/` — JSON contracts for catalogs, project metadata, translations, charts and site plans.
@@ -710,7 +710,7 @@ source "$HOME/Downloads/ep-brand-test-env/bin/activate"
 The test manifest includes the build manifest; verify installed dependencies.
 
 ```bash
-python -m pip install -r requirements-test.txt
+python -m pip install -r requirements_test.txt
 python -m pip check
 ```
 
