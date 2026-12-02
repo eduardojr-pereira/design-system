@@ -1,0 +1,62 @@
+<svg
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ width="65" height="24"
+ viewBox="0 0 65 24"
+ role="img" xml:lang="en">
+<title>SQL</title>
+
+<style>
+.primary { fill: #242424; }
+.secondary { fill: #5B554E; }
+.accent { fill: #9D603B; }
+.line { stroke: #898989; }
+.symbol { stroke: #5B554E; }
+.logo { filter: url(#mono-light); }
+
+@media (prefers-color-scheme: dark) {
+  .primary { fill: #F4F0E9; }
+  .secondary { fill: #C5BEB5; }
+  .accent { fill: #C98D62; }
+  .symbol { stroke: #C5BEB5; }
+  .logo { filter: url(#mono-dark); }
+}
+</style>
+
+
+<defs>
+  <filter id="mono-light"
+          color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix"
+      values=".12 .36 .04 0 .15
+              .12 .36 .04 0 .15
+              .12 .36 .04 0 .15
+              0 0 0 1 0"/>
+  </filter>
+  <filter id="mono-dark"
+          color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix"
+      values=".12 .36 .04 0 .46
+              .12 .36 .04 0 .46
+              .12 .36 .04 0 .46
+              0 0 0 1 0"/>
+  </filter>
+</defs>
+
+
+<rect x=".5" y=".5" width="64" height="23"
+ rx="3" fill="none" class="line" stroke-width=".7"/>
+
+<g transform="translate(7 5)"
+ class="symbol" fill="none" stroke-width="1.2">
+ <ellipse cx="7" cy="2.5" rx="6" ry="2.5"/>
+ <path d="M1 2.5V11.5
+          C1 15 13 15 13 11.5V2.5
+          M1 7C1 10 13 10 13 7"/>
+</g>
+
+<text x="28" y="16" class="secondary"
+ font-family="Inter, Arial, sans-serif"
+ font-size="12" font-weight="500">SQL</text>
+
+</svg>

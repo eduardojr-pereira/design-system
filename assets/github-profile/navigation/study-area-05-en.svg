@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="410" height="34"
+ viewBox="0 0 410 34"
+ role="img" xml:lang="en">
+
+<title>05 — Machine Learning</title>
+
+<style>
+.primary { fill: #242424; }
+.secondary { fill: #5B554E; }
+.accent { fill: #9D603B; }
+.stripe { fill: #F2F0ED; }
+
+@media (prefers-color-scheme: dark) {
+  .primary { fill: #F4F0E9; }
+  .secondary { fill: #C5BEB5; }
+  .accent { fill: #C98D62; }
+  .stripe { fill: #202329; }
+}
+
+.stripe {
+  opacity: 1;
+}
+
+@media (max-width: 409px) {
+  .stripe {
+    opacity: 0;
+  }
+}
+</style>
+
+
+
+<rect width="410" height="34" class="stripe"/>
+
+<text x="12" y="22"
+ font-family="Inter,Arial,sans-serif"
+ font-size="14">
+
+<tspan class="accent"
+ font-weight="600">05</tspan><tspan dx="12"
+ class="primary">Machine Learning</tspan><tspan dx="6"
+ class="accent">↗</tspan>
+
+</text>
+
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="24" height="24" viewBox="0 0 24 24">
+<style>
+.label { fill: #242424; }
+.accent { stroke: #9D603B; }
+.dot { fill: #9D603B; }
+@media (prefers-color-scheme: dark) {
+  .label { fill: #F4F0E9; }
+  .accent { stroke: #C98D62; }
+  .dot { fill: #C98D62; }
+}
+</style>
+<g class="accent" fill="none" stroke-width="1.6"
+ stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12H21"/>
+</g>
+</svg>

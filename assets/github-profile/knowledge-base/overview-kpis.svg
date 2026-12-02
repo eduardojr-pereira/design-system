@@ -1,0 +1,63 @@
+<svg
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ width="1200" height="180"
+ viewBox="0 0 1200 180"
+ role="img" xml:lang="en">
+<title>11 study areas, 139 notebooks, 140 technical guides</title>
+
+<style>
+.primary { fill: #242424; }
+.secondary { fill: #5B554E; }
+.accent { fill: #9D603B; }
+.line { stroke: #D1D9E0; }
+.symbol { stroke: #5B554E; }
+.logo { filter: url(#mono-light); }
+
+@media (prefers-color-scheme: dark) {
+  .primary { fill: #F4F0E9; }
+  .secondary { fill: #C5BEB5; }
+  .accent { fill: #C98D62; }
+  .line { stroke: #3D444D; }
+  .symbol { stroke: #C5BEB5; }
+  .logo { filter: url(#mono-dark); }
+}
+</style>
+
+
+<defs>
+  <filter id="mono-light"
+          color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix"
+      values=".12 .36 .04 0 .15
+              .12 .36 .04 0 .15
+              .12 .36 .04 0 .15
+              0 0 0 1 0"/>
+  </filter>
+  <filter id="mono-dark"
+          color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix"
+      values=".12 .36 .04 0 .46
+              .12 .36 .04 0 .46
+              .12 .36 .04 0 .46
+              0 0 0 1 0"/>
+  </filter>
+</defs>
+
+
+<g text-anchor="middle" font-family="Manrope, Arial, sans-serif">
+  <g font-size="76" font-weight="600" class="accent">
+    <text x="200" y="92">11</text>
+    <text x="600" y="92">139</text>
+    <text x="1000" y="92">140</text>
+  </g>
+  <g font-size="26" class="secondary">
+    <text x="200" y="135">Study Areas</text>
+    <text x="600" y="135">Notebooks</text>
+    <text x="1000" y="135">Technical Guides</text>
+  </g>
+</g>
+<path d="M400 28V150 M800 28V150"
+ fill="none" class="line" stroke-width="1"/>
+
+</svg>

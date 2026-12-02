@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="1280" height="24" viewBox="0 0 640 12"
+ xml:lang="en">
+
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .travel { animation: travel 6s linear infinite; }
+  @keyframes travel {
+    from { transform: translateX(0px); }
+    to   { transform: translateX(712px); }
+  }
+}
+</style>
+<defs>
+  <clipPath id="clip">
+    <rect width="640" height="12"/>
+  </clipPath>
+  <linearGradient id="trail">
+    <stop stop-color="#C98D62" stop-opacity="0"/>
+    <stop offset="1" stop-color="#C98D62"/>
+  </linearGradient>
+</defs>
+<path d="M0 6H640" stroke="#C98D62"
+ stroke-opacity=".35" stroke-width="1"/>
+<g clip-path="url(#clip)">
+<g class="travel">
+<path d="M-72 6H0" stroke="url(#trail)" stroke-width="1.5"/>
+<circle cy="6" r="2" fill="#C98D62"/>
+</g>
+</g>
+</svg>

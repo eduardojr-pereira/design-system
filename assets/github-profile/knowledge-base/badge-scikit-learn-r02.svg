@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="120" height="24" viewBox="0 0 120 24"
+ role="img" aria-label="scikit-learn">
+<title>scikit-learn</title>
+<style>
+  .label { fill:#5B554E; }
+  .mark { fill:#5B554E; }
+  .outline { stroke:#898989; }
+  @media (prefers-color-scheme: dark) {
+    .label { fill:#C5BEB5; }
+    .mark { fill:#C5BEB5; }
+  }
+</style>
+
+<rect x=".5" y=".5" width="119" height="23"
+ rx="3" fill="none" class="outline" stroke-width=".7"/>
+
+<g class="mark" transform="translate(7 4)">
+  <ellipse cx="11" cy="6" rx="7" ry="5" opacity=".95"/>
+  <circle cx="5" cy="11" r="5" opacity=".65"/>
+</g>
+
+<text x="31" y="16" class="label"
+ font-family="Inter,Arial,sans-serif"
+ font-size="12" font-weight="500">scikit-learn</text>
+</svg>

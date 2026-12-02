@@ -1,0 +1,62 @@
+<svg
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ width="60" height="24"
+ viewBox="0 0 60 24"
+ role="img" xml:lang="en">
+<title>Git</title>
+
+<style>
+.primary { fill: #242424; }
+.secondary { fill: #5B554E; }
+.accent { fill: #9D603B; }
+.line { stroke: #898989; }
+.symbol { stroke: #5B554E; }
+.logo { filter: url(#mono-light); }
+
+@media (prefers-color-scheme: dark) {
+  .primary { fill: #F4F0E9; }
+  .secondary { fill: #C5BEB5; }
+  .accent { fill: #C98D62; }
+  .symbol { stroke: #C5BEB5; }
+  .logo { filter: url(#mono-dark); }
+}
+</style>
+
+
+<defs>
+  <filter id="mono-light"
+          color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix"
+      values=".12 .36 .04 0 .15
+              .12 .36 .04 0 .15
+              .12 .36 .04 0 .15
+              0 0 0 1 0"/>
+  </filter>
+  <filter id="mono-dark"
+          color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix"
+      values=".12 .36 .04 0 .46
+              .12 .36 .04 0 .46
+              .12 .36 .04 0 .46
+              0 0 0 1 0"/>
+  </filter>
+</defs>
+
+
+<rect x=".5" y=".5" width="59" height="23"
+ rx="3" fill="none" class="line" stroke-width=".7"/>
+
+<g transform="translate(6 4)"
+ class="symbol" fill="none" stroke-width="1.3">
+ <path d="M5 3V13 M5 7Q12 7 12 3"/>
+ <circle cx="5" cy="2" r="2"/>
+ <circle cx="5" cy="14" r="2"/>
+ <circle cx="12" cy="2" r="2"/>
+</g>
+
+<text x="28" y="16" class="secondary"
+ font-family="Inter, Arial, sans-serif"
+ font-size="12" font-weight="500">Git</text>
+
+</svg>

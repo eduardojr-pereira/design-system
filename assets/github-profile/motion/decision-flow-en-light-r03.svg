@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="1200" height="220"
+ viewBox="0 0 1200 220"
+ role="img" aria-labelledby="title desc"
+ xml:lang="en">
+
+<title id="title">From Question to Decision</title>
+
+<desc id="desc">
+ Question, Explore, Understand, Predict, Decide.
+ An animated analytical workflow connecting inquiry
+ and evidence to informed decision-making.
+</desc>
+
+<style>
+  .trajectory {
+    opacity: 1;
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+
+    .trajectory {
+      animation: reveal-and-erase 12s linear infinite;
+    }
+
+    @keyframes reveal-and-erase {
+
+      0% {
+        opacity: 0;
+        stroke-dashoffset: 100;
+      }
+
+      1% {
+        opacity: 1;
+        stroke-dashoffset: 100;
+      }
+
+      50%, 66.6667% {
+        opacity: 1;
+        stroke-dashoffset: 0;
+      }
+
+      95.8333% {
+        opacity: 1;
+        stroke-dashoffset: -100;
+      }
+
+      96%, 100% {
+        opacity: 0;
+        stroke-dashoffset: -100;
+      }
+    }
+
+
+.stage-0 {
+  animation: stage-0 12s ease-in-out infinite;
+}
+
+@keyframes stage-0 {
+  0%, 2% { opacity: .72; }
+  8%, 67.0% { opacity: 1; }
+  72.5%, 100% { opacity: .72; }
+}
+
+
+.stage-1 {
+  animation: stage-1 12s ease-in-out infinite;
+}
+
+@keyframes stage-1 {
+  0%, 12% { opacity: .72; }
+  18%, 72.5% { opacity: 1; }
+  78.0%, 100% { opacity: .72; }
+}
+
+
+.stage-2 {
+  animation: stage-2 12s ease-in-out infinite;
+}
+
+@keyframes stage-2 {
+  0%, 22% { opacity: .72; }
+  28%, 78.0% { opacity: 1; }
+  83.5%, 100% { opacity: .72; }
+}
+
+
+.stage-3 {
+  animation: stage-3 12s ease-in-out infinite;
+}
+
+@keyframes stage-3 {
+  0%, 32% { opacity: .72; }
+  38%, 83.5% { opacity: 1; }
+  89.0%, 100% { opacity: .72; }
+}
+
+
+.stage-4 {
+  animation: stage-4 12s ease-in-out infinite;
+}
+
+@keyframes stage-4 {
+  0%, 42% { opacity: .72; }
+  48%, 89.0% { opacity: 1; }
+  94.5%, 100% { opacity: .72; }
+}
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trajectory {
+      animation: none;
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+  }
+</style>
+
+<g aria-hidden="true">
+  <circle cx="120" cy="110" r="100" fill="none" stroke="#898989" stroke-width="1.2" opacity=".23"/>
+<circle cx="360" cy="110" r="100" fill="none" stroke="#898989" stroke-width="1.2" opacity=".23"/>
+<circle cx="600" cy="110" r="100" fill="none" stroke="#898989" stroke-width="1.2" opacity=".23"/>
+<circle cx="840" cy="110" r="100" fill="none" stroke="#898989" stroke-width="1.2" opacity=".23"/>
+<circle cx="1080" cy="110" r="100" fill="none" stroke="#898989" stroke-width="1.2" opacity=".23"/>
+</g>
+
+<path
+  d="M0 110H20 A100 100 0 0 1 220 110 H260 A100 100 0 0 0 460 110 H500 A100 100 0 0 1 700 110 H740 A100 100 0 0 0 940 110 H980 A100 100 0 0 1 1180 110 H1200"
+  fill="none"
+  stroke="#9D603B"
+  stroke-width="1"
+  opacity=".12"/>
+
+<path
+  class="trajectory"
+  d="M0 110H20 A100 100 0 0 1 220 110 H260 A100 100 0 0 0 460 110 H500 A100 100 0 0 1 700 110 H740 A100 100 0 0 0 940 110 H980 A100 100 0 0 1 1180 110 H1200"
+  pathLength="100"
+  fill="none"
+  stroke="#9D603B"
+  stroke-width="2.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"/>
+
+<g
+  fill="#242424"
+  font-family="Manrope,Inter,Arial,sans-serif"
+  font-size="32"
+  font-weight="500">
+
+
+<g class="stage-0">
+  <text x="120" y="110" dominant-baseline="central"
+    text-anchor="middle">Question</text>
+</g>
+
+
+<g class="stage-1">
+  <text x="360" y="110" dominant-baseline="central"
+    text-anchor="middle">Explore</text>
+</g>
+
+
+<g class="stage-2">
+  <text x="600" y="110" dominant-baseline="central"
+    text-anchor="middle">Understand</text>
+</g>
+
+
+<g class="stage-3">
+  <text x="840" y="110" dominant-baseline="central"
+    text-anchor="middle">Predict</text>
+</g>
+
+
+<g class="stage-4">
+  <text x="1080" y="110" dominant-baseline="central"
+    text-anchor="middle">Decide</text>
+</g>
+
+
+</g>
+
+</svg>

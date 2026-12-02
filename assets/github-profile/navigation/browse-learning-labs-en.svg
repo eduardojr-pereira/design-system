@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ width="410" height="50"
+ viewBox="0 0 410 50"
+ role="img" xml:lang="en">
+
+<title>Browse Learning Labs</title>
+
+<style>
+.primary { fill: #242424; }
+.secondary { fill: #5B554E; }
+.accent { fill: #9D603B; }
+.stripe { fill: #F2F0ED; }
+
+@media (prefers-color-scheme: dark) {
+  .primary { fill: #F4F0E9; }
+  .secondary { fill: #C5BEB5; }
+  .accent { fill: #C98D62; }
+  .stripe { fill: #202329; }
+}
+</style>
+
+<text x="12" y="22"
+ font-family="Inter,Arial,sans-serif"
+ font-size="14" font-weight="500">
+
+<tspan class="primary">Browse Learning Labs</tspan><tspan
+ dx="6" class="accent">↗</tspan>
+
+</text>
+
+</svg>
