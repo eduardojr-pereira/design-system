@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const {createHmac} = require('node:crypto');
 const root = path.join(__dirname,'../services/contact');
 const workerSource = fs.readFileSync(path.join(root,'cloudflare/worker.js'),'utf8');
-const appSource = fs.readFileSync(path.join(root,'apps-script/Code.gs'),'utf8');
+const appSource = fs.readFileSync(path.join(root,'apps_script/Code.gs'),'utf8');
 const secret = 'a'.repeat(64), origin = 'https://eduardojr-pereira.github.io';
 const contact = {name:'Synthetic',email:'test@example.com',subject:'Test',message:'Synthetic only'};
 const endpoint = 'https://script.google.com/macros/s/mock/exec';

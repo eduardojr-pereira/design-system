@@ -31,7 +31,7 @@ flowchart LR
 | `scripts/contact.js` | Local validation, deferred challenge, transport, canonical button states |
 | `config/institutional.json` | Public origin, endpoint, site key, field limits and release switch |
 | `services/contact/cloudflare/` | Server validation, challenge verification, rate limiting, HMAC forwarding |
-| `services/contact/apps-script/` | Authentication, replay protection, quota and email delivery |
+| `services/contact/apps_script/` | Authentication, replay protection, quota and email delivery |
 | `tests/test_contact_*.{py,cjs}` | Layout and simulated runtime/backend checks |
 
 The service sources, credentials and deployment settings are not public site resources. See [Landing integration](./landing.md).

@@ -547,7 +547,7 @@ ep-brand-assets/
 │   └── theme.js
 ├── services/
 │   └── contact/
-│       ├── apps-script/
+│       ├── apps_script/
 │       │   ├── appsscript.json
 │       │   └── Code.gs
 │       └── cloudflare/

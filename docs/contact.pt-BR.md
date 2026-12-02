@@ -31,7 +31,7 @@ flowchart LR
 | `scripts/contact.js` | Validação local, desafio sob demanda, transporte e estados canônicos do botão |
 | `config/institutional.json` | Origem, endpoint, chave pública, limites e interruptor de liberação |
 | `services/contact/cloudflare/` | Validação no servidor, verificação do desafio, rate limiting e encaminhamento HMAC |
-| `services/contact/apps-script/` | Autenticação, proteção contra repetição, cota e envio |
+| `services/contact/apps_script/` | Autenticação, proteção contra repetição, cota e envio |
 | `tests/test_contact_*.{py,cjs}` | Testes de layout e simulação de runtime/backend |
 
 As fontes dos serviços, credenciais e configurações de implantação não são recursos públicos do site. Consulte a [integração da Landing](./landing.pt-BR.md).
