@@ -239,7 +239,7 @@ Identidade visual autoral EP, composições de badges, arte de animação origin
 
 ### Composições do GitHub Profile
 
-As 43 composições SVG em `assets/github-profile/` foram transferidas do repositório do perfil aprovado sem alterar seu conteúdo. Os componentes autorais EP permanecem sujeitos aos termos existentes da identidade visual.
+As 43 composições SVG em `assets/github_profile/` foram transferidas do repositório do perfil aprovado sem alterar seu conteúdo. Os componentes autorais EP permanecem sujeitos aos termos existentes da identidade visual.
 
 Os SVGs acadêmicos incorporam os brasões PNG canônicos da UFV e da PUC Minas, mantidos em `assets/logos/academic/`. As fontes registradas e os hashes permanecem em `assets/media-provenance.json`. A incorporação e a apresentação adaptada ao tema não conferem direitos adicionais sobre as marcas institucionais.
 

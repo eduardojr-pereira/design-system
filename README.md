@@ -270,58 +270,58 @@ ep-brand-assets/
 │   │   │   └── Inter.ttf
 │   │   └── manrope/
 │   │       └── Manrope.ttf
-│   ├── github-profile/
+│   ├── github_profile/
 │   │   ├── education/
-│   │   │   ├── academic-puc.svg
-│   │   │   └── academic-ufv.svg
+│   │   │   ├── academic_puc.svg
+│   │   │   └── academic_ufv.svg
 │   │   ├── hero/
 │   │   │   ├── email.svg
-│   │   │   ├── intro-r04.svg
+│   │   │   ├── intro.svg
 │   │   │   ├── linkedin.svg
-│   │   │   ├── orbital-en-r02.svg
+│   │   │   ├── orbital_en.svg
 │   │   │   └── website.svg
-│   │   ├── knowledge-base/
-│   │   │   ├── badge-apache-spark.svg
-│   │   │   ├── badge-git.svg
-│   │   │   ├── badge-python.svg
-│   │   │   ├── badge-scikit-learn-r02.svg
-│   │   │   ├── badge-sql.svg
-│   │   │   ├── badge-tensorflow.svg
-│   │   │   └── overview-kpis.svg
+│   │   ├── knowledge_base/
+│   │   │   ├── badge_apache_spark.svg
+│   │   │   ├── badge_git.svg
+│   │   │   ├── badge_python.svg
+│   │   │   ├── badge_scikit_learn.svg
+│   │   │   ├── badge_sql.svg
+│   │   │   ├── badge_tensorflow.svg
+│   │   │   └── overview_kpis.svg
 │   │   ├── mindset/
-│   │   │   ├── badge-analytical-thinking.svg
-│   │   │   ├── badge-communication.svg
-│   │   │   ├── badge-problem-solving.svg
-│   │   │   ├── signature-en-dark-r02.svg
-│   │   │   └── signature-en-light-r02.svg
+│   │   │   ├── badge_analytical_thinking.svg
+│   │   │   ├── badge_communication.svg
+│   │   │   ├── badge_problem_solving.svg
+│   │   │   ├── signature_en_dark.svg
+│   │   │   └── signature_en_light.svg
 │   │   ├── motion/
-│   │   │   ├── decision-flow-en-dark-r03.svg
-│   │   │   ├── decision-flow-en-light-r03.svg
-│   │   │   ├── divider-en-dark.svg
-│   │   │   ├── divider-en-light.svg
-│   │   │   └── divider-static.svg
+│   │   │   ├── decision_flow_en_dark.svg
+│   │   │   ├── decision_flow_en_light.svg
+│   │   │   ├── divider_en_dark.svg
+│   │   │   ├── divider_en_light.svg
+│   │   │   └── divider_static.svg
 │   │   ├── navigation/
-│   │   │   ├── browse-independent-experiments-en.svg
-│   │   │   ├── browse-learning-labs-en.svg
-│   │   │   ├── projects-empty-status-en.svg
-│   │   │   ├── study-area-00-en.svg
-│   │   │   ├── study-area-01-en.svg
-│   │   │   ├── study-area-02-en.svg
-│   │   │   ├── study-area-03-en.svg
-│   │   │   ├── study-area-04-en.svg
-│   │   │   ├── study-area-05-en.svg
-│   │   │   ├── study-area-06-en.svg
-│   │   │   ├── study-area-07-en.svg
-│   │   │   ├── study-area-08-en.svg
-│   │   │   ├── study-area-09-en.svg
-│   │   │   └── study-area-10-en.svg
+│   │   │   ├── browse_independent_experiments_en.svg
+│   │   │   ├── browse_learning_labs_en.svg
+│   │   │   ├── projects_empty_status_en.svg
+│   │   │   ├── study_area_00_en.svg
+│   │   │   ├── study_area_01_en.svg
+│   │   │   ├── study_area_02_en.svg
+│   │   │   ├── study_area_03_en.svg
+│   │   │   ├── study_area_04_en.svg
+│   │   │   ├── study_area_05_en.svg
+│   │   │   ├── study_area_06_en.svg
+│   │   │   ├── study_area_07_en.svg
+│   │   │   ├── study_area_08_en.svg
+│   │   │   ├── study_area_09_en.svg
+│   │   │   └── study_area_10_en.svg
 │   │   ├── portfolio/
-│   │   │   ├── language-proficiency-en-dark-r02.svg
-│   │   │   ├── language-proficiency-en-light-r02.svg
-│   │   │   ├── projects-by-domain-en-dark-r02.svg
-│   │   │   └── projects-by-domain-en-light-r02.svg
-│   │   └── selected-projects/
-│   │       └── bike-sharing-profile-r03.svg
+│   │   │   ├── language_proficiency_en_dark.svg
+│   │   │   ├── language_proficiency_en_light.svg
+│   │   │   ├── projects_by_domain_en_dark.svg
+│   │   │   └── projects_by_domain_en_light.svg
+│   │   └── selected_projects/
+│   │       └── bike_sharing_profile.svg
 │   ├── icons/
 │   │   ├── technologies/
 │   │   │   ├── originals/
@@ -675,7 +675,7 @@ ep-brand-assets/
 
 ## Usage and Integration
 
-- **GitHub Profile:** the [profile repository](https://github.com/eduardojr-pereira/eduardojr-pereira) contains only its README. The 43 active SVG compositions are maintained in [assets/github-profile/](./assets/github-profile/), independently of the institutional badge catalogue. Image URLs are pinned to an immutable EP commit.
+- **GitHub Profile:** the [profile repository](https://github.com/eduardojr-pereira/eduardojr-pereira) contains only its README. The 43 active SVG compositions are maintained in [assets/github_profile/](./assets/github_profile/), independently of the institutional badge catalogue. Image URLs are pinned to an immutable EP commit.
 - **Profile asset maintenance:** preserve independent navigation links, approved light/dark variants, animations, responsive layout and alternative text. Academic compositions embed the canonical PNG crests to remain self-contained. Original crests and their provenance records remain unchanged.
 - **Profile recovery:** verify asset URLs and the pinned commit before changing references. If rendering fails persistently, the approved self-contained profile baseline remains recoverable from commit `ac4cb816ef7b1b440f1c8a7777f4da7a75788dfb` in the profile repository. No parallel backup README is maintained.
 - **Versioning:** consume the library through an immutable Git reference or checkout. [brand.json](./config/brand.json) defines `asset_root` relative to the consumed version.

@@ -249,7 +249,7 @@ EP original visual identity, badge compositions, original animation artwork and 
 
 ### GitHub Profile compositions
 
-The 43 SVG compositions in `assets/github-profile/` were transferred from the approved profile repository without changing their content. Original EP components remain subject to the existing brand-identity terms.
+The 43 SVG compositions in `assets/github_profile/` were transferred from the approved profile repository without changing their content. Original EP components remain subject to the existing brand-identity terms.
 
 The academic SVGs embed the canonical UFV and PUC Minas PNG crests from `assets/logos/academic/`. Their recorded sources and hashes are retained in `assets/media-provenance.json`. Embedding and theme-specific presentation do not create additional rights over the institutional marks.
 
