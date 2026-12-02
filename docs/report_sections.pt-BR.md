@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./report-sections.md) · [Português](./report-sections.pt-BR.md) |
+| [English](./report_sections.md) · [Português](./report_sections.pt-BR.md) |
 
 # Seções de relatório
 
@@ -29,7 +29,7 @@ Carregue recursos de `config/ui.json` na ordem canônica; use `tools/presentatio
 
 ## Slot de conteúdo genérico
 
-`report_sections.section(section, level=2, navigable=true)` compõe o título canônico e o wrapper da seção com conteúdo do chamador. O serviço de relatório v2 prepara chaves de seção, artefatos e especificações de gráficos a partir de metadados do projeto. Conclusion, Outputs e References consomem o mesmo descritor (id, chave do título e chave opcional da descrição); o wrapper é responsável pelo título e atributo de navegação. Os exemplos do Style Guide definem navigable=false e level=3. Outputs usa a descrição alternativa compartilhada quando nenhuma é declarada. Consulte [o contrato do consumidor](report-content.pt-BR.md).
+`report_sections.section(section, level=2, navigable=true)` compõe o título canônico e o wrapper da seção com conteúdo do chamador. O serviço de relatório v2 prepara chaves de seção, artefatos e especificações de gráficos a partir de metadados do projeto. Conclusion, Outputs e References consomem o mesmo descritor (id, chave do título e chave opcional da descrição); o wrapper é responsável pelo título e atributo de navegação. Os exemplos do Style Guide definem navigable=false e level=3. Outputs usa a descrição alternativa compartilhada quando nenhuma é declarada. Consulte [o contrato do consumidor](report_content.pt-BR.md).
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

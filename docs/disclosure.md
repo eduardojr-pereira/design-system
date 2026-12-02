@@ -18,7 +18,7 @@
 
 `toggle_art()` and `UI.disclosure.toggleArt(art,active,animate=true,colorToken='--ui-color-accent')` expose the shared artwork independently of the search field. `UI.disclosure.matches(text,query)` performs accent/case-insensitive all-words matching; `search_text` in presentation prepares bilingual metadata. The asset service owns loading and caching. About uses the opt-in required-selection group; Conclusion uses native exclusive selection without requiring an open row. Unmarked groups remain independently expandable.
 
-See [report sections](report-sections.md) for artifact-specific behavior and `tests/test_report_sections.py` for shared and consumer regression coverage.
+See [report sections](report_sections.md) for artifact-specific behavior and `tests/test_report_sections.py` for shared and consumer regression coverage.
 
 Indexed consumers may set `--ui-disclosure-duration` on their container to synchronize Search-to-X playback with their layout transition; the default remains `--ui-duration-link`. Required selection and optional native exclusive selection use the same shared controller.
 

@@ -18,7 +18,7 @@
 
 `toggle_art()` e `UI.disclosure.toggleArt(art,active,animate=true,colorToken='--ui-color-accent')` disponibilizam a arte compartilhada independentemente do campo de busca. `UI.disclosure.matches(text,query)` realiza a correspondência de todas as palavras sem distinção de acentos ou maiúsculas/minúsculas; `search_text` em presentation prepara os metadados bilíngues. O serviço de recursos é responsável pelo carregamento e cache. About utiliza o grupo de seleção obrigatória opcional; Conclusion usa seleção exclusiva nativa sem exigir uma linha aberta. Grupos não marcados permanecem expansíveis independentemente.
 
-Consulte [seções de relatório](report-sections.pt-BR.md) para o comportamento específico dos artefatos e `tests/test_report_sections.py` para a cobertura de regressão compartilhada e dos consumidores.
+Consulte [seções de relatório](report_sections.pt-BR.md) para o comportamento específico dos artefatos e `tests/test_report_sections.py` para a cobertura de regressão compartilhada e dos consumidores.
 
 Consumidores indexados podem definir `--ui-disclosure-duration` em seu contêiner para sincronizar a reprodução de Search-to-X com a transição do layout; o padrão permanece `--ui-duration-link`. A seleção obrigatória e a seleção exclusiva nativa opcional usam o mesmo controlador compartilhado.
 

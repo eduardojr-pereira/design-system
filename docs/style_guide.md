@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./style-guide.md) · [Português](./style-guide.pt-BR.md) |
+| [English](./style_guide.md) · [Português](./style_guide.pt-BR.md) |
 
 # Style Guide
 

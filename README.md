@@ -63,7 +63,7 @@ See the [identity and typography tokens](./styles/foundations.css).
 | [Motion](./docs/motion.md) | [`motion.html`](./components/web/motion.html) · [`motion.css`](./styles/motion.css) · [`scroll-trigger.js`](./scripts/scroll-trigger.js) | Transitions, entry animations and reduced motion. |
 | [Disclosure & Search](./docs/disclosure.md) | [`disclosure.html`](./components/web/disclosure.html) · [`disclosure.css`](./styles/disclosure.css) · [`fields.css`](./styles/fields.css) · [`disclosure.js`](./scripts/disclosure.js) | Reusable disclosure and search controls. |
 | [Analytical](./docs/analytical.md) | [`analytical.html`](./components/web/analytical.html) · [`analytical.css`](./styles/analytical.css) | Metrics, evidence compositions and tables. |
-| [Report Sections](./docs/report-sections.md) | [`report_sections.html`](./components/web/report_sections.html) · [`report-sections.css`](./styles/report-sections.css) · [`artifact-explorer.js`](./scripts/artifact-explorer.js) · [`artifact_preview.py`](./tools/artifact_preview.py) | Conclusions, outputs and references. |
+| [Report Sections](./docs/report_sections.md) | [`report_sections.html`](./components/web/report_sections.html) · [`report-sections.css`](./styles/report-sections.css) · [`artifact-explorer.js`](./scripts/artifact-explorer.js) · [`artifact_preview.py`](./tools/artifact_preview.py) | Conclusions, outputs and references. |
 | [Plotly](./docs/plotly.md) | [`plotly.html`](./components/web/plotly.html) · [`plotly.css`](./styles/plotly.css) · [`plotly.js`](./scripts/plotly.js) · [`plotly_presentation.py`](./tools/plotly_presentation.py) | Chart presentation and localization. |
 | [Badges](./docs/badges.md) | [`badges.html`](./components/web/badges.html) · [`badges.css`](./styles/badges.css) · [`render_badges.py`](./tools/render_badges.py) · [`badges.json`](./config/badges.json) | Technology, licence and status identification. |
 | [Animated Icons](./docs/animations.md) | [`animated_icons.html`](./components/web/animated_icons.html) · [`animated-icons.css`](./styles/animated-icons.css) · [`animated-icons.js`](./scripts/animated-icons.js) · [`assets/animations/`](./assets/animations/) | Animated artwork and interactive states. |
@@ -74,8 +74,8 @@ See the [identity and typography tokens](./styles/foundations.css).
 | [Validation](./docs/validation.md) | [`validation.py`](./tools/validation.py) · [`check_schemas.py`](./tools/check_schemas.py) | Build contracts and schema validation. |
 | [Landing](./docs/landing.md) | [`landing.py`](./tools/landing.py) · [`landing.html`](./templates/landing.html) · [`landing_content.html`](./templates/landing_content.html) · [`landing.css`](./styles/landing.css) · [`landing.js`](./scripts/landing.js) | Institutional page composition. |
 | [Contact Service](./docs/contact.md) | [`contact.js`](./scripts/contact.js) · [`services/contact/`](./services/contact/) | Form validation, abuse prevention and authenticated message delivery. |
-| [Report Content](./docs/report-content.md) | [`report_content.py`](./tools/report_content.py) · [`report.html`](./templates/report.html) · [`hero_projects.html`](./components/web/hero_projects.html) | Project-owned content and authorized evidence. |
-| [Style Guide](./docs/style-guide.md) | [`style_guide.py`](./tools/style_guide.py) · [`style_guide.html`](./templates/style_guide.html) · [`style_guide/`](./style_guide/) | Demonstration of canonical components. |
+| [Report Content](./docs/report_content.md) | [`report_content.py`](./tools/report_content.py) · [`report.html`](./templates/report.html) · [`hero_projects.html`](./components/web/hero_projects.html) | Project-owned content and authorized evidence. |
+| [Style Guide](./docs/style_guide.md) | [`style_guide.py`](./tools/style_guide.py) · [`style_guide.html`](./templates/style_guide.html) · [`style_guide/`](./style_guide/) | Demonstration of canonical components. |
 
 </details>
 
@@ -514,14 +514,14 @@ ep-brand-assets/
 │   ├── plotly.pt-BR.md
 │   ├── presentation.md
 │   ├── presentation.pt-BR.md
-│   ├── report-content.md
-│   ├── report-content.pt-BR.md
-│   ├── report-sections.md
-│   ├── report-sections.pt-BR.md
+│   ├── report_content.md
+│   ├── report_content.pt-BR.md
+│   ├── report_sections.md
+│   ├── report_sections.pt-BR.md
 │   ├── shell.md
 │   ├── shell.pt-BR.md
-│   ├── style-guide.md
-│   ├── style-guide.pt-BR.md
+│   ├── style_guide.md
+│   ├── style_guide.pt-BR.md
 │   ├── validation.md
 │   └── validation.pt-BR.md
 ├── schemas/
@@ -732,7 +732,7 @@ python -B tests/test_validation.py
 
 **5. Validate visual integration**
 
-The [Style Guide](./docs/style-guide.md) provides the reproducible integrated build procedure, with an explicit plan and isolated output. It requires a local Portfolio checkout. Inspect the generated composition without publishing.
+The [Style Guide](./docs/style_guide.md) provides the reproducible integrated build procedure, with an explicit plan and isolated output. It requires a local Portfolio checkout. Inspect the generated composition without publishing.
 
 Adjust `PORTFOLIO_ROOT` to the local checkout and keep output outside both repositories. This command adds the Style Guide to a temporary copy of the plan without modifying the original.
 

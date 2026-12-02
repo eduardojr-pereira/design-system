@@ -2,7 +2,7 @@
 
 <div align="center">
 
-| [English](./report-sections.md) · [Português](./report-sections.pt-BR.md) |
+| [English](./report_sections.md) · [Português](./report_sections.pt-BR.md) |
 
 # Report sections
 
@@ -29,7 +29,7 @@ Load resources from `config/ui.json` in canonical order; use `tools/presentation
 
 ## Generic content slot
 
-`report_sections.section(section, level=2, navigable=true)` composes the canonical heading and section wrapper with caller content. The v2 report service prepares section keys, artifacts and chart specifications from project-owned metadata. Conclusion, Outputs and References consume the same descriptor (id, title key and optional description key); the wrapper owns the heading and navigation attribute. Style Guide specimens set navigable=false and level=3. Outputs uses the shared fallback description when none is declared. See [the consumer contract](report-content.md).
+`report_sections.section(section, level=2, navigable=true)` composes the canonical heading and section wrapper with caller content. The v2 report service prepares section keys, artifacts and chart specifications from project-owned metadata. Conclusion, Outputs and References consume the same descriptor (id, title key and optional description key); the wrapper owns the heading and navigation attribute. Style Guide specimens set navigable=false and level=3. Outputs uses the shared fallback description when none is declared. See [the consumer contract](report_content.md).
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

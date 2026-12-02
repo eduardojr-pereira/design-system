@@ -29,7 +29,7 @@
 
 ## Contrato de integração
 
-O builder canônico suporta um runtime Plotly.js compartilhado opcional por página com gráficos. O Style Guide seleciona explicitamente o bundle fixado; relatórios v2 reais o selecionam por meio de gráficos declarados e `p.prepared_chart(spec)` (consulte [contrato de relatório](report-content.pt-BR.md)). Builds comuns sem consumidor declarado de gráficos não copiam o runtime. O adaptador não consulta uma CDN nem introduz outro runtime. Use os títulos editoriais compartilhados e as primitivas de figuras/superfícies analíticas fora do ponto de montagem. Forneça um ID único a cada gráfico. Exemplo:
+O builder canônico suporta um runtime Plotly.js compartilhado opcional por página com gráficos. O Style Guide seleciona explicitamente o bundle fixado; relatórios v2 reais o selecionam por meio de gráficos declarados e `p.prepared_chart(spec)` (consulte [contrato de relatório](report_content.pt-BR.md)). Builds comuns sem consumidor declarado de gráficos não copiam o runtime. O adaptador não consulta uma CDN nem introduz outro runtime. Use os títulos editoriais compartilhados e as primitivas de figuras/superfícies analíticas fora do ponto de montagem. Forneça um ID único a cada gráfico. Exemplo:
 
 <details>
 <summary><strong>Exemplo de integração Python e Jinja</strong></summary>
