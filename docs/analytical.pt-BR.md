@@ -27,10 +27,10 @@ Primitivas opcionais para conteúdo de relatório; sem imposição de grade de r
 | Macro | Contrato |
 |---|---|
 | `surface()` | Bloco call do Jinja, superfície opcional para conteúdo arbitrário; mesmo preenchimento de 22px, raio de 16px, borda e sombra de All Projects. Somente o catálogo adiciona seu hover interativo. |
-| `grid(columns=2, evidence=false, reverse=false)` | Bloco call que usa a grade editorial canônica. Uma, duas ou três colunas iguais, adaptadas à grade responsiva compartilhada. |
+| `grid(columns=2, evidence=false, reverse=false, section_motion=false)` | Bloco call que usa a grade editorial canônica. Uma, duas ou três colunas iguais, adaptadas à grade responsiva compartilhada. |
 | `metrics(items, compact=false, section_motion=false, protagonist=false, group=none, balanced=false, band=false, integrated=false)` | Lista de `{value,label,note?,accent?}`. Suporta faixas editoriais, composições compactas e um primeiro indicador protagonista opcional. Valores, rótulos e notas podem ser referências localizadas. O destaque se aplica somente a um protagonista explicitamente selecionado. Listas vazias são omitidas. `balanced` equilibra um layout de três itens; `band` adiciona a apresentação centralizada delimitada; `integrated` usa a linha divisória do resumo circundante em vez de uma linha de faixa separada. |
 | `divider()` | Linha horizontal semântica que usa o token compartilhado de borda. |
-| `prose()` | Bloco call para parágrafos, listas e outros textos semânticos. |
+| `prose(section_motion=false)` | Bloco call para parágrafos, listas e outros textos semânticos. |
 | `callout(title=none)` | Bloco call aside com título secundário compartilhado opcional. Ênfase neutra, não um estado de validação inferido automaticamente. |
 | `figure(caption=none)` | Bloco call para gráfico ou outra figura com legenda localizada opcional. O código/dados do gráfico e da aplicação permanecem sob responsabilidade do consumidor; sem redimensionamento automático ou adaptador de tema aqui. |
 | `image_figure(image, caption=none)` | Figura estática com `src`, `alt` obrigatórios, pares opcionais `light`/`dark` ou `en_src`/`pt_br_src`. O serviço central de recursos alterna as variantes. |

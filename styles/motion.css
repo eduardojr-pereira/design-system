@@ -135,18 +135,18 @@
 [data-motion-profile="editorial"][data-motion-order="3"] { --ui-motion-delay: calc(var(--ui-delay-editorial-step) * 4); }
 [data-motion-profile="editorial"][data-motion-order="4"] { --ui-motion-delay: calc(var(--ui-delay-editorial-step) * 5); }
 
-/* Landing opts into a shared, restrained editorial rhythm. */
-:root[data-ui-motion-page="landing"] [data-motion-profile="editorial"] {
+/* Landing and reports opt into the same restrained editorial rhythm. */
+:root:is([data-ui-motion-page="landing"],[data-ui-motion-page="report"]) [data-motion-profile="editorial"] {
     --ui-motion-distance: var(--ui-motion-editorial-distance);
     --ui-motion-duration: var(--ui-motion-editorial-duration);
     --ui-delay-editorial-step: var(--ui-motion-editorial-step);
 }
-:root[data-ui-motion-page="landing"] [data-motion-intensity="subtle"] {
+:root:is([data-ui-motion-page="landing"],[data-ui-motion-page="report"]) [data-motion-intensity="subtle"] {
     --ui-motion-distance: var(--ui-motion-subtle-distance);
     --ui-motion-duration: var(--ui-motion-subtle-duration);
     --ui-delay-editorial-step: var(--ui-motion-subtle-step);
 }
-:root[data-ui-motion-page="landing"] [data-motion-intensity="emphasis"] {
+:root:is([data-ui-motion-page="landing"],[data-ui-motion-page="report"]) [data-motion-intensity="emphasis"] {
     --ui-motion-distance: var(--ui-motion-emphasis-distance);
     --ui-motion-duration: var(--ui-motion-emphasis-duration);
     --ui-delay-editorial-step: var(--ui-motion-emphasis-step);

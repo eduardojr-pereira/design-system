@@ -128,12 +128,9 @@ Initial geometry reserves separate space for the native modebar,
 legend and range/update controls. The adapter does not remove
 native controls or rewrite their arguments.
 
-Axes use automatic margins. Minimum chart widths protect
-legibility when the available viewport is unusually narrow.
-Horizontal overflow is contained within the chart viewport;
-the surrounding document remains unaffected.
+Axes use automatic margins. Simple categorical horizontal bars adapt label wrapping, margins and height to the actual container width without changing category values or error bars. All editorial charts use the actual container width; narrow layouts reduce margins, stack native range selectors and update menus, and rotate heatmap axis labels as needed. A single native colorbar keeps a stable horizontal orientation below the plot at every width to avoid Plotly 4.1.1 redraw artifacts on orientation changes. Geometry updates do not change ranges, trace values, visibility or menu selection. The viewport retains overflow containment as a fallback, not an imposed minimum width.
 
-Geometry is established at mount time. Existing theme and locale
+Geometry is established at mount time and adapted on width changes. Existing theme and locale
 updates retain the live Plotly state and do not reset ranges,
 visibility or selections.
 

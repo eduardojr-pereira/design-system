@@ -121,9 +121,9 @@ Gráficos editoriais consomem o fundo da seção e a tipografia Inter canônica.
 
 A geometria inicial reserva espaços separados para a modebar nativa, legenda e controles de intervalo/atualização. O adaptador não remove controles nativos nem reescreve seus argumentos.
 
-Eixos usam margens automáticas. Larguras mínimas dos gráficos protegem a legibilidade quando a área visível disponível é excepcionalmente estreita. O transbordamento horizontal é contido na área visível do gráfico; o documento circundante permanece inalterado.
+Eixos usam margens automáticas. Barras horizontais categóricas simples adaptam a quebra dos rótulos, as margens e a altura à largura real do contêiner, sem alterar os valores das categorias nem as barras de erro. Todos os gráficos editoriais usam a largura real do contêiner; layouts estreitos reduzem margens, empilham seletores de intervalo e menus nativos e rotacionam rótulos dos mapas de calor conforme necessário. Uma escala de cores nativa mantém orientação horizontal estável abaixo da plotagem em todas as larguras para evitar artefatos do Plotly 4.1.1 ao trocar a orientação. Atualizações de geometria não alteram intervalos, valores, visibilidade ou seleção do menu. A área visível mantém a contenção do transbordamento como fallback, sem largura mínima imposta.
 
-A geometria é estabelecida no momento da montagem. As atualizações existentes de tema e idioma preservam o estado ativo de Plotly e não redefinem intervalos, visibilidade ou seleções.
+A geometria é estabelecida no momento da montagem e adaptada quando a largura muda. As atualizações existentes de tema e idioma preservam o estado ativo de Plotly e não redefinem intervalos, visibilidade ou seleções.
 
 O espaço exato dos controles, a quebra de linhas da legenda, os rótulos localizados e o comportamento responsivo exigem validação visual integrada final.
 

@@ -65,7 +65,13 @@
             opened=value;field.hidden=!value;
             toggle.setAttribute('aria-expanded',String(value));
             UI.i18n.bind(toggle,'aria-label',persistent?.matches?control.dataset.uiSearchClearLabel:value?control.dataset.uiSearchCloseLabel:control.dataset.uiSearchLabel);
-            toggleArt(art,value,focus,control.dataset.uiSearchColor);
+            control.toggleAttribute('data-ui-search-direct',Boolean(persistent?.matches));
+            if (!persistent?.matches) toggleArt(art,value,focus,control.dataset.uiSearchColor);
+            else if (states.has(art)) {
+                UI.assets?.unmount(art.querySelector('[data-ui-toggle-player]'));
+                states.delete(art);
+                art.removeAttribute('data-ui-active');
+            }
             if(value && focus) input.focus();
             if(!value) {input.value='';notify();if(focus) toggle.focus();}
         }

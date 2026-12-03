@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "cv": {
-    "ready": false,
+    "ready": true,
     "files": {
-      "en": "assets/cv/cv_eduardo_en.pdf",
-      "pt-BR": "assets/cv/cv_eduardo_pt.pdf"
+      "en": "assets/cv/eduardo_pereira_cv_en.pdf",
+      "pt-BR": "assets/cv/eduardo_pereira_cv_pt_br.pdf"
     }
   },
   "copy": {
@@ -351,14 +351,14 @@
     }
   ],
   "media": {
-    "portrait": "assets/images/portrait.png",
+    "portrait": "assets/images/portrait.webp",
     "video": "assets/videos/cta_video.mp4",
-    "poster": "assets/images/cta_poster.jpg",
+    "poster": "assets/images/cta_poster.webp",
     "contact_base": "assets/images/contact_base.webp",
     "contact_lit": "assets/images/contact_lit.webp",
-    "about_journey": "assets/images/about_journey.jpg",
-    "about_approach": "assets/images/about_approach.jpg",
-    "about_knowledge": "assets/images/about_knowledge.png",
+    "about_journey": "assets/images/about_journey.webp",
+    "about_approach": "assets/images/about_approach.webp",
+    "about_knowledge": "assets/images/about_knowledge.webp",
     "ufv_crest": "assets/logos/academic/ufv_crest.png",
     "puc_crest_light": "assets/logos/academic/puc_crest_black.png",
     "puc_crest_dark": "assets/logos/academic/puc_crest_white.png"

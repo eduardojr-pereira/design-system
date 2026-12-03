@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     page.goto(origin+'/#contact',wait_until='load')
     page.wait_for_function("!document.querySelector('[data-landing-form-fields]').disabled")
     page.evaluate('document.fonts.ready')
-    geometry="""() => {const q=s=>document.querySelector(s), r=s=>q(s).getBoundingClientRect();const f=r('.ui-landing-contact__form'), n=r('#landing-name'), e=r('#landing-email');return {top:f.top-r('#contact').top,height:f.height,name:n.top-f.top,email:e.top-f.top,nameX:n.left,emailX:e.left,send:r('[data-ui-send] button').top-f.top,overflow:q('.ui-landing-contact__form').scrollWidth-q('.ui-landing-contact__form').clientWidth};}"""
+    geometry="""() => {const q=s=>document.querySelector(s), r=s=>q(s).getBoundingClientRect();const f=r('.ui-landing-contact__form'), n=r('#landing-name'), e=r('#landing-email');return {top:f.top-r('#contact').top,height:f.height,name:n.top-f.top,email:e.top-f.top,nameX:n.left,emailX:e.left,send:r('[data-ui-send] button').top-f.top,centerError:Math.abs((r('[data-ui-send] button').left+r('[data-ui-send] button').width/2)-(f.left+f.width/2)),overflow:q('.ui-landing-contact__form').scrollWidth-q('.ui-landing-contact__form').clientWidth};}"""
     cases=0
     for width in (1920,1366,1024,1001,1000,960,851,850,828,761,760,768,670,431,430,390,360,320):
         page.set_viewport_size({'width':width,'height':760 if width>760 else 844})
@@ -39,6 +39,7 @@ with sync_playwright() as pw:
                 for k in ('top','height','send'):
                     assert abs(valid[k]-invalid[k])<=1,(width,lang,theme,k,valid,invalid)
                 assert invalid['overflow']<=1,(width,lang,theme,invalid)
+                assert invalid['centerError']<=1,(width,lang,theme,invalid)
                 # Exercise all actual error messages through the existing translation service.
                 for reason in ('required','length','characters','invalid'):
                     page.evaluate("r=>UI.i18n.bind(document.querySelector('#landing-email-error'),'text','content.landing.contact.'+r)",reason)

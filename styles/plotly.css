@@ -28,12 +28,8 @@
 }
 
 .ui-plotly--editorial .ui-plotly__graph {
-    min-width: 24rem;
-    max-width: none;
-}
-
-.ui-plotly--editorial .ui-plotly__graph[data-ui-plotly-dense] {
-    min-width: 36rem;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .ui-plotly__viewport:focus-visible {

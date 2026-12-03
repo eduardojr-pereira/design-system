@@ -16,44 +16,58 @@
         const logo = header.querySelector('.ui-header__logo');
         const back = header.querySelector('.ui-header__back');
         const items = [...links.children].filter(node => node.matches('a'));
+        const github = links.querySelector(':scope > [data-ui-dropdown]');
         controls.hidden = false;
         header.setAttribute('data-ui-enhanced','');
         controls.querySelector('[data-ui-language-control]').addEventListener('click', () => UI.i18n.set(UI.i18n.current() === 'en' ? 'pt-BR' : 'en'));
         controls.querySelector('[data-ui-theme-control]').addEventListener('click', () => UI.theme.set(UI.theme.current() === 'dark' ? 'light' : 'dark'));
+        const expanded = window.matchMedia('(min-width: 64rem)');
+        const allowsExpanded = header.hasAttribute('data-ui-header-landing');
         let frame = 0;
         function layout() {
             frame = 0;
             const was = header.hasAttribute('data-ui-compact');
-            if (was && header.clientWidth <= 670) {
+            if (was && (!allowsExpanded || !expanded.matches)) {
                 document.documentElement.style.setProperty('--ui-sticky-offset',`${header.offsetHeight}px`);
                 return;
             }
             const focused = document.activeElement;
-            const inside = links.contains(focused);
+            const inside = links.contains(focused) && !github.contains(focused);
+            const githubFocused = github.contains(focused);
             // Measure natural desktop width synchronously, then restore the single node tree.
             header.removeAttribute('data-ui-compact');
             desktop.hidden = false; compact.hidden = true;
             if (links.parentElement !== desktop) desktop.append(links);
+            if (github.parentElement !== links) links.append(github);
             items.forEach(a => { a.classList.remove('ui-link--diagonal','ui-dropdown__item'); a.classList.add('ui-underline'); });
             const css = getComputedStyle(entry);
             const available = header.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) - 2*parseFloat(css.columnGap) - logo.offsetWidth - controls.offsetWidth;
             const required = links.scrollWidth + (back ? back.scrollWidth + parseFloat(getComputedStyle(nav).columnGap) : 0);
-            const narrow = header.clientWidth <= 670 || required > available + 1;
+            const narrow = !allowsExpanded || !expanded.matches || required > available + 1;
             if (narrow) {
                 header.setAttribute('data-ui-compact','');
-                compact.hidden = false; desktop.hidden = true; panel.append(links);
+                compact.hidden = !items.length; desktop.hidden = true;
+                panel.append(links);
+                nav.insertBefore(github, compact.nextSibling);
+                github.classList.add('ui-header__github');
                 items.forEach(a => { a.classList.remove('ui-underline'); a.classList.add('ui-link--diagonal','ui-dropdown__item'); });
                 if (!was) details.open = false;
-            } else if (was) details.open = false;
-            if (was !== narrow) for (const menu of links.querySelectorAll('[data-ui-dropdown][open]')) menu.open=false;
-            if (inside && document.activeElement !== focused) {
+            } else {
+                github.classList.remove('ui-header__github');
+                if (was) details.open = false;
+            }
+            if (was !== narrow) github.open=false;
+            if (githubFocused && document.activeElement !== focused) {
+                github.querySelector('summary').focus({preventScroll:true});
+            } else if (inside && document.activeElement !== focused) {
                 if (narrow && !details.open) details.querySelector('summary').focus({preventScroll:true});
                 else focused.focus({preventScroll:true});
-            } else if (was && !narrow && compact.contains(focused)) items[0]?.focus({preventScroll:true});
+            } else if (was && !narrow && compact.contains(focused)) (items[0] || github.querySelector('summary')).focus({preventScroll:true});
             document.documentElement.style.setProperty('--ui-sticky-offset',`${header.offsetHeight}px`);
         }
         const schedule = () => { if (!frame) frame = requestAnimationFrame(layout); };
         window.addEventListener('resize',schedule);
+        expanded.addEventListener('change',schedule);
         document.addEventListener('ui:languagechange',schedule);
         document.fonts?.ready.then(schedule);
         if ('ResizeObserver' in window) {

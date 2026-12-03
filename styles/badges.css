@@ -8,3 +8,6 @@
 .ui-method-badge { display:inline-block; max-width:100%; padding:var(--ui-space-1) var(--ui-space-2); border:1px solid var(--ui-color-border); color:var(--ui-color-text); font:var(--ui-weight-medium) var(--ui-text-xs)/1.4 var(--ui-font-body); overflow-wrap:anywhere; }
 
 .ui-badge-link:focus-visible { outline:1px solid var(--ui-color-focus); outline-offset:var(--ui-space-1); }
+
+/* Delimit pale artwork against light surfaces without recoloring technology marks. */
+:root[data-theme="light"] .ui-badges img { outline:1px solid var(--ui-color-muted); outline-offset:-1px; }

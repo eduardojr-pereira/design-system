@@ -16,7 +16,9 @@ def load(page, theme='dark', scripts=True):
 def search_focus(page):
     field=page.get_by_role('searchbox')
     search=page.locator('.ui-catalog__search')
+    closed_height=search.bounding_box()['height']
     search.locator('[data-ui-search-toggle]').click()
+    assert abs(search.bounding_box()['height']-closed_height)<=1
     control=search.locator('.ui-field__control')
     assert control.evaluate('e=>e.classList.contains("ui-underline") && e.hasAttribute("data-ui-focus-within")')
     page.mouse.move(0,0)
@@ -88,6 +90,17 @@ def main():
         mobile=new_page(browser, viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce');load(mobile)
         search_focus(mobile)
         selected_action(mobile)
+        direct=new_page(browser,viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce')
+        html=ENV.from_string(FIXTURE.replace("i.catalog('catalog', projects, areas)","i.catalog('catalog', projects, areas, section_motion=true)")).render(projects=PROJECTS,areas=[dict(value='analytics',label='Analytics'),dict(value='python',label='Python')])
+        load_page(direct,html)
+        field=direct.get_by_role('searchbox',name='Search',exact=True)
+        assert field.is_visible() and not direct.locator('[data-ui-search-toggle]').is_visible()
+        assert direct.locator('[data-ui-search-control] [data-ui-toggle-player]').get_attribute('data-ui-lottie-ready') is None
+        field.fill('forca');assert direct.locator('[data-ui-project]:visible').count()==1
+        field.press('Escape');assert field.input_value()=='' and direct.locator('[data-ui-project]:visible').count()==2
+        direct.evaluate("UI.i18n.set('pt-BR')")
+        assert direct.get_by_role('searchbox',name='Busca',exact=True).is_visible()
+        direct.close()
         assert mobile.locator('[data-ui-marquee]').get_attribute('data-ui-running') is None
         assert mobile.locator('[data-ui-evidence-toggle]').is_disabled()
         assert mobile.evaluate('document.documentElement.scrollWidth<=innerWidth')

@@ -48,7 +48,7 @@ def switches(page):
     assert page.locator('html').get_attribute('lang')=='pt-BR'
     assert page.locator('[data-ui-area-chip=analytics] > span:nth-child(2)').inner_text()=='Análise de dados'
     assert page.get_by_role('searchbox').input_value()=='regression'
-    assert page.get_by_role('searchbox').get_attribute('placeholder')=='Projeto ou tecnologia…'
+    assert page.get_by_role('searchbox').get_attribute('placeholder')=='Pesquise projetos, temas ou tecnologias…'
     assert page.locator('[data-ui-count]').inner_text()=='1 projeto'
     assert page.locator('[data-ui-carousel-count]').inner_text()=='02 / 02'
     assert page.locator('[data-ui-evidence-toggle]').get_attribute('aria-label')=='Reproduzir resultados'
@@ -68,6 +68,7 @@ def switches(page):
     assert page.evaluate("UI.i18n.format('shared.catalog.count',{count:1234})")=='1.234 projetos'
     assert page.evaluate("() => {try{UI.assets.url('../config/brand.json');return false}catch{return true}}")
     page.evaluate("UI.i18n.set('en');UI.theme.set('dark')")
+    assert page.get_by_role('searchbox').get_attribute('placeholder')=='Search projects, topics or technologies…'
     assert page.locator('[data-ui-count]').inner_text()=='0 projects'
     assert page.locator('[data-ui-send] [role=status]').inner_text()=="We'll be in touch soon."
     print('PASS: global locale, title, SVG, accessible labels, plural, content, selection, search, carousel, marquee, send state and theme assets',flush=True)

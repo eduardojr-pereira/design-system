@@ -2,8 +2,9 @@
    Boundaries: No graph data or runtime loading. #}
 {% import 'components/web/localization.html' as t %}
 {% import 'components/web/editorial.html' as e %}
+{% import 'components/web/motion.html' as motion %}
 {% macro chart(id, label, fallback=none, editorial=false, compact=false) -%}
-<div class="ui-plotly{% if editorial %} ui-plotly--editorial{% endif %}{% if compact %} ui-plotly--compact{% endif %}" data-ui-plotly-container>
+<div class="ui-plotly{% if editorial %} ui-plotly--editorial{% endif %}{% if compact %} ui-plotly--compact{% endif %}" data-ui-plotly-container{% if editorial %}{{ motion.section(order=2) }}{% endif %}>
 {% if editorial %}{{ e.content_heading(label, analytical=true) }}{% endif %}
 <div class="ui-plotly__viewport" {% if not compact %}tabindex="0" {% endif %}role="group" aria-label="{{ t.value(label) }}"{{ t.binding(label,'aria-label') }}>
 <div id="{{ id }}" class="ui-plotly__graph" data-ui-plotly{% if compact %} data-ui-plotly-compact{% endif %}{% if editorial %} data-ui-plotly-editorial{% endif %} role="region" aria-label="{{ t.value(label) }}"{{ t.binding(label,'aria-label') }}></div>

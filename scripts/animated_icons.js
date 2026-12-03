@@ -16,7 +16,7 @@
         const last = player => { player.loop = false; player.goToAndStop(Math.max(0,Math.ceil(player.totalFrames)-1),true); };
         let mounted = false, pointer = false, focus = false;
         function sync() {
-            const active = pointer || focus;
+            const active = (pointer || focus) && !document.hidden && document.hasFocus();
             art.toggleAttribute('data-ui-playing',active);
             const player = UI.assets.get(hover);
             if (player) { if (active && !reduced.matches && !document.hidden) { player.loop = tone !== 'editorial'; player.goToAndPlay(0,true); } else last(player); }
@@ -29,10 +29,15 @@
         }
         link.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') { pointer=true; mount(true); sync(); } });
         link.addEventListener('pointerleave', () => { pointer=false; sync(); });
-        link.addEventListener('focus', () => { focus=true; mount(true); sync(); });
+        link.addEventListener('focus', () => { focus=link.matches(':focus-visible'); if(focus) mount(true); sync(); });
+        const reset = () => { pointer=false; focus=false; sync(); };
+        link.addEventListener('pointerdown', reset);
+        link.addEventListener('click', reset);
+        window.addEventListener('blur', reset);
+        window.addEventListener('pagehide', reset);
         link.addEventListener('blur', () => { focus=false; sync(); });
         reduced.addEventListener('change',sync);
-        document.addEventListener('visibilitychange',sync);
+        document.addEventListener('visibilitychange',reset);
         if ('IntersectionObserver' in window) {
             const observer = new IntersectionObserver(entries => { if(entries.some(e=>e.isIntersecting)) { mount(); observer.disconnect(); } },{rootMargin:'160px'});
             observer.observe(art);

@@ -8,7 +8,6 @@
     const fine = matchMedia('(hover:hover) and (pointer:fine)');
     const clamp = value => Math.max(0, Math.min(1, value));
     const headerOffset = () => document.querySelector('[data-ui-header]')?.offsetHeight || 0;
-    const tr = (key) => UI.i18n.format('content.landing.' + key);
     const hero = document.getElementById('home');
     let locale = UI.i18n.current();
     document.addEventListener('ui:languagechange', () => {
@@ -190,20 +189,22 @@
         let previousWidth=0, pending=0;
         function measure(){
             pending=0;
-            if(!wide.matches){panels.style.removeProperty('--ui-about-min-height');previousWidth=0;return;}
+            if(!wide.matches){panels.style.removeProperty('--ui-about-min-height');panels.removeAttribute('data-ui-about-measured');previousWidth=0;return;}
             const width=panels.getBoundingClientRect().width;if(!width)return;
             previousWidth=width;
-            const clone=panels.cloneNode(true);clone.removeAttribute('data-ui-disclosure-required');
+            const clone=panels.cloneNode(true);clone.removeAttribute('data-ui-disclosure-required');clone.removeAttribute('data-ui-about-measured');
             clone.setAttribute('data-ui-measure','');clone.inert=true;clone.setAttribute('aria-hidden','true');
             clone.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
             clone.style.width=width+'px';
+            clone.style.removeProperty('--ui-about-min-height');
+            clone.querySelectorAll('[data-scroll-trigger], [data-motion]').forEach(node=>{node.removeAttribute('data-scroll-trigger');node.removeAttribute('data-motion');});
             const items=[...clone.querySelectorAll(':scope > details')];
             items.forEach(item=>{item.removeAttribute('name');item.open=false;});
             panels.parentElement.append(clone);
             let height=0;
             try { for(const item of items){item.open=true;height=Math.max(height,clone.getBoundingClientRect().height);item.open=false;} }
             finally { clone.remove(); }
-            if(height)panels.style.setProperty('--ui-about-min-height',Math.ceil(height)+'px');
+            if(height){panels.style.setProperty('--ui-about-min-height',Math.ceil(height+2)+'px');panels.setAttribute('data-ui-about-measured','');}
         }
         const schedule=()=>{if(!pending)pending=requestAnimationFrame(measure);};
         if('ResizeObserver' in window)new ResizeObserver(()=>{if(Math.abs(panels.getBoundingClientRect().width-previousWidth)>.5)schedule();}).observe(panels);

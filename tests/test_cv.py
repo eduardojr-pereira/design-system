@@ -37,6 +37,14 @@ class CVTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 institutional_cv_paths(root, data)
 
+    def test_current_release(self):
+        data = institutional_data(ROOT)
+        self.assertIs(data['cv']['ready'], True)
+        self.assertEqual(institutional_cv_paths(ROOT, data), {
+            'en': 'assets/cv/eduardo_pereira_cv_en.pdf',
+            'pt-BR': 'assets/cv/eduardo_pereira_cv_pt_br.pdf',
+        })
+
     def test_action(self):
         env = environment()
         template = env.from_string("{% import 'components/web/buttons.html' as b %}{{ b.cv_action() }}")
@@ -46,8 +54,10 @@ class CVTests(unittest.TestCase):
         self.assertNotIn('href=', html)
         env = environment()
         template = env.from_string("{% import 'components/web/buttons.html' as b %}{{ b.cv_action() }}")
-        env.globals['cv_download'] = {'en':'../shared/assets/cv/cv_eduardo_en.pdf','pt-BR':'../shared/assets/cv/cv_eduardo_pt.pdf'}
+        env.globals['cv_download'] = {'en':'../shared/assets/cv/eduardo_pereira_cv_en.pdf','pt-BR':'../shared/assets/cv/eduardo_pereira_cv_pt_br.pdf'}
         html = template.render()
-        self.assertIn('data-ui-href-pt-br="../shared/assets/cv/cv_eduardo_pt.pdf"', html)
+        self.assertIn('href="../shared/assets/cv/eduardo_pereira_cv_en.pdf"', html)
+        self.assertIn('data-ui-href-en="../shared/assets/cv/eduardo_pereira_cv_en.pdf"', html)
+        self.assertIn('data-ui-href-pt-br="../shared/assets/cv/eduardo_pereira_cv_pt_br.pdf"', html)
         self.assertIn(' download>', html)
         self.assertNotIn('data-ui-notice', html)

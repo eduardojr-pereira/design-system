@@ -99,9 +99,25 @@ def main_browser(browser):
     assert page.locator('[data-ui-plotly-fallback]').first.is_visible()
     print('PASS: narrow chart containment and accessible static fallback without JavaScript',flush=True);page.close()
 
+def editorial_horizontal_browser(browser):
+    labels=['Polynomial ridge (degree 2)','Histogram gradient boosting','categorical__weather_condition']
+    figure={'data':[{'type':'bar','orientation':'h','x':[100,200,300],'y':labels,'error_x':{'type':'data','array':[15,25,35],'visible':True}}], 'layout':{'height':360,'margin':{'l':205,'r':30,'t':70,'b':60},'yaxis':{'autorange':'reversed'}}}
+    env=environment(LOCAL)
+    body=env.from_string("{% import 'components/web/plotly.html' as p %}{{ p.chart('horizontal',message('content.alt'),editorial=true) }}").render()+str(chart_payload('horizontal',figure,local=LOCAL))
+    page=new_page(browser,viewport={'width':950,'height':800});load_page(page,body,local=LOCAL,css='body{margin:8px}')
+    page.add_script_tag(content=get_plotlyjs());page.evaluate('UI.plotly.refresh()')
+    page.locator('#horizontal[data-ui-plotly-ready]').wait_for()
+    page.evaluate("async()=>{let g=document.getElementById('horizontal');await Plotly.relayout(g,{'xaxis.range':[0,400]});window.original=JSON.stringify([g.data[0].x,g.data[0].y,g.data[0].error_x.array,g.layout.xaxis.range]);}")
+    for width in (390,320,950):
+        page.set_viewport_size({'width':width,'height':800});page.evaluate('UI.plotly.refresh()')
+        page.wait_for_function("""()=>{let g=document.getElementById('horizontal');return Math.abs(g._fullLayout.width-g.clientWidth)<=1 && (innerWidth>=640 ? g.layout.margin.l===205 : g.layout.margin.l<170);}""")
+        assert page.evaluate("""()=>{let g=document.getElementById('horizontal'),v=g.parentElement;return v.scrollWidth<=v.clientWidth+1 && g._fullLayout._size.w>100 && JSON.stringify([g.data[0].x,g.data[0].y,g.data[0].error_x.array,g.layout.xaxis.range])===original;}""")
+        if width<640: assert page.evaluate("document.getElementById('horizontal').layout.yaxis.ticktext.some(t=>t.includes('<br>'))")
+    page.close();print('PASS: editorial horizontal bars fit narrow and wide containers; labels, data, errors and zoom preserved',flush=True)
+
 if __name__=='__main__':
     validate_payload()
     with sync_playwright() as pw:
         browser=launch_browser(pw)
-        try: main_browser(browser)
+        try: main_browser(browser); editorial_horizontal_browser(browser)
         finally: close_browser(browser)

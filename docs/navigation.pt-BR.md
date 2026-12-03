@@ -28,7 +28,7 @@ As propriedades CSS contextuais incluem `--ui-link-gap`, `--ui-link-padding`, `-
 
 Execute `python3 tests/test_navigation.py` com Jinja2, Playwright e um navegador compatível com Chromium instalados. Os testes renderizam as macros canônicas em um cenário de teste, não em uma nova prévia de design. A suíte local exercita o runtime Lottie e as fontes reais; os consumidores integrados atuais têm aceite visual local; a disponibilização remota permanece pendente.
 
-Header consome o mesmo controlador de navegação por rolagem e macros de expansão. `nav_link(..., menu_arrow=true)` inclui a seta diagonal canônica para posicionamento compacto; Header seleciona classes de links existentes conforme o layout, sem duplicar o link ou seus efeitos. `disclosure(..., chevron=true)` é opcional para GitHub. A ativação de um link interno fecha os expansíveis que o contêm. Consulte [Cabeçalho e Rodapé](shell.pt-BR.md).
+Header consome o mesmo controlador de navegação por rolagem e macros de expansão. `nav_link(..., menu_arrow=true)` inclui a seta diagonal canônica para posicionamento compacto; Header seleciona classes de links existentes conforme o layout, sem duplicar o link ou seus efeitos. Os menus independentes Seções (compacto) e GitHub usam `disclosure(..., chevron=true)`, com a mesma rotação e animação de abertura. A ativação de um link interno fecha os expansíveis que o contêm. Consulte [Cabeçalho e Rodapé](shell.pt-BR.md).
 
 Uma área de transição sem link pode declarar `data-ui-nav-neutral`; a mesma regra de maioria estrita da área visível utilizável do rodapé limpa a seção ativa. `ui-underline[data-ui-focus-within]` reutiliza a primitiva de sublinhado para um descendente focalizável; essa opção ativa o efeito no foco do descendente, não em hover do ponteiro.
 

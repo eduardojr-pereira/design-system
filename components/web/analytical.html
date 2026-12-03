@@ -7,8 +7,8 @@
 {% macro surface() -%}
 <div class="ui-surface">{{ caller() }}</div>
 {%- endmacro %}
-{% macro grid(columns=2, evidence=false, reverse=false) -%}
-<div class="ui-editorial-grid{% if evidence %} ui-grid--evidence{% if reverse %} ui-grid--evidence-reverse{% endif %}{% elif columns == 3 %} ui-grid--three{% elif columns == 2 %} ui-grid--two{% endif %}">{{ caller() }}</div>
+{% macro grid(columns=2, evidence=false, reverse=false, section_motion=false) -%}
+<div class="ui-editorial-grid{% if evidence %} ui-grid--evidence{% if reverse %} ui-grid--evidence-reverse{% endif %}{% elif columns == 3 %} ui-grid--three{% elif columns == 2 %} ui-grid--two{% endif %}"{% if section_motion %}{{ motion.section(order=2) }}{% endif %}>{{ caller() }}</div>
 {%- endmacro %}
 {% macro metrics(items, compact=false, section_motion=false, protagonist=false, group=none, balanced=false, band=false, integrated=false) -%}
 {% if items %}
@@ -29,7 +29,7 @@
 {% endif %}
 {%- endmacro %}
 {% macro divider() -%}<hr class="ui-divider">{%- endmacro %}
-{% macro prose() -%}<div class="ui-prose ui-body-text ui-container ui-container--reading">{{ caller() }}</div>{%- endmacro %}
+{% macro prose(section_motion=false) -%}<div class="ui-prose ui-body-text ui-container ui-container--reading"{% if section_motion %}{{ motion.section(order=2) }}{% endif %}>{{ caller() }}</div>{%- endmacro %}
 {% macro callout(title=none) -%}
 <aside class="ui-callout">{% if title %}{{ e.minor_heading(title) }}{% endif %}{{ caller() }}</aside>
 {%- endmacro %}

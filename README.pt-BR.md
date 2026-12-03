@@ -105,7 +105,7 @@ A biblioteca contém 12 identidades e 32 arquivos JSON registrados em [config/ui
 <details>
 <summary><strong>Biblioteca de Badges</strong></summary>
 
-57 SVGs: 47 tecnologias, 4 licenças e 6 status. Novos relatórios utilizam links textuais de Topics e tags informativas de Methods. Gerador: [`render_badges.py`](./tools/render_badges.py). [Documentação](./docs/badges.pt-BR.md).
+108 SVGs: 54 definições (44 tecnologias, 4 licenças e 6 status), cada uma com variante colorida e monocromática. Novos relatórios utilizam links textuais de Topics e tags informativas de Methods. Gerador: [`render_badges.py`](./tools/render_badges.py). [Documentação](./docs/badges.pt-BR.md).
 
 </details>
 
@@ -148,7 +148,7 @@ Escolha a classe pela semântica dos dados, depois a representação e o contras
 </details>
 
 > [!NOTE]
-> A Landing e o relatório Bike Sharing utilizam a infraestrutura compartilhada. A integração local foi aprovada, e a migração integrada do licenciamento passou nos testes de build e navegador. O deploy da revisão atual do site e a validação pública permanecem pendentes. A revisão dos direitos de terceiros é independente do aceite técnico.
+> A Landing e o relatório Bike Sharing utilizam a infraestrutura compartilhada. A integração local anterior foi aprovada, e a migração integrada do licenciamento passou nos testes de build e navegador. Os recursos otimizados e os downloads de CV habilitados nesta revisão exigem nova validação integrada; o deploy e a validação pública permanecem pendentes. A revisão dos direitos de terceiros é independente do aceite técnico.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -158,7 +158,7 @@ Escolha a classe pela semântica dos dados, depois a representação e o contras
 
 ## Estrutura de Diretórios
 
-A árvore abaixo apresenta todos os caminhos rastreados; arquivos ignorados e builds locais não estão incluídos.
+A árvore abaixo apresenta o conteúdo previsto do repositório nesta revisão; arquivos ignorados e builds locais não estão incluídos.
 
 <details>
 <summary><strong>Árvore do repositório</strong></summary>
@@ -205,6 +205,64 @@ ep-brand-assets/
 │   │   │   ├── cc_by_4_0_data.svg
 │   │   │   ├── cc_by_nc_4_0.svg
 │   │   │   └── mit.svg
+│   │   ├── monochrome/
+│   │   │   ├── licenses/
+│   │   │   │   ├── cc0_1_0_data.svg
+│   │   │   │   ├── cc_by_4_0_data.svg
+│   │   │   │   ├── cc_by_nc_4_0.svg
+│   │   │   │   └── mit.svg
+│   │   │   ├── status/
+│   │   │   │   ├── partial_en.svg
+│   │   │   │   ├── partial_pt_br.svg
+│   │   │   │   ├── passed_en.svg
+│   │   │   │   ├── passed_pt_br.svg
+│   │   │   │   ├── pending_en.svg
+│   │   │   │   └── pending_pt_br.svg
+│   │   │   └── technologies/
+│   │   │       ├── altair.svg
+│   │   │       ├── anaconda.svg
+│   │   │       ├── apache_cassandra.svg
+│   │   │       ├── apache_hadoop.svg
+│   │   │       ├── apache_spark.svg
+│   │   │       ├── beautifulsoup.svg
+│   │   │       ├── bokeh.svg
+│   │   │       ├── css.svg
+│   │   │       ├── dlib.svg
+│   │   │       ├── docker_compose.svg
+│   │   │       ├── github.svg
+│   │   │       ├── html5.svg
+│   │   │       ├── ipykernel.svg
+│   │   │       ├── ipython.svg
+│   │   │       ├── ipywidgets.svg
+│   │   │       ├── javascript.svg
+│   │   │       ├── joblib.svg
+│   │   │       ├── jupyterlab.svg
+│   │   │       ├── keras.svg
+│   │   │       ├── markdown.svg
+│   │   │       ├── matplotlib.svg
+│   │   │       ├── mongodb.svg
+│   │   │       ├── nbformat.svg
+│   │   │       ├── nltk.svg
+│   │   │       ├── numpy.svg
+│   │   │       ├── onnx_runtime.svg
+│   │   │       ├── opencv.svg
+│   │   │       ├── openpyxl.svg
+│   │   │       ├── pandas.svg
+│   │   │       ├── plotly.svg
+│   │   │       ├── polars.svg
+│   │   │       ├── postgresql.svg
+│   │   │       ├── pyspark.svg
+│   │   │       ├── python.svg
+│   │   │       ├── pytorch.svg
+│   │   │       ├── scikit_image.svg
+│   │   │       ├── scikit_learn.svg
+│   │   │       ├── scipy.svg
+│   │   │       ├── seaborn.svg
+│   │   │       ├── spacy.svg
+│   │   │       ├── sqlite.svg
+│   │   │       ├── statsmodels.svg
+│   │   │       ├── surprise.svg
+│   │   │       └── tensorflow.svg
 │   │   ├── status/
 │   │   │   ├── partial_en.svg
 │   │   │   ├── partial_pt_br.svg
@@ -213,9 +271,6 @@ ep-brand-assets/
 │   │   │   ├── pending_en.svg
 │   │   │   └── pending_pt_br.svg
 │   │   └── technologies/
-│   │       ├── adobe_after_effects.svg
-│   │       ├── adobe_photoshop.svg
-│   │       ├── adobe_premiere_pro.svg
 │   │       ├── altair.svg
 │   │       ├── anaconda.svg
 │   │       ├── apache_cassandra.svg
@@ -226,6 +281,7 @@ ep-brand-assets/
 │   │       ├── css.svg
 │   │       ├── dlib.svg
 │   │       ├── docker_compose.svg
+│   │       ├── github.svg
 │   │       ├── html5.svg
 │   │       ├── ipykernel.svg
 │   │       ├── ipython.svg
@@ -258,8 +314,7 @@ ep-brand-assets/
 │   │       ├── sqlite.svg
 │   │       ├── statsmodels.svg
 │   │       ├── surprise.svg
-│   │       ├── tensorflow.svg
-│   │       └── visual_studio_code.svg
+│   │       └── tensorflow.svg
 │   ├── colormaps/
 │   │   ├── palette_delphi_shared.svg
 │   │   ├── palette_ep_lipari_adapted_dark.svg
@@ -273,8 +328,8 @@ ep-brand-assets/
 │   │   ├── palette_vik_shared.svg
 │   │   └── palette_viko_shared.svg
 │   ├── cv/
-│   │   ├── cv_eduardo_en.pdf
-│   │   └── cv_eduardo_pt.pdf
+│   │   ├── eduardo_pereira_cv_en.pdf
+│   │   └── eduardo_pereira_cv_pt_br.pdf
 │   ├── fonts/
 │   │   ├── inter/
 │   │   │   ├── Inter-Italic.ttf
@@ -334,120 +389,30 @@ ep-brand-assets/
 │   │   └── selected_projects/
 │   │       └── bike_sharing_profile.svg
 │   ├── icons/
-│   │   ├── technologies/
-│   │   │   ├── originals/
-│   │   │   │   ├── altair.svg
-│   │   │   │   ├── apache_cassandra.jpg
-│   │   │   │   ├── apache_hadoop.png
-│   │   │   │   ├── apache_spark.svg
-│   │   │   │   ├── badge_adobe_after_effects.png
-│   │   │   │   ├── badge_adobe_photoshop.png
-│   │   │   │   ├── badge_adobe_premiere_pro.png
-│   │   │   │   ├── badge_anaconda.svg
-│   │   │   │   ├── badge_beautifulsoup.jpg
-│   │   │   │   ├── badge_css.png
-│   │   │   │   ├── badge_joblib.png
-│   │   │   │   ├── badge_openpyxl.png
-│   │   │   │   ├── badge_pypi_generic.png
-│   │   │   │   ├── badge_pytorch.png
-│   │   │   │   ├── badge_scikit_learn.png
-│   │   │   │   ├── badge_spacy.png
-│   │   │   │   ├── badge_visual_studio_code.svg
-│   │   │   │   ├── bokeh.svg
-│   │   │   │   ├── dlib.svg
-│   │   │   │   ├── docker_compose.svg
-│   │   │   │   ├── html5.svg
-│   │   │   │   ├── ipython.png
-│   │   │   │   ├── javascript.svg
-│   │   │   │   ├── jupyterlab.svg
-│   │   │   │   ├── keras.svg
-│   │   │   │   ├── markdown.svg
-│   │   │   │   ├── matplotlib.svg
-│   │   │   │   ├── mongodb.png
-│   │   │   │   ├── numpy.png
-│   │   │   │   ├── onnx_runtime.svg
-│   │   │   │   ├── opencv.png
-│   │   │   │   ├── pandas.svg
-│   │   │   │   ├── plotly.png
-│   │   │   │   ├── polars.svg
-│   │   │   │   ├── postgresql.png
-│   │   │   │   ├── python.png
-│   │   │   │   ├── scikit_image.png
-│   │   │   │   ├── scipy.svg
-│   │   │   │   ├── seaborn.svg
-│   │   │   │   ├── sqlite.svg
-│   │   │   │   ├── statsmodels.svg
-│   │   │   │   └── tensorflow.png
-│   │   │   ├── altair.png
-│   │   │   ├── apache_cassandra.png
-│   │   │   ├── apache_hadoop.png
-│   │   │   ├── apache_spark.png
-│   │   │   ├── badge_adobe_after_effects.png
-│   │   │   ├── badge_adobe_photoshop.png
-│   │   │   ├── badge_adobe_premiere_pro.png
-│   │   │   ├── badge_anaconda.png
-│   │   │   ├── badge_beautifulsoup.png
-│   │   │   ├── badge_css.png
-│   │   │   ├── badge_joblib.png
-│   │   │   ├── badge_openpyxl.png
-│   │   │   ├── badge_pypi_generic.png
-│   │   │   ├── badge_pytorch.png
-│   │   │   ├── badge_scikit_learn.png
-│   │   │   ├── badge_spacy.png
-│   │   │   ├── badge_visual_studio_code.png
-│   │   │   ├── bokeh.png
-│   │   │   ├── dlib.png
-│   │   │   ├── docker_compose.png
-│   │   │   ├── html5.png
-│   │   │   ├── ipython.png
-│   │   │   ├── javascript.png
-│   │   │   ├── jupyterlab.png
-│   │   │   ├── keras.png
-│   │   │   ├── markdown.png
-│   │   │   ├── matplotlib.png
-│   │   │   ├── mongodb.png
-│   │   │   ├── numpy.png
-│   │   │   ├── onnx_runtime.png
-│   │   │   ├── opencv.png
-│   │   │   ├── pandas.png
-│   │   │   ├── plotly.png
-│   │   │   ├── polars.png
-│   │   │   ├── postgresql.png
-│   │   │   ├── pyspark.png
-│   │   │   ├── python.png
-│   │   │   ├── scikit_image.png
-│   │   │   ├── scipy.png
-│   │   │   ├── seaborn.png
-│   │   │   ├── sqlite.png
-│   │   │   ├── statsmodels.png
-│   │   │   └── tensorflow.png
-│   │   ├── check_icon.svg
-│   │   ├── copy_icon.svg
-│   │   ├── data_source_icon.svg
 │   │   ├── discord_icon.svg
-│   │   ├── flag_br.svg
-│   │   ├── flag_us.svg
 │   │   ├── github_icon.svg
 │   │   ├── gmail_icon.svg
-│   │   ├── knowledge_base_icon.svg
-│   │   ├── linkedin_icon.svg
-│   │   └── reproducibility_icon.svg
+│   │   └── linkedin_icon.svg
 │   ├── images/
-│   │   ├── about_approach.jpg
-│   │   ├── about_journey.jpg
-│   │   ├── about_knowledge.png
+│   │   ├── about_approach.webp
+│   │   ├── about_journey.webp
+│   │   ├── about_knowledge.webp
 │   │   ├── contact_base.webp
 │   │   ├── contact_lit.webp
-│   │   ├── cta_poster.jpg
-│   │   └── portrait.png
+│   │   ├── cta_poster.webp
+│   │   └── portrait.webp
+│   ├── linkedin_profile/
+│   │   ├── banner_linkedin_1584x396.png
+│   │   ├── perfil_gray.png
+│   │   ├── thumb_ds_portfolio.png
+│   │   ├── thumb_github.png
+│   │   └── thumb_knowledge_base.png
 │   ├── logos/
 │   │   ├── academic/
 │   │   │   ├── puc_crest_black.png
 │   │   │   ├── puc_crest_white.png
 │   │   │   └── ufv_crest.png
 │   │   ├── favicon.png
-│   │   ├── logo_avatar_chatbot.png
-│   │   ├── logo_blog_lamp.png
 │   │   ├── logo_initials.png
 │   │   └── webclip.png
 │   ├── vendor/
@@ -659,7 +624,8 @@ ep-brand-assets/
 
 ## Uso e Integração
 
-- **GitHub Profile:** o [repositório do perfil](https://github.com/eduardojr-pereira/eduardojr-pereira) contém somente seu README. As 43 composições SVG ativas são mantidas em [assets/github_profile/](./assets/github_profile/), independentemente do catálogo institucional de badges. As URLs das imagens são fixadas em um commit imutável da EP.
+- **GitHub Profile:** o [repositório do perfil](https://github.com/eduardojr-pereira/eduardojr-pereira) contém somente seu README. As 43 composições SVG ativas são mantidas em [assets/github_profile/](./assets/github_profile/), com seis badges tecnológicos legados preservados até a migração para as variantes monocromáticas canônicas. As URLs das imagens são fixadas em um commit imutável da EP.
+- **Perfil LinkedIn:** [assets/linkedin_profile/](./assets/linkedin_profile/) contém o banner de perfil (`banner_linkedin_1584x396.png`), a foto de perfil (`perfil_gray.png`) e as miniaturas dos destaques (`thumb_ds_portfolio.png`, `thumb_github.png`, `thumb_knowledge_base.png`). Esses arquivos estão em uso no LinkedIn, consumidor externo. A ausência de referências no builder web não indica obsolescência. Preservar seus caminhos e bytes originais em auditorias, otimizações e backups, salvo atualização específica dos assets do LinkedIn expressamente aprovada.
 - **Manutenção dos assets do Profile:** preservar links independentes, variantes claro/escuro aprovadas, animações, layout responsivo e textos alternativos. As composições acadêmicas incorporam os brasões PNG canônicos para permanecerem autossuficientes. Os brasões originais e seus registros de proveniência permanecem inalterados.
 - **Recuperação do Profile:** verificar URLs e o commit fixado antes de alterar referências. Em caso de falha persistente de renderização, a baseline autossuficiente aprovada pode ser recuperada do commit `ac4cb816ef7b1b440f1c8a7777f4da7a75788dfb` do repositório do perfil. Não é mantido um README reserva paralelo.
 - **Versionamento:** consuma a biblioteca por checkout ou referência Git imutável. [brand.json](./config/brand.json) define `asset_root` relativo à versão consumida.

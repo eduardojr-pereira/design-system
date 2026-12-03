@@ -6,11 +6,12 @@
 {% import 'components/web/disclosure.html' as d %}
 {% import 'components/web/navigation.html' as n %}
 {% import 'components/web/badges.html' as b %}
+{% import 'components/web/motion.html' as motion %}
 {% macro section(section, level=2, navigable=true) -%}
-<section class="ui-report-section ui-container ui-container--wide" id="{{ section.id }}"{% if navigable %} data-ui-section{% endif %} aria-labelledby="{{ section.id }}-title">{{ e.section_heading(message(section.title),message(section.description) if section.description else none,section.id+'-title',level) }}{{ caller() }}</section>
+<section class="ui-report-section ui-container ui-container--wide" id="{{ section.id }}"{% if navigable %} data-ui-section{% endif %} aria-labelledby="{{ section.id }}-title">{{ e.section_heading(message(section.title),message(section.description) if section.description else none,section.id+'-title',level,section_motion=true) }}{{ caller() }}</section>
 {%- endmacro %}
 {% macro validation_summary() -%}
-<div class="ui-validation-summary">{{ caller() }}</div>
+<div class="ui-validation-summary"{{ motion.section(order=2) }}>{{ caller() }}</div>
 {%- endmacro %}
 {% macro artifact_explorer(id,files,level=3) -%}
 {% if files %}
@@ -19,7 +20,7 @@
 {% if file.type is defined and file.type.key not in groups.types|map(attribute='key')|list %}{% set groups.types = groups.types + [file.type] %}{% endif %}
 {% if file.category is defined and file.category.key not in groups.categories|map(attribute='key')|list %}{% set groups.categories = groups.categories + [file.category] %}{% endif %}
 {% endfor %}
-<div class="ui-artifact-explorer" data-ui-artifact-explorer>
+<div class="ui-artifact-explorer" data-ui-artifact-explorer{{ motion.section(order=2) }}>
 <div class="ui-artifact-controls">
 {% if groups.types|length > 1 %}<div class="ui-artifact-types" data-ui-artifact-filter data-ui-filter="artifact-type" role="group" aria-label="{{ t.value(message('shared.artifacts.types')) }}"{{ t.binding(message('shared.artifacts.types'),'aria-label') }} hidden>{% for type in groups.types %}{{ n.filter_button(type,type.key,loop.first,files|selectattr('type','defined')|selectattr('type.key','equalto',type.key)|list|length) }}{% endfor %}</div>{% endif %}
 {{ d.search_control(id,message('shared.artifacts.search'),message('shared.artifacts.close_search'),message('shared.artifacts.placeholder')) }}
@@ -41,7 +42,7 @@
 {%- endmacro %}
 {% macro beyond_results(id,limitations=none,next_steps=none,level=3) -%}
 {% if limitations or next_steps %}
-<div class="ui-beyond-results" aria-labelledby="{{ id }}-title">
+<div class="ui-beyond-results"{{ motion.section(order=2) }} aria-labelledby="{{ id }}-title">
 {{ e.content_heading(message('shared.conclusion.beyond'),level=level,id=id+'-title') }}
 {% call a.grid(2 if limitations and next_steps else 1) %}
 {% if limitations %}<div class="ui-beyond-results__column">
@@ -60,7 +61,7 @@
 {% set visible = items|selectattr('body')|list %}
 {% if visible or limitations or next_steps %}
 {% call section(descriptor,level,navigable) %}
-{% if visible %}{% set groups = visible|slice(2)|list if columns == 2 else [visible] %}{% set sequence = namespace(index=0) %}{% if columns == 2 %}<div class="ui-conclusion-columns">{% endif %}{% for group in groups %}<div class="ui-indexed-list">{% for item in group %}{% set sequence.index = sequence.index + 1 %}
+{% if visible %}{% set groups = visible|slice(2)|list if columns == 2 else [visible] %}{% set sequence = namespace(index=0) %}{% if columns == 2 %}<div class="ui-conclusion-columns"{{ motion.section(order=2) }}>{% endif %}{% for group in groups %}<div class="ui-indexed-list"{% if columns != 2 %}{{ motion.section(order=2) }}{% endif %}>{% for item in group %}{% set sequence.index = sequence.index + 1 %}
 {% call d.indexed_item(sequence.index,item.label,false,none if columns == 2 else id,none if columns == 2 else item.comment) %}
 {% call a.prose() %}{% if columns == 2 and item.comment %}<p{{ t.binding(item.comment) }}>{{ t.value(item.comment) }}</p>{% endif %}{% for paragraph in item.body %}<p{{ t.binding(paragraph) }}>{{ t.value(paragraph) }}</p>{% endfor %}{% endcall %}
 {% endcall %}{% endfor %}</div>{% endfor %}{% if columns == 2 %}</div>{% endif %}{% endif %}
@@ -69,8 +70,8 @@
 {%- endmacro %}
 {% macro references(descriptor,sources=none,topics=none,methods=none,level=2,navigable=true) -%}
 {% if sources or topics or methods %}{% call section(descriptor,level,navigable) %}
-<div class="ui-reference-layout ui-editorial-grid{% if sources and topics %} ui-reference-layout--split{% endif %}">
+<div class="ui-reference-layout ui-editorial-grid{% if sources and topics %} ui-reference-layout--split{% endif %}"{{ motion.section(order=2) }}>
 {% if sources %}<div class="ui-reference-group">{{ e.content_heading(message('shared.references.data_source'),level=level+1,analytical=true) }}{% for source in sources %}<div class="ui-reference-source">{{ n.diagonal(source.label,source.href,accent=false) }}{% if source.description %}<p class="ui-body-text"{{ t.binding(source.description) }}>{{ t.value(source.description) }}</p>{% endif %}{{ b.badges(source.licenses|default([],true)) }}{% if source.note %}<p class="ui-caption"{{ t.binding(source.note) }}>{{ t.value(source.note) }}</p>{% endif %}{% if source.overview %}{{ e.content_heading(message('shared.references.dataset_overview'),level=level+2) }}{{ a.metrics(source.overview,compact=true,balanced=true) }}{% endif %}</div>{% endfor %}</div>{% endif %}
 {% if topics %}<div class="ui-reference-group ui-reference-group--technical">{{ e.content_heading(message('shared.references.technical'),level=level+1,analytical=true) }}<ul class="ui-reference-topics">{% for topic in topics %}<li>{{ n.diagonal(topic.label,topic.href,accent=false) }}</li>{% endfor %}</ul></div>{% endif %}
-</div>{% if methods %}<div class="ui-reference-methods">{{ b.method_badges(methods) }}</div>{% endif %}{% endcall %}{% endif %}
+</div>{% if methods %}<div class="ui-reference-methods"{{ motion.section(order=3) }}>{{ b.method_badges(methods) }}</div>{% endif %}{% endcall %}{% endif %}
 {%- endmacro %}

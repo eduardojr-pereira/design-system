@@ -17,19 +17,21 @@ def load_catalog(root=ROOT):
             raise ValueError(f'Invalid or duplicate badge ID: {ident}')
         if category not in ACTIVE or e['path'] != f'assets/badges/{category}/{ident}.svg' or e['path'] in paths:
             raise ValueError(f'Invalid or duplicate badge path: {ident}')
+        if e.get('monochrome_path') != f'assets/badges/monochrome/{category}/{ident}.svg':
+            raise ValueError(f'Invalid monochrome path: {ident}')
         if 'legacy_only' in e:
             raise ValueError(f'Obsolete compatibility metadata: {ident}')
         ids.add(ident); paths.add(e['path'])
     return data
 
 def technology_ids(ids, catalog=None):
-    """Deduplicate stable IDs, then stable partition: artwork before text-only."""
+    """Deduplicate stable IDs, preserving declared order."""
     entries = {e['id']: e for e in (catalog or load_catalog())['entries']}
     unique = list(dict.fromkeys(ids))
     for ident in unique:
         if ident not in entries or entries[ident]['category'] != 'technologies':
             raise ValueError(f'Unknown technology: {ident}')
-    return [ident for ident in unique if entries[ident]['icon']] + [ident for ident in unique if not entries[ident]['icon']]
+    return unique
 
 def active_entry(ident, catalog=None):
     entries = {e['id']: e for e in (catalog or load_catalog())['entries']}

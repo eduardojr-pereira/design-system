@@ -83,7 +83,9 @@
 .ui-reference-source > .ui-link { font-weight:var(--ui-weight-semibold); }
 .ui-reference-source > p { margin:0; }
 .ui-reference-topics { display:grid; gap:var(--ui-space-2); }
-.ui-reference-layout--split > .ui-reference-group--technical,.ui-artifact-previews { border-block-start:1px solid var(--ui-color-border); padding-block-start:var(--ui-space-5); }
+.ui-reference-layout--split > .ui-reference-group--technical { border-block-start:1px solid var(--ui-color-border); padding-block-start:var(--ui-space-5); }
+/* The last visible artifact row already supplies the horizontal rule. */
+.ui-artifact-previews { padding-block-start:var(--ui-space-3); }
 @media (min-width:48rem) {
     .ui-artifact-list { --ui-span-tablet:3; }
     .ui-artifact-previews { --ui-span-tablet:5; }
@@ -109,9 +111,9 @@
 .ui-report-section > .ui-plotly + script[data-ui-plotly-spec] + .ui-plotly { margin-block-start: var(--ui-space-4); }
 .ui-reference-methods { border-block-start:1px solid var(--ui-color-border); padding-block:var(--ui-space-4); }
 .ui-reference-methods .ui-method-badges { justify-content:center; }
-.ui-conclusion-columns { display:grid; gap:var(--ui-grid-gutter); align-items:start; }
+.ui-conclusion-columns { display:grid; gap:0; align-items:start; }
 @media (min-width:64rem) {
-    .ui-conclusion-columns { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .ui-conclusion-columns { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ui-grid-gutter); }
 }
 
 .ui-report-section > .ui-section-heading:has(+ .ui-metrics--protagonist) { border-bottom:0; padding-bottom:0; }

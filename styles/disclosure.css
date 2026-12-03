@@ -73,6 +73,9 @@
 .ui-search-control--editorial { margin:0; align-items:center; min-width:0; }
 .ui-search-control--editorial .ui-search-control__label { display:block; color:var(--ui-color-muted); }
 .ui-search-control--editorial input::-webkit-search-cancel-button { display:none; }
+/* Persistent editorial search uses the native clear affordance instead of toggle artwork. */
+.ui-search-control--editorial[data-ui-search-direct] .ui-search-control__toggle { display:none; }
+.ui-search-control--editorial[data-ui-search-direct] input::-webkit-search-cancel-button { display:block; }
 
 /* Compact disclosure rows in a two-column conclusion. */
 .ui-conclusion-columns .ui-indexed-item__label { font-size:var(--ui-text-analytical-subheading); line-height:1.2; }
@@ -82,3 +85,7 @@
 @media (min-width:64rem) {
     .ui-conclusion-columns .ui-indexed-item > summary { min-block-size:calc(2.4 * var(--ui-text-analytical-subheading) + 2 * var(--ui-space-5)); }
 }
+
+/* Heading owns the initial rule; each item owns the following rule. */
+.ui-report-section > .ui-section-heading + .ui-indexed-list,
+.ui-report-section > .ui-section-heading + .ui-conclusion-columns > .ui-indexed-list { border-block-start:0; }

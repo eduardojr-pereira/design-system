@@ -57,21 +57,40 @@ def compact(page,report=False):
     expected=2 if report else 5
     assert header.locator('.ui-header__links > a').count()==expected
     summary=header.locator('.ui-header__compact > details > summary')
+    github_summary=header.locator('.ui-header__nav > .ui-header__github > summary')
+    for trigger in [summary,github_summary]:
+        icon=trigger.locator('.ui-dropdown__chevron')
+        assert icon.count()==1 and icon.is_visible()
+        assert icon.get_attribute('aria-hidden')=='true'
+        assert icon.evaluate('e=>getComputedStyle(e).transform')=='none'
+        trigger.click()
+        page.wait_for_function("""e=>getComputedStyle(e).transform==='matrix(-1, 0, 0, -1, 0, 0)'""",arg=icon.element_handle())
+        assert trigger.locator('..').locator('.ui-dropdown__panel').evaluate('e=>getComputedStyle(e).animationName')=='ui-disclosure-in'
+        trigger.press('Escape')
+        page.wait_for_function("e=>getComputedStyle(e).transform==='none'",arg=icon.element_handle())
     summary.click()
     assert header.locator('.ui-header__compact .ui-header__links').is_visible()
     panel=header.locator('.ui-header__compact > details > .ui-dropdown__panel')
     page.wait_for_timeout(250)
     box=panel.bounding_box();assert box['x']>=-1 and box['x']+box['width']<=page.viewport_size['width']+1,box
     assert header.locator('.ui-header__links > a').first.locator('.ui-link__arrow').is_visible()
-    github=header.locator('.ui-header__links > details');github.locator('summary').click()
+    assert panel.locator('[data-ui-dropdown]').count()==0
+    github=header.locator('.ui-header__nav > .ui-header__github');github.locator('summary').click()
     assert github.get_attribute('open') is not None
+    page.wait_for_function("!document.querySelector('.ui-header__compact > details').open")
     github.locator('summary').press('Escape');assert github.get_attribute('open') is None
-    header.locator('.ui-header__links > a').last.click()
+    summary.click()
+    last=header.locator('.ui-header__links > a').last
+    last.click()
     assert header.locator('.ui-header__compact > details').get_attribute('open') is None
+    page.wait_for_function("document.querySelector('.ui-header__links > a:last-child').getAttribute('aria-current')==='location'")
+    summary.click()
+    assert last.get_attribute('aria-current')=='location'
+    summary.press('Escape')
     if report: assert header.locator('.ui-header__back a').get_attribute('href')=='/portfolio/index.html#all-projects'
     page.set_viewport_size({'width':1440,'height':900})
-    page.wait_for_function("!document.querySelector('[data-ui-header]').hasAttribute('data-ui-compact')")
-    assert header.locator('.ui-header__desktop .ui-header__links > a').count()==expected
+    page.wait_for_function("document.querySelector('[data-ui-header]').hasAttribute('data-ui-compact')=== "+str(report).lower())
+    assert header.locator(('.ui-header__compact' if report else '.ui-header__desktop')+' .ui-header__links > a').count()==expected
     assert header.locator('.ui-header__links').count()==1
     page.set_viewport_size({'width':360,'height':740})
     page.wait_for_function("document.querySelector('[data-ui-header]').hasAttribute('data-ui-compact')")
@@ -89,7 +108,33 @@ def compact(page,report=False):
     assert page.locator('.ui-social__links').evaluate('e=>getComputedStyle(e).flexDirection')=='row'
     assert page.locator('.ui-social a').evaluate_all('es=>es.map(e=>e.getAttribute("href"))')==[BRAND['linkedin'],BRAND['github'],'mailto:'+BRAND['email'],BRAND['discord']]
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-    print(f'PASS: {"report" if report else "landing"} compact layout, nested menus, single navigation tree, translation and mobile footer',flush=True)
+    print(f'PASS: {"report" if report else "landing"} compact layout, independent menus, single navigation tree, translation and mobile footer',flush=True)
+
+def compact_geometry(browser):
+    # Compare the shared layout, not separate page-specific pixel snapshots.
+    for theme in ['dark','light']:
+        heights = {}
+        for report in [False,True]:
+            page=new_page(browser,viewport={'width':390,'height':844},reduced_motion='reduce')
+            header,_=fixture(page,theme,report=report)
+            for locale in ['en','pt-BR']:
+                page.evaluate('locale=>UI.i18n.set(locale)',locale)
+                page.wait_for_function('locale=>document.documentElement.lang===locale',arg=locale)
+                for width in [320,390,650,768,1023,1024,1280,1440]:
+                    page.set_viewport_size({'width':width,'height':844})
+                    compact_expected=report or width<1024
+                    page.wait_for_function("document.querySelector('[data-ui-header]').hasAttribute('data-ui-compact')=== "+str(compact_expected).lower())
+                    boxes=header.evaluate("""h=>{
+                        const r=h.getBoundingClientRect();
+                        const rects=[...h.querySelectorAll('.ui-header__logo,.ui-header__nav,.ui-header__controls,.ui-header__compact,.ui-header__github,.ui-header__back')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
+                        return {height:h.offsetHeight,aligned:rects.every(b=>Math.abs((b.top+b.bottom)/2-(r.top+r.bottom)/2)<=2),contained:rects.every(b=>b.left>=r.left-1&&b.right<=r.right+1),overflow:document.documentElement.scrollWidth>innerWidth+1};
+                    }""")
+                    assert boxes['aligned'] and boxes['contained'] and not boxes['overflow'],boxes
+                    key=(locale,width)
+                    if report and width<1024: assert abs(boxes['height']-heights[key])<=1,boxes
+                    elif not report: heights[key]=boxes['height']
+            page.close()
+    print('PASS: shared compact and expanded row geometry at 320–1440px, both locales and themes',flush=True)
 
 def animations(page):
     header,footer=fixture(page,lottie=True)
@@ -112,6 +157,19 @@ def animations(page):
     social.scroll_into_view_if_needed()
     social.locator('[data-ui-icon-rest] svg').wait_for(state='attached',timeout=15000)
     assert social.locator('[data-ui-icon-rest]').get_attribute('data-ui-lottie-ready') is not None
+    # Simulate the external click without opening an external destination.
+    page.emulate_media(reduced_motion='no-preference')
+    discord=page.locator('.ui-footer__social [data-ui-icon-animation=discord]')
+    discord.scroll_into_view_if_needed()
+    discord.locator('[data-ui-icon-hover] svg').wait_for(state='attached',timeout=15000)
+    link=discord.locator('xpath=ancestor::a[1]')
+    link.evaluate("e=>e.addEventListener('click',event=>event.preventDefault(),{once:true})")
+    link.hover();page.wait_for_function("document.querySelector('[data-ui-icon-animation=discord]').hasAttribute('data-ui-playing')")
+    link.click();assert discord.get_attribute('data-ui-playing') is None
+    page.mouse.move(0,0);assert discord.get_attribute('data-ui-playing') is None
+    link.hover();page.wait_for_function("document.querySelector('[data-ui-icon-animation=discord]').hasAttribute('data-ui-playing')")
+    page.evaluate("window.dispatchEvent(new Event('blur'))")
+    assert discord.get_attribute('data-ui-playing') is None
     assert page.evaluate("document.querySelectorAll('script[src$=\"lottie.min.js\"]').length") == 1
     print('PASS: real footer Lotties, optical scales, global theme reload, reduced motion and single runtime',flush=True)
 
@@ -131,6 +189,7 @@ if __name__=='__main__':
             page=new_page(browser,viewport={'width':1440,'height':900});desktop(page,theme);page.close()
         for report in [False,True]:
             page=new_page(browser,viewport={'width':360,'height':740});compact(page,report);page.close()
+        compact_geometry(browser)
         page=new_page(browser,viewport={'width':1440,'height':900});animations(page);page.close()
         page=new_page(browser,viewport={'width':360,'height':740},java_script_enabled=False);fallback(page);page.close()
         close_browser(browser)

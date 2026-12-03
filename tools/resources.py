@@ -63,14 +63,14 @@ def resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=(),
         data = institutional_data(root) if institutional is None else institutional
         paths.extend(institutional_media_paths(root, data))
         paths.extend((institutional_cv_paths(root, data) if cv_paths is None else cv_paths).values())
-        permitted = {e['path'] for e in (load_catalog(root) if badge_data is None else badge_data)['entries'] if e['category'] == 'technologies'}
+        permitted = {e[k] for e in (load_catalog(root) if badge_data is None else badge_data)['entries'] if e['category'] == 'technologies' for k in ('path','monochrome_path')}
         if not set(badges).issubset(permitted):
             raise ValueError('Unexpected landing badge')
         paths.extend(badges)
     elif badges:
         raise ValueError('Landing badge selection requires landing content')
     if report_badges:
-        permitted = {e['path'] for e in (load_catalog(root) if badge_data is None else badge_data)['entries']}
+        permitted = {e[k] for e in (load_catalog(root) if badge_data is None else badge_data)['entries'] for k in ('path','monochrome_path')}
         if not set(report_badges).issubset(permitted):
             raise ValueError('Unexpected report badge')
         paths.extend(report_badges)

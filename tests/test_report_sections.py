@@ -53,6 +53,8 @@ def markup():
            {'name':'summary.json','format':'JSON','href':'/fixture-data/summary.json','label':m('content.file'),'kind':'text','text':'{"value":"<script>test</script>"}','truncated':False},
            {'name':'report.pdf','format':'PDF','href':'/fixture-data/report.pdf','kind':'fallback','truncated':False},
            {'name':'image.png','format':'PNG','href':'/fixture-data/missing.png','kind':'image','truncated':False}]
+    for file,kind in zip(files,('tables','metrics','figures','figures'),strict=True):
+        file['type']=m('shared.artifacts.'+kind)
     items=[{'label':m('shared.conclusion.results'),'comment':m('content.result'),'body':[m('content.result')]},{'label':m('shared.conclusion.findings'),'comment':m('content.limit'),'body':[m('content.limit')]},{'label':m('shared.conclusion.next_steps'),'comment':m('content.limit'),'body':[]}]
     sources=[{'label':m('content.source'),'href':'/source','overview':[{'label':m('content.metric'),'value':m('content.value')}]}]
     topics=[{'label':m('content.topic'),'href':'/kb/statistics'}];methods=[m('content.method')]
@@ -85,7 +87,15 @@ def browser_checks(html):
         try:
             page=new_page(browser,locale='pt-BR',viewport={'width':1280,'height':900},reduced_motion='reduce');load_page(page,html,local=LOCAL,lottie=True,css='main{margin:20px;min-width:0}')
             state_check(page,'pt-BR')
+            assert page.locator('#conclusion .ui-indexed-list').evaluate("e=>getComputedStyle(e).borderTopWidth==='0px'")
             rows=page.locator('.ui-indexed-item');rows.nth(0).locator('summary').click();rows.nth(1).locator('summary').click()
+            types=page.locator('[data-ui-filter=artifact-type] [data-ui-filter-value]')
+            assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='evaluation.csv'
+            types.nth(1).click()
+            assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='summary.json'
+            types.nth(0).click()
+            assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='evaluation.csv'
+            types.nth(1).click()
             toggle=page.locator('[data-ui-search-toggle]');toggle.click();query=page.locator('[data-ui-search-query]');query.fill('avaliacao json')
             assert page.locator('[data-ui-artifact-item]:visible').count()==1
             page.locator('[data-ui-artifact-select]:visible').click()
@@ -105,19 +115,26 @@ def browser_checks(html):
                 assert page.locator('[data-ui-artifact-preview]:visible a[download]').inner_text()==('Download file' if locale=='en' else 'Baixar arquivo')
             page.evaluate("UI.theme.set('light')")
             assert query.input_value()=='avaliacao json' and page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='summary.json'
-            query.fill('no match');assert page.locator('[data-ui-artifact-empty]').is_visible();assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='summary.json'
+            query.fill('no match');assert page.locator('[data-ui-artifact-empty]').is_visible();assert page.locator('[data-ui-artifact-preview]:visible').count()==0
             page.evaluate("UI.i18n.set('pt-BR')");assert page.locator('[data-ui-artifact-empty]').inner_text()=='Nenhum arquivo encontrado.'
             query.press('Escape');assert not query.is_visible() and query.input_value()=='' and toggle.get_attribute('aria-expanded')=='false'
-            assert page.locator('[data-ui-artifact-item]:visible').count()==4
+            assert page.locator('[data-ui-artifact-item]:visible').count()==1
+            assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='summary.json'
             page.wait_for_function("UI.assets.get(document.querySelector('[data-ui-search-control] [data-ui-toggle-player]'))?.currentFrame===0")
             print('PASS: PT-BR cold startup, repeated locale/theme switches preserve query, selection and expansion; localized accessibility and real Lottie settling',flush=True)
             page.close()
             page=new_page(browser,viewport={'width':360,'height':740},reduced_motion='reduce');load_page(page,html,local=LOCAL,css='main{margin:12px;min-width:0}')
+            page.locator('[data-ui-filter=artifact-type] [data-ui-filter-value]').nth(2).click()
+            assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='report.pdf'
             page.locator('[data-ui-artifact-select]').nth(2).click()
             assert page.locator('[data-ui-artifact-preview]:visible').inner_text().find('Preview unavailable')>=0
             page.evaluate("UI.i18n.set('pt-BR')");assert 'Prévia indisponível' in page.locator('[data-ui-artifact-preview]:visible').inner_text()
             page.locator('[data-ui-artifact-select]').nth(3).click();page.locator('[data-ui-image-error]').wait_for(state='visible');assert 'Prévia indisponível' in page.locator('[data-ui-image-error]').inner_text()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+            types=page.locator('[data-ui-filter=artifact-type] [data-ui-filter-value]')
+            types.nth(0).click();assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='evaluation.csv'
+            types.nth(2).click();assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='image.png'
+            assert page.locator('.ui-artifact-previews').evaluate("e=>getComputedStyle(e).borderTopWidth==='0px'")
             assert page.locator('.ui-artifact-layout').evaluate("""e=>{
                 const list=e.querySelector('.ui-artifact-list').getBoundingClientRect();
                 const preview=e.querySelector('.ui-artifact-previews').getBoundingClientRect();
@@ -152,7 +169,7 @@ def browser_checks(html):
 
 def shared_search_checks():
     local={'en':{'content.search':'Search notes','content.close':'Close notes search','content.placeholder':'Note title'},'pt-BR':{'content.search':'Buscar notas','content.close':'Fechar busca de notas','content.placeholder':'Título da nota'}}
-    image={'src':'/assets/icons/flag_us.svg','en_src':'/assets/icons/flag_us.svg','pt_br_src':'/assets/icons/flag_br.svg','label':'Example','alt':'Example','caption':'Example'}
+    image={'src':'/assets/badges/status/passed_en.svg','en_src':'/assets/badges/status/passed_en.svg','pt_br_src':'/assets/badges/status/passed_pt_br.svg','label':'Example','alt':'Example','caption':'Example'}
     html=environment(local).from_string("{% import 'components/web/disclosure.html' as d %}{% import 'components/web/analytical.html' as a %}{% import 'components/web/interactive.html' as i %}{% import 'components/web/badges.html' as b %}{{ d.search_control('notes',message('content.search'),message('content.close'),message('content.placeholder')) }}{{ a.image_figure(image) }}{{ i.evidence([image]) }}{{ b.badges([image]) }}").render(image=image)
     with sync_playwright() as pw:
         browser=launch_browser(pw)
@@ -164,14 +181,37 @@ def shared_search_checks():
             toggle.click();assert query.evaluate('e=>e===document.activeElement')
             query.fill('ação');assert page.evaluate('queries.at(-1)')=='ação'
             assert page.evaluate("UI.disclosure.matches('Acao em notas','ação')")
-            assert page.locator('img').count()==3 and page.locator('img').evaluate_all("els=>els.every(e=>e.getAttribute('src')==='/assets/icons/flag_br.svg')")
+            assert page.locator('img').count()==3 and page.locator('img').evaluate_all("els=>els.every(e=>e.getAttribute('src')==='/assets/badges/status/passed_pt_br.svg')")
             page.evaluate("UI.i18n.set('en')");assert query.input_value()=='ação' and toggle.get_attribute('aria-label')=='Close notes search' and query.get_attribute('placeholder')=='Note title'
-            assert page.locator('img').evaluate_all("els=>els.every(e=>e.getAttribute('src')==='/assets/icons/flag_us.svg')")
+            assert page.locator('img').evaluate_all("els=>els.every(e=>e.getAttribute('src')==='/assets/badges/status/passed_en.svg')")
             query.press('Escape');assert not query.is_visible() and query.input_value()=='' and page.evaluate('queries.at(-1)')=='' and toggle.evaluate('e=>e===document.activeElement')
             assert not page.locator('[data-ui-artifact-explorer]').count()
             page.close()
         finally: close_browser(browser)
     print('PASS: independent reusable search control, bilingual labels, focus, query event and shared image variants',flush=True)
 
+def persistent_editorial_search_checks():
+    local={'en':{'content.search':'Search notes','content.close':'Close notes search','content.placeholder':'Note title'},'pt-BR':{'content.search':'Buscar notas','content.close':'Fechar busca de notas','content.placeholder':'Título da nota'}}
+    html=environment(local).from_string("{% import 'components/web/disclosure.html' as d %}{{ d.search_control('notes',message('content.search'),message('content.close'),message('content.placeholder'),editorial=true,persistent='(max-width:650px)') }}").render()
+    with sync_playwright() as pw:
+        browser=launch_browser(pw)
+        try:
+            page=new_page(browser,viewport={'width':390,'height':844},locale='pt-BR',reduced_motion='reduce')
+            load_page(page,html,local=local,lottie=True)
+            control=page.locator('[data-ui-search-control]')
+            toggle=control.locator('[data-ui-search-toggle]')
+            query=control.locator('[data-ui-search-query]')
+            assert control.get_attribute('data-ui-search-direct') is not None
+            assert query.is_visible() and not toggle.is_visible()
+            query.fill('ação');query.press('Escape')
+            assert query.is_visible() and query.input_value()==''
+            page.set_viewport_size({'width':1000,'height':844})
+            page.wait_for_function("!document.querySelector('[data-ui-search-control]').hasAttribute('data-ui-search-direct')")
+            assert toggle.is_visible() and not query.is_visible()
+            toggle.click();assert query.is_visible()
+            page.close()
+        finally: close_browser(browser)
+    print('PASS: persistent editorial search independent of catalogue wrapper',flush=True)
+
 if __name__=='__main__':
-    preview_checks();browser_checks(markup());shared_search_checks()
+    preview_checks();browser_checks(markup());shared_search_checks();persistent_editorial_search_checks()

@@ -83,7 +83,7 @@
         return out;
     }
 
-    function editorialLayout(node, layout, spec) {
+    function editorialLayout(layout, spec) {
         const margin = layout.margin ??= {};
         const axes = Object.entries(layout).filter(
             ([key]) => isCartesianAxis(key)
@@ -94,23 +94,10 @@
         const menus = layout.updatemenus || [];
 
         const hasControls = selectors.length > 0 || menus.length > 0;
-        const hasLongLabels = spec.data.some(
-            trace => trace.type === 'bar' && trace.orientation === 'h'
-        );
-        const hasColorbar = spec.data.some(
-            trace => ['heatmap', 'contour'].includes(trace.type) ||
-                     trace.colorbar ||
-                     trace.marker?.colorbar
-        );
         const hasLegend = layout.showlegend !== false &&
             (layout.showlegend === true ||
              spec.data.filter(trace => trace.showlegend !== false &&
                  trace.type !== 'heatmap').length > 1);
-
-        node.toggleAttribute(
-            'data-ui-plotly-dense',
-            hasControls || hasLongLabels || hasColorbar
-        );
 
         // Reserve a separate top area for the native modebar.
         // Legend and native selectors occupy independent rows.
@@ -157,6 +144,120 @@
                 yanchor: 'bottom'
             });
         }
+        return layout;
+    }
+
+    function horizontalGeometry(width, spec, patch, layout) {
+        const traces=spec.data;
+        const axis=spec.layout.yaxis || {};
+        if (!traces.length || !traces.every(t=>t.type==='bar' && t.orientation==='h' &&
+            (!t.yaxis || t.yaxis==='y') && Array.isArray(t.y) && t.y.every(v=>typeof v==='string')) ||
+            (axis.type && axis.type!=='category')) return {};
+        const values=axis.tickvals || [...new Set(traces.flatMap(t=>t.y))];
+        const labels=patch['yaxis.ticktext'] || axis.ticktext || values;
+        if (labels.length!==values.length || labels.some(v=>typeof v!=='string' || /[<>]/.test(v))) return {};
+        const original=layout.margin || {};
+        const result={};
+        if (width>=640) {
+            result['margin.l']=original.l??80;
+            result['margin.r']=original.r??80;
+            result.height=layout.height;
+            result['yaxis.ticktext']=labels;
+        } else {
+            const css=getComputedStyle(document.documentElement);
+            const size=parseFloat(css.fontSize)*.75;
+            const context=document.createElement('canvas').getContext('2d');
+            context.font=`${size}px ${css.getPropertyValue('--ui-font-body').trim()}`;
+            const budget=Math.max(64,Math.min(155,Math.floor(width*.36)));
+            function wrap(label) {
+                const lines=[];let line='';
+                for(const part of label.split(/(?<=[_ -])/u)) {
+                    if(line && context.measureText(line+part).width>budget) {lines.push(line.trimEnd());line='';}
+                    for(const char of part) {
+                        if(line && context.measureText(line+char).width>budget) {lines.push(line.trimEnd());line='';}
+                        line+=char;
+                    }
+                }
+                if(line) lines.push(line.trimEnd());
+                return lines.join('<br>');
+            }
+            const wrapped=labels.map(wrap);
+            const maxLines=Math.max(1,...wrapped.map(v=>v.split('<br>').length));
+            result['margin.l']=budget+12;
+            result['margin.r']=16;
+            result.height=Math.max(layout.height,(original.t??30)+(original.b??65)+values.length*Math.max(27,maxLines*size*1.2+8));
+            result['yaxis.ticktext']=wrapped.map(v=>v.replaceAll('&','&amp;'));
+        }
+        result['yaxis.tickmode']='array';
+        result['yaxis.tickvals']=values;
+        return result;
+    }
+
+    // Compute display geometry from the immutable editorial base, never from
+    // previous responsive patches. Only presentation fields are returned.
+    function editorialGeometry(node, state, patch) {
+        const width=node.clientWidth;
+        if (!width) return {layout:{}, traces:new Map()};
+        const spec=state.spec;
+        const base=state.editorialBase ??= editorialLayout(copy(spec.layout),spec);
+        const narrow=width<640;
+        const margin=base.margin;
+        const selectors=Object.entries(base).filter(([key,axis])=>isCartesianAxis(key) && axis.rangeselector);
+        const menus=base.updatemenus || [];
+        const scales=[];
+        spec.data.forEach((trace,i)=>{
+            if (trace.showscale!==false && !trace.coloraxis && (['heatmap','contour'].includes(trace.type) || trace.colorbar)) scales.push([i,'colorbar']);
+            if (trace.marker?.colorbar && trace.marker.showscale!==false && !trace.marker.coloraxis) scales.push([i,'marker.colorbar']);
+        });
+        const colorAxes=Object.entries(base).filter(([key,axis])=>/^coloraxis\d*$/.test(key) && axis.showscale!==false);
+        const singleScale=scales.length+colorAxes.length===1;
+        const legend=base.legend;
+        const stack=narrow && selectors.length===1 && menus.length===1;
+        const top=margin.t+(stack?58:0);
+        const bottom=singleScale?Math.max(margin.b??65,130):margin.b??65;
+        const height=base.height+top-margin.t+bottom-(margin.b??65);
+        const inner=Math.max(180,height-top-bottom);
+        const result={width,height,'margin.l':narrow?Math.min(margin.l??80,60):margin.l??80,
+            'margin.r':narrow?12:margin.r??80,'margin.t':top,'margin.b':bottom};
+        if (legend) for (const key of ['orientation','x','xanchor','y','yanchor']) if (legend[key]!==undefined) result['legend.'+key]=legend[key];
+        const controlY=1+(legend?.orientation==='h'?36:8)/inner;
+        for (const [key,axis] of selectors) {
+            for (const field of ['x','xanchor','y','yanchor']) if (axis.rangeselector[field]!==undefined) result[`${key}.rangeselector.${field}`]=axis.rangeselector[field];
+            if(stack) result[`${key}.rangeselector.y`]=controlY+58/inner;
+        }
+        menus.forEach((menu,i)=>{
+            for (const field of ['x','xanchor','y','yanchor']) if (menu[field]!==undefined) result[`updatemenus[${i}].${field}`]=menu[field];
+            if(stack) Object.assign(result,{[`updatemenus[${i}].x`]:0,[`updatemenus[${i}].xanchor`]:'left',[`updatemenus[${i}].y`]:controlY});
+        });
+        // Preserve native scale values and palette. Move only the scale's
+        // presentation below the plot at every width, avoiding native SVG
+        // geometry artifacts when the colorbar changes orientation in place.
+        const traces=new Map();
+        const scaleGeometry={orientation:'h',x:.5,xanchor:'center',
+            y:-64/inner,yanchor:'top',len:.85,lenmode:'fraction',thickness:10,thicknessmode:'pixels',
+            'title.side':'top','title.font.size':parseFloat(getComputedStyle(document.documentElement).fontSize)*.75,
+            'tickfont.size':parseFloat(getComputedStyle(document.documentElement).fontSize)*.625,tickangle:0};
+        if (singleScale) {
+            for (const [i,path] of scales) traces.set(i,Object.fromEntries(Object.entries(scaleGeometry).map(([k,v])=>[`${path}.${k}`,v])));
+            for (const [key] of colorAxes) for (const [k,v] of Object.entries(scaleGeometry)) result[`${key}.colorbar.${k}`]=v;
+        }
+        // Keep categorical heatmap labels available, even at narrow widths.
+        if (singleScale && spec.data.some(t=>t.type==='heatmap')) {
+            result['xaxis.tickangle']=narrow?-55:spec.layout.xaxis?.tickangle??'auto';
+            result['xaxis.tickfont.size']=parseFloat(getComputedStyle(document.documentElement).fontSize)*(narrow?.625:.75);
+        }
+        if (!singleScale && !selectors.length && !menus.length) Object.assign(result,horizontalGeometry(width,spec,patch,base));
+        return {layout:result,traces};
+    }
+    function mergeGeometry(target,geometry) {
+        Object.assign(target.patch,geometry.layout);
+        for(const [index,fields] of geometry.traces) target.traces.set(index,{...target.traces.get(index),...fields});
+    }
+    async function restyleTraces(runtime,node,traces) {
+        for (const [index,update] of traces) {
+            const values=Object.fromEntries(Object.entries(update).map(([path,value])=>[path,[copy(value)]]));
+            await runtime.restyle(node,values,[index]);
+        }
     }
 
     function presentation(spec, layout, theme, locale, editorial=false) {
@@ -188,11 +289,12 @@
             logo.querySelector('svg g[id="symbol"]')?.removeAttribute('id');
         }
     }
-    const compactGeometry = 'ResizeObserver' in window ? new ResizeObserver(entries=>{
+    const graphGeometry = 'ResizeObserver' in window ? new ResizeObserver(entries=>{
         for (const {target:node} of entries) {
             const state=graphs.get(node);
+            const compact=node.hasAttribute('data-ui-plotly-compact');
             if (state && node.clientWidth && node.clientHeight &&
-                (!state.ready || state.width!==node.clientWidth || state.height!==node.clientHeight)) schedule(node,state);
+                (!state.ready || state.width!==node.clientWidth || (compact && state.height!==node.clientHeight))) schedule(node,state);
         }
     }) : null;
     async function apply(node,state) {
@@ -202,21 +304,30 @@
         const theme=UI.theme.current(), locale=UI.i18n.current();
         const compact=node.hasAttribute('data-ui-plotly-compact');
         if (compact && (node.closest('[hidden],[inert]') || !node.clientWidth || !node.clientHeight)) return;
+        const editorial = node.hasAttribute('data-ui-plotly-editorial');
         if (state.ready && state.theme===theme && state.locale===locale) {
+            if (editorial && state.width!==node.clientWidth && node.clientWidth) {
+                const {patch}=presentation(state.spec,node.layout,theme,locale,true);
+                const geometry=editorialGeometry(node,state,patch);
+                await runtime.relayout(node,geometry.layout);
+                await restyleTraces(runtime,node,geometry.traces);
+                state.width=geometry.layout.width;
+            }
             if (compact && (state.width!==node.clientWidth || state.height!==node.clientHeight)) {
                 await runtime.Plots.resize(node); state.width=node.clientWidth;state.height=node.clientHeight;
             }
             return;
         }
         const spec=state.spec, config={...spec.config,responsive:true,locale,...(compact?{staticPlot:true,displayModeBar:false}:{})};
-        const editorial = node.hasAttribute('data-ui-plotly-editorial');
-        const {patch,traces}=presentation(
+        const updates=presentation(
             spec,state.ready?node.layout:spec.layout,theme,locale,editorial || compact
         );
+        if (editorial) mergeGeometry(updates,editorialGeometry(node,state,updates.patch));
+        const {patch,traces}=updates;
         if (!state.ready) {
             const layout=copy(spec.layout), data=copy(spec.data);
             delete layout.width; layout.autosize=true;
-            if (editorial) editorialLayout(node, layout, spec);
+            if (editorial) layout.margin={...layout.margin,autoexpand:true};
             if (compact) {
                 // Only presentation changes: preserve all traces and original source specs.
                 delete layout.height;
@@ -239,13 +350,11 @@
             // Relayout/restyle update presentation attributes only; do not reset ranges, menus or selection.
             if (state.locale!==locale) await runtime.react(node,node.data,node.layout,config);
             await runtime.relayout(node,patch);
-            for (const [index,update] of traces) {
-                const values=Object.fromEntries(Object.entries(update).map(([path,value])=>[path,[copy(value)]]));
-                await runtime.restyle(node,values,[index]);
-            }
+            await restyleTraces(runtime,node,traces);
         }
         normalizeModebarLogo(node);
         state.theme=theme;state.locale=locale;
+        if (editorial) state.width=node.clientWidth;
         if (compact) {
             if (state.width!==undefined && (state.width!==node.clientWidth || state.height!==node.clientHeight)) await runtime.Plots.resize(node);
             state.width=node.clientWidth;state.height=node.clientHeight;
@@ -273,7 +382,7 @@
                 const node=document.getElementById(spec.id);
                 if (!node?.hasAttribute('data-ui-plotly')) throw new Error(`Missing chart target: ${spec.id}`);
                 let state=graphs.get(node);
-                if (!state) { state={spec,ready:false,dirty:false,pending:null};graphs.set(node,state);if(node.hasAttribute('data-ui-plotly-compact')) compactGeometry?.observe(node); }
+                if (!state) { state={spec,ready:false,dirty:false,pending:null};graphs.set(node,state);if(node.hasAttribute('data-ui-plotly-compact') || node.hasAttribute('data-ui-plotly-editorial')) graphGeometry?.observe(node); }
                 else if (state.spec.id!==spec.id) throw new Error('Chart ID changed');
                 tasks.push(schedule(node,state));
             } catch(error) {report(element,error);}

@@ -23,6 +23,29 @@ class ResourceTests(unittest.TestCase):
         self.assertFalse(any(p.startswith(('tools/', 'tests/', 'components/', 'config/')) for p in paths))
         self.assertFalse(any('/originals/' in p for p in paths))
 
+    def test_monochrome_badges_are_explicit_resources(self):
+        mono = 'assets/badges/monochrome/technologies/python.svg'
+        self.assertNotIn(mono, resource_paths())
+        self.assertIn(mono, resource_paths(report_badges=[mono]))
+        self.assertIn(mono, resource_paths(landing=True, badges=[mono]))
+        with self.assertRaises(ValueError):
+            resource_paths(landing=True, badges=['assets/badges/monochrome/licenses/mit.svg'])
+
+    def test_institutional_media_provenance(self):
+        from hashlib import sha256
+        from institutional import institutional_data, institutional_media_paths
+        from validation import read_json
+        data = institutional_data(ROOT)
+        paths = institutional_media_paths(ROOT, data)
+        entries = read_json(ROOT / 'assets/media_provenance.json')['assets']
+        self.assertEqual(set(paths), set(entries))
+        self.assertEqual(len(paths), 11)
+        for name in paths:
+            self.assertEqual(sha256((ROOT / name).read_bytes()).hexdigest(), entries[name]['sha256'])
+            if name.startswith('assets/images/'):
+                self.assertTrue(name.endswith('.webp'))
+        self.assertFalse(any(p.startswith('assets/linkedin_profile/') for p in resource_paths(landing=True)))
+
     def test_single_copy_and_byte_integrity(self):
         with TemporaryDirectory(prefix='ui-resource-test-', dir=Path.home() / 'Downloads') as folder:
             out = Path(folder)

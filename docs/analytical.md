@@ -27,10 +27,10 @@ Optional primitives for report content; no imposed report grid, data processing,
 | Macro | Contract |
 |---|---|
 | `surface()` | Jinja call block, optional surface for arbitrary content; same 22px padding, 16px radius, border and shadow as All Projects. The catalogue alone adds its interactive hover. |
-| `grid(columns=2, evidence=false, reverse=false)` | Call block using the canonical editorial grid. One, two or three equal columns, adapted to the shared responsive grid. |
+| `grid(columns=2, evidence=false, reverse=false, section_motion=false)` | Call block using the canonical editorial grid. One, two or three equal columns, adapted to the shared responsive grid. |
 | `metrics(items, compact=false, section_motion=false, protagonist=false, group=none, balanced=false, band=false, integrated=false)` | List of `{value,label,note?,accent?}`. Supports editorial strips, compact compositions and an optional first protagonist. Values, labels and notes may be localized references. Accent applies only to an explicitly selected protagonist. Empty lists are omitted. `balanced` balances a three-item layout; `band` adds the bounded centered presentation; `integrated` uses the surrounding summary rule instead of a separate band rule. |
 | `divider()` | Semantic horizontal rule using the shared border token. |
-| `prose()` | Call block for paragraphs, lists and other semantic text. |
+| `prose(section_motion=false)` | Call block for paragraphs, lists and other semantic text. |
 | `callout(title=none)` | Aside call block with optional shared minor heading. Neutral emphasis, not an automatically inferred validation status. |
 | `figure(caption=none)` | Call block for a plot or other figure with optional localized caption. Plot and application code/data remain consumer-owned; no automatic resizing or theme adapter here. |
 | `image_figure(image, caption=none)` | Static figure with required `src`, `alt`, optional paired `light`/`dark` or `en_src`/`pt_br_src`. The central asset service switches variants. |
