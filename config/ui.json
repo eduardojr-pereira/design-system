@@ -15,7 +15,7 @@
     "styles/social.css",
     "styles/footer.css",
     "styles/disclosure.css",
-    "styles/report-sections.css",
+    "styles/report_sections.css",
     "styles/plotly.css"
   ],
   "head_scripts": [
@@ -31,7 +31,7 @@
     "scripts/interactive.js",
     "scripts/header.js",
     "scripts/animated_icons.js",
-    "scripts/artifact-explorer.js",
+    "scripts/artifact_explorer.js",
     "scripts/plotly.js"
   ],
   "lottie": {

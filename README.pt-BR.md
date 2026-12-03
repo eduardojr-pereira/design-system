@@ -63,7 +63,7 @@ Consulte os [tokens de identidade e tipografia](./styles/foundations.css).
 | [Movimento](./docs/motion.pt-BR.md) | [`motion.html`](./components/web/motion.html) · [`motion.css`](./styles/motion.css) · [`scroll-trigger.js`](./scripts/scroll-trigger.js) | Transições, animações de entrada e movimento reduzido. |
 | [Expansão e Busca](./docs/disclosure.pt-BR.md) | [`disclosure.html`](./components/web/disclosure.html) · [`disclosure.css`](./styles/disclosure.css) · [`fields.css`](./styles/fields.css) · [`disclosure.js`](./scripts/disclosure.js) | Controles reutilizáveis de expansão e busca. |
 | [Analítico](./docs/analytical.pt-BR.md) | [`analytical.html`](./components/web/analytical.html) · [`analytical.css`](./styles/analytical.css) | Métricas, composições de evidências e tabelas. |
-| [Seções de Relatório](./docs/report_sections.pt-BR.md) | [`report_sections.html`](./components/web/report_sections.html) · [`report-sections.css`](./styles/report-sections.css) · [`artifact-explorer.js`](./scripts/artifact-explorer.js) · [`artifact_preview.py`](./tools/artifact_preview.py) | Conclusões, outputs e referências. |
+| [Seções de Relatório](./docs/report_sections.pt-BR.md) | [`report_sections.html`](./components/web/report_sections.html) · [`report_sections.css`](./styles/report_sections.css) · [`artifact_explorer.js`](./scripts/artifact_explorer.js) · [`artifact_preview.py`](./tools/artifact_preview.py) | Conclusões, outputs e referências. |
 | [Plotly](./docs/plotly.pt-BR.md) | [`plotly.html`](./components/web/plotly.html) · [`plotly.css`](./styles/plotly.css) · [`plotly.js`](./scripts/plotly.js) · [`plotly_presentation.py`](./tools/plotly_presentation.py) | Apresentação e localização de gráficos. |
 | [Badges](./docs/badges.pt-BR.md) | [`badges.html`](./components/web/badges.html) · [`badges.css`](./styles/badges.css) · [`render_badges.py`](./tools/render_badges.py) · [`badges.json`](./config/badges.json) | Identificação de tecnologias, licenças e status. |
 | [Ícones Animados](./docs/animations.pt-BR.md) | [`animated_icons.html`](./components/web/animated_icons.html) · [`animated_icons.css`](./styles/animated_icons.css) · [`animated_icons.js`](./scripts/animated_icons.js) · [`assets/animations/`](./assets/animations/) | Artes animadas e estados de interação. |
@@ -541,7 +541,7 @@ ep-brand-assets/
 │   └── site_plan.schema.json
 ├── scripts/
 │   ├── animated_icons.js
-│   ├── artifact-explorer.js
+│   ├── artifact_explorer.js
 │   ├── assets.js
 │   ├── buttons.js
 │   ├── contact.js
@@ -580,7 +580,7 @@ ep-brand-assets/
 │   ├── links.css
 │   ├── motion.css
 │   ├── plotly.css
-│   ├── report-sections.css
+│   ├── report_sections.css
 │   └── social.css
 ├── templates/
 │   ├── base.html

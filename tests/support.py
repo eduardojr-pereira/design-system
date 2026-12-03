@@ -194,7 +194,7 @@ def validate_contract():
     for folder,ext in [('scripts','js'),('components/web','html'),('styles','css')]:
         path=ROOT/folder/f'disclosure.{ext}'
         assert not re.search(r'shared\.artifacts\.|data-ui-artifact-|ui-file-search',path.read_text()),path.name
-    css=(ROOT/'styles/report-sections.css').read_text()
+    css=(ROOT/'styles/report_sections.css').read_text()
     contextual = re.search(r'\.ui-artifact-controls \.ui-search-control\s*\{([^}]+)\}', css)
     if contextual:
         properties = {entry.split(':', 1)[0].strip() for entry in contextual[1].split(';') if entry.strip()}
