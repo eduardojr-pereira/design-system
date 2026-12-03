@@ -66,7 +66,7 @@ See the [identity and typography tokens](./styles/foundations.css).
 | [Report Sections](./docs/report_sections.md) | [`report_sections.html`](./components/web/report_sections.html) · [`report-sections.css`](./styles/report-sections.css) · [`artifact-explorer.js`](./scripts/artifact-explorer.js) · [`artifact_preview.py`](./tools/artifact_preview.py) | Conclusions, outputs and references. |
 | [Plotly](./docs/plotly.md) | [`plotly.html`](./components/web/plotly.html) · [`plotly.css`](./styles/plotly.css) · [`plotly.js`](./scripts/plotly.js) · [`plotly_presentation.py`](./tools/plotly_presentation.py) | Chart presentation and localization. |
 | [Badges](./docs/badges.md) | [`badges.html`](./components/web/badges.html) · [`badges.css`](./styles/badges.css) · [`render_badges.py`](./tools/render_badges.py) · [`badges.json`](./config/badges.json) | Technology, licence and status identification. |
-| [Animated Icons](./docs/animations.md) | [`animated_icons.html`](./components/web/animated_icons.html) · [`animated-icons.css`](./styles/animated-icons.css) · [`animated-icons.js`](./scripts/animated-icons.js) · [`assets/animations/`](./assets/animations/) | Animated artwork and interactive states. |
+| [Animated Icons](./docs/animations.md) | [`animated_icons.html`](./components/web/animated_icons.html) · [`animated_icons.css`](./styles/animated_icons.css) · [`animated_icons.js`](./scripts/animated_icons.js) · [`assets/animations/`](./assets/animations/) | Animated artwork and interactive states. |
 | [Presentation](./docs/presentation.md) | [`presentation.py`](./tools/presentation.py) · [`ui.json`](./config/ui.json) · [`localization.html`](./components/web/localization.html) · [`assets.html`](./components/web/assets.html) · [`theme.js`](./scripts/theme.js) · [`i18n.js`](./scripts/i18n.js) · [`assets.js`](./scripts/assets.js) | Shared theme, locale and resource services. |
 | [Colour System](./docs/colormaps.md) | [`colormaps.json`](./config/colormaps.json) | Canonical analytical palettes and classification. |
 | [Builder](./docs/builder.md) | [`builder.py`](./tools/builder.py) · [`resources.py`](./tools/resources.py) · [`routing.py`](./tools/routing.py) · [`base.html`](./templates/base.html) | Static composition, resources and routes. |
@@ -540,7 +540,7 @@ ep-brand-assets/
 │   ├── registry.schema.json
 │   └── site_plan.schema.json
 ├── scripts/
-│   ├── animated-icons.js
+│   ├── animated_icons.js
 │   ├── artifact-explorer.js
 │   ├── assets.js
 │   ├── buttons.js
@@ -564,7 +564,7 @@ ep-brand-assets/
 │           └── wrangler.jsonc
 ├── styles/
 │   ├── analytical.css
-│   ├── animated-icons.css
+│   ├── animated_icons.css
 │   ├── badges.css
 │   ├── buttons.css
 │   ├── disclosure.css

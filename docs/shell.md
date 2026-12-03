@@ -26,7 +26,7 @@
 - `components/web/header.html` and `components/web/footer.html`: contextual composition; consume the canonical navigation, buttons, localization and social components. `config/brand.json` owns institutional URLs; `config/navigation.json` owns landing section IDs, semantic roles, order, social destinations and labels. Translations are in `config/translations.json`.
 - `styles/header.css` and `styles/footer.css`: shell layout, responsive placement and editorial optical icon geometry; consume the shared foundations, [motion](motion.md), [navigation](navigation.md) and [buttons](buttons.md).
 - `scripts/header.js`: moves one navigation tree between desktop and compact disclosure, measures sticky height and forwards preference commands. Global preferences follow [presentation.md](presentation.md).
-- `components/web/animated_icons.html`, `styles/animated-icons.css`, `scripts/animated-icons.js`: shared link artwork, fallback, hover/focus playback intent and final-frame reduced motion. Asset loading and variants are owned by UI.assets (see [presentation.md](presentation.md)).
+- `components/web/animated_icons.html`, `styles/animated_icons.css`, `scripts/animated_icons.js`: shared link artwork, fallback, hover/focus playback intent and final-frame reduced motion. Asset loading and variants are owned by UI.assets (see [presentation.md](presentation.md)).
 - `components/web/social.html` and `styles/social.css`: Follow & Connect content, icon-only actions and geometry. The parent controls placement; no separate player or preference state.
 
 Footer headings use the shared [editorial primitives](editorial.md); placement and spacing remain shell responsibilities.

@@ -154,7 +154,7 @@ def validate_contract():
         assert not re.search(r'data-(?:singular|plural|play|pause)=',source),name
     assert all((ROOT/'assets'/path).is_file() for spec in DEPENDENCIES['lottie']['animations'].values() for path in ([spec['file']] if 'file' in spec else spec['variants'].values()))
     # Header and Footer are consumers, not preference or animation loaders.
-    for name in ('header','animated-icons'):
+    for name in ('header','animated_icons'):
         source = (ROOT/'scripts'/f'{name}.js').read_text()
         assert not re.search(r'\b(?:fetch|loadAnimation|document\.documentElement\.lang)\b',source),name
         css = (ROOT/'styles'/f'{name}.css').read_text()
