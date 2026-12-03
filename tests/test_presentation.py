@@ -64,7 +64,7 @@ def switches(page):
     page.evaluate("UI.theme.set('light')")
     assert page.locator('html').get_attribute('data-theme')=='light'
     assert page.locator('[data-ui-frame]').first.get_attribute('src').endswith('#light')
-    assert page.evaluate("UI.assets.url('animations/lottie-checkbox-v1-orange.json')").endswith('/assets/animations/lottie-checkbox-v1-orange.json')
+    assert page.evaluate("UI.assets.url('animations/lottie_checkbox_v1_orange.json')").endswith('/assets/animations/lottie_checkbox_v1_orange.json')
     assert page.evaluate("UI.i18n.format('shared.catalog.count',{count:1234})")=='1.234 projetos'
     assert page.evaluate("() => {try{UI.assets.url('../config/brand.json');return false}catch{return true}}")
     page.evaluate("UI.i18n.set('en');UI.theme.set('dark')")

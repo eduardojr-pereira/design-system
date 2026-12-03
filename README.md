@@ -60,7 +60,7 @@ See the [identity and typography tokens](./styles/foundations.css).
 | [Buttons & Actions](./docs/buttons.md) | [`buttons.html`](./components/web/buttons.html) · [`buttons.css`](./styles/buttons.css) · [`buttons.js`](./scripts/buttons.js) | Action controls and localized notices. |
 | [Cards & Interactive](./docs/interactive.md) | [`interactive.html`](./components/web/interactive.html) · [`interactive.css`](./styles/interactive.css) · [`interactive.js`](./scripts/interactive.js) | Cards, filters and catalogue interaction. |
 | [Header & Footer](./docs/shell.md) | [`header.html`](./components/web/header.html) · [`footer.html`](./components/web/footer.html) · [`social.html`](./components/web/social.html) · [`header.css`](./styles/header.css) · [`footer.css`](./styles/footer.css) · [`social.css`](./styles/social.css) · [`header.js`](./scripts/header.js) · [`components/markdown/`](./components/markdown/) | Shared shell, social navigation and Markdown footers. |
-| [Motion](./docs/motion.md) | [`motion.html`](./components/web/motion.html) · [`motion.css`](./styles/motion.css) · [`scroll-trigger.js`](./scripts/scroll-trigger.js) | Transitions, entry animations and reduced motion. |
+| [Motion](./docs/motion.md) | [`motion.html`](./components/web/motion.html) · [`motion.css`](./styles/motion.css) · [`scroll_trigger.js`](./scripts/scroll_trigger.js) | Transitions, entry animations and reduced motion. |
 | [Disclosure & Search](./docs/disclosure.md) | [`disclosure.html`](./components/web/disclosure.html) · [`disclosure.css`](./styles/disclosure.css) · [`fields.css`](./styles/fields.css) · [`disclosure.js`](./scripts/disclosure.js) | Reusable disclosure and search controls. |
 | [Analytical](./docs/analytical.md) | [`analytical.html`](./components/web/analytical.html) · [`analytical.css`](./styles/analytical.css) | Metrics, evidence compositions and tables. |
 | [Report Sections](./docs/report_sections.md) | [`report_sections.html`](./components/web/report_sections.html) · [`report_sections.css`](./styles/report_sections.css) · [`artifact_explorer.js`](./scripts/artifact_explorer.js) · [`artifact_preview.py`](./tools/artifact_preview.py) | Conclusions, outputs and references. |
@@ -95,7 +95,7 @@ The library contains 12 identities and 32 JSON files registered in [config/ui.js
 | [Discord](./assets/animations/lottie_discord_graphite.json) | Social navigation |
 | [Knowledge](./assets/animations/lottie_knowledge_graphite.json) | Knowledge Base artwork in the library |
 | [Search-to-X](./assets/animations/lottie_search_to_x_graphite.json) | Search and disclosure controls |
-| [Checkbox](./assets/animations/lottie-checkbox-v1-orange.json) | Checkbox control artwork |
+| [Checkbox](./assets/animations/lottie_checkbox_v1_orange.json) | Checkbox control artwork |
 | [Initials](./assets/animations/lottie_initials.json) | Institutional initials artwork |
 
 **Colour variants:** ten identities have Graphite, White and Copper versions; Checkbox and Initials have one file each. Links for variant-based animations point to the graphite version; all versions are in [assets/animations/](./assets/animations/). Authorship and provenance: [technical documentation](./docs/animations.md).
@@ -167,7 +167,7 @@ The tree below lists all tracked paths; ignored files and local builds are not i
 ep-brand-assets/
 ├── assets/
 │   ├── animations/
-│   │   ├── lottie-checkbox-v1-orange.json
+│   │   ├── lottie_checkbox_v1_orange.json
 │   │   ├── lottie_about_copper.json
 │   │   ├── lottie_about_graphite.json
 │   │   ├── lottie_about_white.json
@@ -433,18 +433,18 @@ ep-brand-assets/
 │   │   ├── linkedin_icon.svg
 │   │   └── reproducibility_icon.svg
 │   ├── images/
-│   │   ├── about-approach.jpg
-│   │   ├── about-journey.jpg
-│   │   ├── about-knowledge.png
-│   │   ├── contact-base.webp
-│   │   ├── contact-lit.webp
-│   │   ├── cta-poster.jpg
+│   │   ├── about_approach.jpg
+│   │   ├── about_journey.jpg
+│   │   ├── about_knowledge.png
+│   │   ├── contact_base.webp
+│   │   ├── contact_lit.webp
+│   │   ├── cta_poster.jpg
 │   │   └── portrait.png
 │   ├── logos/
 │   │   ├── academic/
-│   │   │   ├── puc-crest-black.png
-│   │   │   ├── puc-crest-white.png
-│   │   │   └── ufv-crest.png
+│   │   │   ├── puc_crest_black.png
+│   │   │   ├── puc_crest_white.png
+│   │   │   └── ufv_crest.png
 │   │   ├── favicon.png
 │   │   ├── logo_avatar_chatbot.png
 │   │   ├── logo_blog_lamp.png
@@ -457,8 +457,8 @@ ep-brand-assets/
 │   │       ├── plotly.min.js
 │   │       └── pt-BR.json
 │   ├── videos/
-│   │   └── cta-video.mp4
-│   └── media-provenance.json
+│   │   └── cta_video.mp4
+│   └── media_provenance.json
 ├── components/
 │   ├── markdown/
 │   │   ├── footer.en.md
@@ -552,7 +552,7 @@ ep-brand-assets/
 │   ├── landing.js
 │   ├── navigation.js
 │   ├── plotly.js
-│   ├── scroll-trigger.js
+│   ├── scroll_trigger.js
 │   └── theme.js
 ├── services/
 │   └── contact/

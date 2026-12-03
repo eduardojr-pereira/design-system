@@ -21,7 +21,7 @@
   "head_scripts": [
     "scripts/theme.js",
     "scripts/i18n.js",
-    "scripts/scroll-trigger.js"
+    "scripts/scroll_trigger.js"
   ],
   "defer_scripts": [
     "scripts/assets.js",
@@ -45,7 +45,7 @@
     },
     "animations": {
       "checkbox": {
-        "file": "animations/lottie-checkbox-v1-orange.json"
+        "file": "animations/lottie_checkbox_v1_orange.json"
       },
       "initials": {
         "file": "animations/lottie_initials.json"

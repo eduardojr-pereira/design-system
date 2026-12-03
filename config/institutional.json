@@ -352,16 +352,16 @@
   ],
   "media": {
     "portrait": "assets/images/portrait.png",
-    "video": "assets/videos/cta-video.mp4",
-    "poster": "assets/images/cta-poster.jpg",
-    "contact_base": "assets/images/contact-base.webp",
-    "contact_lit": "assets/images/contact-lit.webp",
-    "about_journey": "assets/images/about-journey.jpg",
-    "about_approach": "assets/images/about-approach.jpg",
-    "about_knowledge": "assets/images/about-knowledge.png",
-    "ufv_crest": "assets/logos/academic/ufv-crest.png",
-    "puc_crest_light": "assets/logos/academic/puc-crest-black.png",
-    "puc_crest_dark": "assets/logos/academic/puc-crest-white.png"
+    "video": "assets/videos/cta_video.mp4",
+    "poster": "assets/images/cta_poster.jpg",
+    "contact_base": "assets/images/contact_base.webp",
+    "contact_lit": "assets/images/contact_lit.webp",
+    "about_journey": "assets/images/about_journey.jpg",
+    "about_approach": "assets/images/about_approach.jpg",
+    "about_knowledge": "assets/images/about_knowledge.png",
+    "ufv_crest": "assets/logos/academic/ufv_crest.png",
+    "puc_crest_light": "assets/logos/academic/puc_crest_black.png",
+    "puc_crest_dark": "assets/logos/academic/puc_crest_white.png"
   },
   "outlines": {
     "LET'S GET": {

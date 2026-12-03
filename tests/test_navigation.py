@@ -152,7 +152,7 @@ def test_check_adapter(page):
     assert area.locator('button[data-ui-filter-value="all"]').get_attribute('aria-pressed') == 'false'
     assert page.evaluate('''() => {const h=document.querySelector('#areas [aria-pressed="true"] [data-ui-check-player]');return Math.abs(UI.assets.get(h).currentFrame-44)<1;}''')
     assert sum(url.endswith('/vendor/lottie/lottie.min.js') for url in requests)==1
-    assert sum(url.endswith('/animations/lottie-checkbox-v1-orange.json') for url in requests)==1
+    assert sum(url.endswith('/animations/lottie_checkbox_v1_orange.json') for url in requests)==1
     print('PASS: real Lottie SVG, cached source/player, segments, delayed closing and theme reload with selection preserved')
 
 
