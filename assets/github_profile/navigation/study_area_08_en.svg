@@ -18,15 +18,6 @@
   .stripe { fill: #202329; }
 }
 
-.stripe {
-  opacity: 1;
-}
-
-@media (max-width: 409px) {
-  .stripe {
-    opacity: 1;
-  }
-}
 </style>
 
 

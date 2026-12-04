@@ -1,40 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg"
- width="340" height="300"
- viewBox="0 0 340 300"
+ width="410" height="300"
+ viewBox="-35 0 410 300"
  role="img" xml:lang="en">
 
-<title>Language proficiency — assessment pending</title>
+<title>Programming &amp; Web — Python 4/5, R 3/5, SQL 3/5, JavaScript 3/5, HTML/CSS 4/5</title>
 
-<text x="170" y="22" font-family="Manrope,Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="#5B554E" text-anchor="middle">Language Proficiency</text>
-<text x="0" y="55" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#242424" text-anchor="start">Python</text>
-<text x="338" y="55" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="#5B554E" text-anchor="end">Pending</text>
-<rect x="0" y="65" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="86" y="65" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="172" y="65" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="258" y="65" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<text x="0" y="108" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#242424" text-anchor="start">SQL</text>
-<text x="338" y="108" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="#5B554E" text-anchor="end">Pending</text>
-<rect x="0" y="118" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="86" y="118" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="172" y="118" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="258" y="118" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<text x="0" y="161" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#242424" text-anchor="start">HTML</text>
-<text x="338" y="161" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="#5B554E" text-anchor="end">Pending</text>
-<rect x="0" y="171" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="86" y="171" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="172" y="171" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="258" y="171" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<text x="0" y="214" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#242424" text-anchor="start">CSS</text>
-<text x="338" y="214" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="#5B554E" text-anchor="end">Pending</text>
-<rect x="0" y="224" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="86" y="224" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="172" y="224" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="258" y="224" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<text x="0" y="267" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="#242424" text-anchor="start">JavaScript</text>
-<text x="338" y="267" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="#5B554E" text-anchor="end">Pending</text>
-<rect x="0" y="277" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="86" y="277" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="172" y="277" width="82" height="8" rx="2" fill="#E4E0DC"/>
-<rect x="258" y="277" width="82" height="8" rx="2" fill="#E4E0DC"/>
+<text x="170" y="22" font-family="Manrope,Inter,Arial,sans-serif" font-size="14" font-weight="500" fill="#5B554E" text-anchor="middle">Programming &amp; Web</text>
+
+<text x="0" y="55" font-family="Inter,Arial,sans-serif" font-size="14" fill="#242424">Python</text>
+<text x="338" y="55" font-family="Inter,Arial,sans-serif" font-size="12" fill="#5B554E" text-anchor="end">4/5</text>
+<rect x="0" y="65" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="69" y="65" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="138" y="65" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="207" y="65" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="276" y="65" width="64" height="8" rx="2" fill="#E4E0DC"/>
+
+<text x="0" y="108" font-family="Inter,Arial,sans-serif" font-size="14" fill="#242424">R</text>
+<text x="338" y="108" font-family="Inter,Arial,sans-serif" font-size="12" fill="#5B554E" text-anchor="end">3/5</text>
+<rect x="0" y="118" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="69" y="118" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="138" y="118" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="207" y="118" width="64" height="8" rx="2" fill="#E4E0DC"/>
+<rect x="276" y="118" width="64" height="8" rx="2" fill="#E4E0DC"/>
+
+<text x="0" y="161" font-family="Inter,Arial,sans-serif" font-size="14" fill="#242424">SQL</text>
+<text x="338" y="161" font-family="Inter,Arial,sans-serif" font-size="12" fill="#5B554E" text-anchor="end">3/5</text>
+<rect x="0" y="171" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="69" y="171" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="138" y="171" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="207" y="171" width="64" height="8" rx="2" fill="#E4E0DC"/>
+<rect x="276" y="171" width="64" height="8" rx="2" fill="#E4E0DC"/>
+
+<text x="0" y="214" font-family="Inter,Arial,sans-serif" font-size="14" fill="#242424">JavaScript</text>
+<text x="338" y="214" font-family="Inter,Arial,sans-serif" font-size="12" fill="#5B554E" text-anchor="end">3/5</text>
+<rect x="0" y="224" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="69" y="224" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="138" y="224" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="207" y="224" width="64" height="8" rx="2" fill="#E4E0DC"/>
+<rect x="276" y="224" width="64" height="8" rx="2" fill="#E4E0DC"/>
+
+<text x="0" y="267" font-family="Inter,Arial,sans-serif" font-size="14" fill="#242424">HTML/CSS</text>
+<text x="338" y="267" font-family="Inter,Arial,sans-serif" font-size="12" fill="#5B554E" text-anchor="end">4/5</text>
+<rect x="0" y="277" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="69" y="277" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="138" y="277" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="207" y="277" width="64" height="8" rx="2" fill="#9D603B"/>
+<rect x="276" y="277" width="64" height="8" rx="2" fill="#E4E0DC"/>
 
 </svg>

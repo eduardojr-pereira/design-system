@@ -9,29 +9,18 @@
 .primary { fill: #242424; }
 .secondary { fill: #5B554E; }
 .accent { fill: #9D603B; }
-.stripe { fill: #F2F0ED; }
 
 @media (prefers-color-scheme: dark) {
   .primary { fill: #F4F0E9; }
   .secondary { fill: #C5BEB5; }
   .accent { fill: #C98D62; }
-  .stripe { fill: #202329; }
 }
 
-.stripe {
-  opacity: 1;
-}
-
-@media (max-width: 409px) {
-  .stripe {
-    opacity: 0;
-  }
-}
 </style>
 
 
 
-<rect width="410" height="34" class="stripe"/>
+
 
 <text x="12" y="22"
  font-family="Inter,Arial,sans-serif"
