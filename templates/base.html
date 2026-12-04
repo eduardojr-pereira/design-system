@@ -7,6 +7,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title{{ t.binding(message(title_key)) }}>{{ t.value(message(title_key)) }}</title>
+{% if open_graph %}
+<meta name="description" content="{{ open_graph.description }}">
+<link rel="canonical" href="{{ open_graph.url }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="{{ open_graph.site_name }}">
+<meta property="og:title" content="{{ open_graph.title }}">
+<meta property="og:description" content="{{ open_graph.description }}">
+<meta property="og:url" content="{{ open_graph.url }}">
+<meta property="og:image" content="{{ open_graph.image }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ open_graph.image_alt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ open_graph.title }}">
+<meta name="twitter:description" content="{{ open_graph.description }}">
+<meta name="twitter:image" content="{{ open_graph.image }}">
+<meta name="twitter:image:alt" content="{{ open_graph.image_alt }}">
+{% endif %}
 <link rel="icon" href="{{ favicon_src }}">
 <link rel="apple-touch-icon" href="{{ webclip_src }}">
 {{ head }}{% block extra_head %}{% endblock %}

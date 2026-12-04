@@ -425,6 +425,10 @@ ep-brand-assets/
 │   │   ├── favicon.png
 │   │   ├── logo_initials.png
 │   │   └── webclip.png
+│   ├── open_graph/
+│   │   ├── og_bike_sharing.jpg
+│   │   ├── og_default.jpg
+│   │   └── og_landing.jpg
 │   ├── vendor/
 │   │   ├── lottie/
 │   │   │   └── lottie.min.js
@@ -636,6 +640,7 @@ ep-brand-assets/
 
 - **GitHub Profile:** the [profile repository](https://github.com/eduardojr-pereira/eduardojr-pereira) contains only its README. The 50 active SVG compositions are maintained in [assets/github_profile/](./assets/github_profile/), including six desktop navigation variants and a transparent placeholder. Profile-specific badges are retained in the approved composition, subject to applicable notices. Image URLs are pinned to an immutable EP commit.
 - **LinkedIn Profile:** [assets/linkedin_profile/](./assets/linkedin_profile/) contains the profile banner (`banner_linkedin_1584x396.png`), profile photo (`perfil_gray.png`) and featured-item thumbnails (`thumb_ds_portfolio.png`, `thumb_github.png`, `thumb_knowledge_base.png`). These files are actively used on LinkedIn, an external consumer. Absence of references in the web builder does not indicate obsolescence. Preserve their paths and original bytes in audits, optimization and backups unless an explicit LinkedIn asset update is approved.
+- **Open Graph:** [assets/open_graph/](./assets/open_graph/) centralizes original EP social-sharing artwork produced with ChatGPT assistance. The mandatory image format is optimized JPEG at 1200 × 630 px (1.91:1), preferably below 300 KB, named `og_<identifier>.jpg`. The existing `config/brand.json` associates project registry paths with their covers; unassigned projects use the institutional fallback. Project titles and descriptions come from `project.json`. Complete-site builds validate dimensions, provenance hashes and absolute sharing URLs. Sharing metadata is rendered in English. Provenance is recorded in [media_provenance.json](./assets/media_provenance.json).
 - **Profile asset maintenance:** preserve independent navigation links, approved light/dark variants, animations, responsive layout and alternative text. Academic compositions embed the canonical PNG crests to remain self-contained. Original crests and their provenance records remain unchanged.
 - **Profile recovery:** verify asset URLs and the pinned commit before changing references. If rendering fails persistently, the approved self-contained profile baseline remains recoverable from commit `ac4cb816ef7b1b440f1c8a7777f4da7a75788dfb` in the profile repository. No parallel backup README is maintained.
 - **Versioning:** use immutable Git references or checkouts for builds, snapshots and Profile assets. Documentation references to continuously maintained shared resources may follow `main`. [brand.json](./config/brand.json) defines `asset_root` relative to the consumed version.

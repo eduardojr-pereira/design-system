@@ -425,6 +425,10 @@ ep-brand-assets/
 │   │   ├── favicon.png
 │   │   ├── logo_initials.png
 │   │   └── webclip.png
+│   ├── open_graph/
+│   │   ├── og_bike_sharing.jpg
+│   │   ├── og_default.jpg
+│   │   └── og_landing.jpg
 │   ├── vendor/
 │   │   ├── lottie/
 │   │   │   └── lottie.min.js
@@ -636,6 +640,7 @@ ep-brand-assets/
 
 - **GitHub Profile:** o [repositório do perfil](https://github.com/eduardojr-pereira/eduardojr-pereira) contém somente seu README. As 50 composições SVG ativas são mantidas em [assets/github_profile/](./assets/github_profile/), incluindo seis variantes desktop de navegação e um placeholder transparente. Os badges específicos do Profile são preservados na composição aprovada, sujeitos aos avisos aplicáveis. As URLs das imagens são fixadas em um commit imutável da EP.
 - **Perfil LinkedIn:** [assets/linkedin_profile/](./assets/linkedin_profile/) contém o banner de perfil (`banner_linkedin_1584x396.png`), a foto de perfil (`perfil_gray.png`) e as miniaturas dos destaques (`thumb_ds_portfolio.png`, `thumb_github.png`, `thumb_knowledge_base.png`). Esses arquivos estão em uso no LinkedIn, consumidor externo. A ausência de referências no builder web não indica obsolescência. Preservar seus caminhos e bytes originais em auditorias, otimizações e backups, salvo atualização específica dos assets do LinkedIn expressamente aprovada.
+- **Open Graph:** [assets/open_graph/](./assets/open_graph/) centraliza as artes próprias da EP para compartilhamento social, produzidas com assistência do ChatGPT. O padrão obrigatório é JPEG otimizado de 1200 × 630 px (1,91:1), preferencialmente abaixo de 300 KB, com nome `og_<identificador>.jpg`. O `config/brand.json` existente associa os caminhos dos projetos às respectivas capas; projetos sem capa específica utilizam a imagem institucional. Os títulos e descrições dos projetos vêm de `project.json`. Builds completos validam dimensões, hashes de proveniência e URLs absolutas de compartilhamento. Os metadados de compartilhamento são renderizados em inglês. A proveniência é registrada em [media_provenance.json](./assets/media_provenance.json).
 - **Manutenção dos assets do Profile:** preservar links independentes, variantes claro/escuro aprovadas, animações, layout responsivo e textos alternativos. As composições acadêmicas incorporam os brasões PNG canônicos para permanecerem autossuficientes. Os brasões originais e seus registros de proveniência permanecem inalterados.
 - **Recuperação do Profile:** verificar URLs e o commit fixado antes de alterar referências. Em caso de falha persistente de renderização, a baseline autossuficiente aprovada pode ser recuperada do commit `ac4cb816ef7b1b440f1c8a7777f4da7a75788dfb` do repositório do perfil. Não é mantido um README reserva paralelo.
 - **Versionamento:** utilize checkout ou referência Git imutável para builds, snapshots e assets do Profile. Referências documentais a recursos compartilhados continuamente atualizados podem acompanhar a `main`. [brand.json](./config/brand.json) define `asset_root` relativo à versão consumida.

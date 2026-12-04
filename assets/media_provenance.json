@@ -140,6 +140,48 @@
         "lossless_encoding": true,
         "resized": false
       }
+    },
+    "assets/open_graph/og_bike_sharing.jpg": {
+      "sha256": "53e1bec7626918ccc0617a2699cffe2dacfe404658860c99f4f9bf4bc68211f3",
+      "source_file": "OG01_PREVIEWS:og_bike_sharing.png",
+      "rights_review": "pending",
+      "source_note": "Original EP visual production with ChatGPT assistance. Illustrative AI-generated cover artwork; chart and numerical indicators do not represent validated project results. Use of the existing cover explicitly approved by the project owner on 2026-12-04.",
+      "derived_from_sha256": "0ff931330b98219d89a2ededcc73ab7cdce25ada1026f7c20fc4c6bd2fd36bf5",
+      "optimization": {
+        "format": "JPEG",
+        "width": 1200,
+        "height": 630,
+        "resized": true,
+        "reencoded": true
+      }
+    },
+    "assets/open_graph/og_default.jpg": {
+      "sha256": "6dd879ff160f45600263fbecfa7f8fa7d94c9ff3c8cb3de9023634cc4f0b761c",
+      "source_file": "OG01_PREVIEWS:og_default.jpg",
+      "rights_review": "pending",
+      "source_note": "Original EP visual production composed programmatically with ChatGPT assistance using existing EP brand assets.",
+      "derived_from_sha256": "6dd879ff160f45600263fbecfa7f8fa7d94c9ff3c8cb3de9023634cc4f0b761c",
+      "optimization": {
+        "format": "JPEG",
+        "width": 1200,
+        "height": 630,
+        "resized": false,
+        "reencoded": false
+      }
+    },
+    "assets/open_graph/og_landing.jpg": {
+      "sha256": "384025e1e1a7dd8ed4459b0e16e123f1b4333163b900b928930f402974a5afc1",
+      "source_file": "OG01_PREVIEWS:og_landing.jpg",
+      "rights_review": "pending",
+      "source_note": "Original EP visual production composed programmatically with ChatGPT assistance using existing EP brand assets.",
+      "derived_from_sha256": "384025e1e1a7dd8ed4459b0e16e123f1b4333163b900b928930f402974a5afc1",
+      "optimization": {
+        "format": "JPEG",
+        "width": 1200,
+        "height": 630,
+        "resized": false,
+        "reencoded": false
+      }
     }
   }
 }

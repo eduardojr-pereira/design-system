@@ -4,7 +4,8 @@ Boundaries: No route policy, UI state, template rendering, repository checkout, 
 from pathlib import Path
 import posixpath
 import re
-from validation import local_file, read_json
+from validation import local_file, read_json, fields, require
+from hashlib import sha256
 from routing import path_name
 from badge_catalog import load_catalog
 from institutional import institutional_data, institutional_media_paths, institutional_cv_paths
@@ -19,7 +20,78 @@ def shell_images(asset_root):
     return {key: asset + "/" + path_name(name) for key, name in _SHELL_IMAGES.items()}
 
 
-def resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=(), report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None):
+def open_graph_image(brand, kind, project=None):
+    config = brand['open_graph']
+    fields(config, {
+        'landing_description', 'landing_image',
+        'default_image', 'project_images'
+    }, 'Open Graph configuration')
+    require(isinstance(config['project_images'], dict),
+            'Invalid Open Graph project mapping')
+    for key in config['project_images']:
+        require(re.fullmatch(
+            r'(selected_projects|learning_labs|independent_experiments)/'
+            r'[a-z0-9]+(?:_[a-z0-9]+)*', key
+        ) is not None, 'Invalid Open Graph project path')
+    if kind == 'landing':
+        return config['landing_image']
+    return config['project_images'].get(project, config['default_image'])
+
+
+def jpeg_dimensions(raw):
+    """Read JPEG frame dimensions without additional dependencies."""
+    require(raw.startswith(b'\xff\xd8') and raw.endswith(b'\xff\xd9'),
+            'Invalid JPEG signature')
+    offset = 2
+    while offset < len(raw):
+        require(raw[offset] == 255, 'Invalid JPEG marker')
+        while offset < len(raw) and raw[offset] == 255:
+            offset += 1
+        require(offset < len(raw), 'Truncated JPEG')
+        marker = raw[offset]
+        offset += 1
+        require(marker not in (0, 0xd9, 0xda),
+                'JPEG frame header missing')
+        require(offset + 2 <= len(raw), 'Truncated JPEG segment')
+        length = int.from_bytes(raw[offset:offset+2], 'big')
+        require(length >= 2 and offset + length <= len(raw),
+                'Invalid JPEG segment length')
+        if marker in (0xc0, 0xc1, 0xc2):
+            require(length >= 8, 'Invalid JPEG frame')
+            height = int.from_bytes(raw[offset+3:offset+5], 'big')
+            width = int.from_bytes(raw[offset+5:offset+7], 'big')
+            return width, height
+        offset += length
+    raise ValueError('JPEG frame header missing')
+
+
+def open_graph_paths(root, brand, selected):
+    if not selected:
+        return []
+    config = brand['open_graph']
+    allowed = {
+        config['landing_image'], config['default_image'],
+        *config['project_images'].values()
+    }
+    entries = read_json(
+        local_file(root, 'assets/media_provenance.json')
+    )['assets']
+    result = sorted(set(selected))
+    for name in result:
+        require(name in allowed and re.fullmatch(
+            r'assets/open_graph/og_[a-z0-9]+(?:_[a-z0-9]+)*\.jpg',
+            name
+        ) is not None, 'Invalid Open Graph resource')
+        raw = local_file(root, name).read_bytes()
+        require(jpeg_dimensions(raw) == (1200, 630),
+                'Open Graph images must be 1200 x 630')
+        require(name in entries and
+                entries[name]['sha256'] == sha256(raw).hexdigest(),
+                'Open Graph provenance mismatch')
+    return result
+
+
+def resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=(), report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None, open_graph=()):
     root = Path(root)
     ui = read_json(local_file(root, 'config/ui.json')) if ui_data is None else ui_data
     brand = read_json(local_file(root, 'config/brand.json')) if brand_data is None else brand_data
@@ -40,6 +112,7 @@ def resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=(),
     for spec in lottie['animations'].values():
         runtime.extend([spec['file']] if 'file' in spec else spec['variants'].values())
     paths.extend(shell_images(asset).values())
+    paths.extend(open_graph_paths(root, brand, open_graph))
     for name in runtime:
         paths.append(asset + '/' + path_name(name))
     # Discover local CSS dependencies (currently fonts); their notices are in the consolidated licenses.
@@ -80,8 +153,8 @@ def resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=(),
     return result
 
 
-def copy_resources(output, root=ROOT, paths=None, *, plotly_runtime=False, landing=False, badges=(), report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None):
-    allowed = resource_paths(root, plotly_runtime=plotly_runtime, landing=landing, badges=badges, report_badges=report_badges, brand_data=brand_data, institutional=institutional, cv_paths=cv_paths, badge_data=badge_data, ui_data=ui_data)
+def copy_resources(output, root=ROOT, paths=None, *, plotly_runtime=False, landing=False, badges=(), report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None, open_graph=()):
+    allowed = resource_paths(root, plotly_runtime=plotly_runtime, landing=landing, badges=badges, report_badges=report_badges, brand_data=brand_data, institutional=institutional, cv_paths=cv_paths, badge_data=badge_data, ui_data=ui_data, open_graph=open_graph)
     paths = allowed if paths is None else list(paths)
     if len(paths) != len(set(paths)) or not set(paths).issubset(allowed):
         raise ValueError("Unexpected or duplicate canonical resource")

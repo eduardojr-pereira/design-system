@@ -93,6 +93,22 @@ def page_config(asset_base, local=None, *, messages=None):
     return Markup('<script type="application/json" id="ui-config">' + payload + '</script>')
 
 
+def open_graph_metadata(brand, route, title, description, image):
+    """Resolve English sharing metadata independently of runtime locale."""
+    if not all(isinstance(value, str) and value.strip()
+               for value in (title, description, image)):
+        raise ValueError('Incomplete Open Graph metadata')
+    website = brand['website']
+    return {
+        'title': title,
+        'description': description,
+        'url': website + ('' if route == 'index.html' else route),
+        'image': website + 'shared/' + image,
+        'image_alt': title + ' — illustrative cover artwork',
+        'site_name': brand['name'],
+    }
+
+
 def head_resources(resource_base, local=None, scripts=True, *, messages=None, asset_root=None, landing=False, legal=False):
     """Resolve canonical resources at one base; the builder owns that base."""
     base = resource_base.rstrip('/') + '/'

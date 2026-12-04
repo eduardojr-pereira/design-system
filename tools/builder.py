@@ -12,9 +12,9 @@ from institutional import institutional_cv_paths, legal_context
 from badge_catalog import load_catalog
 from project_evidence import ProjectEvidence
 from validation import fields, localized, read_json, require
-from presentation import DEPENDENCIES, dictionaries, environment, head_resources, validate_bindings
+from presentation import open_graph_metadata, DEPENDENCIES, dictionaries, environment, head_resources, validate_bindings
 from routing import page_path, project_report_path, relative_href, resource_base, validate_links, validate_page_routes
-from resources import resource_paths, copy_resources, shell_images, PLOTLY_RUNTIME
+from resources import open_graph_image, resource_paths, copy_resources, shell_images, PLOTLY_RUNTIME
 from report_content import prepare_report, render_report
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -132,6 +132,8 @@ def _render(source, plan, *, complete_site=False):
     pages, brand, navigation, legal, reports, landing, records, catalog, evidence = prepare(source, plan, complete_site=complete_site, shared=shared, palettes=palettes)
     report_routes = {item['project']: item['route'] for item in plan['pages'] if item['kind'] == 'report'}
     rendered = {}
+    og_images = set()
+    project_by_route = {route: project for project, route in report_routes.items()}
     landing_plotly = False
     cv_paths = institutional_cv_paths(ROOT, landing) if landing is not None else {}
     for route, (kind, local, title_key, sections) in pages.items():
@@ -151,9 +153,28 @@ def _render(source, plan, *, complete_site=False):
             report = reports[route]
             extra = {'report_content': render_report(env, report), 'report_scripts': report['scripts'],
                      'report_styles': report['styles'], 'report_plotly_href': base + PLOTLY_RUNTIME if report['context']['charts'] else None}
+        social = None
+        if complete_site:
+            project = project_by_route.get(route)
+            image = open_graph_image(brand, kind, project)
+            if project is not None:
+                description = records[project]['description']['en']
+                if project in brand['open_graph']['project_images']:
+                    description += ' Cover artwork is illustrative.'
+            elif is_legal:
+                description = page['subtitle']['en']
+            elif kind == 'landing':
+                description = brand['open_graph']['landing_description']
+            else:
+                description = messages['en'][title_key]
+            social = open_graph_metadata(
+                brand, route, messages['en'][title_key],
+                description, image
+            )
+            og_images.add(image)
         template = 'legal' if is_legal else 'base' if kind == 'plain' else kind
         html = env.get_template('templates/' + template + '.html').render(
-            brand=brand, navigation=navigation, title_key=title_key, sections=sections, **extra,
+            brand=brand, navigation=navigation, title_key=title_key, sections=sections, open_graph=social, **extra,
             head=head_resources(base, local, messages=messages, asset_root=brand['asset_root'], landing=kind == 'landing' and landing is not None, legal=is_legal),
             **{key: base + path for key, path in shell_images(brand['asset_root']).items()},
             landing_href=relative_href(route, 'index.html'),
@@ -161,7 +182,7 @@ def _render(source, plan, *, complete_site=False):
             report_sections=[{'label': s['label'], 'href': '#' + s['id']} for s in sections])
         validate_bindings(html, local, messages=messages)
         rendered[route] = html
-    return rendered, reports, {'landing': landing is not None, 'plotly': landing_plotly, 'badges': badge_paths(records.values(),catalog) if landing is not None else [], 'brand_data': brand, 'institutional': landing, 'cv_paths': cv_paths, 'badge_data': catalog}
+    return rendered, reports, {'landing': landing is not None, 'plotly': landing_plotly, 'badges': badge_paths(records.values(),catalog) if landing is not None else [], 'brand_data': brand, 'institutional': landing, 'cv_paths': cv_paths, 'badge_data': catalog, 'open_graph': sorted(og_images)}
 
 
 def render(source, plan, *, complete_site=False):
@@ -184,6 +205,7 @@ def build(source, plan, output, *, complete_site=False):
     plotly_runtime = landing['plotly'] or any(r['context']['charts'] for r in reports.values())
     resource_inputs = {key: landing[key] for key in ('brand_data', 'institutional', 'cv_paths', 'badge_data')}
     resource_inputs['ui_data'] = DEPENDENCIES
+    resource_inputs['open_graph'] = landing['open_graph']
     paths = resource_paths(plotly_runtime=plotly_runtime, landing=landing['landing'], badges=badges, report_badges=report_badges, **resource_inputs)
     site_base = landing['brand_data']['website'] if complete_site else None
     validate_links(pages, {'shared/' + name for name in paths} | set(media), site_base=site_base)

@@ -60,6 +60,25 @@ class RoutingTests(unittest.TestCase):
                 validate_links({**pages, 'index.html': f'<a href="{href}">x</a>'}, set(), site_base=base)
         validate_links({'index.html': '<a href="https://example.com/other/">Other</a>'}, set(), site_base=base)
 
+    def test_social_metadata_destinations(self):
+        base = 'https://example.com/portfolio/'
+        asset = 'shared/assets/open_graph/og_default.jpg'
+        html = (
+            f'<link rel="canonical" href="{base}">'
+            f'<meta property="og:url" content="{base}">'
+            f'<meta property="og:image" content="{base}{asset}">'
+            f'<meta name="twitter:image" content="{base}{asset}">'
+        )
+        validate_links({'index.html': html}, {asset}, site_base=base)
+        for target in (
+            asset, 'https://other.example/' + asset,
+            base + 'missing.jpg', base + asset + '?x=1'
+        ):
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                validate_links({
+                    'index.html': f'<meta property="og:image" content="{target}">'
+                }, {asset}, site_base=base)
+
     def test_local_poster_cite_and_svg_fragment(self):
         html = '<video poster="media/poster.png"></video><q cite="source.html">x</q><svg><path id="ring"/><use xlink:href="#ring"/></svg>'
         validate_links({'index.html': html, 'source.html': '<p>Source</p>'}, {'media/poster.png'})

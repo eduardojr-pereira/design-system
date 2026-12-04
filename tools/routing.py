@@ -78,6 +78,11 @@ _URL_ATTRIBUTES = frozenset({
 _UNSUPPORTED_TAGS = frozenset({'base', 'iframe', 'frame', 'object', 'embed', 'applet'})
 
 
+_METADATA_URLS = frozenset({
+    'canonical', 'og:url', 'og:image', 'twitter:image'
+})
+
+
 class Document(HTMLParser):
     def __init__(self, html):
         super().__init__(convert_charrefs=True)
@@ -98,11 +103,18 @@ class Document(HTMLParser):
             if not ident or ident in self.ids:
                 raise ValueError(f'Empty or duplicate HTML id: {ident}')
             self.ids.add(ident)
+        if tag == 'meta':
+            ident = values.get('property') or values.get('name')
+            if ident in _METADATA_URLS:
+                self.links.append((tag, ident, values.get('content')))
         for key, val in attrs:
             if key in _UNSUPPORTED_URL_ATTRIBUTES:
                 raise ValueError(f'Unsupported URL attribute: {key}')
             if key in _URL_ATTRIBUTES:
-                self.links.append((tag, key, val))
+                ident = ('canonical' if tag == 'link' and
+                         key == 'href' and values.get('rel') == 'canonical'
+                         else key)
+                self.links.append((tag, ident, val))
 
     handle_startendtag = handle_starttag
 
@@ -124,13 +136,22 @@ def validate_links(pages, files, *, site_base=None):
             if key == 'xlink:href' and not href.startswith('#'):
                 raise ValueError(f'Only same-document SVG xlink references are supported: {href}')
             url = urlsplit(href)
+            metadata = key in _METADATA_URLS
+            if metadata and (
+                site is None or url.scheme != 'https' or
+                not url.hostname or url.username or url.password or
+                url.query or url.fragment or '%' in url.path
+            ):
+                raise ValueError(f'Invalid metadata URL in {page}: {href}')
             if url.scheme:
-                if not (key in {'href','data-ui-href-en','data-ui-href-pt-br'} and tag == 'a' and ((url.scheme == 'https' and url.hostname and not url.username and not url.password) or (url.scheme == 'mailto' and url.path and not url.netloc))):
+                if not metadata and not (key in {'href','data-ui-href-en','data-ui-href-pt-br'} and tag == 'a' and ((url.scheme == 'https' and url.hostname and not url.username and not url.password) or (url.scheme == 'mailto' and url.path and not url.netloc))):
                     raise ValueError(f'Unsupported URL in {page}: {href}')
                 same_site = (site is not None and url.scheme == site.scheme and
                              url.hostname == site.hostname and (url.port or 443) == (site.port or 443))
                 prefix = site.path if same_site else None
                 if not same_site or not (url.path.startswith(prefix) or url.path == prefix.rstrip('/')):
+                    if metadata:
+                        raise ValueError(f'Metadata URL outside canonical site: {href}')
                     continue  # External destinations are not fetched.
                 if url.query or '%' in url.path:
                     raise ValueError(f'Nonportable site URL in {page}: {href}')
@@ -142,6 +163,13 @@ def validate_links(pages, files, *, site_base=None):
                     raise ValueError(f'Nonportable URL in {page}: {href}')
                 dest = posixpath.normpath(posixpath.join(posixpath.dirname(page), url.path)) if url.path else page
             path_name(dest)
+            if key in ('canonical', 'og:url') and dest != page:
+                raise ValueError(f'Metadata URL does not identify page: {href}')
+            if key in ('og:image', 'twitter:image') and not (
+                dest.startswith('shared/assets/open_graph/') and
+                dest.endswith('.jpg')
+            ):
+                raise ValueError(f'Invalid sharing image destination: {href}')
             if dest not in files:
                 raise ValueError(f'Missing local destination in {page}: {href}')
             if '#' in href and (dest not in documents or not url.fragment or unquote(url.fragment) not in documents[dest].ids):

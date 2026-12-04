@@ -38,7 +38,17 @@ class ResourceTests(unittest.TestCase):
         data = institutional_data(ROOT)
         paths = institutional_media_paths(ROOT, data)
         entries = read_json(ROOT / 'assets/media_provenance.json')['assets']
-        self.assertEqual(set(paths), set(entries))
+        from resources import open_graph_paths
+        brand = read_json(ROOT / 'config/brand.json')
+        config = brand['open_graph']
+        social = open_graph_paths(ROOT, brand, [
+            config['landing_image'], config['default_image'],
+            *config['project_images'].values()
+        ])
+        self.assertEqual(set(paths) | set(social), set(entries))
+        self.assertFalse(set(paths) & set(social))
+        self.assertTrue(set(social).issubset(resource_paths(open_graph=social)))
+        self.assertFalse(set(social) & set(resource_paths()))
         self.assertEqual(len(paths), 11)
         for name in paths:
             self.assertEqual(sha256((ROOT / name).read_bytes()).hexdigest(), entries[name]['sha256'])
