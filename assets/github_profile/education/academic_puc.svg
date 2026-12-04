@@ -10,7 +10,6 @@
 .primary   { fill: #242424; }
 .secondary { fill: #4F4A45; }
 .accent    { fill: #9D603B; }
-.watermark-left  { opacity: .20; }
 .watermark-right { opacity: .20; }
 .puc-dark { display: none; }
 
@@ -18,7 +17,6 @@
   .primary   { fill: #F4F0E9; }
   .secondary { fill: #C9C1B7; }
   .accent    { fill: #C98D62; }
-  .watermark-left  { opacity: .21; }
   .watermark-right { opacity: .24; }
   .puc-light { display: none; }
   .puc-dark  { display: inline; }

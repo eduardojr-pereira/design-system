@@ -7,12 +7,10 @@
 
 <style>
 .primary { fill: #242424; }
-.secondary { fill: #5B554E; }
 .accent { fill: #9D603B; }
 
 @media (prefers-color-scheme: dark) {
   .primary { fill: #F4F0E9; }
-  .secondary { fill: #C5BEB5; }
   .accent { fill: #C98D62; }
 }
 

@@ -7,18 +7,12 @@
 <title>Python</title>
 
 <style>
-.primary { fill: #242424; }
 .secondary { fill: #5B554E; }
-.accent { fill: #9D603B; }
 .line { stroke: #898989; }
-.symbol { stroke: #5B554E; }
 .logo { filter: url(#mono-light); }
 
 @media (prefers-color-scheme: dark) {
-  .primary { fill: #F4F0E9; }
   .secondary { fill: #C5BEB5; }
-  .accent { fill: #C98D62; }
-  .symbol { stroke: #C5BEB5; }
   .logo { filter: url(#mono-dark); }
 }
 </style>
