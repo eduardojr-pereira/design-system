@@ -148,7 +148,7 @@ Choose the class according to data semantics, then the appropriate representatio
 </details>
 
 > [!NOTE]
-> The Landing and the Bike Sharing report use the shared infrastructure. Their earlier local integration was accepted, and the integrated licensing migration passed build and browser tests. The current optimized assets and enabled CV downloads require renewed integrated validation; deployment and public validation remain pending. Third-party rights reviews remain separate from technical acceptance.
+> The Landing and the Bike Sharing report use the shared infrastructure. R06 local integration, including optimized assets and enabled CV downloads, received technical and visual acceptance on 2026-12-03. The subsequent EP CI also succeeded ([run 47290629885](https://github.com/eduardojr-pereira/ep-brand-assets/actions/runs/47290629885)). R06 deployment and public validation remain pending; third-party rights review is separate from technical acceptance.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -165,6 +165,9 @@ The tree below lists the intended repository contents for this revision; ignored
 
 ```text
 ep-brand-assets/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── assets/
 │   ├── animations/
 │   │   ├── lottie_checkbox_v1_orange.json
@@ -371,16 +374,23 @@ ep-brand-assets/
 │   │   │   ├── browse_learning_labs_en.svg
 │   │   │   ├── projects_empty_status_en.svg
 │   │   │   ├── study_area_00_en.svg
+│   │   │   ├── study_area_01_desktop_en.svg
 │   │   │   ├── study_area_01_en.svg
+│   │   │   ├── study_area_02_desktop_en.svg
 │   │   │   ├── study_area_02_en.svg
 │   │   │   ├── study_area_03_en.svg
 │   │   │   ├── study_area_04_en.svg
+│   │   │   ├── study_area_05_desktop_en.svg
 │   │   │   ├── study_area_05_en.svg
+│   │   │   ├── study_area_06_desktop_en.svg
 │   │   │   ├── study_area_06_en.svg
 │   │   │   ├── study_area_07_en.svg
 │   │   │   ├── study_area_08_en.svg
+│   │   │   ├── study_area_09_desktop_en.svg
 │   │   │   ├── study_area_09_en.svg
-│   │   │   └── study_area_10_en.svg
+│   │   │   ├── study_area_10_desktop_en.svg
+│   │   │   ├── study_area_10_en.svg
+│   │   │   └── study_area_placeholder.svg
 │   │   ├── portfolio/
 │   │   │   ├── language_proficiency_en_dark.svg
 │   │   │   ├── language_proficiency_en_light.svg
@@ -624,16 +634,17 @@ ep-brand-assets/
 
 ## Usage and Integration
 
-- **GitHub Profile:** the [profile repository](https://github.com/eduardojr-pereira/eduardojr-pereira) contains only its README. The 43 active SVG compositions are maintained in [assets/github_profile/](./assets/github_profile/), with six legacy technology badges retained pending migration to the canonical monochrome variants. Image URLs are pinned to an immutable EP commit.
+- **GitHub Profile:** the [profile repository](https://github.com/eduardojr-pereira/eduardojr-pereira) contains only its README. The 50 active SVG compositions are maintained in [assets/github_profile/](./assets/github_profile/), including six desktop navigation variants and a transparent placeholder. Profile-specific badges are retained in the approved composition, subject to applicable notices. Image URLs are pinned to an immutable EP commit.
 - **LinkedIn Profile:** [assets/linkedin_profile/](./assets/linkedin_profile/) contains the profile banner (`banner_linkedin_1584x396.png`), profile photo (`perfil_gray.png`) and featured-item thumbnails (`thumb_ds_portfolio.png`, `thumb_github.png`, `thumb_knowledge_base.png`). These files are actively used on LinkedIn, an external consumer. Absence of references in the web builder does not indicate obsolescence. Preserve their paths and original bytes in audits, optimization and backups unless an explicit LinkedIn asset update is approved.
 - **Profile asset maintenance:** preserve independent navigation links, approved light/dark variants, animations, responsive layout and alternative text. Academic compositions embed the canonical PNG crests to remain self-contained. Original crests and their provenance records remain unchanged.
 - **Profile recovery:** verify asset URLs and the pinned commit before changing references. If rendering fails persistently, the approved self-contained profile baseline remains recoverable from commit `ac4cb816ef7b1b440f1c8a7777f4da7a75788dfb` in the profile repository. No parallel backup README is maintained.
-- **Versioning:** consume the library through an immutable Git reference or checkout. [brand.json](./config/brand.json) defines `asset_root` relative to the consumed version.
+- **Versioning:** use immutable Git references or checkouts for builds, snapshots and Profile assets. Documentation references to continuously maintained shared resources may follow `main`. [brand.json](./config/brand.json) defines `asset_root` relative to the consumed version.
 - **Components:** Jinja macros in [components/web/](./components/web/) use HTML autoescaping; [Markdown footers](./components/markdown/) are independent of web composition.
 - **Presentation:** [`presentation.py`](./tools/presentation.py) prepares the Jinja environment, messages and resources in the order declared in [config/ui.json](./config/ui.json).
 - **Build and distribution:** the [canonical builder](./docs/builder.md) composes declared pages and resolves resources from the same version, including Landing and Bike Sharing.
 - **Project integration:** follow the [catalogue contract](./docs/catalog.md) and keep data, analysis and project-specific content in the consumer.
 - **Contact service:** the [contact service documentation](./docs/contact.md) describes the serverless architecture, security controls, configuration, deployment and maintenance. External services are deployed independently of the builder.
+- **Continuous integration:** [ci.yml](./.github/workflows/ci.yml) runs the canonical suite on manual dispatch, push and pull requests targeting `main`, with an immutable Portfolio revision; it does not deploy.
 - **Publication:** check consumers before renaming assets; local generation does not publish changes.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>

@@ -20,7 +20,7 @@
 
 ---
 
-**Biblioteca de Badges EP — design tipográfico; validação integrada pendente. Disponibilização pública e revisão de direitos de terceiros permanecem separadas.**
+**Biblioteca de Badges EP — design tipográfico; integração local R06 aprovada e CI posterior da EP concluída com sucesso. Deploy e aceite público da versão R06 permanecem pendentes; revisão de direitos de terceiros é independente.**
 
 Esta biblioteca oferece suporte à documentação educacional, identificação de tecnologias e projetos de Portfolio não comerciais.
 

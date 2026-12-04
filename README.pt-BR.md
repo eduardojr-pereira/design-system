@@ -148,7 +148,7 @@ Escolha a classe pela semântica dos dados, depois a representação e o contras
 </details>
 
 > [!NOTE]
-> A Landing e o relatório Bike Sharing utilizam a infraestrutura compartilhada. A integração local anterior foi aprovada, e a migração integrada do licenciamento passou nos testes de build e navegador. Os recursos otimizados e os downloads de CV habilitados nesta revisão exigem nova validação integrada; o deploy e a validação pública permanecem pendentes. A revisão dos direitos de terceiros é independente do aceite técnico.
+> A Landing e o relatório Bike Sharing utilizam a infraestrutura compartilhada. A integração local R06, incluindo os recursos otimizados e os downloads de CV habilitados, recebeu aceite técnico e visual em 03/12/2026. A CI posterior da EP também foi concluída com sucesso ([execução 47290629885](https://github.com/eduardojr-pereira/ep-brand-assets/actions/runs/47290629885)). O deploy e a validação pública da versão R06 permanecem pendentes; a revisão de direitos de terceiros é independente do aceite técnico.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -165,6 +165,9 @@ A árvore abaixo apresenta o conteúdo previsto do repositório nesta revisão; 
 
 ```text
 ep-brand-assets/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── assets/
 │   ├── animations/
 │   │   ├── lottie_checkbox_v1_orange.json
@@ -371,16 +374,23 @@ ep-brand-assets/
 │   │   │   ├── browse_learning_labs_en.svg
 │   │   │   ├── projects_empty_status_en.svg
 │   │   │   ├── study_area_00_en.svg
+│   │   │   ├── study_area_01_desktop_en.svg
 │   │   │   ├── study_area_01_en.svg
+│   │   │   ├── study_area_02_desktop_en.svg
 │   │   │   ├── study_area_02_en.svg
 │   │   │   ├── study_area_03_en.svg
 │   │   │   ├── study_area_04_en.svg
+│   │   │   ├── study_area_05_desktop_en.svg
 │   │   │   ├── study_area_05_en.svg
+│   │   │   ├── study_area_06_desktop_en.svg
 │   │   │   ├── study_area_06_en.svg
 │   │   │   ├── study_area_07_en.svg
 │   │   │   ├── study_area_08_en.svg
+│   │   │   ├── study_area_09_desktop_en.svg
 │   │   │   ├── study_area_09_en.svg
-│   │   │   └── study_area_10_en.svg
+│   │   │   ├── study_area_10_desktop_en.svg
+│   │   │   ├── study_area_10_en.svg
+│   │   │   └── study_area_placeholder.svg
 │   │   ├── portfolio/
 │   │   │   ├── language_proficiency_en_dark.svg
 │   │   │   ├── language_proficiency_en_light.svg
@@ -624,16 +634,17 @@ ep-brand-assets/
 
 ## Uso e Integração
 
-- **GitHub Profile:** o [repositório do perfil](https://github.com/eduardojr-pereira/eduardojr-pereira) contém somente seu README. As 43 composições SVG ativas são mantidas em [assets/github_profile/](./assets/github_profile/), com seis badges tecnológicos legados preservados até a migração para as variantes monocromáticas canônicas. As URLs das imagens são fixadas em um commit imutável da EP.
+- **GitHub Profile:** o [repositório do perfil](https://github.com/eduardojr-pereira/eduardojr-pereira) contém somente seu README. As 50 composições SVG ativas são mantidas em [assets/github_profile/](./assets/github_profile/), incluindo seis variantes desktop de navegação e um placeholder transparente. Os badges específicos do Profile são preservados na composição aprovada, sujeitos aos avisos aplicáveis. As URLs das imagens são fixadas em um commit imutável da EP.
 - **Perfil LinkedIn:** [assets/linkedin_profile/](./assets/linkedin_profile/) contém o banner de perfil (`banner_linkedin_1584x396.png`), a foto de perfil (`perfil_gray.png`) e as miniaturas dos destaques (`thumb_ds_portfolio.png`, `thumb_github.png`, `thumb_knowledge_base.png`). Esses arquivos estão em uso no LinkedIn, consumidor externo. A ausência de referências no builder web não indica obsolescência. Preservar seus caminhos e bytes originais em auditorias, otimizações e backups, salvo atualização específica dos assets do LinkedIn expressamente aprovada.
 - **Manutenção dos assets do Profile:** preservar links independentes, variantes claro/escuro aprovadas, animações, layout responsivo e textos alternativos. As composições acadêmicas incorporam os brasões PNG canônicos para permanecerem autossuficientes. Os brasões originais e seus registros de proveniência permanecem inalterados.
 - **Recuperação do Profile:** verificar URLs e o commit fixado antes de alterar referências. Em caso de falha persistente de renderização, a baseline autossuficiente aprovada pode ser recuperada do commit `ac4cb816ef7b1b440f1c8a7777f4da7a75788dfb` do repositório do perfil. Não é mantido um README reserva paralelo.
-- **Versionamento:** consuma a biblioteca por checkout ou referência Git imutável. [brand.json](./config/brand.json) define `asset_root` relativo à versão consumida.
+- **Versionamento:** utilize checkout ou referência Git imutável para builds, snapshots e assets do Profile. Referências documentais a recursos compartilhados continuamente atualizados podem acompanhar a `main`. [brand.json](./config/brand.json) define `asset_root` relativo à versão consumida.
 - **Componentes:** as macros Jinja de [components/web/](./components/web/) utilizam escape HTML; os [rodapés Markdown](./components/markdown/) são independentes da composição web.
 - **Apresentação:** [`presentation.py`](./tools/presentation.py) prepara o ambiente Jinja, mensagens e recursos na ordem de [config/ui.json](./config/ui.json).
 - **Build e distribuição:** o [builder canônico](./docs/builder.pt-BR.md) compõe as páginas declaradas e resolve recursos da mesma versão, incluindo Landing e Bike Sharing.
 - **Integração de projetos:** respeite o [contrato de catálogo](./docs/catalog.pt-BR.md) e mantenha dados, análises e conteúdo específico no consumidor.
 - **Serviço de contato:** a [documentação do serviço de contato](./docs/contact.pt-BR.md) descreve a arquitetura serverless, os controles de segurança, a configuração, a implantação e a manutenção. A implantação dos serviços externos é independente do builder.
+- **Integração contínua:** [ci.yml](./.github/workflows/ci.yml) executa a suíte canônica em acionamento manual, push e pull request para `main`, com revisão imutável do Portfolio; não realiza deploy.
 - **Publicação:** verifique consumidores antes de renomear recursos; geração local não publica mudanças.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>

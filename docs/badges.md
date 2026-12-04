@@ -20,7 +20,7 @@
 
 ---
 
-**EP Badge Library — typographic design; integrated validation pending. Public delivery and third-party rights review remain separate.**
+**EP Badge Library — typographic design; R06 local integration accepted and subsequent EP CI successful. R06 deployment and public acceptance remain pending; third-party rights review is separate.**
 
 This library supports educational documentation, technology identification and noncommercial portfolio projects.
 
