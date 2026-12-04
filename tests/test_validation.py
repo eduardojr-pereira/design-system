@@ -91,7 +91,7 @@ class ValidationTests(unittest.TestCase):
             chart_payload('chart',{'data':[],'layout':{}},root=self.root)
 
     def test_direct_ownership(self):
-        expected={'catalog':{'fields','local_file','localized','read_json','require'},'builder':{'fields','localized','read_json','require'},'resources':{'local_file','read_json'},'presentation':{'LOCALES','read_json'},'badge_catalog':{'read_json'},'plotly_presentation':{'read_json'},'render_badges':{'require'}}
+        expected={'catalog':{'fields','local_file','localized','read_json','require'},'builder':{'fields','localized','read_json','require'},'resources':{'fields','local_file','read_json','require'},'presentation':{'LOCALES','read_json'},'badge_catalog':{'read_json'},'plotly_presentation':{'read_json'},'render_badges':{'require'}}
         for module,names in expected.items():
             tree=ast.parse((ROOT/'tools'/f'{module}.py').read_text(encoding='utf-8'))
             direct={a.name for n in ast.walk(tree) if isinstance(n,ast.ImportFrom) and n.module=='validation' for a in n.names}
