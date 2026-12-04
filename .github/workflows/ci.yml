@@ -1,0 +1,105 @@
+# Responsibility: Execute canonical component and integration tests in CI.
+# Boundaries: No deployment, source mutation, external contact requests or analytical execution.
+
+name: Continuous integration
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      TMPDIR: /tmp
+
+    steps:
+      - name: Check out Brand Assets
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          path: brand
+          persist-credentials: false
+
+      - name: Check out reference Portfolio
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: eduardojr-pereira/data-science-portfolio
+          ref: 11d7a1573848c5cda798d82088e70ce4becab80f
+          path: portfolio
+          persist-credentials: false
+
+      - name: Verify source revisions
+        run: |
+          test "$(git -C brand rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C portfolio rev-parse HEAD)" = \
+            "11d7a1573848c5cda798d82088e70ce4becab80f"
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14.4'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.23.0'
+
+      - name: Install canonical test dependencies
+        working-directory: brand
+        run: |
+          python -m pip install -r requirements_test.txt
+          python -m pip check
+
+      - name: Install Playwright Chromium
+        run: python -m playwright install --with-deps chromium
+
+      - name: Verify runtime versions
+        run: |
+          python --version
+          node --version
+
+          browser="$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print(p.chromium.executable_path)
+          PY
+          )"
+
+          test -x "$browser"
+          "$browser" --version
+          echo "UI_TEST_BROWSER=$browser" >> "$GITHUB_ENV"
+
+      - name: Build isolated integration fixture
+        working-directory: brand
+        run: |
+          python -B tools/builder.py \
+            --source "$GITHUB_WORKSPACE/portfolio" \
+            --plan "$GITHUB_WORKSPACE/portfolio/config/site-plan.json" \
+            --output "$RUNNER_TEMP/ci-site" \
+            --complete-site
+
+      - name: Execute canonical regression suite
+        working-directory: brand
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python -B tests/support.py \
+            --contact-site "$RUNNER_TEMP/ci-site" \
+            2>&1 | tee "$RUNNER_TEMP/regression.log"
+
+          if grep -q '^SKIP:' "$RUNNER_TEMP/regression.log"; then
+            echo "::error::Unexpected skipped test group"
+            exit 1
+          fi
+
+      - name: Verify source preservation
+        if: always()
+        run: |
+          git -C brand diff --exit-code HEAD
+          git -C portfolio diff --exit-code HEAD
