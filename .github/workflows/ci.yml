@@ -89,6 +89,9 @@ jobs:
         run: |
           set -euo pipefail
 
+          # Prepare the canonical temporary fixture directory.
+          mkdir -p "$HOME/Downloads"
+
           python -B tests/support.py \
             --contact-site "$RUNNER_TEMP/ci-site" \
             2>&1 | tee "$RUNNER_TEMP/regression.log"
