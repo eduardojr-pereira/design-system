@@ -22,7 +22,7 @@ jobs:
       PYTHONDONTWRITEBYTECODE: '1'
       TMPDIR: /tmp
       # Immutable Portfolio reference validated with this EP integration.
-      PORTFOLIO_COMMIT: 'a1259bee131b6a53e07954492e0c2c7d6a0a8d73'
+      PORTFOLIO_COMMIT: '4678ac621d984e8ca03be087147229013d490fc4'
 
     steps:
       - name: Check out Brand Assets
@@ -159,7 +159,7 @@ jobs:
           set -euo pipefail
           python -B tests/test_report_content_browser.py \
             --site "$RUNNER_TEMP/ci-site" \
-            --report-route "$REFERENCE_REPORT_ROUTE"
+            --report-route "$REFERENCE_REPORT_ROUTE" --selected-count 0
 
       - name: Verify source preservation
         if: always()

@@ -90,7 +90,7 @@ def main():
                 browser.close()
 
 
-def validate_existing_site(site, report_route):
+def validate_existing_site(site, report_route, selected_count=None):
     """Verify an isolated built site against its own immutable chart payloads."""
     site = site.resolve()
     report = (site / report_route).resolve()
@@ -166,12 +166,24 @@ def validate_existing_site(site, report_route):
             # Landing compact evidence shares the adapter; reveal each frame through the existing control.
             page.goto(origin + '/index.html',wait_until='load')
             expected=set(page.locator('[data-ui-plotly-compact]').evaluate_all('nodes=>nodes.map(n=>n.id)'))
-            assert expected
+            selected_section = page.locator('#selected-works')
+            assert selected_section.count() == 1
+            assert page.locator('.ui-landing-hero__orbit a[href="#selected-works"]').count() == 1
+            if selected_count is not None:
+                assert selected_section.locator('[data-ui-slide]').count() == selected_count
+            if selected_count == 0:
+                assert not expected
+                assert selected_section.locator('[data-ui-carousel]').count() == 0
+            else:
+                assert expected
             for theme in ['dark','light']:
                 for locale in ['en','pt-BR']:
                     page.evaluate('([t,l])=>{UI.theme.set(t);UI.i18n.set(l);return UI.plotly.refresh()}',[theme,locale])
                     for width in widths:
                         page.set_viewport_size({'width':width,'height':844})
+                        if selected_count == 0:
+                            empty_label = 'Coming soon' if locale == 'en' else 'Em breve'
+                            assert selected_section.locator('.ui-section-heading__description').inner_text().strip() == empty_label
                         height=header_height(width<1024)
                         if width<1024: assert abs(height-header_heights[(theme,locale,width)])<=1,(theme,locale,width,'Compact header heights differ')
                         seen=set()
@@ -210,10 +222,11 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description='Validate synthetic or existing built report pages')
     parser.add_argument('--site',type=Path)
     parser.add_argument('--report-route')
+    parser.add_argument('--selected-count', type=int)
     args=parser.parse_args()
     if args.site:
         if not args.report_route:
             parser.error('--report-route is required with --site')
-        validate_existing_site(args.site,args.report_route)
+        validate_existing_site(args.site,args.report_route,args.selected_count)
     else:
         main()

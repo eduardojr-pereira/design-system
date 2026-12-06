@@ -75,7 +75,7 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
         links.append({'label':shared('shared.project.view'),'href':report,'primary':True})
         p={'title':title,'description':desc,'collection':kind,'collection_label':collection_labels[kind],'areas':[domain['id'] for domain in record['domains']],'domains':domain_refs,'topics':topic_refs,'badges':badges,'links':links,'href':report}
         projects.append(p)
-        if record['featured_order'] is not None:
+        if kind == 'selected' and record['featured_order'] is not None:
             entry=record.get('showcase')
             require(entry is not None and project_id in evidence,'Featured record requires declared project evidence: '+project_id)
             inputs=evidence[project_id]
