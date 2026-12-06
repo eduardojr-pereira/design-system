@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="right"><a href="./README.md">Read in English</a></p>
 
-| [English](./README.md) · [Português](./README.pt-BR.md) |
+<div align="center">
 
 # EP Brand Assets
 
