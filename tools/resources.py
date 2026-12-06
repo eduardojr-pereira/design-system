@@ -30,9 +30,8 @@ def open_graph_image(brand, kind, project=None):
             'Invalid Open Graph project mapping')
     for key in config['project_images']:
         require(re.fullmatch(
-            r'(selected_projects|learning_labs|independent_experiments)/'
             r'[a-z0-9]+(?:_[a-z0-9]+)*', key
-        ) is not None, 'Invalid Open Graph project path')
+        ) is not None, 'Invalid Open Graph project ID')
     if kind == 'landing':
         return config['landing_image']
     return config['project_images'].get(project, config['default_image'])

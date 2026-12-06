@@ -688,7 +688,7 @@ A suíte completa utiliza as fontes reais, componentes canônicos, runtime Lotti
 python -B tests/support.py
 ```
 
-Os testes simulados de runtime/backend do contato são executados quando o Node.js já está disponível; caso contrário, o executor informa explicitamente a omissão. Para incluir o layout integrado do Contact, informe `--contact-site CAMINHO_DO_SITE_GERADO` após um build completo isolado (consulte o [guia do serviço de contato](./docs/contact.pt-BR.md)).
+Os testes simulados de runtime/backend do contato são executados quando o Node.js já está disponível; caso contrário, o executor informa explicitamente a omissão. Para incluir o layout integrado do Contact, informe `--contact-site CAMINHO_DO_SITE_GERADO` após um build completo isolado (consulte o [guia do serviço de contato](./docs/contact.pt-BR.md)). O gate integrado exige também as dependências de validação do projeto de referência, schemas formais, evidências científicas regeneradas e verificações do site real no navegador. Consulte o [contrato de validação](./docs/validation.pt-BR.md#integrated-validation-and-release-gates).
 
 **4. Verifique os contratos estruturais**
 
@@ -706,7 +706,7 @@ Gere o Portfolio em uma saída isolada, sem alterar os repositórios ou publicar
 export PORTFOLIO_ROOT="../data-science-portfolio"
 WORK=$(mktemp -d "$HOME/Downloads/ep-portfolio-XXXXXX") &&
 python -B tools/builder.py --source "$PORTFOLIO_ROOT" \
-  --plan "$PORTFOLIO_ROOT/config/site-plan.json" --output "$WORK/site" --complete-site
+  --output "$WORK/site" --complete-site
 ```
 
 **Observações:** `UI_TEST_BROWSER` permite selecionar o executável; registre a versão real do navegador, não fixada pelo pip. A suíte confere as versões dos dois manifestos. Os testes não substituem o aceite visual e funcional no GitHub Pages. Os testes de layout e simulações de runtime/backend do contato estão documentados no [guia do serviço de contato](./docs/contact.pt-BR.md). A validação real do backend revisado, a implantação e o aceite público permanecem pendentes.

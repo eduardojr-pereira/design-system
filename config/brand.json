@@ -14,7 +14,7 @@
     "landing_image": "assets/open_graph/og_landing.jpg",
     "default_image": "assets/open_graph/og_default.jpg",
     "project_images": {
-      "selected_projects/bike_sharing": "assets/open_graph/og_bike_sharing.jpg"
+      "bike_sharing": "assets/open_graph/og_bike_sharing.jpg"
     }
   }
 }

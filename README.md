@@ -682,7 +682,7 @@ python -m pip check
 
 **3. Run automated tests**
 
-The component suite uses the actual fonts, canonical components, pinned Lottie runtime and presentation services. Contact runtime/backend mocks run when Node.js is already available; otherwise the runner reports an explicit skip. To include the integrated Contact layout, supply `--contact-site PATH_TO_BUILT_SITE` after an isolated complete build (see the [contact service guide](./docs/contact.md)).
+The component suite uses the actual fonts, canonical components, pinned Lottie runtime and presentation services. Contact runtime/backend mocks run when Node.js is already available; otherwise the runner reports an explicit skip. To include the integrated Contact layout, supply `--contact-site PATH_TO_BUILT_SITE` after an isolated complete build (see the [contact service guide](./docs/contact.md)). The integrated validation gate additionally requires the reference project's validation dependencies, formal schemas, regenerated scientific evidence, and real-site browser checks. See the [validation contract](./docs/validation.md#integrated-validation-and-release-gates).
 
 ```bash
 python -B tests/support.py
@@ -704,7 +704,7 @@ Build the Portfolio into an isolated output without modifying either repository 
 export PORTFOLIO_ROOT="../data-science-portfolio"
 WORK=$(mktemp -d "$HOME/Downloads/ep-portfolio-XXXXXX") &&
 python -B tools/builder.py --source "$PORTFOLIO_ROOT" \
-  --plan "$PORTFOLIO_ROOT/config/site-plan.json" --output "$WORK/site" --complete-site
+  --output "$WORK/site" --complete-site
 ```
 
 **Notes:** `UI_TEST_BROWSER` can select the executable; record the actual browser version, which is not pinned by pip. The suite checks versions against both manifests. Tests do not replace visual and functional acceptance on GitHub Pages. Contact layout and simulated runtime/backend tests are documented in the [contact service guide](./docs/contact.md). Live validation of the revised backend, deployment and public acceptance remain pending.

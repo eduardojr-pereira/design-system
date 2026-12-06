@@ -7,8 +7,10 @@
 {% import 'components/web/navigation.html' as n %}
 {% import 'components/web/badges.html' as b %}
 {% import 'components/web/motion.html' as motion %}
-{% macro section(section, level=2, navigable=true) -%}
-<section class="ui-report-section ui-container ui-container--wide" id="{{ section.id }}"{% if navigable %} data-ui-section{% endif %} aria-labelledby="{{ section.id }}-title">{{ e.section_heading(message(section.title),message(section.description) if section.description else none,section.id+'-title',level,section_motion=true) }}{{ caller() }}</section>
+{% macro section(section, level=2, navigable=none) -%}
+{% set navigable = section.navigable|default(true) if navigable is none else navigable -%}
+{% set fragment = section.fragment|default(section.id) -%}
+<section class="ui-report-section ui-container ui-container--wide" id="{{ fragment }}"{% if navigable %} data-ui-section{% endif %} aria-labelledby="{{ fragment }}-title">{{ e.section_heading(message(section.title),message(section.description) if section.description else none,fragment+'-title',level,section_motion=true) }}{{ caller() }}</section>
 {%- endmacro %}
 {% macro validation_summary() -%}
 <div class="ui-validation-summary"{{ motion.section(order=2) }}>{{ caller() }}</div>
@@ -37,8 +39,8 @@
 <a class="ui-link ui-underline" href="{{ file.href }}" download><span{{ t.binding(message('shared.artifacts.download')) }}>{{ t.value(message('shared.artifacts.download')) }}</span></a>
 </section>{% endfor %}</div></div></div>{% endif %}
 {%- endmacro %}
-{% macro outputs(descriptor,files,level=2,navigable=true) -%}
-{% if files %}{% call section(dict(descriptor,description=descriptor.description or 'shared.artifacts.description'),level,navigable) %}{{ artifact_explorer(descriptor.id,files,level+1) }}{% endcall %}{% endif %}
+{% macro outputs(descriptor,files,level=2,navigable=none) -%}
+{% if files %}{% call section(dict(descriptor,description=descriptor.description or 'shared.artifacts.description'),level,navigable) %}{{ artifact_explorer(descriptor.fragment|default(descriptor.id),files,level+1) }}{% endcall %}{% endif %}
 {%- endmacro %}
 {% macro beyond_results(id,limitations=none,next_steps=none,level=3) -%}
 {% if limitations or next_steps %}
@@ -56,7 +58,7 @@
 {% endcall %}
 </div>{% endif %}
 {%- endmacro %}
-{% macro conclusion(descriptor,items,limitations=none,next_steps=none,level=2,navigable=true, columns=1) -%}
+{% macro conclusion(descriptor,items,limitations=none,next_steps=none,level=2,navigable=none, columns=1) -%}
 {% set id = descriptor.id %}
 {% set visible = items|selectattr('body')|list %}
 {% if visible or limitations or next_steps %}
@@ -68,7 +70,7 @@
 {{ beyond_results(id+'-beyond',limitations,next_steps,level+1) }}
 {% endcall %}{% endif %}
 {%- endmacro %}
-{% macro references(descriptor,sources=none,topics=none,methods=none,level=2,navigable=true) -%}
+{% macro references(descriptor,sources=none,topics=none,methods=none,level=2,navigable=none) -%}
 {% if sources or topics or methods %}{% call section(descriptor,level,navigable) %}
 <div class="ui-reference-layout ui-editorial-grid{% if sources and topics %} ui-reference-layout--split{% endif %}"{{ motion.section(order=2) }}>
 {% if sources %}<div class="ui-reference-group">{{ e.content_heading(message('shared.references.data_source'),level=level+1,analytical=true) }}{% for source in sources %}<div class="ui-reference-source">{{ n.diagonal(source.label,source.href,accent=false) }}{% if source.description %}<p class="ui-body-text"{{ t.binding(source.description) }}>{{ t.value(source.description) }}</p>{% endif %}{{ b.badges(source.licenses|default([],true)) }}{% if source.note %}<p class="ui-caption"{{ t.binding(source.note) }}>{{ t.value(source.note) }}</p>{% endif %}{% if source.overview %}{{ e.content_heading(message('shared.references.dataset_overview'),level=level+2) }}{{ a.metrics(source.overview,compact=true,balanced=true) }}{% endif %}</div>{% endfor %}</div>{% endif %}

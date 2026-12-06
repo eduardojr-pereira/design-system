@@ -2,6 +2,7 @@
 Boundaries: No project-specific calculations, analytics execution, discovery, UI runtime or resource publication.
 """
 import csv
+import re
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -14,13 +15,11 @@ from validation import fields, local_file, read_json, require
 class ProjectEvidence:
     """One build-local input cache shared by the report and selected-project consumers."""
     def __init__(self, source, record, *, shared=None, palettes=None):
-        self.root = Path(source) / record['path']
-        self.translations = read_json(local_file(self.root, 'translations.json'))
+        self.root = Path(source) / record['source_path']
+        self.translations = record['translations']
         self.shared = dictionaries() if shared is None else shared
         self.palettes = palettes
-        dictionaries(self.translations, shared=self.shared)
         self.prefix = 'content.' + record['translation_namespace'] + '.'
-        require(all(key.startswith(self.prefix) and len(key) > len(self.prefix) for key in self.translations['en']), 'Project translation collides with reserved or foreign namespace')
         meta = record['report']
         fields(meta, {'files', 'charts', 'badges'} | (set(meta) & {'metrics', 'license_exceptions'}), 'report metadata')
         require(all(isinstance(meta[k], list) for k in ('files', 'charts', 'badges')), 'Report fields must be lists')
@@ -28,7 +27,18 @@ class ProjectEvidence:
         self.artifacts = {path_name(item['path']) for item in meta['files'] if item.get('role') == 'artifact'}
         self.report_metrics = meta.get('metrics', {})
         require(isinstance(self.report_metrics, dict), 'Report metrics must be a map')
-        require(all(isinstance(key,str) and key.startswith(self.prefix) and len(key)>len(self.prefix) for key in self.report_metrics), 'Report metric outside project namespace')
+        require(all(isinstance(key, str) and key.startswith(self.prefix)
+                    and re.fullmatch(r'[a-z][a-z0-9]*(?:_[a-z0-9]+)*(?:\.[a-z][a-z0-9]*(?:_[a-z0-9]+)*)*', key[len(self.prefix):])
+                    for key in self.report_metrics), 'Invalid metric key or metric outside project namespace')
+        require(not set(self.report_metrics) & set(self.translations['en']), 'Report metric collides with static translations')
+        self.metric_values = {}
+        if 'showcase' in record:
+            entry = record['showcase']
+            require(isinstance(entry, dict) and isinstance(entry.get('metrics'), list), 'Invalid showcase metrics')
+            for item in entry['metrics']:
+                fields(item, {'label', 'metric'}, 'showcase metric')
+                require(isinstance(item['metric'], str) and item['metric'] in self.report_metrics,
+                        'Unknown declared metric: ' + str(item['metric']))
         self.charts = {}
         self.specs = {}
         self.outputs = {}
@@ -45,9 +55,9 @@ class ProjectEvidence:
             local[lang].update(entries)
 
     def bind_report_metrics(self, local):
-        for key, definition in self.report_metrics.items():
+        for key in self.report_metrics:
             require(isinstance(key,str) and key.startswith('content.') and all(key not in entries for entries in local.values()), 'Report metric collides with generated metadata or translations')
-            values = self.metric(definition)
+            values = self.metric_value(key)
             for lang in local:
                 local[lang][key] = values[lang]
 
@@ -112,6 +122,14 @@ class ProjectEvidence:
             raise ValueError('Invalid numeric metric value') from exc
         require(number.is_finite(), 'Non-finite metric')
         return number
+
+    def metric_value(self, key):
+        """Resolve a declared numeric definition once per project and build."""
+        require(isinstance(key, str) and key in self.report_metrics,
+                'Unknown declared metric: ' + str(key))
+        if key not in self.metric_values:
+            self.metric_values[key] = self.metric(self.report_metrics[key])
+        return self.metric_values[key]
 
     def metric(self, item):
         fields(item, {'format', 'decimals', 'operation', 'operands'}, 'numeric metric')

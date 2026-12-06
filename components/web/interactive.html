@@ -13,7 +13,7 @@
 {% import 'components/web/disclosure.html' as d %}
 {% from 'components/web/badges.html' import badges %}
 {% macro project_card(project, section_motion=false, order=0) -%}
-<article class="ui-project-card ui-surface" data-ui-project{% if section_motion %}{{ motion.section(order=order) }}{% endif %} data-collection="{{ project.collection }}" data-areas="{{ project.areas|join(' ') }}" data-search="{{ search_text([project.title, project.description, project.collection_label, project.search|default('')] + (project.topics|default([],true)|list) + (project.badges|default([],true)|map(attribute='label')|list) + (project.links|default([],true)|map(attribute='label')|list)) }}">
+<article class="ui-project-card ui-surface" data-ui-project{% if section_motion %}{{ motion.section(order=order) }}{% endif %} data-collection="{{ project.collection }}" data-areas="{{ project.areas|join(' ') }}" data-search="{{ search_text([project.title, project.description, project.collection_label, project.search|default('')] + (project.topics|default([],true)|list) + (project.domains|default([],true)|list) + (project.badges|default([],true)|map(attribute='label')|list) + (project.links|default([],true)|map(attribute='label')|list)) }}">
 <div class="ui-project-card__head">{{ e.eyebrow(project.collection_label) }}</div>
 <h3{{ t.binding(project.title) }}>{{ t.value(project.title) }}</h3>{{ e.project_description(project.description) }}
 {% if project.topics %}<div class="ui-project-card__topics">{% for topic in project.topics %}{% if not loop.first %} · {% endif %}<span{{ t.binding(topic) }}>{{ t.value(topic) }}</span>{% endfor %}</div>{% endif %}
@@ -24,11 +24,11 @@
 {% macro reset_filters(hidden=false) -%}
 <button class="ui-link ui-underline ui-underline--always ui-link--accent" type="button" data-ui-reset{% if hidden %} hidden{% endif %}{{ t.binding(message("shared.catalog.clear")) }}>{{ t.value(message("shared.catalog.clear")) }}</button>
 {%- endmacro %}
-{% macro catalog(id, projects, areas, section_motion=false) -%}
+{% macro catalog(id, projects, areas, collections, section_motion=false) -%}
 <div class="ui-catalog" data-ui-catalog>
 <div class="ui-catalog__controls"{% if section_motion %}{{ motion.section(order=1) }}{% endif %}>
-<div class="ui-catalog__collections" data-ui-filter="collection" role="group" aria-label="{{ t.value(message("shared.catalog.collection")) }}"{{ t.binding(message("shared.catalog.collection"),"aria-label") }}>{{ n.filter_button(message("shared.catalog.all"),'all',true) }}{{ n.filter_button(message("shared.catalog.selected"),'selected') }}{{ n.filter_button(message("shared.catalog.learning"),'learning') }}</div>
-<div class="ui-catalog__area">{% call n.disclosure(message("shared.catalog.area_filter"),'area',multiple=true) %}{% for area in areas %}{{ n.area_option(area.label,area.value) }}{% endfor %}{% endcall %}</div>
+<div class="ui-catalog__collections" data-ui-filter="collection" role="group" aria-label="{{ t.value(message("shared.catalog.collection")) }}"{{ t.binding(message("shared.catalog.collection"),"aria-label") }}>{{ n.filter_button(message("shared.catalog.all"),'all',true) }}{% for collection in collections %}{{ n.filter_button(collection.label,collection.value) }}{% endfor %}</div>
+<div class="ui-catalog__area"{% if not areas %} hidden{% endif %}>{% call n.disclosure(message("shared.catalog.area_filter"),'area',multiple=true) %}{% for area in areas %}{{ n.area_option(area.label,area.value) }}{% endfor %}{% endcall %}</div>
 <div class="ui-catalog__search">{{ d.search_control(id,message("shared.catalog.search"),message("shared.catalog.close_search"),message("shared.catalog.placeholder"),editorial=true,persistent="(max-width:650px)" if section_motion else none,clear_label=message("shared.catalog.clear")) }}</div>
 <div class="ui-catalog__chips" data-ui-area-chips hidden>{% for area in areas %}<button class="ui-link ui-catalog__chip" type="button" data-ui-area-chip="{{ area.value }}" hidden title="{{ t.value(message('shared.catalog.remove_area')) }}"{{ t.binding(message('shared.catalog.remove_area'),'title') }}><span class="ui-catalog__sr"{{ t.binding(message('shared.catalog.remove_area')) }}>{{ t.value(message('shared.catalog.remove_area')) }}</span> <span{{ t.binding(area.label) }}>{{ t.value(area.label) }}</span><span aria-hidden="true">×</span></button>{% endfor %}</div>
 <div class="ui-catalog__info">{{ reset_filters(true) }}<span role="status" data-ui-count></span></div>

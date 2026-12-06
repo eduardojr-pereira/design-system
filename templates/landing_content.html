@@ -33,7 +33,7 @@
 </section>
 <section class="ui-landing-section ui-landing-catalog ui-container ui-container--wide" id="all-projects" data-ui-section aria-labelledby="landing-catalog-title">
   {{ e.section_heading(message('shared.nav.all_projects'),c['catalog.description'],'landing-catalog-title',section_motion=true,align='end') }}
-  {{ i.catalog('landing-catalog',landing.projects,landing.areas,true) }}
+  {{ i.catalog('landing-catalog',landing.projects,landing.areas,landing.collections,true) }}
 </section>
 {{ i.marquee(brand.email,'#contact',true) }}
 <section class="ui-landing-section ui-landing-about ui-container ui-container--wide" id="about" data-ui-section aria-labelledby="landing-about-title">

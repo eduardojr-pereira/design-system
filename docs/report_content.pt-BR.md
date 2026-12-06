@@ -4,7 +4,7 @@
 
 | [English](./report_content.md) · [Português](./report_content.pt-BR.md) |
 
-# Contrato genérico do consumidor de relatório (schema v2)
+# Contrato genérico do consumidor de relatório (schema v3)
 
 *Conteúdo de relatório, metadados e recursos de evidência autorizados sob responsabilidade do projeto.*
 
@@ -36,17 +36,21 @@
 
 ## Metadados e plano do site
 
-Mantenha os sete campos existentes de metadados v1 (`schema_version`, `name`, `description`, `topics`, `technologies`, `documentation`, `notebook`), defina `schema_version` como 2 e adicione `translation_namespace`, `sections` e `report`. Registros v2 em destaque podem adicionalmente declarar `showcase` (veja abaixo). Exemplo dos três novos campos (somente dados sintéticos):
+O schema v3 utiliza `title`, `subtitle` (null quando ausente) e `description` como referências estáticas do namespace de `translations.json`. O nome completo é derivado em memória; `sections` contém referências de rótulo, título e descrição. `topic_ids`, tecnologias, documentação, notebook e declarações de evidência continuam em `project.json`. Exemplo parcial (dados sintéticos):
 
 <details>
 <summary><strong>Exemplo de metadados</strong></summary>
 
 ```json
 {
+  "schema_version": 3,
   "translation_namespace": "example",
+  "title": "content.example.metadata.title",
+  "subtitle": null,
+  "description": "content.example.metadata.description",
   "sections": [
-    {"id":"overview","label":{"en":"Overview","pt-BR":"Visão geral"},"title":{"en":"Overview of evidence","pt-BR":"Visão geral das evidências"},"description":null},
-    {"id":"results","label":{"en":"Results","pt-BR":"Resultados"},"title":{"en":"Results","pt-BR":"Resultados"},"description":null}
+    {"id":"overview","label":"content.example.metadata.overview.label","title":"content.example.metadata.overview.title","description":null},
+    {"id":"results","label":"content.example.metadata.results","title":"content.example.metadata.results","description":null}
   ],
   "report": {
     "files": [
@@ -62,7 +66,7 @@ Mantenha os sete campos existentes de metadados v1 (`schema_version`, `name`, `d
 
 </details>
 
-`sections` é não vazio e ordenado. Um `title` null é permitido somente na primeira seção e deriva seu valor de `name` do projeto; seu rótulo de navegação permanece explícito. `label` é texto de navegação, `title` é texto de título e `description` é um par de strings bilíngues ou null. `id` é único, minúsculo e portável; `top` é reservado. `report.files`, `report.charts` e `report.badges` são listas explícitas (vazio é válido). `report.metrics` é um mapa opcional de chaves de tradução numéricas geradas para o contrato de seletores numéricos abaixo. Não deve colidir com chaves de mensagem estáticas ou geradas. Tecnologias são herdadas dos metadados existentes, não repetidas em `report.badges`; badges gráficos adicionais devem ser IDs canônicos ativos. Uma declaração de badge não constitui liberação de licença ou marca. Uma entrada de relatório no plano do site usa `project` igual ao caminho registrado do projeto, `title: null` e `sections: []`; este último evita uma segunda fonte de seções. O plano é responsável pela rota, não pelo texto do relatório. A validação `--complete-site` rejeita cenários de relatório v1 apenas textuais. Metadados v1 permanecem legíveis para a Landing existente e prévias técnicas até a migração de cada consumidor; nenhum renderizador legado está envolvido. O schema existente do registro permanece inalterado.
+`sections` é não vazio e ordenado. `navigable` é um booleano opcional (default `true`); `false` exclui apenas o destino do menu local, não a seção do relatório. O macro `content(sections, report)` recebe um mapa ordenado por ID; consulte `sections["id"]` ou itere sobre `sections.values()`. A composição acompanha a ordem declarada, e os marcadores `data-ui-section` correspondem somente ao subconjunto navegável. IDs semânticos autorais e chaves geradas `content.section.<id>.` usam snake_case estrito. O descritor preparado contém `id` interno e `fragment` público derivado trocando underscores por hífens; para links use `section.fragment`. O fragmento não é um segundo campo autoral. IDs inválidos, duplicados e colisões de destinos são rejeitados; fragmentos históricos do Bike Sharing permanecem idênticos. Um `title` null é permitido somente na primeira seção e deriva seu valor de `name` do projeto; seu rótulo de navegação permanece explícito. `label` é texto de navegação, `title` é texto de título e `description` é uma referência estática do dicionário do projeto ou null. `id` é único, minúsculo e portável; `top` é reservado. `report.files`, `report.charts` e `report.badges` são listas explícitas (vazio é válido). `report.metrics` é um mapa opcional de chaves de tradução numéricas geradas para o contrato de seletores numéricos abaixo. Não deve colidir com chaves de mensagem estáticas ou geradas. Tecnologias são herdadas dos metadados existentes, não repetidas em `report.badges`; badges gráficos adicionais devem ser IDs canônicos ativos. Uma declaração de badge não constitui liberação de licença ou marca. Uma entrada de relatório no plano derivado usa `project` igual ao ID imutável registrado do projeto, `title: null` e `sections: []`; este último evita uma segunda fonte de seções. O registro é responsável pela rota pública, não pelo texto do relatório; os caminhos físicos de origem são independentes. A validação `--complete-site` rejeita cenários de relatório v1 apenas textuais. Metadados v1 permanecem disponíveis apenas para prévias técnicas sintéticas; sites completos exigem v3. O registro autoral usa schema v3; o plano interno é derivado em memória.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -84,7 +88,7 @@ O arquivo é `content/project_content.html`, relativo ao projeto. Sua saída no 
 {% import 'components/web/plotly.html' as p %}
 {% import 'components/web/localization.html' as t %}
 {% macro content(sections, report) %}
-  {% call r.section(sections[0], 1) %}
+  {% call r.section(sections["overview"], 1) %}
     <p{{ t.binding(report.description) }}>{{ t.value(report.description) }}</p>
   {% endcall %}
   {% call r.section(sections[1]) %}
@@ -132,19 +136,19 @@ Execute `python -B tests/test_report_content.py` e `python -B tests/test_report_
 
 ## Contrato de evidências dos projetos selecionados
 
-**Responsabilidade — `project.json` `showcase`:** selecionar evidências a partir de IDs de gráficos e artefatos de saída existentes declarados do projeto, em ordem de exibição. **Limites:** sem dados de gráficos, valores de métricas copiados, texto institucional, código de runtime ou registro adicional. O booleano `featured` do registro é a autoridade para seleção. Um registro em destaque deve possuir contrato v2 e `frames` e `metrics` não vazios; projetos sem destaque não precisam de showcase.
+**Responsabilidade — `project.json` `showcase`:** selecionar evidências a partir de IDs de gráficos e artefatos de saída existentes declarados do projeto, em ordem de exibição. **Limites:** sem dados de gráficos, valores de métricas copiados, texto institucional, código de runtime ou registro adicional. A ordem `featured_order` não nula do registro é a autoridade para seleção e ordenação dos destaques. Um registro em destaque deve possuir contrato v3 e `frames` e `metrics` não vazios; projetos sem destaque não precisam de showcase.
 
 Cada frame possui `chart` (ID único de `report.charts`) e `caption` (chave de tradução do projeto). `tools/project_evidence.py` compartilha as mesmas entradas validadas de gráficos entre consumidores, gerando somente o payload inerte da página com um ID de montagem único. A apresentação compacta é estática, usa tema/idioma e slideshow existentes e não altera a figura salva. A interatividade completa pertence ao relatório.
 
-Cada métrica de showcase possui `label` (chave de tradução), `format`, `decimals` (0–6), `operation` e `operands`. Operandos referem-se a um artefato declarado em `outputs/`: o seletor JSON `{file, keys, divisor}` percorre chaves explícitas de objeto e divide por um fator numérico positivo de normalização; o seletor CSV `{file, match, column}` exige exatamente uma linha correspondente a colunas com valores de string. `value` com um operando e formato `number` renderiza o valor; `relative_change` com dois operandos (atual, anterior) e `signed_percent` renderiza `(current/previous - 1) * 100`, rejeitando denominadores zero e números não finitos. Separadores decimais por idioma são aplicados na apresentação. Nenhuma expressão arbitrária, execução Python, leitura de dataset ou regra de negócio específica do projeto é permitida no EP. Autores do projeto são responsáveis pela seleção e normalizadores, significado das métricas e texto editorial. Entradas de gráficos e arquivos de saída permanecem inalterados; nenhuma regeneração de dados é realizada.
+Cada métrica de showcase possui apenas `label` (chave de tradução) e `metric` (referência a uma definição em `report.metrics`). A definição canônica possui `format`, `decimals` (0–6), `operation` e `operands`. Operandos referem-se a um artefato declarado em `outputs/`: o seletor JSON `{file, keys, divisor}` percorre chaves explícitas de objeto e divide por um fator numérico positivo de normalização; o seletor CSV `{file, match, column}` exige exatamente uma linha correspondente a colunas com valores de string. `value` com um operando e formato `number` renderiza o valor; `relative_change` com dois operandos (atual, anterior) e `signed_percent` renderiza `(current/previous - 1) * 100`, rejeitando denominadores zero e números não finitos. Separadores decimais por idioma são aplicados na apresentação. Nenhuma expressão arbitrária, execução Python, leitura de dataset ou regra de negócio específica do projeto é permitida no EP. Autores do projeto são responsáveis pela seleção e normalizadores, significado das métricas e texto editorial. Entradas de gráficos e arquivos de saída permanecem inalterados; nenhuma regeneração de dados é realizada.
 
-O relatório pode adicionalmente declarar `report.metrics` indexado por identificadores de mensagens `content.<translation_namespace>.*` pertencentes ao projeto. Suas definições usam o mesmo schema de métricas sem `label`. Valores são resolvidos de artefatos declarados antes da renderização do template, não armazenados em translations.json. Inglês usa vírgula para agrupamento e ponto decimal; português brasileiro inverte os separadores, e valores negativos usam o sinal tipográfico de menos. A interpretação narrativa permanece de autoria do projeto. `report.links.knowledge_base` fornece a base canônica do repositório institucional; o projeto declara seus caminhos específicos de referência.
+`report.metrics` é a fonte única das definições numéricas compartilhadas pelo relatório e showcase, indexadas por identificadores de mensagens `content.<translation_namespace>.*` com segmentos semânticos snake_case. Definições não contêm `label`; cada consumidor fornece o rótulo de apresentação. Referências desconhecidas, campos inline antigos e colisões com traduções estáticas são rejeitados. A resolução é armazenada em cache em ProjectEvidence durante o build. Valores são resolvidos de artefatos declarados antes da renderização do template, não armazenados em translations.json. Inglês usa vírgula para agrupamento e ponto decimal; português brasileiro inverte os separadores, e valores negativos usam o sinal tipográfico de menos. A interpretação narrativa permanece de autoria do projeto. `report.links.knowledge_base` fornece a base canônica do repositório institucional; o projeto declara seus caminhos específicos de referência.
 
 Refinamento do relatório: tecnologias do Hero e links externos de origem ficam dentro da visão geral delimitada. O ritmo de seções do relatório usa tokens de fundações compartilhados; H1 do relatório é maior que H2 da seção. Métricas opcionais `band=true` e conclusões `columns=2` preservam padrões genéricos. A grade de evidências compõe gráfico e interpretação centralizada verticalmente em larguras desktop, com ordem inversa explícita por consumidor e empilhamento com gráfico primeiro abaixo de desktop. Conclusões de duas colunas usam títulos menores, espaço mínimo equivalente a duas linhas de título e comentários dentro do corpo expansível. Prévias de artefatos exibem caminho original como eyebrow acima de título e descrição compactos; imagens preservam proporções originais. References separa links de fontes e técnicos, com faixa de métodos centralizada em largura total. Links de origem do Hero preservam movimento diagonal nativo e linha inferior neutra ao tema, com cobre em hover e foco por teclado. Na baseline de origem atual, badges de licença de código/conteúdo resolvem os arquivos de licença da raiz do Portfolio. A migração aprovada exige que ambos os destinos de badges específicos de idioma resolvam as seções aplicáveis do par global de licenças EP; preserve o texto MIT local do Portfolio. Licenças de datasets permanecem declaradas pelo conteúdo da fonte. Valide destinos localizados antes de remover o antigo arquivo de licença de conteúdo.
 
 Resumos de validação combinam texto com faixas integradas de métricas no desktop, com um único separador externo e conteúdo empilhado abaixo do breakpoint desktop existente. Espaçamentos de evidências separam gráfico e texto sem linhas verticais adicionais; Artifact Explorer alinha seus painéis ao topo.
 
-Badges gerais de licença de código autoral e conteúdo autoral são herdados da raiz do Portfolio (MIT e CC BY-NC 4.0). `report.licenses` fornece os badges herdados ordenados; `report.license_exceptions` mapeia opcionalmente qualquer um dos IDs gerais de badges para motivo não vazio de exclusão. Badges excluídos não podem também ser declarados explicitamente. Dados, mídias e marcas de terceiros não são licenciados por herança; suas declarações e direitos permanecem independentes. Chaves de tradução e métricas numéricas pertencentes ao projeto usam `content.<translation_namespace>.*`; o namespace é declarado em metadados v2 e único no registro.
+Badges gerais de licença de código autoral e conteúdo autoral são herdados da raiz do Portfolio (MIT e CC BY-NC 4.0). `report.licenses` fornece os badges herdados ordenados; `report.license_exceptions` mapeia opcionalmente qualquer um dos IDs gerais de badges para motivo não vazio de exclusão. Badges excluídos não podem também ser declarados explicitamente. Dados, mídias e marcas de terceiros não são licenciados por herança; suas declarações e direitos permanecem independentes. Chaves de tradução e métricas numéricas pertencentes ao projeto usam `content.<translation_namespace>.*`; o namespace é declarado em metadados v3 e único no registro.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

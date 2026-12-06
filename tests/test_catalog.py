@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from catalog import load_projects
+from test_builder import registry_collections
 
 
 class CatalogTests(unittest.TestCase):
@@ -21,15 +22,15 @@ class CatalogTests(unittest.TestCase):
         (self.root / 'config').mkdir()
         for name in ('README.md', 'README.pt-BR.md', 'analysis.ipynb'):
             (self.project / name).write_text('fixture', encoding='utf-8')
-        self.registry = {'schema_version': 2, 'projects': [{'path': self.path, 'featured': True}]}
+        self.registry = {'schema_version': 3, 'legal': {'privacy': 'legal/privacy.html', 'terms': 'legal/terms.html'}, 'collections': registry_collections(), 'topics': [{'id':'analytics','label':{'en':'Analytics','pt-BR':'Análise'}}], 'domains': [{'id':'analytics','label':{'en':'Analytics','pt-BR':'Análise'}}, {'id':'forecasting','label':{'en':'Forecasting','pt-BR':'Previsão'}}], 'projects': [{'id': 'example', 'source_path': self.path, 'collection_id': 'selected', 'published': True, 'featured_order': None, 'route': self.path + '/reports/index.html', 'primary_domain_id': None, 'secondary_domain_ids': []}]}
         self.metadata = {'schema_version': 1, 'name': {'en':'Title','pt-BR':'Título'},
             'description': {'en':'Description','pt-BR':'Descrição'},
-            'topics': [{'id':'analytics','label':{'en':'Analytics','pt-BR':'Análise'}}],
+            'topic_ids': ['analytics'],
             'technologies':['python'], 'documentation':{'en':'README.md','pt-BR':'README.pt-BR.md'},
             'notebook':'analysis.ipynb'}
 
     def write(self):
-        (self.root / 'config/projects.json').write_text(json.dumps(self.registry), encoding='utf-8')
+        (self.root / 'config/registry.json').write_text(json.dumps(self.registry), encoding='utf-8')
         (self.project / 'project.json').write_text(json.dumps(self.metadata), encoding='utf-8')
 
     def reject(self):
@@ -39,14 +40,14 @@ class CatalogTests(unittest.TestCase):
 
     def test_valid(self):
         self.write()
-        self.assertEqual(load_projects(self.root)[0]['path'], self.path)
+        self.assertEqual(load_projects(self.root)[0]['source_path'], self.path)
 
     def test_duplicate_project(self):
         self.registry['projects'] *= 2
         self.reject()
 
     def test_invalid_path(self):
-        self.registry['projects'][0]['path'] = '../outside'
+        self.registry['projects'][0]['source_path'] = '../outside'
         self.reject()
 
     def test_missing_locale(self):
@@ -72,7 +73,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_duplicate_json_key(self):
         self.write()
-        (self.root / 'config/projects.json').write_text('{"schema_version":2,"schema_version":2,"projects":[]}', encoding='utf-8')
+        (self.root / 'config/registry.json').write_text('{"schema_version":3,"schema_version":3,"projects":[]}', encoding='utf-8')
         with self.assertRaises(ValueError):
             load_projects(self.root)
 
@@ -83,6 +84,123 @@ class CatalogTests(unittest.TestCase):
     def test_duplicate_technology(self):
         self.metadata['technologies'] = ['python','python']
         self.reject()
+
+    def test_independent_identity_collection_and_location(self):
+        entry = self.registry['projects'][0]
+        entry.update(id='stable_id', collection_id='learning', route='historical/example/reports/index.html')
+        self.write()
+        record = load_projects(self.root)[0]
+        self.assertEqual(record['id'], 'stable_id')
+        self.assertEqual(record['source_path'], self.path)
+        self.assertEqual(record['collection_id'], 'learning')
+        self.assertEqual(record['collection_label'], {'en': 'Learning Lab', 'pt-BR': 'Laboratório'})
+        self.assertEqual(record['route'], 'historical/example/reports/index.html')
+
+    def test_invalid_featured_orders(self):
+        for value in (True, False, 0, -1, 1.5, '1'):
+            with self.subTest(value=value):
+                self.registry['projects'][0]['featured_order'] = value
+                self.reject()
+
+    def test_draft_cannot_be_featured(self):
+        self.registry['projects'][0].update(published=False, featured_order=1)
+        self.reject()
+
+    def test_duplicate_identity_source_route_and_feature_order(self):
+        entry = self.registry['projects'][0]
+        other = dict(entry, id='other', source_path='learning_labs/other', route='learning_labs/other/reports/index.html', published=False)
+        for field in ('id', 'source_path', 'route'):
+            with self.subTest(field=field):
+                self.registry['projects'] = [entry, dict(other, **{field: entry[field]})]
+                self.reject()
+        self.registry['projects'] = [dict(entry, featured_order=2), dict(other, published=True, featured_order=2)]
+        self.reject()
+
+    def test_draft_without_metadata_is_excluded(self):
+        self.registry['projects'].append(dict(self.registry['projects'][0], id='future', source_path='learning_labs/future', route='learning_labs/future/reports/index.html', published=False))
+        self.write()
+        self.assertEqual([record['id'] for record in load_projects(self.root)], ['example'])
+
+    def test_invalid_collection_descriptors(self):
+        from copy import deepcopy
+        valid = deepcopy(self.registry)
+        for kind in ('duplicate', 'reserved', 'missing_locale', 'unknown_reference'):
+            self.registry = deepcopy(valid)
+            with self.subTest(kind=kind):
+                if kind == 'duplicate':
+                    self.registry['collections'].append(self.registry['collections'][0])
+                elif kind == 'reserved':
+                    self.registry['collections'][0]['id'] = 'all'
+                elif kind == 'missing_locale':
+                    del self.registry['collections'][0]['label']['pt-BR']
+                else:
+                    self.registry['projects'][0]['collection_id'] = 'unknown'
+                self.reject()
+
+    def test_topics_resolve_from_registry(self):
+        self.write()
+        record = load_projects(self.root)[0]
+        self.assertEqual(record['topic_ids'], ['analytics'])
+        self.assertEqual(record['topics'], self.registry['topics'])
+        self.registry['topics'][0]['label']['en'] = 'Updated analytics'
+        self.write()
+        self.assertEqual(load_projects(self.root)[0]['topics'][0]['label']['en'], 'Updated analytics')
+
+    def test_invalid_topic_references(self):
+        for value in (['unknown'], ['analytics', 'analytics'], [True], 'analytics'):
+            with self.subTest(value=value):
+                self.metadata['topic_ids'] = value
+                self.reject()
+
+    def test_invalid_topic_descriptors(self):
+        from copy import deepcopy
+        original = deepcopy(self.registry['topics'])
+        for case in ('duplicate', 'missing_locale', 'invalid_id'):
+            with self.subTest(case=case):
+                self.registry['topics'] = deepcopy(original)
+                if case == 'duplicate':
+                    self.registry['topics'].append(deepcopy(original[0]))
+                elif case == 'missing_locale':
+                    del self.registry['topics'][0]['label']['pt-BR']
+                else:
+                    self.registry['topics'][0]['id'] = 'Invalid Topic'
+                self.reject()
+
+    def test_professional_domain_references(self):
+        entry = self.registry['projects'][0]
+        entry.update(primary_domain_id='analytics', secondary_domain_ids=['forecasting'])
+        self.write()
+        record = load_projects(self.root)[0]
+        self.assertEqual(record['primary_domain_id'], 'analytics')
+        self.assertEqual(record['secondary_domain_ids'], ['forecasting'])
+        self.assertEqual(record['domains'], self.registry['domains'])
+        self.assertEqual(record['topic_ids'], ['analytics'])
+        entry.update(primary_domain_id=None, secondary_domain_ids=[])
+        self.write()
+        self.assertEqual(load_projects(self.root)[0]['domains'], [])
+
+    def test_invalid_professional_domains(self):
+        entry = self.registry['projects'][0]
+        for primary, secondary in (('unknown', []), (True, []), ('analytics', ['analytics']),
+                                   (None, ['unknown']), (None, ['forecasting','forecasting']),
+                                   (None, [True]), (None, 'forecasting')):
+            with self.subTest(primary=primary, secondary=secondary):
+                entry.update(primary_domain_id=primary, secondary_domain_ids=secondary)
+                self.reject()
+
+    def test_invalid_domain_descriptors(self):
+        from copy import deepcopy
+        original = deepcopy(self.registry['domains'])
+        for case in ('duplicate', 'missing_locale', 'invalid_id'):
+            with self.subTest(case=case):
+                self.registry['domains'] = deepcopy(original)
+                if case == 'duplicate':
+                    self.registry['domains'].append(deepcopy(original[0]))
+                elif case == 'missing_locale':
+                    del self.registry['domains'][0]['label']['pt-BR']
+                else:
+                    self.registry['domains'][0]['id'] = 'Invalid Domain'
+                self.reject()
 
     def test_unknown_field(self):
         self.metadata['report'] = 'unapproved.html'

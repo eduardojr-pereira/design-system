@@ -21,6 +21,8 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       TMPDIR: /tmp
+      # Immutable Portfolio reference validated with this EP integration.
+      PORTFOLIO_COMMIT: 'a1259bee131b6a53e07954492e0c2c7d6a0a8d73'
 
     steps:
       - name: Check out Brand Assets
@@ -33,7 +35,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: eduardojr-pereira/data-science-portfolio
-          ref: 11d7a1573848c5cda798d82088e70ce4becab80f
+          ref: ${{ env.PORTFOLIO_COMMIT }}
           path: portfolio
           persist-credentials: false
 
@@ -41,7 +43,7 @@ jobs:
         run: |
           test "$(git -C brand rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C portfolio rev-parse HEAD)" = \
-            "11d7a1573848c5cda798d82088e70ce4becab80f"
+            "$PORTFOLIO_COMMIT"
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -53,10 +55,38 @@ jobs:
         with:
           node-version: '24.23.0'
 
+      - name: Resolve registered integration reference
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PYCODE'
+          import json
+          import os
+          from pathlib import Path
+          import re
+
+          root = Path(os.environ['GITHUB_WORKSPACE']) / 'portfolio'
+          registry = json.loads((root / 'config/registry.json').read_text(encoding='utf-8'))
+          matches = [p for p in registry['projects'] if p['id'] == 'bike_sharing' and p['published']]
+          if len(matches) != 1:
+              raise SystemExit('Expected one published Bike Sharing integration reference')
+          record = matches[0]
+          for key in ('source_path', 'route'):
+              value = record[key]
+              if not re.fullmatch(r'[A-Za-z0-9_./-]+', value) or any(part in ('', '.', '..') for part in value.split('/')):
+                  raise SystemExit(f'Unsafe registry path: {key}')
+          project = (root / record['source_path']).resolve()
+          if not project.is_relative_to(root.resolve()) or not project.is_dir():
+              raise SystemExit('Reference project escapes checkout or is absent')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:
+              stream.write(f"REFERENCE_PROJECT={project}\nREFERENCE_REPORT_ROUTE={record['route']}\n")
+          PYCODE
+
       - name: Install canonical test dependencies
         working-directory: brand
         run: |
-          python -m pip install -r requirements_test.txt
+          python -m pip install -r requirements_test.txt \
+            -r "$REFERENCE_PROJECT/requirements_validation.txt"
           python -m pip check
 
       - name: Install Playwright Chromium
@@ -66,6 +96,7 @@ jobs:
         run: |
           python --version
           node --version
+          test "$(node --version)" = "v24.23.0"
 
           browser="$(python - <<'PY'
           from playwright.sync_api import sync_playwright
@@ -83,7 +114,6 @@ jobs:
         run: |
           python -B tools/builder.py \
             --source "$GITHUB_WORKSPACE/portfolio" \
-            --plan "$GITHUB_WORKSPACE/portfolio/config/site-plan.json" \
             --output "$RUNNER_TEMP/ci-site" \
             --complete-site
 
@@ -105,8 +135,37 @@ jobs:
             exit 1
           fi
 
+      - name: Validate formal schemas
+        working-directory: brand
+        run: python -B tools/check_schemas.py --source "$GITHUB_WORKSPACE/portfolio"
+
+      - name: Regenerate and verify reference scientific evidence
+        working-directory: brand
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B "$REFERENCE_PROJECT/prepare_charts.py" \
+            --project "$REFERENCE_PROJECT" \
+            --output "$RUNNER_TEMP/ci-charts"
+          python -B "$REFERENCE_PROJECT/tests/test_chart_specs.py" \
+            --project "$REFERENCE_PROJECT" \
+            --prepared "$RUNNER_TEMP/ci-charts" \
+            --brand "$GITHUB_WORKSPACE/brand"
+
+      - name: Verify real-site responsive report and Landing
+        working-directory: brand
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B tests/test_report_content_browser.py \
+            --site "$RUNNER_TEMP/ci-site" \
+            --report-route "$REFERENCE_REPORT_ROUTE"
+
       - name: Verify source preservation
         if: always()
         run: |
+          set -euo pipefail
           git -C brand diff --exit-code HEAD
           git -C portfolio diff --exit-code HEAD
+          test -z "$(git -C brand status --porcelain=v1 --untracked-files=all)"
+          test -z "$(git -C portfolio status --porcelain=v1 --untracked-files=all)"

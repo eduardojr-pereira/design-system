@@ -1,7 +1,6 @@
 """Responsibility: Test the generic consumer contract with analytical, interactive and independent fixtures.
 Boundaries: Synthetic data only; no real report migration, model execution, or deployment.
 """
-import copy
 import sys
 import unittest
 from pathlib import Path
@@ -9,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from builder import build
-from test_builder import fixture, inventory, bilingual, write_json, report_fixture
+from test_builder import fixture, inventory, bilingual, write_json, report_fixture, registry_entry, technical_metadata
 from validation import read_json
 
 TEMPLATE = '''{# Responsibility: Compose fixture content.
@@ -20,7 +19,7 @@ Boundaries: No shell or preferences. #}
 {% import 'components/web/localization.html' as t %}
 {% import 'components/web/navigation.html' as n %}
 {% macro content(sections, report) %}
-{% call r.section(sections[0],1) %}
+{% call r.section(sections['overview'],1) %}
 <p{{ t.binding(report.description) }}>{{ t.value(report.description) }}</p>
 {{ b.badges(report.technologies) }}
 {{ n.text_link(message('shared.project.documentation'),report.links.documentation.en,false,report.links.documentation['pt-BR']) }}
@@ -38,7 +37,10 @@ def upgrade(source, ident, profile='plain'):
     meta = report_fixture(source, ident)
     prefix = 'content.' + meta['translation_namespace'] + '.'
     local = {lang: {prefix+'play': 'Play' if lang == 'en' else 'Jogar', prefix+'chart': 'Observations' if lang == 'en' else 'Observações', prefix+'fallback': 'Chart unavailable' if lang == 'en' else 'Gráfico indisponível'} for lang in ('en','pt-BR')}
-    write_json(project/'translations.json', local)
+    editorial = read_json(project/'translations.json')
+    for lang in local:
+        editorial[lang].update(local[lang])
+    write_json(project/'translations.json', editorial)
     (project/'content').mkdir(exist_ok=True)
     (project/'content/project_content.html').write_text(TEMPLATE.replace('content.play',prefix+'play'), encoding='utf-8')
     if profile == 'analytical':
@@ -64,7 +66,7 @@ class ReportContentTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.source = self.root/'source'
         self.plan = fixture(self.source)
-        self.ident = self.plan['pages'][1]['project']
+        self.ident = 'learning_labs/demo'
         self.project = self.source/self.ident
         self.meta = upgrade(self.source, self.ident, 'analytical')
         self.plan['pages'][1]['sections'] = []
@@ -80,20 +82,18 @@ class ReportContentTests(unittest.TestCase):
         self.assertFalse(self.output.exists())
 
     def test_three_consumers_one_builder(self):
-        registry = read_json(self.source/'config/projects.json')
+        registry = read_json(self.source/'config/registry.json')
         for ident, profile in [('selected_projects/interactive_example','app'), ('independent_experiments/third_example','plain')]:
             project = self.source/ident
             project.mkdir(parents=True)
             for name in ('README.md','README.pt-BR.md'):
                 (project/name).write_text('fixture')
-            original = copy.deepcopy(self.meta)
-            original['schema_version'] = 1
-            del original['sections'], original['report'], original['translation_namespace']
+            original = technical_metadata()
             write_json(project/'project.json', original)
             upgrade(self.source, ident, profile)
-            registry['projects'].append({'path':ident,'featured':False})
-            self.plan['pages'].append({'route':ident+'/reports/index.html','kind':'report','project':ident,'title':None,'sections':[]})
-        write_json(self.source/'config/projects.json', registry)
+            registry['projects'].append(registry_entry(ident))
+            self.plan['pages'].append({'route':ident+'/reports/index.html','kind':'report','project':registry_entry(ident)['id'],'title':None,'sections':[]})
+        write_json(self.source/'config/registry.json', registry)
         original = inventory(self.source)
         build(self.source, self.plan, self.output)
         paths = inventory(self.output)
@@ -118,40 +118,58 @@ class ReportContentTests(unittest.TestCase):
         build(self.source,self.plan,self.root/'second')
         self.assertEqual(paths,inventory(self.root/'second'))
 
+    def test_public_media_is_independent_of_source_path(self):
+        route = 'selected_projects/demo/reports/index.html'
+        self.plan['pages'][1]['route'] = route
+
+        original = inventory(self.source)
+        build(self.source, self.plan, self.output)
+        paths = inventory(self.output)
+
+        source_path = self.ident + '/outputs/table.csv'
+        public_path = 'selected_projects/demo/outputs/table.csv'
+
+        self.assertEqual(paths[public_path], original[source_path])
+        self.assertNotIn(source_path, paths)
+        self.assertIn(route, paths)
+        self.assertIn(
+            'learning_labs/demo/README',
+            paths[route].decode(),
+        )
+        self.assertEqual(inventory(self.source), original)
+
     def test_three_featured_namespaces(self):
         # Real canonical landing composition, synthetic analytical consumers only.
-        registry=read_json(self.source/'config/projects.json')
-        template=copy.deepcopy(self.meta)
+        registry=read_json(self.source/'config/registry.json')
         for ident in ('selected_projects/second_example','independent_experiments/third_example'):
             project=self.source/ident
             project.mkdir(parents=True)
             for name in ('README.md','README.pt-BR.md'):
                 (project/name).write_text('fixture')
-            meta=copy.deepcopy(template)
-            meta['schema_version']=1
-            for key in ('sections','report','translation_namespace'):
-                del meta[key]
+            meta=technical_metadata()
             write_json(project/'project.json',meta)
             upgrade(self.source,ident,'analytical')
-            registry['projects'].append({'path':ident,'featured':True})
-            self.plan['pages'].append({'route':ident+'/reports/index.html','kind':'report','project':ident,'title':None,'sections':[]})
-        for entry in registry['projects']:
-            entry['featured']=True
-            ident=entry['path']
+            registry['projects'].append(registry_entry(ident))
+            self.plan['pages'].append({'route':ident+'/reports/index.html','kind':'report','project':registry_entry(ident)['id'],'title':None,'sections':[]})
+        for order, entry in enumerate(reversed(registry['projects']), 1):
+            entry['featured_order'] = order
+            ident=entry['source_path']
             project=self.source/ident
             meta=read_json(project/'project.json')
             prefix='content.'+meta['translation_namespace']+'.'
+            metric_key = prefix+'metric.fixture_value'
+            meta['report']['metrics'] = {metric_key: {'format':'number','decimals':0,'operation':'value',
+                'operands':[{'file':'outputs/table.csv','match':{'x':'1'},'column':'y'}]}}
             meta['showcase']={'frames':[{'chart':'line-chart','caption':prefix+'chart'}],
-                              'metrics':[{'label':prefix+'chart','format':'number','decimals':0,'operation':'value',
-                                          'operands':[{'file':'outputs/table.csv','match':{'x':'1'},'column':'y'}]}]}
+                              'metrics':[{'label':prefix+'chart','metric':metric_key}]}
             write_json(project/'project.json',meta)
-        write_json(self.source/'config/projects.json',registry)
+        write_json(self.source/'config/registry.json',registry)
         self.plan['landing_content']=True
         old_legal=self.plan['legal']
         self.plan['legal']={'privacy':'legal/privacy.html','terms':'legal/terms.html'}
         for item in self.plan['pages']:
             if item['kind']=='report':
-                item.update(route=item['project']+'/reports/index.html',title=None,sections=[])
+                item.update(route=next(entry['route'] for entry in registry['projects'] if entry['id'] == item['project']),title=None,sections=[])
             else:
                 for key,route in old_legal.items():
                     if item['route']==route: item['route']=self.plan['legal'][key]
@@ -162,6 +180,32 @@ class ReportContentTests(unittest.TestCase):
         for namespace in ('demo','second_example','third_example'):
             self.assertIn('content.'+namespace+'.chart',html)
         self.assertEqual(html.count('data-ui-plotly-compact'),3)
+        for ident in ('demo','second_example','third_example'):
+            self.assertIn('content.landing.project.'+ident+'.title', html)
+        self.assertNotIn('content.landing.project.0.title', html)
+        self.assertIn('class="ui-catalog__area" hidden', html)
+        for collection_id in ('selected', 'learning', 'independent'):
+            self.assertIn(f'data-collection="{collection_id}"', html)
+            self.assertIn('content.landing.collection.' + collection_id + '.filter_label', html)
+        mounts = [html.index(f'id="selected-{index}-0"') for index in (2, 1, 0)]
+        self.assertEqual(mounts, sorted(mounts))
+        card_start = html.index('id="all-projects"')
+        cards = [html.index(f'href="{route}"', card_start) for route in ('learning_labs/demo/reports/index.html', 'selected_projects/second_example/reports/index.html', 'independent_experiments/third_example/reports/index.html')]
+        self.assertEqual(cards, sorted(cards))
+
+    def test_derived_plan_excludes_unpublished_projects(self):
+        registry = read_json(self.source/'config/registry.json')
+        registry['projects'].append(registry_entry('independent_experiments/private_draft', published=False))
+        registry['topics'].append({'id':'unused_topic','label':bilingual('Unused topic','Tema não utilizado')})
+        write_json(self.source/'config/registry.json', registry)
+        pages, _ = build(self.source, None, self.output, complete_site=True)
+        self.assertEqual(pages, 4)
+        files = inventory(self.output)
+        self.assertIn('learning_labs/demo/reports/index.html', files)
+        self.assertNotIn('private_draft', '\n'.join(files))
+        self.assertNotIn('private_draft', files['index.html'].decode())
+        self.assertNotIn('unused_topic', files['index.html'].decode())
+        self.assertNotIn('data-ui-carousel-track', files['index.html'].decode())
 
     def test_plain_report_needs_no_runtime(self):
         upgrade(self.source,self.ident)
@@ -173,8 +217,123 @@ class ReportContentTests(unittest.TestCase):
         self.reject('sections belong to project metadata')
 
     def test_sections_order(self):
-        self.meta['sections'].append({'id':'missing','label':bilingual('Second'),'title':bilingual('Second'),'description':None})
+        self.meta['sections'].append({'id':'missing','label':self.meta['sections'][0]['label'],'title':self.meta['title'],'description':None})
         self.reject('navigation order')
+
+    def test_editorial_references_resolve_from_single_dictionary(self):
+        from catalog import load_projects
+        translations = read_json(self.project/'translations.json')
+        for lang in translations:
+            translations[lang][self.meta['title']] = 'Updated fixture title'
+        write_json(self.project/'translations.json', translations)
+        record = load_projects(self.source)[0]
+        self.assertEqual(record['title']['en'], 'Updated fixture title')
+        self.assertEqual(record['name']['pt-BR'], 'Updated fixture title')
+        self.assertEqual(record['sections'][0]['title']['en'], 'Updated fixture title')
+        build(self.source, self.plan, self.output)
+        self.assertIn('Updated fixture title', (self.output/'reports/demo/index.html').read_text())
+
+    def test_invalid_editorial_reference(self):
+        for value, error in (('content.other.title', 'outside project namespace'),
+                             ('content.demo.missing', 'complete message'),
+                             (bilingual('Inline copy'), 'outside project namespace')):
+            with self.subTest(value=value):
+                self.meta['title'] = value
+                self.reject(error)
+
+    def test_reject_editorial_message_with_arguments(self):
+        translations = read_json(self.project/'translations.json')
+        for lang in translations:
+            translations[lang][self.meta['description']] = 'Value {count}'
+        write_json(self.project/'translations.json', translations)
+        self.reject('complete message')
+
+    def test_semantic_sections_and_navigation_subset(self):
+        self.meta['sections'].insert(0, {'id':'extra_details',
+            'label':self.meta['sections'][0]['label'], 'title':self.meta['title'],
+            'description':None, 'navigable':False})
+        self.save()
+        template = TEMPLATE.replace("{% call r.section(sections['overview'],1) %}",
+            "{% for section in sections.values() %}{% call r.section(section,1) %}{% if section.id == 'overview' %}")
+        template = template.replace('{% endcall %}\n{% endmacro %}', '{% endif %}{% endcall %}{% endfor %}\n{% endmacro %}')
+        (self.project/'content/project_content.html').write_text(template,encoding='utf-8')
+        build(self.source,self.plan,self.output)
+        html=(self.output/'reports/demo/index.html').read_text(encoding='utf-8')
+        self.assertLess(html.index('id="extra-details"'),html.index('id="overview"'))
+        self.assertIn('id="extra-details" aria-labelledby=',html)
+        self.assertNotIn('href="#extra-details"',html)
+        self.assertIn('id="overview" data-ui-section',html)
+        self.assertIn('href="#overview"',html)
+        for key in ('content.section.overview.title','content.section.extra_details.title'):
+            self.assertIn(key,html)
+        self.meta['sections'].reverse()
+        self.meta['sections'][0]['navigable']=False
+        self.save()
+        output=self.root/'reordered'
+        build(self.source,self.plan,output)
+        html=(output/'reports/demo/index.html').read_text(encoding='utf-8')
+        self.assertLess(html.index('id="overview"'),html.index('id="extra-details"'))
+        self.assertNotIn('href="#overview"',html)
+        self.assertNotIn('href="#extra-details"',html)
+        self.assertIn('content.section.overview.title',html)
+
+    def test_invalid_navigation_selection(self):
+        self.meta['sections'][0]['navigable']='false'
+        self.reject('Invalid section navigation selection')
+
+    def test_invalid_semantic_section_id(self):
+        original = self.meta['sections'][0]['id']
+        for ident in ('extra-details', 'extra__details', 'ExtraDetails', 'extra_', 'top'):
+            with self.subTest(ident=ident):
+                self.meta['sections'][0]['id'] = ident
+                self.reject('Invalid/duplicate project section ID')
+        self.meta['sections'][0]['id'] = original
+
+    def test_duplicate_semantic_section_id(self):
+        self.meta['sections'].append(dict(self.meta['sections'][0]))
+        self.reject('Invalid/duplicate project section ID')
+
+    def test_non_navigable_section_still_requires_content(self):
+        self.meta['sections'].append({**self.meta['sections'][0],'id':'missing','navigable':False})
+        self.reject('declared content or navigation order')
+
+    def test_metric_reference_uses_canonical_definition(self):
+        from catalog import load_projects
+        from project_evidence import ProjectEvidence
+        key = 'content.demo.metric.fixture_value'
+        self.meta['report']['metrics'] = {key: {'format':'number','decimals':0,'operation':'value',
+            'operands':[{'file':'outputs/table.csv','match':{'x':'1'},'column':'y'}]}}
+        self.save()
+        evidence = ProjectEvidence(self.source, load_projects(self.source)[0])
+        first = evidence.metric_value(key)
+        self.assertEqual(first, {'en':'2','pt-BR':'2'})
+        self.assertIs(first, evidence.metric_value(key))
+        for invalid in ('content.other.metric.fixture_value', 'content.demo.metric.absent', []):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, 'Unknown declared metric'):
+                evidence.metric_value(invalid)
+        build(self.source,self.plan,self.output)
+        self.assertIn(key, (self.output/'reports/demo/index.html').read_text(encoding='utf-8'))
+
+    def test_unknown_showcase_metric(self):
+        self.meta['showcase'] = {'frames':[{'chart':'line-chart','caption':'content.demo.chart'}],
+            'metrics':[{'label':'content.demo.chart','metric':'content.demo.metric.absent'}]}
+        self.reject('Unknown declared metric')
+
+    def test_reject_inline_showcase_metric(self):
+        self.meta['showcase'] = {'frames':[{'chart':'line-chart','caption':'content.demo.chart'}],
+            'metrics':[{'label':'content.demo.chart','format':'number','decimals':0,'operation':'value',
+            'operands':[{'file':'outputs/table.csv','match':{'x':'1'},'column':'y'}]}]}
+        self.reject('showcase metric')
+
+    def test_metric_translation_collision(self):
+        self.meta['report']['metrics'] = {'content.demo.chart': {'format':'number','decimals':0,'operation':'value',
+            'operands':[{'file':'outputs/table.csv','match':{'x':'1'},'column':'y'}]}}
+        self.reject('Report metric collides')
+
+    def test_invalid_metric_identity(self):
+        self.meta['report']['metrics'] = {'content.demo.metric.bad-key': {'format':'number','decimals':0,'operation':'value',
+            'operands':[{'file':'outputs/table.csv','match':{'x':'1'},'column':'y'}]}}
+        self.reject('Invalid metric key')
 
     def test_no_inline_script(self):
         (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{% endcall %}','<script>alert(1)</script>{% endcall %}'))
@@ -272,15 +431,15 @@ class ReportContentTests(unittest.TestCase):
         self.reject('reserved or foreign namespace')
 
     def test_duplicate_namespace_rejected(self):
-        registry=read_json(self.source/'config/projects.json')
+        registry=read_json(self.source/'config/registry.json')
         ident='independent_experiments/other'
         project=self.source/ident
         project.mkdir(parents=True)
         for name in ('README.md','README.pt-BR.md'):
             (project/name).write_text('fixture')
         write_json(project/'project.json',self.meta)
-        registry['projects'].append({'path':ident,'featured':False})
-        write_json(self.source/'config/projects.json',registry)
+        registry['projects'].append(registry_entry(ident))
+        write_json(self.source/'config/registry.json',registry)
         self.reject('duplicate project translation namespace')
 
     def test_missing_declared_license_file(self):

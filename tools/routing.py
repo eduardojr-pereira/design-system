@@ -45,14 +45,23 @@ def relative_href(page, target):
     return posixpath.relpath(target, posixpath.dirname(page) or '.')
 
 
-def project_report_path(project):
-    return page_path(project + '/reports/index.html')
+def report_public_root(route, source_path):
+    """Resolve the public media root independently of the source path.
+
+    Legacy selective plans may use noncanonical report routes.
+    Canonical reports derive their media root from the public route.
+    """
+    suffix = '/reports/index.html'
+    route = page_path(route)
+    if route.endswith(suffix):
+        return path_name(route.removesuffix(suffix))
+    return path_name(source_path)
 
 
 def project_source_links(repository, record):
     """Resolve public source/documentation links from the same validated project metadata."""
     repo = repository.rstrip('/')
-    project = quote(record['path'], safe='/')
+    project = quote(record['source_path'], safe='/')
     base = repo + '/blob/main/' + project + '/'
     return {'source': repo + '/tree/main/' + project,
             'notebook': base + quote(record['notebook']) if record['notebook'] else None,

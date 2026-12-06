@@ -4,8 +4,8 @@
 {% import 'components/web/editorial.html' as e %}
 {% import 'components/web/navigation.html' as n %}
 {% from 'components/web/badges.html' import badges %}
-{% macro hero_projects(project, id='project-intro') -%}
-<section class="ui-project-hero ui-project-flow ui-container ui-container--wide" id="{{ id }}" data-ui-section aria-labelledby="{{ id }}-title">
+{% macro hero_projects(project, id='project-intro', navigable=true) -%}
+<section class="ui-project-hero ui-project-flow ui-container ui-container--wide" id="{{ id }}"{% if navigable %} data-ui-section{% endif %} aria-labelledby="{{ id }}-title">
 <div class="ui-project-hero__meta" data-motion="fade" data-scroll-trigger="once">
 {{ e.eyebrow(project.category) }}
 </div>

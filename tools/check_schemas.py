@@ -3,12 +3,14 @@ Boundaries: No installation, build-time dependency, file mutation, project disco
 """
 import argparse
 from pathlib import Path
+from builder import derive_plan
+from catalog import load_registry
 from validation import local_file, read_json
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def check(source, plan_path=None):
+def check(source):
     from jsonschema import Draft202012Validator
     schemas = {}
     for path in sorted((ROOT/'schemas').glob('*.schema.json')):
@@ -24,19 +26,24 @@ def check(source, plan_path=None):
         schemas[name].validate(data)
         checked.append(str(path))
         return data
-    registry=verify('registry',local_file(source,'config/projects.json'))
-    verify('site_plan',plan_path if plan_path is not None else local_file(source,'config/site-plan.json'))
+    registry = load_registry(source)
+    schemas['registry'].validate(registry)
+    checked.append(str(local_file(source, 'config/registry.json')))
+    schemas['site_plan'].validate(derive_plan(registry))
+    checked.append('derived site plan (in memory)')
     for record in registry['projects']:
-        meta_path=local_file(source,record['path']+'/project.json')
+        if not record['published']:
+            continue
+        meta_path=local_file(source,record['source_path']+'/project.json')
         project=meta_path.parent
         meta=verify('project',meta_path)
-        if meta['schema_version']==2:
+        if meta['schema_version']==3:
             verify('project_translations',local_file(project,'translations.json'))
             for chart in meta['report']['charts']:
                 verify('chart',local_file(project,chart['path']))
     # Negative structural controls. Cross-file semantics remain in domain validators.
     for schema, data in [('registry',{'schema_version':1,'projects':[]}),
-                         ('project',{'schema_version':2}),
+                         ('project',{'schema_version':3}),
                          ('site_plan',{'schema_version':1,'legal':{},'pages':[]}),
                          ('project_translations',{'en':{'content.title':'x'},'pt-BR':{'content.title':'x'}}),
                          ('chart',{'figure':{'data':[]},'translations':{},'colors':[],'palette':None})]:
@@ -49,6 +56,5 @@ if __name__=='__main__':
     import json
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',type=Path,required=True)
-    parser.add_argument('--plan',type=Path)
     args=parser.parse_args()
-    print(json.dumps(check(args.source.resolve(),args.plan),indent=2,ensure_ascii=False))
+    print(json.dumps(check(args.source.resolve()),indent=2,ensure_ascii=False))
