@@ -136,7 +136,7 @@ Run `python -B tests/test_report_content.py` and `python -B tests/test_report_co
 
 ## Selected-project evidence contract
 
-**Responsibility — `project.json` `showcase`:** select evidence from the project's existing declared chart IDs and output artifacts, in display order. **Boundaries:** no chart data, copied metric values, institutional text, runtime code or additional registry. The registry non-null `featured_order` is authoritative for selection and feature order. A featured record must have the v3 contract and nonempty `frames` and `metrics`; non-featured projects need no showcase.
+**Responsibility — `project.json` `showcase`:** select evidence from the project's existing declared chart IDs and output artifacts, in display order. **Boundaries:** no chart data, copied metric values, institutional text, runtime code or additional registry. The registry non-null `featured_order` determines feature order; only records in the selected collection are eligible for the Selected Projects section. A featured record must have the v3 contract and nonempty `frames` and `metrics`; non-featured projects need no showcase.
 
 Each frame has `chart` (a unique ID from `report.charts`) and `caption` (a project translation key). `tools/project_evidence.py` shares the same validated chart inputs between consumers, generating only the inert page payload with a unique mount ID. The compact presentation is static, uses the existing theme/locale and slideshow, and does not mutate the saved figure. Full interactivity belongs to the report.
 

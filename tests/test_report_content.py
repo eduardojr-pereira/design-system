@@ -152,6 +152,7 @@ class ReportContentTests(unittest.TestCase):
             registry['projects'].append(registry_entry(ident))
             self.plan['pages'].append({'route':ident+'/reports/index.html','kind':'report','project':registry_entry(ident)['id'],'title':None,'sections':[]})
         for order, entry in enumerate(reversed(registry['projects']), 1):
+            entry['collection_id'] = 'selected'
             entry['featured_order'] = order
             ident=entry['source_path']
             project=self.source/ident
@@ -185,13 +186,26 @@ class ReportContentTests(unittest.TestCase):
         self.assertNotIn('content.landing.project.0.title', html)
         self.assertIn('class="ui-catalog__area" hidden', html)
         for collection_id in ('selected', 'learning', 'independent'):
-            self.assertIn(f'data-collection="{collection_id}"', html)
             self.assertIn('content.landing.collection.' + collection_id + '.filter_label', html)
         mounts = [html.index(f'id="selected-{index}-0"') for index in (2, 1, 0)]
         self.assertEqual(mounts, sorted(mounts))
         card_start = html.index('id="all-projects"')
         cards = [html.index(f'href="{route}"', card_start) for route in ('learning_labs/demo/reports/index.html', 'selected_projects/second_example/reports/index.html', 'independent_experiments/third_example/reports/index.html')]
         self.assertEqual(cards, sorted(cards))
+
+        # Collection eligibility must not depend on source paths or feature order.
+        registry['projects'][0]['collection_id'] = 'learning'
+        registry['projects'][2]['collection_id'] = 'independent'
+        write_json(self.source/'config/registry.json', registry)
+        mixed = self.root/'mixed'
+        build(self.source, self.plan, mixed, complete_site=True)
+        html = (mixed/'index.html').read_text(encoding='utf-8')
+        self.assertEqual(html.count('data-ui-plotly-compact'), 1)
+        self.assertIn('id="selected-1-0"', html)
+        self.assertNotIn('id="selected-0-0"', html)
+        self.assertNotIn('id="selected-2-0"', html)
+        for collection_id in ('selected', 'learning', 'independent'):
+            self.assertIn(f'data-collection="{collection_id}"', html)
 
     def test_derived_plan_excludes_unpublished_projects(self):
         registry = read_json(self.source/'config/registry.json')
@@ -205,7 +219,13 @@ class ReportContentTests(unittest.TestCase):
         self.assertNotIn('private_draft', '\n'.join(files))
         self.assertNotIn('private_draft', files['index.html'].decode())
         self.assertNotIn('unused_topic', files['index.html'].decode())
-        self.assertNotIn('data-ui-carousel-track', files['index.html'].decode())
+        html = files['index.html'].decode()
+        self.assertNotIn('data-ui-carousel-track', html)
+        section = html.split('id="selected-works"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('Coming soon', section)
+        self.assertIn('id="landing-selected-title"', section)
+        self.assertIn('href="#selected-works"', html)
+        self.assertIn('Em breve', html)
 
     def test_plain_report_needs_no_runtime(self):
         upgrade(self.source,self.ident)

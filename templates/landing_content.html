@@ -21,7 +21,7 @@
         </button>
       </div>
     </div>
-    {% if landing.selected %}<div class="ui-landing-hero__orbit" data-motion="fade" data-scroll-trigger="load">{{ b.orbit_link('hero-selected',message('shared.action.explore'),message('shared.action.explore_ring'),'#selected-works') }}</div>{% endif %}
+    <div class="ui-landing-hero__orbit" data-motion="fade" data-scroll-trigger="load">{{ b.orbit_link('hero-selected',message('shared.action.explore'),message('shared.action.explore_ring'),'#selected-works') }}</div>
   </div>
   <div class="ui-landing-hero__bottom" data-motion="fade" data-scroll-trigger="load">
     <div class="ui-landing-hero__cv">{{ b.cv_action() }}</div>
@@ -29,7 +29,7 @@
   </div>
 </section>
 <section class="ui-landing-section ui-landing-selected ui-container ui-container--wide" id="selected-works" data-ui-section aria-labelledby="landing-selected-title">
-  {{ i.selected_projects(landing.selected,true,message('shared.action.selected'),c['selected.description'],'landing-selected-title') }}
+  {{ i.selected_projects(landing.selected,true,message('shared.action.selected'),c['selected.description'] if landing.selected else c['selected.empty'],'landing-selected-title') }}
 </section>
 <section class="ui-landing-section ui-landing-catalog ui-container ui-container--wide" id="all-projects" data-ui-section aria-labelledby="landing-catalog-title">
   {{ e.section_heading(message('shared.nav.all_projects'),c['catalog.description'],'landing-catalog-title',section_motion=true,align='end') }}

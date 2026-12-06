@@ -136,7 +136,7 @@ Execute `python -B tests/test_report_content.py` e `python -B tests/test_report_
 
 ## Contrato de evidências dos projetos selecionados
 
-**Responsabilidade — `project.json` `showcase`:** selecionar evidências a partir de IDs de gráficos e artefatos de saída existentes declarados do projeto, em ordem de exibição. **Limites:** sem dados de gráficos, valores de métricas copiados, texto institucional, código de runtime ou registro adicional. A ordem `featured_order` não nula do registro é a autoridade para seleção e ordenação dos destaques. Um registro em destaque deve possuir contrato v3 e `frames` e `metrics` não vazios; projetos sem destaque não precisam de showcase.
+**Responsabilidade — `project.json` `showcase`:** selecionar evidências a partir de IDs de gráficos e artefatos de saída existentes declarados do projeto, em ordem de exibição. **Limites:** sem dados de gráficos, valores de métricas copiados, texto institucional, código de runtime ou registro adicional. A ordem `featured_order` não nula do registro determina a ordenação dos destaques; somente registros da coleção selected são elegíveis para a seção Selected Projects. Um registro em destaque deve possuir contrato v3 e `frames` e `metrics` não vazios; projetos sem destaque não precisam de showcase.
 
 Cada frame possui `chart` (ID único de `report.charts`) e `caption` (chave de tradução do projeto). `tools/project_evidence.py` compartilha as mesmas entradas validadas de gráficos entre consumidores, gerando somente o payload inerte da página com um ID de montagem único. A apresentação compacta é estática, usa tema/idioma e slideshow existentes e não altera a figura salva. A interatividade completa pertence ao relatório.
 

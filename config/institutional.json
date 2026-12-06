@@ -36,6 +36,10 @@
       "en": "Pause rotating specialties",
       "pt-BR": "Pausar especialidades rotativas"
     },
+    "selected.empty": {
+      "en": "Coming soon",
+      "pt-BR": "Em breve"
+    },
     "selected.description": {
       "en": "Applied data science, analytical reasoning and evidence to support decisions.",
       "pt-BR": "Ciência de dados aplicada, raciocínio analítico e evidências para apoiar decisões."
