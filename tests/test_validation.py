@@ -91,14 +91,14 @@ class ValidationTests(unittest.TestCase):
             chart_payload('chart',{'data':[],'layout':{}},root=self.root)
 
     def test_direct_ownership(self):
-        expected={'catalog':{'fields','local_file','localized','read_json','require'},'builder':{'fields','localized','read_json','require'},'resources':{'fields','local_file','read_json','require'},'presentation':{'LOCALES','read_json'},'badge_catalog':{'read_json'},'plotly_presentation':{'read_json'},'render_badges':{'require'}}
+        expected={'catalog':{'fields','local_file','localized','read_json','require'},'builder':{'fields','local_file','localized','read_json','require'},'resources':{'fields','local_file','read_json','require'},'presentation':{'LOCALES','read_json'},'badge_catalog':{'read_json'},'plotly_presentation':{'read_json'},'render_badges':{'require'}}
         for module,names in expected.items():
             tree=ast.parse((ROOT/'tools'/f'{module}.py').read_text(encoding='utf-8'))
             direct={a.name for n in ast.walk(tree) if isinstance(n,ast.ImportFrom) and n.module=='validation' for a in n.names}
             self.assertEqual(direct,names,module)
             for n in ast.walk(tree):
                 if isinstance(n,ast.ImportFrom) and n.module=='catalog':
-                    self.assertTrue(all(a.name=='load_projects' for a in n.names),module)
+                    self.assertTrue(all(a.name in {'load_projects', 'load_registry'} for a in n.names),module)
                 if isinstance(n,ast.FunctionDef) and n in tree.body:
                     self.assertNotIn(n.name, {'require','read_json','localized','local_file','fields'},module)
         tree=ast.parse((ROOT/'tools/resources.py').read_text(encoding='utf-8'))

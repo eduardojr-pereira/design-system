@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Declarative site plan v1",
+  "title": "Derived site plan v1",
   "type": "object",
   "properties": {
     "schema_version": {
@@ -44,7 +44,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^(selected_projects|learning_labs|independent_experiments)/[a-z0-9]+(?:_[a-z0-9]+)*$"
+                "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
               },
               {
                 "type": "null"
@@ -139,5 +139,6 @@
       ],
       "additionalProperties": false
     }
-  }
+  },
+  "description": "Internal in-memory plan; explicit synthetic plans are supported only through the Python test/build API."
 }

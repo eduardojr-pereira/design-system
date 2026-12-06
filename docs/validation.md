@@ -28,7 +28,30 @@ The catalog, builder, resources, presentation, badge catalog, badge renderer and
 
 Run `python -B tests/test_validation.py` and `python -B tests/support.py` in the existing test environment. The full regression covers domain contracts and existing components. Valid canonical input must produce unchanged build artifacts; schema errors must fail explicitly.
 
-Formal Draft 2020-12 schemas in `schemas/` describe registry, project metadata, site plan, project-owned translations and chart specifications. The existing domain validators remain authoritative for cross-file semantics (namespace uniqueness, bilingual parity, artifact authorization, path safety, chart binding cardinality, links and licensing). `python -B tools/check_schemas.py --source <portfolio-root>` validates the formal schemas, registered documents and malformed controls using the existing `jsonschema` package in an audit environment. It is not a dependency of the production builder or the pinned build environment; if it is unavailable, formal validation is blocked rather than installing anything. The schemas are structural contracts, not a replacement for those domain validators.
+Formal Draft 2020-12 schemas in `schemas/` describe registry, project metadata, site plan, project-owned translations and chart specifications. The existing domain validators remain authoritative for cross-file semantics (namespace uniqueness, bilingual parity, artifact authorization, path safety, chart binding cardinality, links and licensing). `python -B tools/check_schemas.py --source <portfolio-root>` validates the formal schemas, registered documents and malformed controls using the existing `jsonschema` package in an audit environment. It is not a dependency of the production builder. Integrated CI installs the reference project validation profile; local validation requires `jsonschema` to be available, without implicit installation by the validator. The schemas are structural contracts, not a replacement for those domain validators.
+
+<a id="integrated-validation-and-release-gates"></a>
+
+### Integrated validation and release gates
+
+The existing `.github/workflows/ci.yml` is the canonical orchestration contract. EP owns the shared builder, structural and cross-file contracts, component tests and real-site browser tests; each project owns its analytical evidence, dependency profiles and scientific validation. The registry owns project identity, source path and public route. Do not duplicate those paths or analytical logic in the shared builder.
+
+Use an isolated complete build outside the source repositories. The reference test environment is Python 3.14.4 with the exact declarations from EP `requirements_test.txt` and the registered Bike Sharing project's `requirements_validation.txt`; validate their combined resolution and run `pip check`. Node.js v24.23.0 must be available on PATH for the Contact mocks. A portable runtime is sufficient; the runner does not install it. The browser executable is selected through `UI_TEST_BROWSER` when needed. The audited local environment and the hosted runner can use different browser builds.
+
+The integrated gate runs the following existing entry points, in accordance with the CI workflow:
+
+1. `tools/builder.py --source PORTFOLIO_ROOT --output SITE --complete-site` (no deployment).
+2. `tests/support.py --contact-site SITE` (all component suites, integrated Contact layout and both Node mocks; any `SKIP:` is a failure of full acceptance).
+3. `tools/check_schemas.py --source PORTFOLIO_ROOT` (structural contracts and negative controls).
+4. The registered project's `prepare_charts.py` and `tests/test_chart_specs.py` (external preparation and comparison with versioned evidence; 25 tests for the current Bike Sharing reference).
+5. `tests/test_report_content_browser.py --site SITE --report-route REPORT_ROUTE` (real report and Landing across supported viewports, languages and themes). Resolve `REPORT_ROUTE` from the registry, not from a second authored route list.
+6. Source preservation checks, including untracked files, and comparison of generated files against the accepted build when an exact baseline is available.
+
+Use Python with `-B` for the Python entry points. The gate validates stored analytical evidence without executing notebooks or fitting estimators. A separate, authorized analytical run is required to generate new evidence. Local dry-runs against already installed packages do not establish clean installation or hosted CI success. Local CI-equivalent checks are not a GitHub Actions run.
+
+Record the actual compatible EP and Portfolio commit SHAs before integration; replace the historical reference pin with the approved Portfolio SHA before dispatching or merging the updated CI workflow. Never use an invented SHA or a mutable branch as a substitute for a validated integration reference. A successful CI run is not permission to deploy. The Portfolio Pages workflow is dispatched with `publish=false` for release verification; publication requires separate authorization.
+
+Keep changes proportional: extend existing owners and tests before introducing new modules. Use English code and comments, idiomatic conventions (`snake_case` for Python, filenames and internal semantic IDs; `PascalCase` for classes; `camelCase` in JavaScript; CSS kebab-case/BEM), and preserve established public routes and fragments. Existing public contracts take precedence over cosmetic renaming. Responsibility and Boundaries headers describe ownership and exclusions, not implementation details duplicated from code.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

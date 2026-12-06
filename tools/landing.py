@@ -3,8 +3,7 @@ Boundaries: No preference state, analytical execution, URL discovery, generic bu
 """
 from pathlib import Path
 from validation import fields, localized, require
-from routing import project_report_path, relative_href, project_source_links
-from catalog import split_project_name
+from routing import relative_href, project_source_links
 from badge_catalog import active_entry
 from presentation import inert_json, dictionaries, static_message
 from institutional import institutional_data, institutional_media_paths
@@ -27,7 +26,7 @@ def badge_paths(records, catalog):
     return sorted({active_entry(ident,catalog)['path'] for project in records for ident in project['technologies']})
 
 
-def landing_context(data, base, local, brand, report_routes, records, catalog, evidence, *, shared_messages=None):
+def landing_context(data, base, local, brand, report_routes, records, catalog, evidence, *, collections, domains, shared_messages=None):
     if data is None:
         return {}
     media = {key: base + path for key, path in data['media'].items()}
@@ -48,41 +47,44 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
         values={lang:shared_copy[lang]['shared.brand.tagline'].split(' · ')[i].lower() for lang in local}
         copy['hero.'+key]=ref('signature.'+key,values)
     hero_specialties=[copy['hero.specialty.'+str(i)] for i in range(5)]
-    projects=[]; selected=[]; areas={}
-    kinds={'selected_projects':'selected','learning_labs':'learning','independent_experiments':'independent'}
+    collection_labels = {item['id']: ref('collection.' + item['id'] + '.label', item['label']) for item in collections}
+    filters = [{'value': item['id'], 'label': ref('collection.' + item['id'] + '.filter_label', item['filter_label'])} for item in collections]
+    projects=[]; selected=[]; areas={}; topic_labels={}
     for index,record in enumerate(records):
-        path=record['path']; prefix=f'project.{index}'; kind=kinds[path.split('/')[0]]
+        project_id=record['id']; prefix=f'project.{project_id}'; kind=record['collection_id']
         title=ref(prefix+'.title',record['name']); desc=ref(prefix+'.description',record['description']); topic_refs=[]
         for topic in record['topics']:
-            if topic['id'] not in areas:
-                areas[topic['id']]=ref('area.'+topic['id'],topic['label'])
-            topic_refs.append(areas[topic['id']])
+            if topic['id'] not in topic_labels:
+                topic_labels[topic['id']]=ref('topic.'+topic['id'],topic['label'])
+            topic_refs.append(topic_labels[topic['id']])
+        domain_refs=[]
+        for domain in record['domains']:
+            if domain['id'] not in areas:
+                areas[domain['id']]=ref('domain.'+domain['id'],domain['label'])
+            domain_refs.append(areas[domain['id']])
         badges=[]
         for ident in record['technologies']:
             entry=active_entry(ident,catalog); label=entry['label']
             badges.append({'src':base+entry['path'],'label':label})
         source_links=project_source_links(brand['portfolio'],record)
-        # Declared reports are local destinations; existing public links are
-        # retained only for the already-supported partial preview.
-        report=(relative_href('index.html',report_routes[path]) if path in report_routes
-                else brand['website'].rstrip('/')+'/'+project_report_path(path))
+        report=relative_href('index.html', report_routes[project_id])
         links=[]
         if source_links['notebook']:
             links.append({'label':shared('shared.project.notebook'),'href':source_links['notebook'],'primary':False})
         links.append({'label':shared('shared.project.documentation'),'href':source_links['documentation']['en'],'href_pt':source_links['documentation']['pt-BR'],'primary':False})
         links.append({'label':shared('shared.project.view'),'href':report,'primary':True})
-        p={'title':title,'description':desc,'collection':kind,'collection_label':copy['collection.'+kind],'areas':list(t['id'] for t in record['topics']),'topics':topic_refs,'badges':badges,'links':links,'href':report}
+        p={'title':title,'description':desc,'collection':kind,'collection_label':collection_labels[kind],'areas':[domain['id'] for domain in record['domains']],'domains':domain_refs,'topics':topic_refs,'badges':badges,'links':links,'href':report}
         projects.append(p)
-        if record['featured']:
+        if record['featured_order'] is not None:
             entry=record.get('showcase')
-            require(entry is not None and path in evidence,'Featured record requires declared project evidence: '+path)
-            inputs=evidence[path]
+            require(entry is not None and project_id in evidence,'Featured record requires declared project evidence: '+project_id)
+            inputs=evidence[project_id]
             inputs.merge(local)
             messages=dictionaries(local, shared=shared_copy)
             def message(key):
                 return inputs.project_message(messages,key)
             # Share the same metadata-derived title hierarchy with reports.
-            display_title, display_subtitle = split_project_name(record['name'])
+            display_title, display_subtitle = (record['title'], record['subtitle'])
             title = ref(prefix+'.feature.title', display_title)
             subtitle = ref(prefix+'.feature.subtitle', display_subtitle) if display_subtitle else None
             frames=[]; metrics=[]; chart_ids=set()
@@ -94,11 +96,14 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
                 require(isinstance(ident,str) and ident not in chart_ids,'Duplicate or invalid showcase chart')
                 chart_ids.add(ident)
                 frames.append({'chart':inputs.chart(ident,local,mount=f'selected-{index}-{i}',messages=messages), 'caption':message(frame['caption'])})
-            for i,m in enumerate(entry['metrics']):
-                fields(m,{'label','format','decimals','operation','operands'},'showcase metric')
-                value=inputs.metric({k:v for k,v in m.items() if k!='label'})
-                metrics.append({'label':message(m['label']),'value':ref(f'{prefix}.metric.{i}.value',value)})
-            selected.append({**p,'title':title,'subtitle':subtitle,'frames':frames,'metrics':metrics})
+            metric_refs={}
+            for m in entry['metrics']:
+                key=m['metric']
+                if key not in metric_refs:
+                    metric_refs[key]=ref(f"{prefix}.metric_value.{key.removeprefix(inputs.prefix)}",inputs.metric_value(key))
+                metrics.append({'label':message(m['label']),'value':metric_refs[key]})
+            selected.append((record['featured_order'], {**p,'title':title,'subtitle':subtitle,'frames':frames,'metrics':metrics}))
+    selected = [project for _, project in sorted(selected, key=lambda entry: entry[0])]
     panels=[]
     for i,panel in enumerate(data['about']):
         required={'label','eyebrow','title','body','detail'}
@@ -129,4 +134,4 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
     for label,shape in outlines.items():
         fields(shape,{'d','width','focus'},'CTA outline')
         require(isinstance(shape['d'],str) and all(isinstance(shape[k],(int,float)) and shape[k]>0 for k in ('width','focus')),'Invalid CTA geometry')
-    return {'landing':{'copy':copy,'hero_specialties':hero_specialties,'projects':projects,'selected':selected,'areas':[{'value':k,'label':v} for k,v in areas.items()],'about':panels,'media':media,'contact':data['contact'],'outlines':Markup(inert_json(outlines))}}
+    return {'landing':{'copy':copy,'hero_specialties':hero_specialties,'projects':projects,'selected':selected,'collections':filters,'areas':[{'value':domain['id'],'label':areas[domain['id']]} for domain in domains if domain['id'] in areas],'about':panels,'media':media,'contact':data['contact'],'outlines':Markup(inert_json(outlines))}}

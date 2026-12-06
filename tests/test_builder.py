@@ -22,6 +22,32 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
 
 
+def registry_collections():
+    """Synthetic collection descriptors shared by the contract fixtures."""
+    return [
+        {'id': 'selected', 'label': bilingual('Selected Project', 'Projeto Selecionado'),
+         'filter_label': bilingual('Selected', 'Selecionados')},
+        {'id': 'learning', 'label': bilingual('Learning Lab', 'Laboratório'),
+         'filter_label': bilingual('Learning Labs', 'Laboratórios')},
+        {'id': 'independent', 'label': bilingual('Independent Experiment', 'Experimento Independente'),
+         'filter_label': bilingual('Independent', 'Independentes')},
+    ]
+
+
+def registry_entry(source_path, featured_order=None, *, published=True):
+    """Provide one synthetic entry; production identities are explicitly authored."""
+    collections = {'selected_projects': 'selected', 'learning_labs': 'learning', 'independent_experiments': 'independent'}
+    return {'id': source_path.rsplit('/', 1)[-1], 'source_path': source_path,
+            'collection_id': collections[source_path.split('/')[0]], 'published': published,
+            'featured_order': featured_order, 'route': source_path + '/reports/index.html',
+            'primary_domain_id': None, 'secondary_domain_ids': []}
+
+
+def technical_metadata():
+    """Text-only metadata for low-level synthetic routing tests."""
+    return {'schema_version': 1, 'name': bilingual('Fixture report', 'Relatório de teste'), 'description': bilingual('Test only'), 'topic_ids': [], 'technologies': ['python'], 'documentation': {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'}, 'notebook': None}
+
+
 def fixture(source):
     """Construct a synthetic catalog and technical-only plan, never actual legal content."""
     ident = 'learning_labs/demo'
@@ -30,8 +56,8 @@ def fixture(source):
     (project / 'README.md').write_text('Fixture only', encoding='utf-8')
     (project / 'README.pt-BR.md').write_text('Apenas teste', encoding='utf-8')
     (project / 'unpublished.csv').write_text('not,published', encoding='utf-8')
-    write_json(source / 'config/projects.json', {'schema_version': 2, 'projects': [{'path': ident, 'featured': False}]})
-    write_json(project / 'project.json', {'schema_version': 1, 'name': bilingual('Fixture report', 'Relatório de teste'), 'description': bilingual('Test only'), 'topics': [], 'technologies': ['python'], 'documentation': {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'}, 'notebook': None})
+    write_json(source / 'config/registry.json', {'schema_version': 3, 'legal': {'privacy': 'legal/privacy.html', 'terms': 'legal/terms.html'}, 'collections': registry_collections(), 'topics': [], 'domains': [], 'projects': [registry_entry(ident)]})
+    write_json(project / 'project.json', technical_metadata())
     def section(id, title):
         return {'id': id, 'title': title, 'paragraphs': [bilingual('Test <text>', 'Teste <texto>')]}
     nav = read_json(ROOT / 'config/navigation.json')
@@ -39,7 +65,7 @@ def fixture(source):
         return {'route': route, 'kind': kind, 'project': project, 'title': title, 'sections': sections}
     return {'schema_version': 1, 'legal': {'privacy': 'legal/fixture-one.html', 'terms': 'legal/fixture-two.html'}, 'pages': [
         page('index.html', 'landing', bilingual('Fixture landing', 'Página de teste'), [section(n['id'], None) for n in nav['sections']]),
-        page('reports/demo/index.html', 'report', None, [section('overview', bilingual('Overview', 'Visão geral'))], ident),
+        page('reports/demo/index.html', 'report', None, [section('overview', bilingual('Overview', 'Visão geral'))], 'demo'),
         page('legal/fixture-one.html', 'plain', bilingual('Fixture only'), [section('example', bilingual('Fixture only'))]),
         page('legal/fixture-two.html', 'plain', bilingual('Fixture only'), [section('example', bilingual('Fixture only'))])]}
 
@@ -47,21 +73,24 @@ def fixture(source):
 def report_fixture(source, ident):
     """Upgrade a synthetic v1 registry entry to the generic report contract."""
     project = source / ident
-    meta = read_json(project / 'project.json')
-    meta['schema_version'] = 2
+    meta = technical_metadata()
+    meta['schema_version'] = 3
     meta['translation_namespace'] = ident.split('/')[-1]
+    prefix = 'content.' + meta['translation_namespace'] + '.metadata.'
+    title, description = meta.pop('name'), meta['description']
+    meta.update(title=prefix+'title', subtitle=None, description=prefix+'description')
     filename = 'LICENSE-CODE.txt'
     if not (source/filename).exists():
         (source/filename).write_text('synthetic fixture', encoding='utf-8')
-    meta['sections'] = [{'id': 'overview', 'label': bilingual('Overview','Visão geral'), 'title': bilingual('Fixture report','Relatório de teste'), 'description': None}]
+    meta['sections'] = [{'id': 'overview', 'label': prefix+'overview', 'title': prefix+'title', 'description': None}]
     meta['report'] = {'files': [], 'charts': [], 'badges': []}
-    write_json(project / 'translations.json', {'en': {}, 'pt-BR': {}})
+    write_json(project / 'translations.json', {lang: {prefix+'title': title[lang], prefix+'description': description[lang], prefix+'overview': bilingual('Overview','Visão geral')[lang]} for lang in ('en','pt-BR')})
     (project / 'content').mkdir(exist_ok=True)
     (project / 'content/project_content.html').write_text("""{# Responsibility: Compose the technical specimen.
 Boundaries: No preferences, analytics or publication. #}
 {% import 'components/web/report_sections.html' as r %}
 {% import 'components/web/localization.html' as t %}
-{% macro content(sections, report) %}{% call r.section(sections[0],1) %}<p{{ t.binding(report.description) }}>{{ t.value(report.description) }}</p>{% endcall %}{% endmacro %}""", encoding='utf-8')
+{% macro content(sections, report) %}{% call r.section(sections['overview'],1) %}<p{{ t.binding(report.description) }}>{{ t.value(report.description) }}</p>{% endcall %}{% endmacro %}""", encoding='utf-8')
     write_json(project / 'project.json', meta)
     return meta
 
@@ -113,7 +142,7 @@ class BuilderTests(unittest.TestCase):
             if item['kind'] != 'report':
                 item.update(title=None, sections=[])
         report = self.plan['pages'].pop(1)
-        with self.assertRaisesRegex(ValueError, 'report for every registered project'):
+        with self.assertRaisesRegex(ValueError, 'report for every published project'):
             prepare(self.source, self.plan, complete_site=True)
         self.plan['pages'].insert(1, report)
         with self.assertRaisesRegex(ValueError, 'canonical report routes'):
@@ -126,7 +155,7 @@ class BuilderTests(unittest.TestCase):
         self.plan['pages'][3]['route'] = self.plan['legal']['terms']
         with self.assertRaisesRegex(ValueError, 'real report content'):
             prepare(self.source, self.plan, complete_site=True)
-        report_fixture(self.source, report['project'])
+        report_fixture(self.source, 'learning_labs/demo')
         report['sections'] = []
         prepare(self.source, self.plan, complete_site=True)
 

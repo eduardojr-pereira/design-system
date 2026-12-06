@@ -2,7 +2,6 @@
 Boundaries: Synthetic fixtures and optional existing complete-site validation; no analysis, network service or deployment.
 """
 import argparse
-import copy
 import mimetypes
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,7 +9,7 @@ from urllib.parse import unquote, urlparse
 
 from playwright.sync_api import sync_playwright
 from support import launch_browser, ORIGIN
-from test_builder import fixture, write_json
+from test_builder import fixture, write_json, registry_entry, technical_metadata
 from test_report_content import upgrade
 from builder import build
 from validation import read_json
@@ -21,7 +20,7 @@ def main():
         root = Path(folder)
         source, output = root/'source', root/'artifact'
         plan = fixture(source)
-        ident = plan['pages'][1]['project']
+        ident = 'learning_labs/demo'
         upgrade(source, ident, 'analytical')
         plan['pages'][1]['sections'] = []
         app_ident = 'selected_projects/interactive_example'
@@ -29,15 +28,15 @@ def main():
         app.mkdir(parents=True)
         for name in ('README.md','README.pt-BR.md'):
             (app/name).write_text('fixture')
-        original = copy.deepcopy(read_json(source/ident/'project.json'))
-        original['schema_version'] = 1
-        del original['sections'], original['report'], original['translation_namespace']
+        original = technical_metadata()
         write_json(app/'project.json',original)
-        upgrade(source,app_ident,'app')
-        registry = read_json(source/'config/projects.json')
-        registry['projects'].append({'path':app_ident,'featured':False})
-        write_json(source/'config/projects.json',registry)
-        plan['pages'].append({'route':app_ident+'/reports/index.html','kind':'report','project':app_ident,'title':None,'sections':[]})
+        app_meta = upgrade(source,app_ident,'app')
+        app_meta['sections'][0]['navigable'] = False
+        write_json(app/'project.json',app_meta)
+        registry = read_json(source/'config/registry.json')
+        registry['projects'].append(registry_entry(app_ident))
+        write_json(source/'config/registry.json',registry)
+        plan['pages'].append({'route':app_ident+'/reports/index.html','kind':'report','project':registry_entry(app_ident)['id'],'title':None,'sections':[]})
         build(source,plan,output)
         origin=ORIGIN
         def serve(route):
@@ -73,6 +72,10 @@ def main():
                     assert page.locator('a[download]').count()==1
                     assert page.locator('a[download]').evaluate('a=>fetch(a.href).then(r=>r.text())')=='x,y\n1,2\n2,3\n'
                     page.goto(origin+'/'+app_ident+'/reports/index.html',wait_until='load')
+                    assert page.locator('#overview').is_visible()
+                    assert page.locator('#overview[data-ui-section]').count()==0
+                    assert not page.locator('.ui-header__compact').is_visible()
+                    assert page.locator('.ui-header__back a').is_visible()
                     assert page.locator('#play').inner_text()=='Jogar'
                     assert page.evaluate('typeof window.Plotly')=='undefined'
                     page.locator('#play').click()

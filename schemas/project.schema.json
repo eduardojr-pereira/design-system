@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Catalog and report project metadata",
+  "title": "Technical fixture and project metadata",
   "oneOf": [
     {
       "type": "object",
@@ -13,26 +13,6 @@
         },
         "description": {
           "$ref": "#/$defs/localized"
-        },
-        "topics": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
-              },
-              "label": {
-                "$ref": "#/$defs/localized"
-              }
-            },
-            "required": [
-              "id",
-              "label"
-            ],
-            "additionalProperties": false
-          }
         },
         "technologies": {
           "type": "array",
@@ -55,13 +35,21 @@
               "type": "null"
             }
           ]
+        },
+        "topic_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+          },
+          "uniqueItems": true
         }
       },
       "required": [
         "schema_version",
         "name",
         "description",
-        "topics",
+        "topic_ids",
         "technologies",
         "documentation",
         "notebook"
@@ -72,33 +60,10 @@
       "type": "object",
       "properties": {
         "schema_version": {
-          "const": 2
-        },
-        "name": {
-          "$ref": "#/$defs/localized"
+          "const": 3
         },
         "description": {
-          "$ref": "#/$defs/localized"
-        },
-        "topics": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
-              },
-              "label": {
-                "$ref": "#/$defs/localized"
-              }
-            },
-            "required": [
-              "id",
-              "label"
-            ],
-            "additionalProperties": false
-          }
+          "$ref": "#/$defs/editorial_reference"
         },
         "technologies": {
           "type": "array",
@@ -147,18 +112,18 @@
             "properties": {
               "id": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]*$",
+                "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$",
                 "not": {
                   "const": "top"
                 }
               },
               "label": {
-                "$ref": "#/$defs/localized"
+                "$ref": "#/$defs/editorial_reference"
               },
               "title": {
                 "anyOf": [
                   {
-                    "$ref": "#/$defs/localized"
+                    "$ref": "#/$defs/editorial_reference"
                   },
                   {
                     "type": "null"
@@ -168,12 +133,16 @@
               "description": {
                 "anyOf": [
                   {
-                    "$ref": "#/$defs/localized"
+                    "$ref": "#/$defs/editorial_reference"
                   },
                   {
                     "type": "null"
                   }
                 ]
+              },
+              "navigable": {
+                "type": "boolean",
+                "default": true
               }
             },
             "required": [
@@ -324,7 +293,7 @@
               "type": "object",
               "propertyNames": {
                 "type": "string",
-                "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+                "pattern": "^content\\.[a-z0-9]+(?:_[a-z0-9]+)*(?:\\.[a-z][a-z0-9]*(?:_[a-z0-9]+)*)+$"
               },
               "additionalProperties": {
                 "$ref": "#/$defs/metric"
@@ -383,74 +352,20 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "format": {
-                    "enum": [
-                      "number",
-                      "signed_percent"
-                    ]
-                  },
-                  "decimals": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 6
-                  },
-                  "operation": {
-                    "enum": [
-                      "value",
-                      "relative_change"
-                    ]
-                  },
-                  "operands": {
-                    "type": "array",
-                    "items": {
-                      "$ref": "#/$defs/operand"
-                    },
-                    "minItems": 1,
-                    "maxItems": 2
-                  },
                   "label": {
                     "type": "string",
                     "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+                  },
+                  "metric": {
+                    "type": "string",
+                    "pattern": "^content\\.[a-z0-9]+(?:_[a-z0-9]+)*(?:\\.[a-z][a-z0-9]*(?:_[a-z0-9]+)*)+$"
                   }
                 },
                 "required": [
-                  "format",
-                  "decimals",
-                  "operation",
-                  "operands",
-                  "label"
+                  "label",
+                  "metric"
                 ],
-                "additionalProperties": false,
-                "oneOf": [
-                  {
-                    "properties": {
-                      "format": {
-                        "const": "number"
-                      },
-                      "operation": {
-                        "const": "value"
-                      },
-                      "operands": {
-                        "minItems": 1,
-                        "maxItems": 1
-                      }
-                    }
-                  },
-                  {
-                    "properties": {
-                      "format": {
-                        "const": "signed_percent"
-                      },
-                      "operation": {
-                        "const": "relative_change"
-                      },
-                      "operands": {
-                        "minItems": 2,
-                        "maxItems": 2
-                      }
-                    }
-                  }
-                ]
+                "additionalProperties": false
               },
               "minItems": 1
             }
@@ -460,19 +375,41 @@
             "metrics"
           ],
           "additionalProperties": false
+        },
+        "topic_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "title": {
+          "$ref": "#/$defs/editorial_reference"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/editorial_reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
         "schema_version",
-        "name",
         "description",
-        "topics",
+        "topic_ids",
         "technologies",
         "documentation",
         "notebook",
         "translation_namespace",
         "sections",
-        "report"
+        "report",
+        "title",
+        "subtitle"
       ],
       "additionalProperties": false
     }
@@ -619,6 +556,10 @@
           }
         }
       ]
+    },
+    "editorial_reference": {
+      "type": "string",
+      "pattern": "^content\\.[a-z0-9]+(?:_[a-z0-9]+)*\\.[A-Za-z0-9_.-]+$"
     }
   }
 }
