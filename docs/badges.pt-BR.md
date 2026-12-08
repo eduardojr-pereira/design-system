@@ -28,7 +28,7 @@
 
 Esta biblioteca oferece suporte à documentação educacional, identificação de tecnologias e projetos de Portfolio não comerciais.
 
-108 SVGs: 54 definições (44 tecnologias, 4 licenças e 6 estados localizados), cada uma com duas variantes. Topics e Methods permanecem HTML/CSS.
+110 SVGs: 55 definições (44 tecnologias, 5 licenças e 6 estados localizados), cada uma com duas variantes. Topics e Methods permanecem HTML/CSS.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -70,6 +70,7 @@ As composições tipográficas EP preservam a autoria declarada; nomes de tecnol
 | `cc0_1_0_data` | ![CC0 1.0](../assets/badges/licenses/cc0_1_0_data.svg) | ![CC0 1.0](../assets/badges/monochrome/licenses/cc0_1_0_data.svg) | licenses |
 | `cc_by_4_0_data` | ![CC BY 4.0](../assets/badges/licenses/cc_by_4_0_data.svg) | ![CC BY 4.0](../assets/badges/monochrome/licenses/cc_by_4_0_data.svg) | licenses |
 | `cc_by_nc_4_0` | ![CC BY-NC 4.0](../assets/badges/licenses/cc_by_nc_4_0.svg) | ![CC BY-NC 4.0](../assets/badges/monochrome/licenses/cc_by_nc_4_0.svg) | licenses |
+| `cc_by_sa_4_0_data` | ![CC BY-SA 4.0](../assets/badges/licenses/cc_by_sa_4_0_data.svg) | ![CC BY-SA 4.0](../assets/badges/monochrome/licenses/cc_by_sa_4_0_data.svg) | licenses |
 | `mit` | ![MIT](../assets/badges/licenses/mit.svg) | ![MIT](../assets/badges/monochrome/licenses/mit.svg) | licenses |
 | `partial_en` | ![Partial](../assets/badges/status/partial_en.svg) | ![Partial](../assets/badges/monochrome/status/partial_en.svg) | status |
 | `partial_pt_br` | ![Parcial](../assets/badges/status/partial_pt_br.svg) | ![Parcial](../assets/badges/monochrome/status/partial_pt_br.svg) | status |
@@ -162,7 +163,7 @@ Artes de terceiros não são relicenciadas sob as licenças EP. A atribuição d
 
 ### Integração ao site
 
-A biblioteca contém 108 SVGs; os caminhos coloridos originais permanecem canônicos e os monocromáticos ficam em `assets/badges/monochrome/`.
+A biblioteca contém 110 SVGs; os caminhos coloridos originais permanecem canônicos e os monocromáticos ficam em `assets/badges/monochrome/`.
 
 As macros compartilhadas `badges(items)` e `method_badges(items)` em `components/web/badges.html` consomem caminhos canônicos e rótulos localizados. O serviço compartilhado de recursos aplica variantes explícitas de imagem. O builder estrutural canônico e a lista de recursos permitidos estão implementados. Seleção de badges específica do consumidor, caminhos resolvidos do catálogo e qualquer incorporação independente necessária permanecem tarefas explícitas de integração; não são automaticamente publicados pelo builder atual.
 
@@ -181,11 +182,11 @@ A validação visual das variantes tipográficas deve conferir encaixe do texto,
 | Categoria | READMEs | Nova composição de relatório/vitrine | SVGs preservados |
 |---|---|---|---:|
 | Tecnologias | Sim | Badges gráficos; Hero do relatório | 88 |
-| Licenças | Sim | Links gráficos; código/conteúdo no Hero, dados em Data Source | 8 |
+| Licenças | Sim | Links gráficos; código/conteúdo no Hero, dados em Data Source | 10 |
 | Status | Sim | Badges gráficos somente para estados comprovados | 12 |
 | Topics | Não | Links de texto para Knowledge Base, sem setas | 0 |
 | Methods | Não | Etiquetas informativas de texto via HTML/CSS canônico | 0 |
-| Total | | | 108 |
+| Total | | | 110 |
 
 As onze áreas da Knowledge Base (00–10) permanecem a fonte dos links de Topics. Topics e Methods não possuem entradas SVG ativas. Verifique os consumidores efetivamente publicados antes do lançamento.
 

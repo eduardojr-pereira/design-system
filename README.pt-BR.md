@@ -72,7 +72,7 @@ A biblioteca contém 12 identidades e 32 arquivos JSON registrados em [config/ui
 <details>
 <summary><strong>Biblioteca de Badges</strong></summary>
 
-108 SVGs: 54 definições (44 tecnologias, 4 licenças e 6 status), cada uma com variante colorida e monocromática. Os relatórios utilizam links textuais de Topics e tags informativas de Methods. Gerador: [`render_badges.py`](./tools/render_badges.py). [Documentação](./docs/badges.pt-BR.md).
+110 SVGs: 55 definições (44 tecnologias, 5 licenças e 6 status), cada uma com variante colorida e monocromática. Os relatórios utilizam links textuais de Topics e tags informativas de Methods. Gerador: [`render_badges.py`](./tools/render_badges.py). [Documentação](./docs/badges.pt-BR.md).
 
 </details>
 
@@ -249,12 +249,14 @@ ep-brand-assets/
 │   │   │   ├── cc0_1_0_data.svg
 │   │   │   ├── cc_by_4_0_data.svg
 │   │   │   ├── cc_by_nc_4_0.svg
+│   │   │   ├── cc_by_sa_4_0_data.svg
 │   │   │   └── mit.svg
 │   │   ├── monochrome/
 │   │   │   ├── licenses/
 │   │   │   │   ├── cc0_1_0_data.svg
 │   │   │   │   ├── cc_by_4_0_data.svg
 │   │   │   │   ├── cc_by_nc_4_0.svg
+│   │   │   │   ├── cc_by_sa_4_0_data.svg
 │   │   │   │   └── mit.svg
 │   │   │   ├── status/
 │   │   │   │   ├── partial_en.svg

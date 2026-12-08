@@ -89,6 +89,8 @@ Official license, legal code and Portuguese overview:
 - https://creativecommons.org/licenses/by-nc/4.0/legalcode.en
 - https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br
 
+**Data Science Portfolio — Hangman:** CC BY-NC 4.0 does not extend to lexical data derived from wordfreq. Those data and their adaptations follow [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) to the extent of licensable rights; original dictionary terms and attributions are preserved. MIT covers original code only.
+
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
