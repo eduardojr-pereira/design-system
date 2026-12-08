@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="./animations.md">Read in English</a></p>
 
-| [English](./animations.md) · [Português](./animations.pt-BR.md) |
+<div align="center">
 
 # Autoria e proveniência das animações
 
@@ -10,9 +10,27 @@
 
 </div>
 
+<div align="center">
+
+[Visão Geral](#overview) · [Evidências das fontes](#source-evidence) · [Licenciamento e integração](#licensing) · [Contato](#contact)
+
+</div>
+
 ---
 
-Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem informada das animações de terceiros é LottieFiles; Award e Search-to-X conservam a fonte MIT comprovada de useAnimations. As demais páginas individuais de origem não foram verificadas. O registro canônico de execução é `config/ui.json`; suas 12 identidades e seus 32 arquivos JSON permanecem inalterados.
+<a id="overview"></a>
+
+### Visão Geral
+
+Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem informada das animações de terceiros é LottieFiles; Award e Search-to-X conservam a fonte MIT comprovada de useAnimations. As demais páginas individuais de origem não foram verificadas. O registro canônico de execução é `config/ui.json`; ele declara 12 identidades e 32 arquivos JSON.
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="source-evidence"></a>
+
+### Evidências das fontes
 
 <details>
 <summary><strong>Autoria das animações e evidências das fontes</strong></summary>
@@ -34,7 +52,15 @@ Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem i
 
 </details>
 
-O runtime Lottie-web (MIT) é distinto das artes de animação. Não deduza a licença de uma arte a partir do exportador ou do player. As seis variantes de useAnimations preservam o aviso da fonte original nos [avisos globais de terceiros](../LICENSE.pt-BR.md#third-party-notices). Nenhum recurso JSON, temporização, escala, geometria ou cor é alterado por esta documentação.
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="licensing"></a>
+
+### Licenciamento e integração
+
+O runtime Lottie-web (MIT) é distinto das artes de animação. Não deduza a licença de uma arte a partir do exportador ou do player. As seis variantes de useAnimations preservam o aviso da fonte original nos [avisos globais de terceiros](../LICENSE.pt-BR.md#third-party-notices). O registro e os componentes consumidores definem os recursos JSON, temporização, escala, geometria e cor.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -43,7 +69,7 @@ O runtime Lottie-web (MIT) é distinto das artes de animação. Não deduza a li
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

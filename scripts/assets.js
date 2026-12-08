@@ -42,12 +42,14 @@
     }
     function dispose(host, entry) {
         entry.generation++;
+        entry.pending = false;
         entry.player?.destroy(); entry.player = null;
         host.removeAttribute('data-ui-lottie-ready'); host.replaceChildren();
     }
     async function refresh(host, entry) {
         dispose(host, entry);
         const generation = entry.generation;
+        entry.pending = true;
         const {id, variant, colorToken, onReady} = entry.options;
         try {
             const item = settings.animations[id];
@@ -66,6 +68,7 @@
             entry.player = animation;
             const loaded = () => {
                 if (entry.player !== animation || generation !== entry.generation || !host.isConnected) return;
+                entry.pending = false;
                 host.setAttribute('data-ui-lottie-ready',''); onReady?.(animation);
             };
             animation.addEventListener('DOMLoaded', loaded);
@@ -84,11 +87,12 @@
     }
     function mount(host, options) {
         unmount(host);
-        const entry = {options, generation:0, player:null}; mounts.set(host,entry);
+        const entry = {options, generation:0, player:null, pending:false}; mounts.set(host,entry);
         refresh(host,entry);
     }
     function unmount(host) { const entry = mounts.get(host); if (entry) { dispose(host,entry); mounts.delete(host); } }
     function get(host) { return host.hasAttribute('data-ui-lottie-ready') ? mounts.get(host)?.player : null; }
+    function isPending(host) { return mounts.get(host)?.pending === true; }
     function images() {
         const light = UI.theme.current() === 'light';
         const portuguese = UI.i18n.current() === 'pt-BR';
@@ -99,7 +103,7 @@
         });
     }
     document.addEventListener('ui:themechange', () => {
-        images();
+        if (UI.i18n.isReady()) images();
         for (const [host, entry] of mounts) {
             if (!host.isConnected) unmount(host);
             else if (entry.options.colorToken || entry.options.variant === 'theme') refresh(host,entry);
@@ -108,6 +112,7 @@
     document.addEventListener('ui:languagechange', images);
     // Consumers explicitly unmount removed components; cleanup detached hosts on DOM removal.
     new MutationObserver(() => { for (const host of mounts.keys()) if (!host.isConnected) unmount(host); }).observe(document.documentElement,{childList:true,subtree:true});
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', images, {once:true}); else images();
-    window.UI.assets = Object.freeze({url,json:source,mount,unmount,get});
+    // The committed startup language event also applies the current theme to images.
+    if (UI.i18n.isReady()) images();
+    window.UI.assets = Object.freeze({url,json:source,mount,unmount,get,isPending});
 })();

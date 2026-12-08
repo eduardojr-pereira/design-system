@@ -83,11 +83,7 @@
           "id",
           "source_path",
           "collection_id",
-          "published",
-          "featured_order",
-          "route",
-          "primary_domain_id",
-          "secondary_domain_ids"
+          "published"
         ],
         "additionalProperties": false,
         "if": {

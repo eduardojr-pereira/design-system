@@ -2,10 +2,10 @@
 Boundaries: No preference state, analytical execution, URL discovery, generic build orchestration or deployment.
 """
 from pathlib import Path
-from validation import fields, localized, require
+from validation import fields, require
 from routing import relative_href, project_source_links
 from badge_catalog import active_entry
-from presentation import inert_json, dictionaries, static_message
+from presentation import inert_json, dictionaries, static_message, register_message
 from institutional import institutional_data, institutional_media_paths
 from markupsafe import Markup
 
@@ -32,10 +32,7 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
     media = {key: base + path for key, path in data['media'].items()}
     def ref(key,value):
         key='content.landing.'+key
-        localized(value,key)
-        require(key not in local['en'], 'Duplicate landing translation: '+key)
-        for lang in local:
-            local[lang][key]=value[lang]
+        register_message(local, key, value, collision='Duplicate landing translation')
         return {'key':key,'text':value['en']}
     def shared(key):
         return {'key':key,'text':static_message(shared_copy,key)}
@@ -75,7 +72,7 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
         links.append({'label':shared('shared.project.view'),'href':report,'primary':True})
         p={'title':title,'description':desc,'collection':kind,'collection_label':collection_labels[kind],'areas':[domain['id'] for domain in record['domains']],'domains':domain_refs,'topics':topic_refs,'badges':badges,'links':links,'href':report}
         projects.append(p)
-        if kind == 'selected' and record['featured_order'] is not None:
+        if record['featured_order'] is not None:
             entry=record.get('showcase')
             require(entry is not None and project_id in evidence,'Featured record requires declared project evidence: '+project_id)
             inputs=evidence[project_id]

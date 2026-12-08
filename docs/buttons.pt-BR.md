@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="./buttons.md">Read in English</a></p>
 
-| [English](./buttons.md) · [Português](./buttons.pt-BR.md) |
+<div align="center">
 
 # Botões e Ações
 
@@ -10,9 +10,27 @@
 
 </div>
 
+<div align="center">
+
+[Visão Geral](#overview) · [Contratos](#contracts) · [Contato](#contact)
+
+</div>
+
 ---
 
+<a id="overview"></a>
+
+### Visão Geral
+
 Carregue os estilos e scripts compartilhados na ordem declarada em `config/ui.json`. Use as macros canônicas do Jinja com escape automático de HTML habilitado. Nenhum construtor de páginas separado é definido aqui.
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="contracts"></a>
+
+### Contratos
 
 - `radial_link(label, href)` fornece Learn More e ações equivalentes. A macro da seta e as classes de deslocamento diagonal são importadas de Links e Navegação. A superfície radial utiliza o preenchimento comum de 550ms outCirc; inverte preto e branco, sem duplicar regras de seta ou sublinhado.
 - `carousel_arrow(label, direction='next', disabled=false)` fornece Previous/Next com setas SVG horizontais, borda circular e a mesma superfície radial, sem magnetismo. O controlador efetivo do carrossel é responsável pela seleção do slide e pelo estado desabilitado; consulte `data-ui-carousel-action` para identificar a ação. As dimensões padrão são 45px no desktop, 40px até 720px e 36px até 420px, com `--ui-carousel-size` disponível para ajustes contextuais. Preserve a geometria aprovada da seção ao compor a página.
@@ -21,13 +39,13 @@ Carregue os estilos e scripts compartilhados na ordem declarada em `config/ui.js
 
 As propriedades contextuais incluem `--ui-action-padding`, `--ui-action-gap`, `--ui-carousel-size`, `--ui-orbit-size`, `--ui-color-ink` e `--ui-color-on-ink`. Os valores preto/branco da superfície radial aplicam-se às variantes monocromáticas de ação aprovadas; sem alterações em Foundations. O componente compartilhado Follow & Connect usa essa superfície radial nos ícones sociais com as artes Lottie canônicas; o rodapé compartilhado é responsável pelo posicionamento; o formulário de contato não renderiza o componente social. As dimensões dos botões em formato de cápsula seguem os tokens compartilhados; o posicionamento pelo consumidor e a geometria contextual não são responsabilidades da primitiva de botão.
 
-Execute `python3 tests/test_buttons.py` com Jinja2, Playwright e Chromium (ou defina `UI_TEST_BROWSER`). Os testes exercitam os templates compartilhados reais e o CSS de movimento e links já existente em um documento isolado no navegador. Não criam outro estudo visual nem enviam uma mensagem real. O controlador compartilhado de i18n e os cenários de teste dos componentes estão implementados e testados. O conteúdo real do carrossel, a resposta real do provedor, o layout final do consumidor e a disponibilização pelo GitHub Pages continuam sujeitos aos testes de aceite integrado.
+Execute `python3 tests/test_buttons.py` com Jinja2, Playwright e Chromium (ou defina `UI_TEST_BROWSER`). Os testes exercitam os templates compartilhados reais e o CSS compartilhado de movimento e links em um documento isolado no navegador. Os cenários não enviam mensagens reais. Verifique separadamente o conteúdo do carrossel, as respostas do provedor quando habilitado, o layout integrado e a disponibilização pública.
 
 `radial_button(label, with_arrow=false, icon=none, disabled=false, notice=none)` fornece uma ação nativa type=button com o mesmo corpo radial de `radial_link`. Os consumidores são responsáveis pelo comportamento da ação e pelo estado acessível; o span do rótulo é compatível com o serviço global de tradução.
 
-O ícone opcional `download` usa o SVG canônico e o movimento para baixo em hover; o chamador é responsável pela ação e a habilita somente quando houver um manipulador real disponível.
+O ícone opcional `download` usa o SVG canônico de navegação e o movimento para baixo compartilhado pela camada de links em hover/foco (estático com movimento reduzido); o chamador é responsável pela ação e a habilita somente quando houver um manipulador real disponível.
 
-Ações pendentes usam `data-ui-notice` e o controlador compartilhado de ações para resolver uma chave i18n existente na ativação. Hero e rodapé compartilham `pending_cv`; Blog usa o mesmo contrato de aviso sem URL ou download fictício. Os controles permanecem desabilitados até receberem o aprimoramento interativo.
+Ações pendentes usam `data-ui-notice` e o controlador compartilhado de ações para resolver uma chave i18n existente na ativação. Quando o download do CV está indisponível, Hero e rodapé usam `shared.action.cv_pending`. Quando o Blog está indisponível, use `shared.action.blog_pending`, sem destino fictício. Os downloads disponíveis usam os links localizados. Os controles permanecem desabilitados até receberem o aprimoramento interativo.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -36,7 +54,7 @@ Ações pendentes usam `data-ui-notice` e o controlador compartilhado de ações
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

@@ -20,6 +20,16 @@ def payload(ident, **kwargs):
 
 def validate_payload():
     raw=str(payload('demand')); assert '</script>' not in raw[:-9]; assert 'localeModule' not in raw; assert '%{text}' in LOCAL['en']['content.hover']
+    default_config = {'responsive': True, 'displaylogo': False}
+    for supplied in (None, {}, default_config, {'displaylogo': True}, {'scrollZoom': True}):
+        encoded = str(payload('demand', config=supplied))
+        assert json.loads(encoded[encoded.index('>')+1:-9])['config'] == {**default_config, **(supplied or {})}
+    try:
+        payload('demand', config=[])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('Invalid chart configuration accepted')
     for bad in [{'layout':{'yaxis.range':'content.title'}},{'traces':[{'index':0,'fields':{'x':'content.a'}}]},{'layout':{'title.text':'content.missing'}},{'layout':{'title.text':['content.a','content.b']}},{'layout':{'xaxis.ticktext':['content.a']}},{'layout':{'xaxis.ticktext':'content.a'}},{'traces':[{'index':0,'fields':{'name':['content.a','content.b']}}]},{'traces':[{'index':0,'fields':{'text':['content.a']}}]}]:
         try: chart_payload('demand',FIGURE,translations=bad,local=LOCAL)
         except ValueError: pass
@@ -31,8 +41,9 @@ def validate_payload():
 
 
 def fixture(page, scripts=True):
+    # Exercise logo sanitization and duplicate-ID protection with an explicit opt-in.
     env=environment(LOCAL)
-    body=env.from_string("{% import 'components/web/plotly.html' as p %}{{ p.chart('demand',message('content.alt'),message('content.fallback')) }}{{ p.chart('second',message('content.alt'),message('content.fallback')) }}").render()+str(payload('demand'))+str(chart_payload('second',{'data':[{'type':'scatter','x':['2024-01-01','2024-02-01','2024-03-01'],'y':[1,2,3]}],'layout':{'height':300,'xaxis':{'type':'date','tickmode':'array','tickvals':['2024-01-01','2024-02-01','2024-03-01'],'tickformat':'%b %Y'}}},translations={'layout':{'title.text':'content.title'}},local=LOCAL))
+    body=env.from_string("{% import 'components/web/plotly.html' as p %}{{ p.chart('demand',message('content.alt'),message('content.fallback')) }}{{ p.chart('second',message('content.alt'),message('content.fallback')) }}").render()+str(payload('demand',config={'displaylogo':True}))+str(chart_payload('second',{'data':[{'type':'scatter','x':['2024-01-01','2024-02-01','2024-03-01'],'y':[1,2,3]}],'layout':{'height':300,'xaxis':{'type':'date','tickmode':'array','tickvals':['2024-01-01','2024-02-01','2024-03-01'],'tickformat':'%b %Y'}}},translations={'layout':{'title.text':'content.title'}},config={'displaylogo':True},local=LOCAL))
     load_page(page,body,local=LOCAL,scripts=scripts)
 
 
@@ -107,6 +118,9 @@ def editorial_horizontal_browser(browser):
     page=new_page(browser,viewport={'width':950,'height':800});load_page(page,body,local=LOCAL,css='body{margin:8px}')
     page.add_script_tag(content=get_plotlyjs());page.evaluate('UI.plotly.refresh()')
     page.locator('#horizontal[data-ui-plotly-ready]').wait_for()
+    # Charts without an explicit configuration use the canonical no-logo default.
+    assert page.locator('#horizontal a.modebar-btn--logo').count()==0
+    assert page.evaluate("document.getElementById('horizontal')._context.displaylogo === false")
     page.evaluate("async()=>{let g=document.getElementById('horizontal');await Plotly.relayout(g,{'xaxis.range':[0,400]});window.original=JSON.stringify([g.data[0].x,g.data[0].y,g.data[0].error_x.array,g.layout.xaxis.range]);}")
     for width in (390,320,950):
         page.set_viewport_size({'width':width,'height':800});page.evaluate('UI.plotly.refresh()')
@@ -115,9 +129,65 @@ def editorial_horizontal_browser(browser):
         if width<640: assert page.evaluate("document.getElementById('horizontal').layout.yaxis.ticktext.some(t=>t.includes('<br>'))")
     page.close();print('PASS: editorial horizontal bars fit narrow and wide containers; labels, data, errors and zoom preserved',flush=True)
 
+
+def evidence_scope_browser(browser, *, expect_global=False):
+    """Use a real evidence control with one unrelated chart and two compact frames."""
+    env=environment(LOCAL)
+    message=env.globals['message']
+    frames=[dict(chart=dict(id=ident,label=message('content.alt'),fallback=message('content.fallback'),payload=payload(ident)),caption=message('content.title')) for ident in ('compact_a','compact_b')]
+    body=env.from_string("{% import 'components/web/interactive.html' as i %}{% import 'components/web/plotly.html' as p %}{{ i.evidence(frames) }}{{ p.chart('outside',message('content.alt')) }}").render(frames=frames)+str(payload('outside'))
+    page=new_page(browser,viewport={'width':950,'height':800},reduced_motion='reduce')
+    try:
+        load_page(page,body,local=LOCAL)
+        page.add_script_tag(content=get_plotlyjs());page.evaluate('UI.plotly.refresh()')
+        page.wait_for_function("['compact_a','outside'].every(id=>document.getElementById(id).hasAttribute('data-ui-plotly-ready'))")
+        assert not page.locator('#compact_b').is_visible()
+        page.evaluate('''()=>{window.evidenceReads={globalScans:0,lookups:[]};const qs=Document.prototype.querySelectorAll,byId=Document.prototype.getElementById;Document.prototype.querySelectorAll=function(s){if(s==='script[type="application/json"][data-ui-plotly-spec]'&&new Error().stack.includes('plotly.js'))evidenceReads.globalScans++;return qs.call(this,s)};Document.prototype.getElementById=function(id){if(['compact_a','compact_b','outside'].includes(id)&&new Error().stack.includes('plotly.js'))evidenceReads.lookups.push(id);return byId.call(this,id)}}''')
+        dot=page.locator('[data-ui-evidence] [data-ui-frame-index="1"]')
+        dot.click()
+        page.locator('#compact_b[data-ui-plotly-ready]').wait_for()
+        assert dot.get_attribute('aria-current')=='true' and page.locator('#compact_b').is_visible()
+        assert not page.locator('#compact_a').is_visible()
+        page.evaluate('()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
+        counts=page.evaluate('evidenceReads')
+        if expect_global:
+            assert counts['globalScans']>=1 and 'outside' in counts['lookups'], counts
+        else:
+            assert counts=={'globalScans':0,'lookups':[]}, counts
+        assert page.locator('#outside[data-ui-plotly-ready]').is_visible()
+        print(f"PASS: evidence click ({'baseline global discovery reproduced' if expect_global else 'local discovery only'}): {counts}",flush=True)
+        return counts
+    finally:
+        page.close()
+
+
+def delayed_geometry_browser(browser):
+    """A locale update must apply the live width after a delayed native react."""
+    env=environment(LOCAL)
+    body=env.from_string("{% import 'components/web/plotly.html' as p %}{{ p.chart('race',message('content.alt'),editorial=true) }}").render()+str(payload('race'))
+    page=new_page(browser,viewport={'width':1050,'height':800},reduced_motion='reduce')
+    try:
+        load_page(page,body,local=LOCAL)
+        page.add_script_tag(content=get_plotlyjs());page.evaluate('UI.plotly.refresh()')
+        page.locator('#race[data-ui-plotly-ready]').wait_for()
+        assert page.locator('#race').evaluate('n=>n.clientWidth>=700')
+        page.evaluate('''()=>{const graph=document.getElementById('race'),native=Plotly.react;window.geometryRace={entered:false,done:false};Plotly.react=async function(node,...args){if(node===graph&&!geometryRace.entered){geometryRace.entered=true;await new Promise(resolve=>geometryRace.release=resolve)}return native.call(this,node,...args)};UI.i18n.set('pt-BR');UI.plotly.refresh().then(()=>geometryRace.done=true)}''')
+        page.wait_for_function('geometryRace.entered && typeof geometryRace.release === "function"')
+        page.locator('#race').evaluate("n=>{n.style.width='500px'}")
+        page.wait_for_function("document.getElementById('race').clientWidth===500")
+        # Let ResizeObserver report the changed geometry while react is blocked.
+        page.evaluate('()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
+        page.evaluate('geometryRace.release()')
+        page.wait_for_function('geometryRace.done')
+        state=page.locator('#race').evaluate('n=>({client:n.clientWidth,width:n.layout.width,right:n.layout.margin.r,locale:n._context.locale})')
+        assert state=={'client':500,'width':500,'right':12,'locale':'pt-BR'}, state
+        print('PASS: delayed native locale update reconciles editorial width without second resize',flush=True)
+    finally:
+        page.close()
+
 if __name__=='__main__':
     validate_payload()
     with sync_playwright() as pw:
         browser=launch_browser(pw)
-        try: main_browser(browser); editorial_horizontal_browser(browser)
+        try: main_browser(browser); editorial_horizontal_browser(browser); evidence_scope_browser(browser); delayed_geometry_browser(browser)
         finally: close_browser(browser)

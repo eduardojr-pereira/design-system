@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="./colormaps.pt-BR.md">Ler em português</a></p>
 
-| [English](./colormaps.md) · [Português](./colormaps.pt-BR.md) |
+<div align="center">
 
 # Colour System
 
@@ -10,15 +10,49 @@
 
 </div>
 
+<div align="center">
+
+[Overview](#overview) · [Palette selection](#palette-selection) · [Accessibility](#accessibility) · [Analytical application](#application) · [Contact](#contact)
+
+</div>
+
 ---
+
+<a id="overview"></a>
+
+### Overview
 
 Scientific Colour Maps 9.0.0 — Fabio Crameri, [MIT notice](../LICENSE.md#scientific-colour-maps). DOI: https://doi.org/10.5281/zenodo.24343380. Method: https://doi.org/10.1038/s41467-020-19160-7.
 
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="palette-selection"></a>
+
+### Palette selection
+
 Classify the colour-encoded variable first: independent categories → categorical; ordered magnitude → sequential; meaningful central reference → diverging; distinct ordered domains → multi-sequential; periodic values → cyclic. Choose continuous or discrete representation where appropriate. Primary palettes: EP Muted Pastel, Nuuk, Vik, Fes, VikO. Alternatives: adapted LipariS, Lipari, Delphi; Ston for dark-centred divergence. Preserve official RGB samples and document limits, direction and midpoint. Do not switch scientific scales solely because the interface theme changes.
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="accessibility"></a>
+
+### Accessibility
 
 Custom categorical palettes require redundant visual encoding (dash, symbol, pattern or text); contrast against background alone does not establish colour-vision accessibility. LipariS adaptation is not an official Crameri palette. Use the same series roles across comparable figures. No project-specific hex codes for analytical series.
 
-Bike Sharing uses explicit colour bindings in its 16 saved chart specifications: EP Muted Pastel (7 charts), Nuuk (6), Vik (2: correlation and residuals), and VikO (1: weekday). The top-level default palette is EP Muted Pastel; per-trace bindings determine the actual selected scales. Project-specific chart preparation and interpretation belong to the Bike Sharing documentation. Data and model calculations are unchanged.
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="application"></a>
+
+### Analytical application
+
+Bike Sharing uses explicit colour bindings in its 16 saved chart specifications: EP Muted Pastel (7 charts), Nuuk (6), Vik (2: correlation and residuals), and VikO (1: weekday). The top-level default palette is EP Muted Pastel; per-trace bindings determine the actual selected scales. Project-specific chart preparation and interpretation belong to the Bike Sharing documentation. Colour bindings affect presentation, not data or model calculations.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -27,7 +61,7 @@ Bike Sharing uses explicit colour bindings in its 16 saved chart specifications:
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

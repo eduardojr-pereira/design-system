@@ -49,6 +49,26 @@ class ValidationTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 fields(value, {'a'}, 'object')
 
+    def test_optional_fields_match_explicit_contract(self):
+        from itertools import combinations
+        required, optional = {'a', 'b'}, {'c', 'd'}
+        keys = sorted(required | optional | {'unknown'})
+        for size in range(len(keys) + 1):
+            for subset in combinations(keys, size):
+                value = dict.fromkeys(subset)
+                with self.subTest(keys=subset):
+                    if set(subset) == required | (optional & set(subset)):
+                        fields(value, required, 'object', optional=optional)
+                        self.assertEqual(value, dict.fromkeys(subset))
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'Invalid fields: object'):
+                            fields(value, required, 'object', optional=optional)
+
+    def test_optional_fields_reject_non_objects(self):
+        for value in (None, 42, True, 'a', ['a'], ('a',), {'a'}):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'Invalid fields: object'):
+                fields(value, {'a'}, 'object', optional={'b'})
+
     def test_localized(self):
         self.assertEqual(LOCALES, ('en','pt-BR'))
         localized({'en':'Text','pt-BR':'Texto'}, 'title')
@@ -91,7 +111,7 @@ class ValidationTests(unittest.TestCase):
             chart_payload('chart',{'data':[],'layout':{}},root=self.root)
 
     def test_direct_ownership(self):
-        expected={'catalog':{'fields','local_file','localized','read_json','require'},'builder':{'fields','local_file','localized','read_json','require'},'resources':{'fields','local_file','read_json','require'},'presentation':{'LOCALES','read_json'},'badge_catalog':{'read_json'},'plotly_presentation':{'read_json'},'render_badges':{'require'}}
+        expected={'catalog':{'fields','local_file','localized','read_json','require'},'builder':{'fields','local_file','localized','read_json','require'},'resources':{'fields','local_file','read_json','require'},'presentation':{'LOCALES','read_json','localized','require'},'badge_catalog':{'read_json'},'plotly_presentation':{'read_json'},'render_badges':{'require'}}
         for module,names in expected.items():
             tree=ast.parse((ROOT/'tools'/f'{module}.py').read_text(encoding='utf-8'))
             direct={a.name for n in ast.walk(tree) if isinstance(n,ast.ImportFrom) and n.module=='validation' for a in n.names}

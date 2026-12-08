@@ -12,7 +12,7 @@ LOCAL={'en':{'content.overview':'Overview','content.results':'Results'},'pt-BR':
 FIXTURE='''{% import 'components/web/header.html' as h %}{% import 'components/web/footer.html' as f %}
 {% if report %}{{ h.report_header(brand,navigation,[{'label':'content.overview','href':'#overview'},{'label':'content.results','href':'#results'}],'/portfolio/index.html','/assets/logos/logo_initials.png') }}{% else %}{{ h.landing_header(brand,navigation,"/assets/logos/logo_initials.png") }}{% endif %}
 <main>{% for section in (['overview','results'] if report else navigation.sections|map(attribute='id')|list) %}<section id="{{ section }}" data-ui-section><h2>{{ section }}</h2></section>{% endfor %}</main>
-{{ f.footer(brand,navigation,'/portfolio/index.html' if report else '', '/assets/logos/logo_initials.png','/privacy/','/terms/',report=report) }}'''
+{{ f.footer(brand,navigation,'/portfolio/index.html' if report else '', '/assets/logos/logo_initials.png','/privacy/','/terms/',year=2026,report=report) }}'''
 
 def fixture(page, theme='dark', *,report=False,scripts=True,lottie=False):
     body=environment(LOCAL).from_string(FIXTURE).render(brand=BRAND,navigation=NAV,report=report)
@@ -28,12 +28,19 @@ def desktop(page,theme):
     page.evaluate("document.querySelector('#all-projects').scrollIntoView()")
     page.wait_for_function("document.querySelector('.ui-header__links > a[href=\"#all-projects\"]').getAttribute('aria-current')==='location'")
     github=header.locator('.ui-header__links > details')
+    # Reveal the smart header by focus before clicking an offscreen control.
+    section_scroll=page.evaluate('window.scrollY')
+    github.locator('summary').evaluate('e=>e.focus({preventScroll:true})')
+    page.wait_for_function("!document.querySelector('[data-ui-header]').hasAttribute('data-ui-header-hidden')")
+    assert abs(page.evaluate('window.scrollY')-section_scroll)<=1
     github.locator('summary').click();assert github.get_attribute('open') is not None
+    assert abs(page.evaluate('window.scrollY')-section_scroll)<=1
     assert github.get_by_role('link',name='Knowledge Base').is_visible()
     github.locator('summary').press('Escape');assert github.get_attribute('open') is None
     header.get_by_role('button',name='Switch language').click()
     page.wait_for_function("document.documentElement.lang==='pt-BR'")
     assert header.get_by_role('link',name='Todos os projetos').get_attribute('aria-current')=='location'
+    assert abs(page.evaluate('window.scrollY')-section_scroll)<=1
     assert header.get_by_role('button',name='Alterar idioma').inner_text()=='PT'
     assert footer.get_by_role('link',name='Política de Privacidade').get_attribute('href')=='/privacy/'
     header.get_by_role('button',name='Alterar tema').click()
@@ -173,6 +180,80 @@ def animations(page):
     assert page.evaluate("document.querySelectorAll('script[src$=\"lottie.min.js\"]').length") == 1
     print('PASS: real footer Lotties, optical scales, global theme reload, reduced motion and single runtime',flush=True)
 
+def pending_animations(page):
+    page.add_init_script("""(() => {
+        const state = {held: 0, fetches: 0, clears: 0};
+        let release;
+        const gate = new Promise(resolve => { release = resolve; });
+        const fetchOriginal = window.fetch;
+        window.fetch = function(input, ...args) {
+            const path = new URL(typeof input === 'string' ? input : input.url || input.href, document.baseURI).pathname;
+            const home = /\\/animations\\/lottie_home_(white|graphite|copper)\\.json$/.test(path);
+            if (home) state.fetches++;
+            const response = fetchOriginal.call(this, input, ...args);
+            return home ? response.then(value => { state.held++; return gate.then(() => value); }) : response;
+        };
+        const replace = Element.prototype.replaceChildren;
+        Element.prototype.replaceChildren = function(...nodes) {
+            if (this.closest('footer [data-ui-icon-animation="home"]') && this.matches('[data-ui-icon-rest],[data-ui-icon-hover]') && new Error().stack.includes('/scripts/assets.js')) state.clears++;
+            return replace.apply(this,nodes);
+        };
+        state.release = release;
+        window.__pendingIconTest = state;
+    })();""")
+    _,footer=fixture(page,lottie=True)
+    art=footer.locator('.ui-footer__navigation [data-ui-icon-animation="home"]')
+    link=art.locator('xpath=ancestor::a[1]')
+    page.mouse.move(1,1)
+    link.scroll_into_view_if_needed()
+    page.wait_for_function('__pendingIconTest.held===2 && __pendingIconTest.clears===2')
+    for _ in range(3):
+        link.hover();page.mouse.move(1,1)
+    for _ in range(120):
+        page.keyboard.press('Tab')
+        if link.evaluate('e=>document.activeElement===e && e.matches(":focus-visible")'): break
+    else: raise AssertionError('Keyboard focus not reached')
+    assert art.evaluate("e=>[...e.querySelectorAll('[data-ui-icon-rest],[data-ui-icon-hover]')].every(h=>UI.assets.isPending(h) && !UI.assets.get(h))")
+    assert page.evaluate('({fetches:__pendingIconTest.fetches,clears:__pendingIconTest.clears})')=={'fetches':2,'clears':2}
+    page.evaluate('__pendingIconTest.release()')
+    page.wait_for_function("[...document.querySelectorAll('footer [data-ui-icon-animation=home] :is([data-ui-icon-rest],[data-ui-icon-hover])')].every(h=>UI.assets.get(h) && !UI.assets.isPending(h))")
+    assert art.evaluate("e=>[...e.querySelectorAll('[data-ui-icon-rest],[data-ui-icon-hover]')].every(h=>h.querySelectorAll('svg').length===1)")
+    print('PASS: pending footer mount survives repeated hover and keyboard focus',flush=True)
+
+def directional_theme(page):
+    header,footer=fixture(page)
+    def move(y):
+        page.evaluate("""async y=>{scrollTo({top:y,behavior:'instant'});await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));} """,y)
+        assert page.evaluate('scrollY')==y
+    def hidden():
+        return header.get_attribute('data-ui-header-hidden') is not None
+    move(22); assert not hidden()
+    move(30); assert hidden()
+    move(24); assert hidden()
+    move(17); assert not hidden()
+    move(100); assert hidden()
+    move(94); assert hidden()
+    move(87); assert not hidden()
+    move(0); assert not hidden()
+    # Check the actual CSS transition, not a synthetic theme event.
+    result=page.evaluate("""()=>{
+        const root=document.documentElement, header=document.querySelector('[data-ui-header]');
+        const old=getComputedStyle(root).backgroundColor;
+        getComputedStyle(header).backgroundColor;
+        UI.theme.set('light');
+        getComputedStyle(root).backgroundColor;
+        getComputedStyle(header).backgroundColor;
+        return {old, theme:root.dataset.theme, transitions:[root,header].map(e=>e.getAnimations().some(a=>a.transitionProperty==='background-color'))};
+    }""")
+    assert result['theme']=='light' and all(result['transitions']),result
+    page.wait_for_function("getComputedStyle(document.documentElement).backgroundColor==='rgb(244, 240, 233)'")
+    page.emulate_media(reduced_motion='reduce')
+    page.wait_for_function("getComputedStyle(document.documentElement).transitionDuration.split(',').every(s=>parseFloat(s)===0)")
+    move(100); assert not hidden()
+    page.evaluate("UI.theme.set('dark')")
+    assert page.evaluate("getComputedStyle(document.documentElement).backgroundColor")=='rgb(36, 36, 36)'
+    print('PASS: asymmetric directional header, shared shell color transitions and reduced motion',flush=True)
+
 def fallback(page):
     header,footer=fixture(page,scripts=False)
     assert header.get_by_role('link',name='Home',exact=True).is_visible()
@@ -190,6 +271,8 @@ if __name__=='__main__':
         for report in [False,True]:
             page=new_page(browser,viewport={'width':360,'height':740});compact(page,report);page.close()
         compact_geometry(browser)
+        page=new_page(browser,viewport={'width':1440,'height':900});directional_theme(page);page.close()
         page=new_page(browser,viewport={'width':1440,'height':900});animations(page);page.close()
+        page=new_page(browser,viewport={'width':1440,'height':900},reduced_motion='reduce');pending_animations(page);page.close()
         page=new_page(browser,viewport={'width':360,'height':740},java_script_enabled=False);fallback(page);page.close()
         close_browser(browser)

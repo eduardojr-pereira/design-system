@@ -37,7 +37,6 @@
     margin: 0;
     min-width: 0;
     overflow-wrap: anywhere;
-    --ui-motion-duration: var(--ui-duration-section-title);
 }
 .ui-section-heading__description {
     font-family: var(--ui-font-body);
@@ -52,8 +51,6 @@
     min-width: 0;
     margin: 0;
     overflow-wrap: anywhere;
-    --ui-motion-duration: var(--ui-duration-section-copy);
-    --ui-motion-delay: var(--ui-delay-section-copy);
 }
 .ui-eyebrow {
     display: inline-flex;

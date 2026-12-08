@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="./analytical.md">Read in English</a></p>
 
-| [English](./analytical.md) · [Português](./analytical.pt-BR.md) |
+<div align="center">
 
 # Componentes analíticos
 
@@ -50,7 +50,7 @@ Verificação: `python tests/test_analytical.py` e `python tests/test_interactiv
 
 <a id="editorial-indicators"></a>
 
-## Indicadores editoriais
+### Indicadores editoriais
 
 O componente de métricas suporta duas composições narrativas:
 
@@ -63,7 +63,7 @@ As dimensões dos KPIs principais seguem a escala de referência aprovada de 40/
 
 Os números usam a cor principal do texto, a menos que o consumidor selecione explicitamente cobre para ênfase analítica excepcional. A cor não deve implicar resultado positivo ou negativo.
 
-### Divisórias estruturais
+#### Divisórias estruturais
 
 Ambas as composições editoriais usam o mesmo token canônico de borda de um pixel para linhas horizontais e verticais.
 
@@ -75,7 +75,7 @@ O grupo de métricas ocupa a largura inline que lhe foi atribuída, inclusive em
 
 O conteúdo do projeto é responsável por valores, unidades, períodos e seleção do protagonista. Nenhuma análise numérica ocorre no componente.
 
-As composições integradas atuais da Landing e do Bike Sharing têm aceite visual local; a disponibilização pública ainda deve ser verificada.
+Verifique as composições integradas da Landing e dos relatórios de projetos separadamente dos testes de componentes e da disponibilização pública.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -83,7 +83,7 @@ As composições integradas atuais da Landing e do Bike Sharing têm aceite visu
 
 <a id="integrated-evidence-composition"></a>
 
-## Composição integrada de evidências
+### Composição integrada de evidências
 
 A grade canônica aceita evidence=true para uma figura analítica seguida de sua interpretação. Em larguras de pelo menos 64rem, o par utiliza uma composição assimétrica de 8/4 colunas com o espaçamento editorial, não uma linha vertical adicional. `reverse=true` inverte o posicionamento no desktop enquanto preserva a ordem de origem com o gráfico primeiro e o empilhamento em telas estreitas.
 
@@ -97,7 +97,7 @@ As seções de relatório usam o ritmo compartilhado de conteúdo de 24px. O tí
 
 <a id="editorial-tables"></a>
 
-## Tabelas editoriais
+### Tabelas editoriais
 
 As tabelas utilizam o Analytical Subheading canônico como título externo, preservando sua legenda acessível nativa.
 
@@ -131,7 +131,7 @@ Faixas de métricas integradas suprimem linhas superiores das células porque o 
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

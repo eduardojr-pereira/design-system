@@ -52,6 +52,14 @@ def selected_action(page, hover=False):
         page.mouse.move(0,0)
 
 
+def marquee_spacing(page):
+    marquee = page.locator('[data-ui-marquee]')
+    assert marquee.evaluate("e=>{const s=getComputedStyle(e);return s.borderBlockStartWidth==='0px'&&s.borderBlockEndWidth==='0px'}")
+    lanes = marquee.locator('.ui-marquee__lanes:not(.ui-marquee__lens)').first
+    assert lanes.evaluate("e=>{const s=getComputedStyle(e);return parseFloat(s.paddingBlockStart)>=56&&s.paddingBlockStart===s.paddingBlockEnd}")
+    assert lanes.locator('.ui-marquee__unit').first.evaluate("e=>parseFloat(getComputedStyle(e).columnGap)>=40")
+
+
 def desktop(page, theme):
     load(page,theme)
     search_focus(page)
@@ -79,7 +87,9 @@ def desktop(page, theme):
     sel.get_by_role('button',name='Figure two').click();assert sel.locator('[data-ui-frame]:visible').get_attribute('alt')=='Figure two'
     assert sel.get_by_role('button',name='Figure two').get_attribute('aria-current')=='true'
     sel.get_by_role('button',name='Pause results').click();assert sel.get_by_role('button',name='Play results').is_visible()
-    m=page.locator('[data-ui-marquee]');m.scroll_into_view_if_needed();page.mouse.move(0,0);page.wait_for_timeout(400)
+    m=page.locator('[data-ui-marquee]')
+    marquee_spacing(page)
+    m.scroll_into_view_if_needed();page.mouse.move(0,0);page.wait_for_timeout(400)
     t=m.locator('.ui-marquee__lanes:not(.ui-marquee__lens) .ui-marquee__track').first
     before=t.evaluate('e=>e.style.transform');page.wait_for_timeout(200);assert t.evaluate('e=>e.style.transform')!=before
     m.get_by_role('link',name='Contact invitation').hover();page.wait_for_timeout(650);assert m.locator('[data-lens-active]').count()==1
@@ -111,6 +121,7 @@ def main():
         direct.evaluate("UI.i18n.set('pt-BR')")
         assert direct.get_by_role('searchbox',name='Busca',exact=True).is_visible()
         direct.close()
+        marquee_spacing(mobile)
         assert mobile.locator('[data-ui-marquee]').get_attribute('data-ui-running') is None
         assert mobile.locator('[data-ui-evidence-toggle]').is_disabled()
         assert mobile.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -118,6 +129,7 @@ def main():
         print('PASS: mobile layout, reduced motion and carousel controls')
         static=new_page(browser, java_script_enabled=False,viewport={'width':390,'height':844});load(static,scripts=False)
         assert static.locator('[data-ui-project]:visible').count()==2
+        marquee_spacing(static)
         assert static.get_by_role('link',name='Contact invitation').is_visible()
         assert static.locator('[data-ui-frame]:visible').count()==1
         assert not static.locator('.ui-catalog__controls').is_visible()

@@ -3,9 +3,9 @@
 {% extends 'templates/base.html' %}
 {% import 'components/web/header.html' as h %}
 {% import 'components/web/footer.html' as f %}
-{% block html_attributes %}{% if landing is defined %} data-ui-smooth-scroll data-ui-motion-page="landing"{% endif %}{% endblock %}
+{% block html_attributes %}{% if landing is defined %} data-ui-smooth-scroll{% endif %}{% endblock %}
 {% block header %}{{ h.landing_header(brand,navigation,logo_src) }}{% endblock %}
-{% block footer %}{{ f.footer(brand,navigation,'',logo_src,privacy_href,terms_href,section_motion=landing is defined) }}{% endblock %}
+{% block footer %}{{ f.footer(brand,navigation,'',logo_src,privacy_href,terms_href,year=build_year,section_motion=landing is defined) }}{% endblock %}
 
 {% block extra_head %}{% if landing is defined %}{% if landing_plotly_href %}<script defer src="{{ landing_plotly_href }}"></script>{% endif %}{% endif %}{% endblock %}
 {% block content %}{% if landing is defined %}{% include 'templates/landing_content.html' %}{% else %}{{ super() }}{% endif %}{% endblock %}

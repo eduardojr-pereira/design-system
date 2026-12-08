@@ -22,7 +22,7 @@
 
 ## Escopo e titularidade
 
-Esta licença consolida os termos aplicáveis aos três repositórios principais e registra os avisos pertinentes ao GitHub Profile como consumidor da EP Brand Assets. As licenças aplicam-se exclusivamente aos materiais para os quais seus titulares detêm os direitos necessários; a publicação não amplia permissões, nem altera licenças de dados. As licenças MIT locais do Portfolio e da Knowledge Base acompanham o código distribuído independentemente. Os avisos e termos abaixo devem acompanhar as redistribuições pertinentes.
+Esta licença consolida os termos aplicáveis aos três repositórios principais. As licenças aplicam-se exclusivamente aos materiais para os quais seus titulares detêm os direitos necessários; a publicação não amplia permissões, nem altera licenças de dados. As licenças MIT locais do Portfolio e da Knowledge Base acompanham o código distribuído independentemente. Os avisos e termos abaixo devem acompanhar as redistribuições pertinentes.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -239,11 +239,11 @@ Identidade visual autoral EP, composições de badges, arte de animação origin
 
 ### Composições do GitHub Profile
 
-As 43 composições SVG em `assets/github_profile/` foram transferidas do repositório do perfil aprovado sem alterar seu conteúdo. Os componentes autorais EP permanecem sujeitos aos termos existentes da identidade visual.
+As composições SVG históricas do GitHub Profile permanecem sujeitas aos termos existentes da identidade visual e aos avisos aplicáveis às revisões em que são distribuídas.
 
-Os SVGs acadêmicos incorporam os brasões PNG canônicos da UFV e da PUC Minas, mantidos em `assets/logos/academic/`. As fontes registradas e os hashes permanecem em `assets/media_provenance.json`. A incorporação e a apresentação adaptada ao tema não conferem direitos adicionais sobre as marcas institucionais.
+Os SVGs acadêmicos históricos incorporam os brasões PNG canônicos da UFV e da PUC Minas, mantidos em `assets/logos/academic/`. As fontes registradas e os hashes permanecem em `assets/media_provenance.json`. A incorporação e a apresentação adaptada ao tema não conferem direitos adicionais sobre as marcas institucionais.
 
-Artes tecnológicas e sociais mantêm os respectivos termos de terceiros. O catálogo de badges e os avisos existentes permanecem pertinentes quando aplicáveis. Proveniência específica ou direitos ainda não verificados permanecem pendentes. A centralização não amplia permissões nem resolve revisões de direitos pendentes.
+Artes tecnológicas e sociais mantêm os respectivos termos de terceiros. O catálogo de badges e os avisos existentes permanecem pertinentes quando aplicáveis. Proveniência específica ou direitos ainda não verificados permanecem pendentes. A distribuição histórica não amplia permissões nem resolve revisões de direitos pendentes.
 
 ### Arte dos badges
 

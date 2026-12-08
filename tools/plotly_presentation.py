@@ -90,6 +90,6 @@ def chart_payload(ident, figure, *, translations=None, colors=(), palette=None, 
                     return values[i]
                 variants[theme]=[pick(i) for i in index_spec] if isinstance(index_spec,list) else pick(index_spec)
         color_bindings.append({'trace':index,'path':path,'values':variants})
-    payload={'id':ident,'data':figure['data'],'layout':figure.get('layout',{}),'config':config or {},'translations':translations,'colorway':colorway,'colors':color_bindings}
+    payload={'id':ident,'data':figure['data'],'layout':figure.get('layout',{}),'config':{'responsive':True,'displaylogo':False,**(config or {})},'translations':translations,'colorway':colorway,'colors':color_bindings}
     encoded=inert_json(payload)
     return Markup('<script type="application/json" data-ui-plotly-spec>'+encoded+'</script>')

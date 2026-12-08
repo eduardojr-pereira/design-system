@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="./contact.pt-BR.md">Ler em português</a></p>
 
-| [English](./contact.md) · [Português](./contact.pt-BR.md) |
+<div align="center">
 
 # Contact service
 
@@ -10,9 +10,19 @@
 
 </div>
 
+<div align="center">
+
+[Architecture and responsibilities](#architecture-and-responsibilities) · [Configuration and deployment](#configuration-and-deployment) · [Security and limits](#security-and-limits) · [Privacy and operations](#privacy-and-operations) · [Testing and release](#testing-and-release) · [References](#references) · [Contact](#contact)
+
+</div>
+
 ---
 
-## Architecture and responsibilities
+<a id="architecture-and-responsibilities"></a>
+
+### Architecture and responsibilities
+
+The public form remains disabled. Activation depends on the technical, contractual and legal controls described in this document.
 
 The static Landing consumes the canonical contact controller. The browser obtains a challenge token from Turnstile and submits JSON to the Worker; Turnstile is not a message relay. The Worker verifies the token with Siteverify, validates input and signs an envelope for Apps Script. MailApp sends to a fixed recipient. The service has no separate message database.
 
@@ -36,23 +46,43 @@ flowchart LR
 
 The service sources, credentials and deployment settings are not public site resources. See [Landing integration](./landing.md).
 
-## Configuration and deployment
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="configuration-and-deployment"></a>
+
+### Configuration and deployment
 
 1. Keep `contact.ready` and the Apps Script `CONTACT_ENABLED` property false. Retain a backup of deployed versions and verify candidate hashes before editing.
 2. In Cloudflare, use a Managed Turnstile widget for `eduardojr-pereira.github.io`, with action `contact` and no pre-clearance. The site key is public; the secret is not. Hostname checks are not path restrictions.
 3. Deploy the Apps Script source and manifest as a web app executing as the owner, accessible to anyone. Its only OAuth scope is `script.send_mail`. In Script Properties set `CONTACT_RECIPIENT` to the controlled mailbox, `CONTACT_SHARED_SECRET` to a random 64-character hexadecimal string, and `CONTACT_ENABLED` to `false`. The shared secret is used as UTF-8 text. Never commit property values or the web-app URL. Save a new deployment version and preserve the previous version for rollback.
-4. Configure Worker `ep-portfolio-contact` on the Free plan, using the candidate `worker.js` and `wrangler.jsonc` as the configuration contract. Set secrets `TURNSTILE_SECRET_KEY`, `CONTACT_SHARED_SECRET` (same value), `CONTACT_MAIL_ENDPOINT` (Apps Script `/exec` URL). Bind `CONTACT_RATE_LIMITER`, namespace `1001`, five requests per 60 seconds. Disable observability and preview URLs; verify actual dashboard settings. The public route is `/contact`. No automatic deployment is configured. Do not run a deployment command without explicit approval.
+4. Configure Worker `ep-portfolio-contact` on the Free plan, using `worker.js` and `wrangler.jsonc` as the configuration contract. Set secrets `TURNSTILE_SECRET_KEY`, `CONTACT_SHARED_SECRET` (same value), `CONTACT_MAIL_ENDPOINT` (Apps Script `/exec` URL). Bind `CONTACT_RATE_LIMITER`, namespace `1001`, five requests per 60 seconds. Disable observability and preview URLs; verify actual dashboard settings. The public route is `/contact`. No automatic deployment is configured. Do not run a deployment command without explicit approval.
 5. Confirm the live Worker and Apps Script match the reviewed sources and preserve the disabled state until controlled acceptance. Publish legal notices before accepting real messages. Only after privacy, account security and release gates are satisfied, enable transport in a controlled test and verify delivery using synthetic data. Disable again if any check fails.
 
-## Security and limits
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="security-and-limits"></a>
+
+### Security and limits
 
 The browser, Worker and Apps Script independently enforce limits: name 120, email 254, subject 160, message 4,000 characters (JavaScript string units). The Worker caps the body at 32,768 bytes; Apps Script caps the envelope at 32,768 characters and its payload at 24,000 characters. The Worker checks origin, method, content type, exact fields, Turnstile hostname and action; CORS is not authentication. Rate limiting uses a keyed IP derivative, not anonymous data, and is approximate and location-dependent. HMAC-SHA256 authenticates `v1`, timestamp, nonce and payload joined with newline characters. Apps Script validates the exact envelope, ±120-second age, nonce replay, switch and quota under a lock. Nonces expire logically at timestamp + 120 seconds and may remain in properties until a later eligible request cleans them up. Daily counters reserve attempts before sending; failed attempts can consume quota. No automatic retry is performed; an ambiguous response may still correspond to a sent message.
 
 The application cap is 80 attempts per São Paulo calendar day, subject also to MailApp remaining quota. Google currently lists 100 recipients/day for consumer accounts; limits and reset periods can change. Cloudflare Free limits are provider-dependent. Target cost is zero within free quotas, not guaranteed uninterrupted availability. The public Apps Script endpoint can still consume execution resources when unauthenticated requests are rejected. HMAC protects authenticity, not confidentiality by itself; HTTPS protects transport. No custom logging of personal data is intended; provider technical records may persist. MailApp acceptance does not guarantee inbox delivery or response.
 
-## Privacy and operations
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
-### Governance and legal bases (J01–J03)
+---
+
+<a id="privacy-and-operations"></a>
+
+### Privacy and operations
+
+<a id="governance-and-legal-bases-j01j03"></a>
+
+#### Governance and legal bases
 
 This is the proposed operational record for the individual portfolio controller under the LGPD (arts. 6, 7, 10, 18, 33, 37, 46 and 48). The controller must adopt and maintain it before public activation. Do not assume eligibility for the small-agent regime (ANPD Resolution 2/2022); document eligibility before relying on exemptions or extended deadlines. The ordinary contact service does not request sensitive data or documents, and does not perform marketing or profiling. Do not use legitimate interest for sensitive data.
 
@@ -67,7 +97,9 @@ This is the proposed operational record for the individual portfolio controller 
 
 **Preliminary legitimate-interest assessment.** Purpose: respond to voluntarily initiated professional contact and prevent automated abuse of a public endpoint. Necessity: email and message permit a response; name and subject aid identification and triage; the challenge and keyed rate limit reduce abuse without a new message database. Reassess whether mandatory name and subject remain proportionate; do not expand collection without review. Balance: a visitor reasonably expects a response and security checks, but may not expect cross-border processing, device signals or mailbox retention. Risks include misuse, false blocking, disclosure and unexpected sensitive content. Safeguards: clear notices, email alternative, bounded input, no attachments or advertising use by the controller, no custom personal-data logging, HTTPS, HMAC, limited permissions, retention and rights procedures. Conclusion: legitimate interest is a plausible basis for ordinary non-sensitive contact and security, conditional on safeguards and verified provider arrangements. Reassess on changes in purpose, fields, providers, risks or law; this assessment is not a completed transfer assessment.
 
-### Provider roles and international transfers (J04–J05)
+<a id="provider-roles-and-international-transfers-j04j05"></a>
+
+#### Provider roles and international transfers
 
 The controller determines the portfolio purposes. Cloudflare handles Worker processing and verification; its Turnstile addendum also identifies its own controller purposes for improving bot detection. Google handles script execution and email, including mailbox storage; do not assume the consumer account has enterprise processing terms. GitHub processes hosting metadata under its own terms. Confirm the roles, contracting entities, locations, subprocessors, retention, onward transfers and incident/rights assistance for the actual accounts and each operation.
 
@@ -80,7 +112,9 @@ The controller determines the portfolio purposes. Cloudflare handles Worker proc
 
 Under ANPD Resolution 19/2024, direct international collection is distinct from a transfer between agents; applicable LGPD duties remain. For a regulated transfer, record its legal basis and an applicable art. 33 mechanism (e.g. adequacy within its scope or Brazilian standard clauses validly incorporated). Do not equate EU clauses, a privacy notice, or a provider's generic compliance statement with proof of Brazilian safeguards. Preserve dated account-specific contractual evidence privately; disclose required transfer information and rights mechanisms in the public notice. If relying on specific consent, it must satisfy the distinct requirements of art. 33 VIII and cannot be assumed from submitting the form. No blanket consent checkbox is introduced. If a valid mechanism cannot be established under free plans, leave the form disabled and reassess the architecture; do not pay or change providers without approval.
 
-### Retention, rights and incidents (J06–J08)
+<a id="retention-rights-and-incidents-j06j08"></a>
+
+#### Retention, rights and incidents
 
 Adopt a monthly mailbox review: remove spam and irrelevant messages on identification; delete closed correspondence within 180 days of closure or sooner if unnecessary; retain active matters only while necessary. Document exceptions for legal obligations or rights with reason and review date. Include sent mail, archived messages, duplicates and trash; empty relevant trash where lawful. Provider backups and technical records follow provider arrangements, not this mailbox schedule. Do not keep personal messages in Git, logs, browser storage or test artifacts. Keep operational evidence privately with restricted access, not in this public repository.
 
@@ -88,15 +122,29 @@ Accept rights requests at the institutional email even when the form is disabled
 
 On suspected incidents: contain promptly, disable public submissions and `CONTACT_ENABLED`, revoke compromised access, preserve necessary evidence privately, determine data/categories, affected people, dates, consequences and mitigation, and document the decision on notification. If relevant risk or damage may occur, notify ANPD and affected individuals within the applicable deadline (normally three business days from knowledge that personal data were affected, unless a different legal rule applies). Record all incidents, including non-notified ones, for at least five years under Resolution 15/2024; restrict access and minimize evidence. Review corrective actions before reactivation. Rotate the shared secret on both services while disabled and verify authentication; rotate Turnstile credentials through Cloudflare and update the Worker secret. Roll back reviewed versions if needed, keeping sending disabled.
 
-### Account security and release conditions (J09–J10)
+<a id="account-security-and-release-conditions-j09j10"></a>
+
+#### Account security and release conditions
 
 Confirm MFA on Google, Cloudflare and GitHub, recovery methods, active sessions, minimum permissions, no unnecessary mailbox forwarding or delegation, protected recovery codes and disabled unnecessary observability. Store evidence privately; never commit account screenshots, secrets, real messages or recovery codes. These checks are pending until verified by the account owner. Maintain both legal pages in `config/institutional.json`, retaining bilingual parity. Before public activation, adopt this procedure, resolve international transfers, verify accounts, update the public notice to reflect the enabled state and applicable guarantees, and obtain technical and legal acceptance. No legal certification is claimed; both release switches remain false until authorized.
 
-## Testing and release
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
-Run the canonical suite with `python -B tests/support.py --contact-site PATH_TO_BUILT_SITE` after an isolated complete build. The runner reports missing Node.js explicitly without installing it. For targeted checks, run `node tests/test_contact_runtime.cjs` and `node tests/test_contact_backend.cjs` where Node is already available; no dependency installation is required for these mocks. Run `python -B tests/test_contact_layout.py PATH_TO_BUILT_SITE` after an isolated complete build. Tests use synthetic data and do not prove live delivery. Verify the build excludes service sources, secrets and provisional CV assets; validate legal and button regressions. Earlier direct backend checks and local layout acceptance do not replace tests of the revised deployed code. Revalidate affected negative cases, valid HMAC, replay, quota and switch; then test the real Turnstile on the authorized hostname, bilingual feedback, responsive CAPTCHA geometry and one synthetic email with correct Reply-To. Record evidence without personal data or secrets. Do not enable public transport until all gates are approved.
+---
 
-## References
+<a id="testing-and-release"></a>
+
+### Testing and release
+
+Run the canonical suite with `python -B tests/support.py --contact-site PATH_TO_BUILT_SITE` after an isolated complete build. The runner reports missing Node.js explicitly without installing it. For targeted checks, run `node tests/test_contact_runtime.cjs` and `node tests/test_contact_backend.cjs` where Node is already available; no dependency installation is required for these mocks. Run `python -B tests/test_contact_layout.py PATH_TO_BUILT_SITE` after an isolated complete build. Tests use synthetic data and do not prove live delivery. Verify the build excludes service sources, secrets and provisional CV assets; validate legal and button regressions. Direct backend checks and local layout validation do not replace tests of the deployed code. Revalidate affected negative cases, valid HMAC, replay, quota and switch; then test the real Turnstile on the authorized hostname, bilingual feedback, responsive CAPTCHA geometry and one synthetic email with correct Reply-To. Record evidence without personal data or secrets. Do not enable public transport until all gates are approved.
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="references"></a>
+
+### References
 
 - [Turnstile documentation](https://developers.cloudflare.com/turnstile/) · [Privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/)
 - [Worker limits](https://developers.cloudflare.com/workers/platform/limits/) · [Rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
@@ -121,7 +169,7 @@ Run the canonical suite with `python -B tests/support.py --contact-site PATH_TO_
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

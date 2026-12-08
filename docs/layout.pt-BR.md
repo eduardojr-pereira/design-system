@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="./layout.md">Read in English</a></p>
 
-| [English](./layout.md) · [Português](./layout.pt-BR.md) |
+<div align="center">
 
 # Layout editorial canônico
 
@@ -12,12 +12,16 @@
 
 <div align="center">
 
-[Composição](#composition) · [Integração dos consumidores](#consumer-integration) · [Recursos tipográficos](#typography-resources)  
+[Visão Geral](#overview) · [Composição](#composition) · [Integração dos consumidores](#consumer-integration) · [Recursos tipográficos](#typography-resources)  
 [Contato](#contact)
 
 </div>
 
 ---
+
+<a id="overview"></a>
+
+### Visão Geral
 
 `styles/foundations.css` é responsável pela tipografia, pelas cores semânticas e pelos tokens de espaçamento. `styles/layout.css` é responsável por todos os tokens de layout responsivo, contêineres editoriais, grid e variantes de extensão em colunas iguais. Os estilos específicos de cada página compõem essas primitivas.
 
@@ -27,7 +31,7 @@
 
 <a id="composition"></a>
 
-## Composição
+### Composição
 
 Seção → Contêiner → Grid → Componentes.
 
@@ -40,7 +44,7 @@ Os consumidores selecionam extensões utilizando `--ui-span-tablet` e `--ui-span
 
 As seções permanecem responsáveis pelo ritmo vertical, fundos e altura dependente do conteúdo. As primitivas compartilhadas de layout não impõem altura fixa da viewport.
 
-Os limiares responsivos iniciais são 48rem, 64rem e 90rem. O limite de interpolação de 80rem ajusta apenas as margens. As composições integradas atuais da Landing e do Bike Sharing possuem aceite visual local; verifique separadamente a disponibilização pública.
+Os limiares responsivos iniciais são 48rem, 64rem e 90rem. O limite de interpolação de 80rem ajusta apenas as margens. Verifique a composição responsiva em cada consumidor e valide separadamente a disponibilização pública.
 
 Estilos específicos de páginas e tokens independentes de tema não pertencem a este módulo.
 
@@ -50,7 +54,7 @@ Estilos específicos de páginas e tokens independentes de tema não pertencem a
 
 <a id="consumer-integration"></a>
 
-## Integração dos consumidores
+### Integração dos consumidores
 
 As seções editoriais da Landing e as seções de relatórios utilizam o contêiner Wide. As composições imersivas da Landing utilizam o layout contextual do consumidor, em vez de impor a geometria da viewport às primitivas compartilhadas.
 
@@ -64,7 +68,7 @@ Contêineres Wide aninhados não introduzem uma segunda margem lateral de págin
 
 <a id="typography-resources"></a>
 
-## Recursos tipográficos
+### Recursos tipográficos
 
 Inter Regular e Inter Italic utilizam recursos de fontes variáveis correspondentes da versão 4.001 de Inter. A variante itálica é distribuída sob o aviso OFL existente de Inter.
 
@@ -81,7 +85,7 @@ A família canônica Inter seleciona a face itálica genuína por meio de font-s
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

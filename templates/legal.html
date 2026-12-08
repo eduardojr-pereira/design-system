@@ -27,7 +27,7 @@
       {% for section in sections %}
       <section class="ui-legal__section" id="{{ section.id }}" data-ui-section>
         <span class="ui-legal__number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
-        <h2{{ t.binding(message(section.label)) }}>{{ t.value(message(section.label)) }}</h2>
+        <h2{{ t.binding(message(section.label)) }} data-motion="mask-line" data-scroll-trigger="repeat">{{ t.value(message(section.label)) }}</h2>
         {% for key in section.paragraphs %}<p{{ t.binding(message(key)) }}>{{ t.value(message(key)) }}</p>{% endfor %}
         {% if section.id in legal_page.references %}<ul class="ui-legal__references">{% for ref in legal_page.references[section.id] %}<li>{{ n.diagonal(message(ref.label),ref.href,href_pt=ref.href_pt) }}</li>{% endfor %}</ul>{% endif %}
         {% if loop.last %}<p class="ui-legal__contact"><strong>{{ brand.name }}</strong>{{ n.text_link(brand.email,'mailto:'+brand.email,muted=false) }}</p>{% endif %}
@@ -35,6 +35,6 @@
       {% endfor %}
     </article>
   </div>
-  {{ f.footer(brand,navigation,landing_href,logo_src,privacy_href,terms_href,report=true) }}
+  {{ f.footer(brand,navigation,landing_href,logo_src,privacy_href,terms_href,year=build_year,report=true) }}
 </div>
 {% endblock %}

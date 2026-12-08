@@ -7,7 +7,7 @@
 {% import 'components/web/animated_icons.html' as art %}
 {% import 'components/web/social.html' as s %}
 {% import 'components/web/editorial.html' as e %}
-{% macro footer(brand,navigation,landing_url,logo_src,privacy_href,terms_href,year=2026,report=false,section_motion=false) -%}
+{% macro footer(brand,navigation,landing_url,logo_src,privacy_href,terms_href,year,report=false,section_motion=false) -%}
 {% set base = (brand.website if landing_url is none else landing_url) if report else '' %}
 <footer class="ui-footer" data-ui-footer aria-label="{{ t.value(message('shared.footer.region')) }}"{{ t.binding(message('shared.footer.region'),'aria-label') }}>
 <div class="ui-footer__layout">

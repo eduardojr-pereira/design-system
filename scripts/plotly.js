@@ -8,6 +8,7 @@
     const graphs = new WeakMap();
     const registered = new WeakMap();
     const specifications = new WeakMap();
+    let discoveredRuntime;
     const report = (node, error) => console.error('UI Plotly:', node.id || '(unknown chart)', error);
     const copy = value => JSON.parse(JSON.stringify(value));
     const pathParts = path => path.replace(/\[(\d+)\]/g, '.$1').split('.');
@@ -312,6 +313,7 @@
                 await runtime.relayout(node,geometry.layout);
                 await restyleTraces(runtime,node,geometry.traces);
                 state.width=geometry.layout.width;
+                if (node.clientWidth && state.width!==node.clientWidth) state.dirty=true;
             }
             if (compact && (state.width!==node.clientWidth || state.height!==node.clientHeight)) {
                 await runtime.Plots.resize(node); state.width=node.clientWidth;state.height=node.clientHeight;
@@ -322,6 +324,9 @@
         const updates=presentation(
             spec,state.ready?node.layout:spec.layout,theme,locale,editorial || compact
         );
+        // Native locale updates can await while the container changes size.
+        // Measure immediately before applying the presentation, not before react.
+        if (state.ready && state.locale!==locale) await runtime.react(node,node.data,node.layout,config);
         if (editorial) mergeGeometry(updates,editorialGeometry(node,state,updates.patch));
         const {patch,traces}=updates;
         if (!state.ready) {
@@ -346,15 +351,17 @@
             const fallback=node.closest('[data-ui-plotly-container]')?.querySelector('[data-ui-plotly-fallback]');
             if (fallback) fallback.hidden=true;
         } else {
-            // Only native locale config requires react. Use the LIVE data/layout, not the original spec.
             // Relayout/restyle update presentation attributes only; do not reset ranges, menus or selection.
-            if (state.locale!==locale) await runtime.react(node,node.data,node.layout,config);
             await runtime.relayout(node,patch);
             await restyleTraces(runtime,node,traces);
         }
         normalizeModebarLogo(node);
         state.theme=theme;state.locale=locale;
-        if (editorial) state.width=node.clientWidth;
+        if (editorial) {
+            // Record the geometry actually applied. Reconcile changes during awaited operations.
+            state.width=patch.width;
+            if (node.clientWidth && state.width!==node.clientWidth) state.dirty=true;
+        }
         if (compact) {
             if (state.width!==undefined && (state.width!==node.clientWidth || state.height!==node.clientHeight)) await runtime.Plots.resize(node);
             state.width=node.clientWidth;state.height=node.clientHeight;
@@ -373,7 +380,8 @@
         return state.pending;
     }
     function refresh() {
-        if (!window.Plotly || !UI.theme || !UI.i18n || !UI.assets) return Promise.resolve([]);
+        if (!window.Plotly || !UI.theme || !UI.i18n?.isReady() || !UI.assets) return Promise.resolve([]);
+        discoveredRuntime=window.Plotly;
         const tasks=[];
         for (const element of document.querySelectorAll('script[type="application/json"][data-ui-plotly-spec]')) {
             try {
@@ -389,13 +397,26 @@
         }
         return Promise.allSettled(tasks);
     }
+    function discoverRuntime() {
+        if (window.Plotly && window.Plotly!==discoveredRuntime) return refresh();
+    }
+    function refreshEvidence(root) {
+        if (!window.Plotly || !UI.i18n?.isReady()) return;
+        if (window.Plotly!==discoveredRuntime || !(root instanceof Element) || !root.matches('[data-ui-evidence]')) return refresh();
+        // Canonical evidence frames share one local root; global discovery is explicit for new mounts.
+        for (const node of root.querySelectorAll('[data-ui-plotly]')) {
+            const state=graphs.get(node);
+            if (state) schedule(node,state);
+        }
+    }
     window.UI.plotly=Object.freeze({refresh});
     document.addEventListener('ui:themechange',refresh);
     document.addEventListener('ui:languagechange',refresh);
-    document.addEventListener('ui:evidencechange',()=>requestAnimationFrame(refresh));
+    document.addEventListener('ui:evidencechange',event=>{const root=event.target;requestAnimationFrame(()=>refreshEvidence(root));});
     window.addEventListener('resize',()=>requestAnimationFrame(refresh),{passive:true});
-    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',refresh,{once:true}); else refresh();
-    window.addEventListener('load',refresh,{once:true});
+    // Initial discovery follows the committed language event; late consumers can initialize immediately.
+    if (UI.i18n?.isReady()) discoverRuntime();
+    window.addEventListener('load',discoverRuntime,{once:true});
     // Late external Plotly script: load is non-bubbling but observable in capture.
-    document.addEventListener('load',event=>{if(event.target instanceof HTMLScriptElement && window.Plotly) refresh();},true);
+    document.addEventListener('load',event=>{if(event.target instanceof HTMLScriptElement) discoverRuntime();},true);
 })();

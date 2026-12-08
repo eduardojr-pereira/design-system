@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="./catalog.pt-BR.md">Ler em português</a></p>
 
-| [English](./catalog.md) · [Português](./catalog.pt-BR.md) |
+<div align="center">
 
 # Project catalog and metadata
 
@@ -20,15 +20,17 @@
 
 <a id="ownership"></a>
 
-## Ownership
+### Ownership
 
-The consumer `config/registry.json` uses schema v3: `schema_version`, `legal` and the ordered `collections` and `projects` lists. Each entry has `id`, `source_path`, `collection_id`, `published`, `featured_order` and `route`. Identity is independent of source location, collection and public URL. `published` selects build inclusion, not deployment authorization. `featured_order` is null or a unique positive integer; only included projects may be featured. The `projects` order controls the catalog independently of feature order. No implicit directory discovery. Each collection declares `id`, a bilingual singular `label` and a bilingual `filter_label`. Cards and reports consume the same `label`; filters consume the declared editorial variant. Unknown, duplicate or reserved (`all`) IDs are rejected.
+The consumer `config/registry.json` uses schema v3: `schema_version`, `legal` and the ordered `collections`, `topics`, `domains` and `projects` lists. Each entry requires `id`, `source_path`, `collection_id` and `published`. An omitted `route` resolves to `<source_path>/reports/index.html`; an explicit route preserves an independent public destination. Null is not a route. Before relocating a published project's source, explicitly retain its existing public route if the default would change it. Identity is independent of source location, collection and public URL. `published` selects build inclusion, not deployment authorization. `featured_order` may be omitted (equivalent to null) or a unique positive integer; only included projects may be featured. The `projects` order controls the catalog independently of feature order. No implicit directory discovery. Each collection declares `id`, a bilingual singular `label` and a bilingual `filter_label`. Cards and reports consume the same `label`; filters consume the declared editorial variant. Unknown, duplicate or reserved (`all`) IDs are rejected.
 
-Each published project has `project.json` (schema v1 for technical fixtures only; v3 for real reports): static `title`, optional `subtitle`, and `description` references to `translations.json`, topic references (`topic_ids`), canonical technology IDs, bilingual `documentation` paths and optional `notebook` (null when absent). Existing English titles/descriptions are preserved verbatim. The project owns these metadata, not EP Brand. Technology definitions and ordering belong to `config/badges.json` and `tools/badge_catalog.py`; no duplicate visual metadata. The `topics` registry in `config/registry.json` owns unique IDs, bilingual labels and filter order. `topic_ids` contains only known, nonduplicated IDs; labels are resolved in memory. Topics remain available in textual search and project presentation. `en` and `pt-BR` are both mandatory. Documentation and notebook paths are relative to the project and identify existing files; a reference is not authorization to publish its contents.
+Registry v3 defines `domains`, a flat ordered list of IDs and bilingual labels. Each project may declare `primary_domain_id` (known ID or null; omission means unclassified) and `secondary_domain_ids` (unique known IDs, excluding the primary; omission means an empty list). No domain is inferred from the collection, topics or technologies. Areas uses their union across included projects; professional counts, if implemented, must use only the primary, counting unclassified projects separately. Topics and technologies remain independent. New domains are data, not Builder branches.
 
-`tools/catalog.py` validates the two schemas, registered paths, JSON uniqueness, locale parity, canonical technology IDs and file references. Generic JSON, field, bilingual value and local-file validation are supplied by [validation.py](validation.md); project schemas and registry policy stay in the catalog. It returns ordered validated records to the [builder](builder.md). Unknown fields, duplicates, traversal and symlinks are rejected. It does not choose public routes, copy assets, render pages or execute analytical code. The structural builder and routing module already validate declared page routes and report section navigation. For real reports v3 additionally requires ordered `sections` (unique ID, label/title references, optional description) and a `report` declaration. See the [generic report contract](report_content.md) for composition and explicit files/charts; do not invent paths to absent reports.
+Each included project has `project.json` (schema v1 for technical fixtures only; v3 for real reports): static `title`, optional `subtitle` (omission or null), and `description` references to `translations.json`, topic references (`topic_ids`), canonical technology IDs, optional bilingual `documentation` paths (v3 defaults to `README.md` and `README.pt-BR.md`; an explicit override must provide both locales; v1 requires explicit paths) and optional `notebook` (v3 omission or null; v1 requires an explicit value or null). The project owns these metadata, not EP Brand. Technology definitions and ordering belong to `config/badges.json` and `tools/badge_catalog.py`; no duplicate visual metadata. The `topics` registry in `config/registry.json` owns unique IDs, bilingual labels and filter order. `topic_ids` contains only known, nonduplicated IDs; labels are resolved in memory. Topics remain available in textual search and project presentation. `en` and `pt-BR` are both mandatory. Documentation and notebook paths are relative to the project and identify existing files; a reference is not authorization to publish its contents.
 
-Build dependencies are pinned in root `requirements.txt`; `requirements_test.txt` includes those pins and the additional browser-test packages. Chromium remains a separate system dependency. Version-pinned consumption and the derived in-memory plan are documented in [the builder contract](builder.md), not in the registry. The active registry selects the institutional Landing and Bike Sharing report; Hangman is deferred and not an active consumer. Deployment remains pending.
+`tools/catalog.py` validates registry and metadata structural and semantic contracts, registered paths, JSON uniqueness, locale parity, canonical technology IDs and file references. Generic JSON, field, bilingual value and local-file validation are supplied by [validation.py](validation.md); project schemas and registry policy stay in the catalog. It returns ordered validated records to the [builder](builder.md). Unknown fields, duplicates, traversal and symlinks are rejected. It resolves canonical report routes according to the registry contract, but does not copy assets, render pages or execute analytical code. The builder and routing module validate declared page routes and report section navigation. For real reports v3 additionally requires ordered `sections` (unique ID, required label reference, optional title and description) and a `report` declaration. See the [generic report contract](report_content.md) for composition and explicit files/charts; do not invent paths to absent reports.
+
+Build dependencies are pinned in root `requirements.txt`; `requirements_test.txt` includes those pins and the additional browser-test packages. Chromium remains a separate system dependency. Version-pinned consumption and the derived in-memory plan are documented in [the builder contract](builder.md), not in the registry. The registry selects reports included in the build; the institutional Landing and legal pages belong to the derived plan. Build inclusion does not authorize deployment.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -36,7 +38,7 @@ Build dependencies are pinned in root `requirements.txt`; `requirements_test.txt
 
 <a id="validation"></a>
 
-## Validation
+### Validation
 
 Run `python3 -B tests/test_catalog.py` from EP Brand (isolated fixtures in `~/Downloads`). For real metadata, call `load_projects` with the consumer root. The architectural validation in `tests/support.py` requires the first-party source header to contain `Responsibility:` and `Boundaries:` in English; JSON ownership is documented here instead of using invalid comments.
 
@@ -49,7 +51,7 @@ Every v3 project declares a unique `translation_namespace` (lowercase slug; `pag
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 
@@ -65,5 +67,3 @@ Let's connect and exchange ideas and opportunities.
 </div>
 
 <!-- EP-FOOTER:END -->
-
-Registry v3 defines `domains`, a flat ordered list of IDs and bilingual labels. Each project declares `primary_domain_id` (known ID or null) and `secondary_domain_ids` (unique known IDs, excluding the primary). Areas uses their union across included projects; future professional counts use only the primary, counting unclassified projects separately. Topics and technologies remain independent. New domains are data, not Builder branches.

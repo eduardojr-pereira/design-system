@@ -20,7 +20,6 @@
         }
         function select(index) {
             selected=index;
-            if (index>=0) remembered.set(value('artifact-type'),index);
             previews.hidden=index<0;
             links.forEach((link,i)=>{ if(i===selected) link.setAttribute('aria-current','true');else link.removeAttribute('aria-current'); });
             panels.forEach((panel,i)=>panel.hidden=i!==selected);
@@ -39,7 +38,10 @@
         }
         links.forEach((link,i)=>link.addEventListener('click',event=>{
             if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
-            event.preventDefault();select(i);
+            event.preventDefault();
+            // Only explicit choices replace the preference for the active type.
+            remembered.set(value('artifact-type'),i);
+            select(i);
         }));
         control.addEventListener('ui:searchchange',event=>{query=event.detail.query;filter();});
         root.addEventListener('ui:filterchange',event=>{if(groups.includes(event.target)) filter();});

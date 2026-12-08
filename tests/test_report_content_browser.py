@@ -12,6 +12,7 @@ from support import launch_browser, ORIGIN
 from test_builder import fixture, write_json, registry_entry, technical_metadata
 from test_report_content import upgrade
 from builder import build
+from catalog import load_projects, load_registry
 from validation import read_json
 
 
@@ -64,8 +65,8 @@ def main():
                     page.wait_for_function("document.querySelector('#line-chart').closest('[data-ui-plotly-container]').querySelector('h2,h3,h4,h5,h6').textContent.trim() === 'Observações'")
                     assert page.locator('#line-chart').get_attribute('aria-label') == 'Observações'
                     assert not page.locator('#line-chart').evaluate("n=>n.layout.title?.text")
-                    assert page.locator('html').get_attribute('data-ui-motion-page')=='report'
-                    assert page.locator('#line-chart').evaluate("n=>n.closest('[data-ui-plotly-container]').dataset.motionProfile==='editorial'&&!n.hasAttribute('data-motion')")
+                    assert page.locator('html').evaluate("n=>n.hasAttribute('data-ui-smooth-scroll')")
+                    assert page.locator('#line-chart').evaluate("n=>n.closest('[data-ui-plotly-container]').dataset.scrollTrigger==='repeat'&&!n.hasAttribute('data-motion')")
                     page.wait_for_function("document.documentElement.dataset.theme === 'light'")
                     assert page.locator('#line-chart').evaluate('(n)=>Array.from(n.data[0].y)')==[2,3]
                     assert page.locator('[data-ui-artifact-explorer]').count()==1
@@ -90,7 +91,9 @@ def main():
                 browser.close()
 
 
-def validate_existing_site(site, report_route, selected_count=None):
+def validate_existing_site(site, report_route, selected_count=None, *,
+                           expected_chart_count=None, check_shared=True,
+                           legal_routes=('legal/terms.html', 'legal/privacy.html')):
     """Verify an isolated built site against its own immutable chart payloads."""
     site = site.resolve()
     report = (site / report_route).resolve()
@@ -116,9 +119,12 @@ def validate_existing_site(site, report_route, selected_count=None):
             page.goto(origin + '/' + report_route, wait_until='load')
             mounts = page.locator('[data-ui-plotly-editorial]')
             count = mounts.count()
-            assert count > 0
+            if expected_chart_count is None:
+                assert count > 0
+            else:
+                assert count == expected_chart_count, (report_route, count, expected_chart_count)
             page.wait_for_function('n=>document.querySelectorAll("[data-ui-plotly-editorial][data-ui-plotly-ready]").length===n',arg=count,timeout=60000)
-            assert page.evaluate("""()=>document.documentElement.dataset.uiMotionPage==='report' && document.documentElement.hasAttribute('data-ui-smooth-scroll') && Array.from(document.querySelectorAll('[data-ui-plotly-editorial]')).every(g=>g.closest('[data-ui-plotly-container]').dataset.motionProfile==='editorial' && !g.hasAttribute('data-motion'))""")
+            assert page.evaluate("""()=>document.documentElement.hasAttribute('data-ui-smooth-scroll') && Array.from(document.querySelectorAll('[data-ui-plotly-editorial]')).every(g=>g.closest('[data-ui-plotly-container]').dataset.scrollTrigger==='repeat' && !g.hasAttribute('data-motion'))""")
             assert page.evaluate("""()=>[...document.querySelectorAll('.ui-report-section [data-motion]')].every(e=>!e.parentElement.closest('[data-motion]'))""")
             assert page.evaluate("""()=>[...document.querySelectorAll('.ui-report-section [data-motion]')].every(e=>getComputedStyle(e).opacity==='1')""")
             page.evaluate("""()=>{window.chartState=Array.from(document.querySelectorAll('[data-ui-plotly-editorial]')).map(g=>({node:g,data:JSON.stringify(g.data.map(t=>[t.x,t.y,t.z,t.error_x?.array,t.error_y?.array,t.visible]))}));window.originalSpecs=Array.from(document.querySelectorAll('script[data-ui-plotly-spec]')).map(e=>e.textContent);}""")
@@ -144,25 +150,26 @@ def validate_existing_site(site, report_route, selected_count=None):
                         header_heights[(theme,locale,width)] = header_height(True)
                         assert page.evaluate("""()=>[...document.querySelectorAll('[data-ui-plotly-editorial]')].every(g=>{const box=g.getBoundingClientRect();return [...g.querySelectorAll('.cbbg,.rangeselector,.updatemenu-header-group')].every(e=>{const r=e.getBoundingClientRect();return r.width===0||(r.left>=box.left-2&&r.right<=box.right+2&&r.top>=box.top-2&&r.bottom<=box.bottom+2);});})"""), (theme,locale,width,'Native control/scale clipped')
                         print(f'PASS: {count} real report charts, {width}px, {locale}, {theme}',flush=True)
-            # Exercise actual entry/reentry without replacing a Plotly mount.
-            page.emulate_media(reduced_motion='no-preference')
-            page.wait_for_function("document.documentElement.dataset.uiMotion==='active'")
-            wrapper=page.locator('.ui-plotly--editorial').last
-            # On resume, visible is already set before the observer sees entry.
-            # Wait for a real intersection before exercising exit/rearm.
-            wrapper.evaluate("""e=>{window.realSiteEntry=false;const observer=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting&&x.intersectionRatio>=.25)){window.realSiteEntry=true;observer.disconnect();}},{threshold:[.25]});observer.observe(e);}""")
-            wrapper.scroll_into_view_if_needed()
-            page.wait_for_function("window.realSiteEntry===true")
-            page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
-            page.wait_for_function("document.querySelectorAll('.ui-plotly--editorial')[document.querySelectorAll('.ui-plotly--editorial').length-1].dataset.uiMotionState==='visible'")
-            page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-            page.wait_for_function("!Array.from(document.querySelectorAll('.ui-plotly--editorial')).at(-1).hasAttribute('data-ui-motion-state')")
-            wrapper.scroll_into_view_if_needed()
-            page.wait_for_function("Array.from(document.querySelectorAll('.ui-plotly--editorial')).at(-1).dataset.uiMotionState==='visible'")
-            assert page.evaluate('()=>chartState.every(({node})=>node.isConnected&&node.hasAttribute("data-ui-plotly-ready"))')
-            page.emulate_media(reduced_motion='reduce')
-            page.wait_for_function("!document.documentElement.hasAttribute('data-ui-motion')")
-            print('PASS: real report scroll entry, reentry and reduced motion without replacing charts',flush=True)
+            if count:
+                # Editorial wrappers rearm; the scientific graph mounts/data remain intact.
+                page.emulate_media(reduced_motion='no-preference')
+                page.wait_for_function("document.documentElement.dataset.uiMotion==='active'")
+                wrapper=page.locator('.ui-plotly--editorial').last
+                wrapper.scroll_into_view_if_needed()
+                page.wait_for_timeout(250)
+                page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                page.wait_for_function("!document.querySelectorAll('.ui-plotly--editorial')[document.querySelectorAll('.ui-plotly--editorial').length-1].hasAttribute('data-ui-motion-state')")
+                wrapper.scroll_into_view_if_needed()
+                page.wait_for_function("document.querySelectorAll('.ui-plotly--editorial')[document.querySelectorAll('.ui-plotly--editorial').length-1].dataset.uiMotionState==='visible'")
+                page.emulate_media(reduced_motion='reduce')
+                page.wait_for_function("!document.documentElement.hasAttribute('data-ui-motion')")
+                assert wrapper.evaluate("e=>getComputedStyle(e).opacity==='1'&&getComputedStyle(e).transform==='none'")
+                assert page.evaluate('()=>chartState.every(({node,data})=>node.isConnected&&node.hasAttribute("data-ui-plotly-ready")&&JSON.stringify(node.data.map(t=>[t.x,t.y,t.z,t.error_x?.array,t.error_y?.array,t.visible]))===data)&&JSON.stringify(Array.from(document.querySelectorAll("script[data-ui-plotly-spec]")).map(e=>e.textContent))===JSON.stringify(originalSpecs)')
+                print('PASS: scientific wrapper reentry, reduced motion and preserved charts/data',flush=True)
+            if not check_shared:
+                assert not errors, errors
+                page.close()
+                return header_heights
             # Landing compact evidence shares the adapter; reveal each frame through the existing control.
             page.goto(origin + '/index.html',wait_until='load')
             expected=set(page.locator('[data-ui-plotly-compact]').evaluate_all('nodes=>nodes.map(n=>n.id)'))
@@ -200,7 +207,7 @@ def validate_existing_site(site, report_route, selected_count=None):
                                     seen.add(ident)
                         assert seen==expected,(theme,locale,width,seen,expected)
                         print(f'PASS: {len(seen)} compact Landing charts and shared header at {width}px, {locale}, {theme}',flush=True)
-            for legal_route in ['legal/terms.html','legal/privacy.html']:
+            for legal_route in legal_routes:
                 page.goto(origin+'/'+legal_route,wait_until='load')
                 for theme in ['dark','light']:
                     for locale in ['en','pt-BR']:
@@ -214,19 +221,52 @@ def validate_existing_site(site, report_route, selected_count=None):
                 print(f'PASS: {legal_route} compact header, no local Sections',flush=True)
             assert not errors,errors
             page.close()
+            return header_heights
         finally:
             browser.close()
+
+
+def validate_registered_site(site, source):
+    """Check all published reports and run shared page checks only once."""
+    registry = load_registry(source)
+    records = load_projects(source, registry=registry)
+    assert records, 'No published reports to validate'
+    selected_count = sum(record['featured_order'] is not None for record in records)
+    reference_heights = None
+    for record in records:
+        chart_count = len(record.get('report', {}).get('charts', []))
+        print(f"=== Registered report: {record['id']} ({chart_count} charts) ===", flush=True)
+        heights = validate_existing_site(
+            site, record['route'], selected_count,
+            expected_chart_count=chart_count, check_shared=reference_heights is None,
+            legal_routes=tuple(registry['legal'].values()),
+        )
+        if reference_heights is None:
+            reference_heights = heights
+        else:
+            assert all(abs(heights[key] - height) <= 1 for key, height in reference_heights.items()), (
+                record['id'], 'Report header heights differ')
+    print(f'PASS: {len(records)} registered reports; shared pages validated once', flush=True)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description='Validate synthetic or existing built report pages')
     parser.add_argument('--site',type=Path)
-    parser.add_argument('--report-route')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--source', type=Path, help='Portfolio source with the canonical registry')
+    selection.add_argument('--report-route')
     parser.add_argument('--selected-count', type=int)
     args=parser.parse_args()
     if args.site:
-        if not args.report_route:
-            parser.error('--report-route is required with --site')
-        validate_existing_site(args.site,args.report_route,args.selected_count)
+        if args.source:
+            if args.selected_count is not None:
+                parser.error('--selected-count is derived from --source')
+            validate_registered_site(args.site, args.source)
+        elif args.report_route:
+            validate_existing_site(args.site, args.report_route, args.selected_count)
+        else:
+            parser.error('--source or --report-route is required with --site')
     else:
+        if args.source or args.report_route or args.selected_count is not None:
+            parser.error('Site selection requires --site')
         main()

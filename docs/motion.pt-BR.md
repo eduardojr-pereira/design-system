@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="./motion.md">Read in English</a></p>
 
-| [English](./motion.md) · [Português](./motion.pt-BR.md) |
+<div align="center">
 
 # Biblioteca de Movimento
 
@@ -10,31 +10,59 @@
 
 </div>
 
+<div align="center">
+
+[Visão Geral](#overview) · [Contrato de entrada](#entry-contract) · [Movimento dos componentes](#component-motion) · [Tempos de interação](#interaction-timing) · [Visibilidade e validação](#validation) · [Contato](#contact)
+
+</div>
+
 ---
 
-Carregue os estilos e scripts compartilhados na ordem declarada em `config/ui.json`. O controlador de movimento é síncrono no head; sem JavaScript ou IntersectionObserver, o conteúdo permanece visível. Nenhum construtor de páginas separado é definido aqui.
+<a id="overview"></a>
 
-Aplique `data-motion="fade|reveal-up|reveal-left|reveal-right|scale-in"` a um wrapper dedicado e `data-scroll-trigger="load|once|repeat"`. Left/right indicam a origem. `load` executa em DOMContentLoaded; `once` na entrada na área visível; `repeat` se rearma após sair da área visível. Não aninhe wrappers de movimento desnecessariamente nem aplique movimento a um elemento cujo transform seja controlado por um componente interativo. Use as propriedades personalizadas `--ui-motion-distance`, `--ui-motion-duration`, `--ui-motion-delay`, `--ui-motion-ease`, `--ui-motion-opacity`, `--ui-motion-scale` para parâmetros contextuais. O escalonamento das entradas é composto pela propriedade de atraso, não por um segundo sistema de animação.
+### Visão Geral
 
-Referência do Hero: as três linhas entram pela esquerda/direita/esquerda, a partir de 100vw, opacidade .15, duração de 1650ms, atrasos de 50/190/330ms; os detalhes aparecem gradualmente por 1350ms após 700ms. Esses são parâmetros contextuais do Hero integrado à Landing; não os aplique globalmente. A repetição explícita é `UI.motion.replay(hero)` após a alteração do conteúdo pelo controlador de idioma; o sequenciamento da transição de opacidade do idioma pertence à integração idioma/Hero. Não há repetição implícita do Hero durante a rolagem.
+Carregue os estilos e scripts compartilhados na ordem de `config/ui.json`. O controlador de entrada executa de forma síncrona no head; sem JavaScript ou IntersectionObserver, o conteúdo permanece visível. O Builder compartilhado fornece esses recursos.
 
-A rolagem suave global é uma primitiva de movimento opcional por meio de `data-ui-smooth-scroll`. Tempos compartilhados: 450ms para o movimento do link diagonal, 550ms para o sublinhado direcional, 550ms para o preenchimento radial, 420ms para a transição de peso/cor da navegação, 250ms para feedback, 20s para o rótulo giratório e 3370ms para o ciclo da seta; os atrasos do rastro orbital derivam desse ciclo. Os tempos dos slides e as velocidades da marquee são declarados nos mesmos tokens de movimento, preservando os valores aprovados. Efeitos de links, botões, comportamento orbital e movimento da marquee (incluindo sua lente contextual do cursor) são implementados pelos respectivos componentes canônicos, sem duplicação aqui. O Hero real da Landing e o movimento contextual estão integrados e aprovados localmente; a disponibilização pública ainda deve ser verificada. Os componentes de movimento contínuo devem respeitar independentemente as regras de movimento reduzido e pausa.
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
-A duração padrão de revelação de 650ms, distância de 24px, escala .96 e limiar de área visível 0 são valores iniciais da implementação, sujeitos à verificação visual integrada. O movimento reduzido revela imediatamente o conteúdo. O retorno ao movimento normal preserva todo conteúdo já visível e restaura a repetição explícita e a repetição após uma entrada/saída efetiva da área visível. O foco por teclado revela os wrappers de movimento que contêm o elemento focado.
+---
 
-Execute `python3 tests/test_motion.py` em um ambiente com Python Playwright e um navegador compatível com Chromium instalado. O teste usa um documento isolado, não uma referência visual; a seleção do executável do navegador pode ser sobrescrita por `UI_TEST_BROWSER`. Aparência final, tempos, layout e disponibilização remota ainda devem ser conferidos na página integrada.
+<a id="entry-contract"></a>
 
-A declaração opcional `components/web/motion.html` habilita `data-motion-profile="editorial"` em um wrapper existente. O perfil usa o mesmo observador e keyframe: 1150ms, deslocamento de 30–52px e intervalos de escalonamento de 130ms (ordens 0–4). A adesão é opcional, não um novo padrão global. As transformações interativas existentes permanecem em seus próprios elementos. Use repeat nos grupos editoriais, once nos campos de contato; preserve as alternativas de movimento reduzido e foco por teclado.
+### Contrato de entrada
 
-Use `entry='in-view'` na declaração de movimento para uma entrada atrasada na área visível (25% de interseção), sem alterar o tempo padrão de entrada pela borda. `UI.motion.replay(scope, {visibleEditorial: true, top: headerHeight})` repete explicitamente os alvos editoriais repeat já alcançados e visíveis após uma atualização de conteúdo pelo chamador. Exclui alvos once/load, elementos fora da tela e elementos focados/alvejados; não altera a posição de rolagem nem gerencia a preferência de idioma.
+Use `data-motion="fade|reveal-up|reveal-left|reveal-right|scale-in|mask-line"` em wrappers dedicados e `data-scroll-trigger="load|once|repeat"`. `components/web/motion.html` declara origem, gatilho e ordem limitada (0–4). A entrada editorial compartilhada usa 1400ms, 75px, escalonamento de 160ms e `cubic-bezier(.16,1,.3,1)`. `load` entra em DOMContentLoaded, `once` entra uma vez e `repeat` rearma somente após saída completa da área visível associada à rolagem. Revelações verticais acompanham o sentido da rolagem; origens horizontais seguem a composição. O observador considera 25% da área alcançável, com alternativa visível para elementos muito grandes ou rolagem rápida. Foco e âncoras revelam imediatamente. Mudanças efetivas de idioma repetem somente os alvos editoriais visíveis, exceto conteúdo com foco ou alvo de âncora; mudanças de tema não repetem a entrada. Evite wrappers aninhados e movimento em transformações de responsabilidade de outro componente.
 
-A Landing adota rolagem suave nativa por âncoras e os perfis de entrada compartilhados subtle (12px/450ms/60ms), editorial (24px/650ms/90ms) e emphasis (40px/850ms/120ms). O retrato usa o limiar in-view existente de 25% em vez do acionamento antecipado pela borda; permanece estático após a entrada. Os cards do catálogo recebem entradas individuais escalonadas. Contact usa once/subtle e não repete na mudança de idioma. Os alvos load do Hero repetem na mudança efetiva de idioma, delegando os alvos fora da tela ao observador existente; o ciclo independente de especialidades preserva seu índice e pausa fora da tela/em aba inativa usando o mesmo observador. A tradução permanece atômica, com repetição de entrada em vez de uma transição global de opacidade atrasada. Não há interceptação de roda do mouse, toque, trackpad ou teclado.
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
-O shell de relatório também ativa a rolagem suave nativa e o mesmo perfil editorial da Landing. Títulos, contêineres Plotly editoriais, grupos de prosa/métricas, disclosures agrupados pelo consumidor, resumos de validação, conclusão, artefatos, referências e rodapé reutilizam esse perfil. Não animar separadamente o mount Plotly nem as prévias aninhadas.
+---
 
-O parallax é opcional por meio de `data-ui-parallax="hero|media|background"`. Um único frame passivo acionado por rolagem/redimensionamento no controlador compartilhado de movimento escreve `--ui-parallax-y` dentro de limites somente para alvos visíveis. Os tokens de distância são 28px (Hero), 24px (mídia), 20px (fundo). O título do Hero se desloca como um grupo durante a saída para preservar o espaçamento entre linhas e o ciclo independente de especialidades; a mídia reserva deslocamento dentro de sua janela, preservando os gráficos analíticos completos; somente os fundos expandidos de About se movem, recortados por seus painéis. Sem parallax no retrato/brasão. Desabilite em ponteiros de baixa precisão, telas estreitas, movimento reduzido e abas ocultas. O progresso existente do CTA, marquee, carrosséis e interações continuam sob responsabilidade de seus controladores atuais. Preserve intensidades, tempos e legibilidade aprovados localmente; verifique desempenho e disponibilização pública no consumidor publicado.
+<a id="component-motion"></a>
 
-As inscrições de visibilidade utilizam um observador separado dentro de `UI.motion` e permanecem ativas quando as animações de entrada são desabilitadas por movimento reduzido. `observeVisibility(element, listener)` retorna uma função de cancelamento da inscrição; sem IntersectionObserver, o callback recebe uma alternativa de visibilidade positiva. Os tempos e distâncias de entrada de Selected Projects pertencem aos tokens de movimento; seus valores numéricos aprovados permanecem inalterados.
+### Movimento dos componentes
+
+O Hero da Landing usa máscaras por linha com atrasos de 0/160/320ms; a órbita e os detalhes inferiores seguem com 480/640ms. O ciclo independente de especialidades mantém estado e inscrição de visibilidade. Os títulos das seções legais usam máscaras sem deslocamento externo; o índice permanece estático. Títulos e grupos editoriais dos relatórios compartilham o controlador; wrappers Plotly editoriais usam entrada direcional repetível sem animar os pontos de montagem ou alterar os dados; evidências compactas acompanham seu componente. O Header oculta após 28px de deslocamento descendente contínuo e retorna após 12px de subida; topo, foco, menus abertos, âncoras e movimento reduzido têm prioridade. A transformação dura 400ms, exceto nas páginas legais, onde o ajuste imediato evita recálculos contínuos da área de leitura. Documento, Header e Footer compartilham a duração cromática existente de 200ms para transições de fundo, texto e borda; as atualizações de tema dos gráficos e recursos mantêm seus contratos existentes. About preserva disclosure nativo, geometria natural e seleção exclusiva, com 1100ms de transições coordenadas dos painéis e imagens e defasagem de 160ms do texto dentro dessa duração. Movimento reduzido desativa esses efeitos sem ocultar conteúdo.
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="interaction-timing"></a>
+
+### Tempos de interação
+
+A rolagem suave global é uma primitiva nativa opcional por `data-ui-smooth-scroll`. Tempos protegidos: 450ms para link diagonal, 550ms para sublinhado e preenchimento radial, 420ms para navegação, 250ms para feedback, 20s para rótulo orbital e 3370ms para ciclo da seta. Tempos de slides, velocidades da marquee, vídeo CTA e interações Lottie pertencem aos respectivos componentes. Sem interceptação da rolagem ou efeitos editoriais continuamente vinculados a ela.
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="validation"></a>
+
+### Visibilidade e validação
+
+`UI.motion.observeVisibility(element, listener)` mantém observador independente e retorna função de cancelamento; sem IntersectionObserver, informa visibilidade positiva. `UI.motion.subscribeScroll(listener)` compartilha observações direcionais com o Header, inclusive a raiz interna das páginas legais. O retorno do movimento reduzido preserva conteúdo já visível e restaura repetição genuína por rolagem. Execute `python3 tests/test_motion.py` e as suítes integradas de relatório e shell com o navegador Chromium-compatible instalado (`UI_TEST_BROWSER`); aparência e desempenho finais são verificados nas páginas reais do build.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -43,7 +71,7 @@ As inscrições de visibilidade utilizam um observador separado dentro de `UI.mo
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

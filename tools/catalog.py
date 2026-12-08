@@ -4,7 +4,7 @@ Boundaries: No page rendering, publication, asset copying, analytical execution 
 import re
 from pathlib import Path
 from badge_catalog import load_catalog, technology_ids
-from presentation import dictionaries, static_message
+from presentation import validate_dictionary, static_message
 
 from routing import page_path, validate_page_routes
 from validation import fields, local_file, localized, read_json, require
@@ -15,7 +15,7 @@ SLUG = re.compile(r'[a-z0-9]+(?:_[a-z0-9]+)*\Z')
 def resolve_editorial(data, translations):
     """Resolve static project-owned references; keep authored strings in one dictionary."""
     prefix = 'content.' + data['translation_namespace'] + '.'
-    dictionaries(translations, shared={'en': {}, 'pt-BR': {}})
+    validate_dictionary(translations, 'content.')
     require(all(key.startswith(prefix) and len(key) > len(prefix) for key in translations['en']),
             'Project translation collides with reserved or foreign namespace')
 
@@ -76,7 +76,12 @@ def load_registry(source):
     ids, sources, feature_orders = set(), set(), set()
     routes = ['index.html', *legal_routes]
     for entry in registry['projects']:
-        fields(entry, {'id', 'source_path', 'collection_id', 'published', 'featured_order', 'route', 'primary_domain_id', 'secondary_domain_ids'}, 'registry entry')
+        require(isinstance(entry, dict), 'Invalid registry entry')
+        fields(entry, {'id', 'source_path', 'collection_id', 'published'}, 'registry entry',
+               optional={'route', 'featured_order', 'primary_domain_id', 'secondary_domain_ids'})
+        entry.setdefault('featured_order', None)
+        entry.setdefault('primary_domain_id', None)
+        entry.setdefault('secondary_domain_ids', [])
         primary = entry['primary_domain_id']
         secondary = entry['secondary_domain_ids']
         require(primary is None or (isinstance(primary, str) and primary in domain_ids),
@@ -107,8 +112,9 @@ def load_registry(source):
                     'Invalid or duplicate featured order')
             require(entry['published'], 'Unpublished project cannot be featured')
             feature_orders.add(order)
-        route = page_path(entry['route'])
+        route = page_path(entry.get('route', source_path + '/reports/index.html'))
         require(route.endswith('/reports/index.html'), 'Invalid canonical report route')
+        entry['route'] = route
         ids.add(ident)
         sources.add(source_path)
         routes.append(route)
@@ -131,9 +137,16 @@ def load_projects(source, badge_data=None, *, registry=None):
         path = entry['source_path']
         meta_file = local_file(root, path + '/project.json')
         data = read_json(meta_file)
-        base_fields = {'schema_version','description','topic_ids','technologies','documentation','notebook'}
+        base_fields = {'schema_version','description','topic_ids','technologies','notebook'}
         require(isinstance(data, dict) and type(data.get('schema_version')) is int and data['schema_version'] in (1, 3), f'Unsupported project schema: {path}')
-        fields(data, base_fields | ({'title', 'subtitle', 'sections', 'report', 'translation_namespace'} | ({'showcase'} if 'showcase' in data else set()) if data['schema_version'] == 3 else {'name'}), path)
+        if data['schema_version'] == 3:
+            fields(data, (base_fields - {'notebook'}) | {'title', 'sections', 'report', 'translation_namespace'}, path,
+                   optional={'showcase', 'documentation', 'subtitle', 'notebook'})
+            data.setdefault('documentation', {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'})
+            data.setdefault('subtitle', None)
+            data.setdefault('notebook', None)
+        else:
+            fields(data, base_fields | {'name', 'documentation'}, path)
         if 'showcase' in data:
             fields(data['showcase'], {'frames', 'metrics'}, 'project showcase')
         if data['schema_version'] == 3:
@@ -146,20 +159,24 @@ def load_projects(source, badge_data=None, *, registry=None):
             require(isinstance(data['sections'], list) and data['sections'], 'Report sections required')
             section_ids = set()
             for index, section in enumerate(data['sections']):
-                fields(section, {'id', 'label', 'title', 'description'} | ({'navigable'} if 'navigable' in section else set()), 'project section')
+                require(isinstance(section, dict), 'Invalid project section')
+                fields(section, {'id', 'label'}, 'project section',
+                       optional={'title', 'description', 'navigable'})
                 ident = section['id']
                 require(isinstance(ident, str) and re.fullmatch(r'[a-z][a-z0-9]*(?:_[a-z0-9]+)*', ident) and ident != 'top' and ident not in section_ids, 'Invalid/duplicate project section ID')
                 section_ids.add(ident)
                 section['navigable'] = section.get('navigable', True)
                 require(type(section['navigable']) is bool, 'Invalid section navigation selection')
                 section['label'] = resolve(section['label'])
-                if section['title'] is None:
+                if 'title' not in section:
+                    section['title'] = dict(section['label'])
+                elif section['title'] is None:
                     require(index == 0, 'Only the first section may derive its title from the project name')
                     section['title'] = data['name']
                 else:
                     section['title'] = resolve(section['title'])
-                if section['description'] is not None:
-                    section['description'] = resolve(section['description'])
+                description = section.get('description')
+                section['description'] = resolve(description) if description is not None else None
         for key in ('name', 'description'):
             localized(data[key], path + '/' + key)
         topic_ids = data['topic_ids']

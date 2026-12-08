@@ -4,8 +4,7 @@
  */
 .ui-indexed-list { border-top:1px solid var(--ui-color-border); }
 .ui-indexed-item { border-bottom:1px solid var(--ui-color-border); min-width:0; }
-.ui-indexed-item > summary { display:grid; grid-template-columns:3ch minmax(0,1fr) 24px; align-items:center; gap:var(--ui-space-4); padding:var(--ui-space-5) 0; list-style:none; cursor:pointer; }
-.ui-indexed-item > summary { transition:color var(--ui-duration-color); }
+.ui-indexed-item > summary { display:grid; grid-template-columns:3ch minmax(0,1fr) 24px; align-items:center; gap:var(--ui-space-4); padding:var(--ui-space-5) 0; list-style:none; cursor:pointer; transition:color var(--ui-duration-color); }
 .ui-indexed-item > summary::-webkit-details-marker { display:none; }
 .ui-indexed-item__number { color:var(--ui-color-accent); font-size:var(--ui-text-sm); font-variant-numeric:tabular-nums; }
 .ui-indexed-item__label { font-family:var(--ui-font-heading); font-size:clamp(20px,2.1vw,32px); font-weight:var(--ui-weight-medium); overflow-wrap:anywhere; }
@@ -76,16 +75,3 @@
 /* Persistent editorial search uses the native clear affordance instead of toggle artwork. */
 .ui-search-control--editorial[data-ui-search-direct] .ui-search-control__toggle { display:none; }
 .ui-search-control--editorial[data-ui-search-direct] input::-webkit-search-cancel-button { display:block; }
-
-/* Compact disclosure rows in a two-column conclusion. */
-.ui-conclusion-columns .ui-indexed-item__label { font-size:var(--ui-text-analytical-subheading); line-height:1.2; }
-.ui-conclusion-columns .ui-indexed-item__number { color:var(--ui-color-caption); }
-.ui-conclusion-columns .ui-indexed-item:is([open],:hover:where(:root[data-ui-hover] *)) .ui-indexed-item__number { color:var(--ui-color-accent); }
-.ui-conclusion-columns .ui-indexed-item__body { border-block-start:1px solid var(--ui-color-border); padding-block-start:var(--ui-space-5); }
-@media (min-width:64rem) {
-    .ui-conclusion-columns .ui-indexed-item > summary { min-block-size:calc(2.4 * var(--ui-text-analytical-subheading) + 2 * var(--ui-space-5)); }
-}
-
-/* Heading owns the initial rule; each item owns the following rule. */
-.ui-report-section > .ui-section-heading + .ui-indexed-list,
-.ui-report-section > .ui-section-heading + .ui-conclusion-columns > .ui-indexed-list { border-block-start:0; }

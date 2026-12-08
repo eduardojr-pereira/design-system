@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="./disclosure.pt-BR.md">Ler em português</a></p>
 
-| [English](./disclosure.md) · [Português](./disclosure.pt-BR.md) |
+<div align="center">
 
 # Shared disclosure and search
 
@@ -10,9 +10,27 @@
 
 </div>
 
+<div align="center">
+
+[Overview](#overview) · [Contracts](#contracts) · [Contact](#contact)
+
+</div>
+
 ---
 
+<a id="overview"></a>
+
+### Overview
+
 `components/web/disclosure.html`, `styles/disclosure.css` and `scripts/disclosure.js` own indexed native disclosure rows, Search-to-X artwork, and the reusable search control. They do not own consumer selection, search data, result rendering, or locale/theme preferences.
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="contracts"></a>
+
+### Contracts
 
 `indexed_item(number,label,opened=false,group=none,comment=none,color_token=none,inactive_color_token=none)` accepts trusted Jinja caller content. An optional localized `comment` selects the editorial variant: the comment remains in the native summary, the index uses the caption color when closed, and the index, label and artwork share the accent on activation. The expanded body is separated by a canonical border. Native details remain independently expandable when unnamed; the optional `group` argument uses native exclusive selection. For an enhanced exclusive group that must retain its selection, place its same-name rows (one initially open) directly inside a container marked `data-ui-disclosure-required`. The shared controller prevents closing the active row on repeated activation; selecting another row still uses native group semantics. Without JavaScript, native disclosure remains available and all rows may be closed. `search_control(id,label,close_label,placeholder,color_token='--ui-color-accent',editorial=false,persistent=none,clear_label=none)` receives static bilingual message references and a canonical color token. It emits bubbling `ui:searchchange` with `{query}` on input and when explicitly closed (Escape or toggle). The control owns expansion, focus, clear and accessible labels; consumers filter their own data without reinitializing on locale change. With `persistent` set to a media query, search remains open while the query matches; Escape clears the query instead of closing the field. The editorial variant hides the toggle artwork and uses the native search clear affordance in this state; the basic variant retains its clear toggle. `clear_label` supplies the localized clear action label (falling back to `close_label`). Search is unavailable without JavaScript, while native details and content remain accessible.
 
@@ -24,7 +42,7 @@ Indexed consumers may set `--ui-disclosure-duration` on their container to synch
 
 `search_control(..., editorial=true)` uses the canonical `.ui-field` / `.ui-field__control` primitive in `styles/fields.css` with the shared focus-only underline and high-contrast native text selection. Contact uses the same primitive with contextual color and spacing variables; neither search nor Contact-specific validation or submission belongs to that stylesheet. The standard artifact-search presentation remains unchanged.
 
-`indexed_item(..., color_token=...)` optionally binds the existing Search-to-X artwork to a consumer-selected semantic color token; `inactive_color_token` optionally selects a separate inactive artwork colour. Default tokens and native disclosure behavior remain unchanged. No new player or preference state.
+`indexed_item(..., color_token=...)` optionally binds the existing Search-to-X artwork to a consumer-selected semantic color token; `inactive_color_token` optionally selects a separate inactive artwork colour. The default tokens and native disclosure behavior apply. Artwork uses the shared player and preference state.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -33,7 +51,7 @@ Indexed consumers may set `--ui-disclosure-duration` on their container to synch
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

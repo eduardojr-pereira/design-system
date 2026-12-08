@@ -37,7 +37,7 @@ class LegalTests(unittest.TestCase):
                 head = head_resources('../shared/', local, legal=True)
                 html = env.get_template('templates/legal.html').render(
                     brand=brand, navigation=navigation, title_key=title, sections=sections,
-                    legal_page=context, head=head, favicon_src='../shared/assets/logos/favicon.png',
+                    legal_page=context, build_year=2026, head=head, favicon_src='../shared/assets/logos/favicon.png',
                     webclip_src='../shared/assets/logos/webclip.png', logo_src='../shared/assets/logos/logo_initials.png',
                     landing_href='../index.html', privacy_href='privacy.html', terms_href='terms.html')
                 validate_bindings(html, local)
@@ -45,8 +45,11 @@ class LegalTests(unittest.TestCase):
                 self.assertEqual(len(sections), 9)
                 self.assertEqual(html.count('<h1 '), 1)
                 self.assertEqual(html.count('class="ui-legal__section"'), 9)
+                self.assertEqual(html.count('data-motion="mask-line" data-scroll-trigger="repeat"'), len(sections))
+                self.assertNotIn('data-motion', html.split('class="ui-legal__contents')[1].split('</nav>')[0])
                 self.assertIn('data-ui-header', html)
                 self.assertIn('data-ui-footer', html)
+                self.assertIn('© 2026 ' + brand['name'], html)
                 links = {value for _, _, value in doc.links}
                 for section in sections:
                     self.assertIn(section['id'], doc.ids)

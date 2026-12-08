@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="./layout.pt-BR.md">Ler em português</a></p>
 
-| [English](./layout.md) · [Português](./layout.pt-BR.md) |
+<div align="center">
 
 # Canonical editorial layout
 
@@ -12,12 +12,16 @@
 
 <div align="center">
 
-[Composition](#composition) · [Consumer integration](#consumer-integration) · [Typography resources](#typography-resources)  
+[Overview](#overview) · [Composition](#composition) · [Consumer integration](#consumer-integration) · [Typography resources](#typography-resources)  
 [Contact](#contact)
 
 </div>
 
 ---
+
+<a id="overview"></a>
+
+### Overview
 
 `styles/foundations.css` owns typography, semantic colours and
 spacing tokens. `styles/layout.css` owns all responsive layout
@@ -29,7 +33,7 @@ tokens, editorial containers, grid and equal-column span variants. Page-specific
 
 <a id="composition"></a>
 
-## Composition
+### Composition
 
 Section → Container → Grid → Components.
 
@@ -51,7 +55,7 @@ the shared layout primitives.
 
 The initial responsive thresholds are 48rem, 64rem and 90rem.
 The 80rem interpolation boundary adjusts margins only.
-The current integrated Landing and Bike Sharing compositions have local visual acceptance; verify public delivery separately.
+Verify responsive composition in each consumer and validate public delivery separately.
 
 No page-specific styles or independent theme tokens belong here.
 
@@ -61,7 +65,7 @@ No page-specific styles or independent theme tokens belong here.
 
 <a id="consumer-integration"></a>
 
-## Consumer integration
+### Consumer integration
 
 Landing editorial sections and report
 sections consume the Wide container. Immersive Landing compositions use contextual consumer layout rather than imposing viewport geometry on shared primitives.
@@ -80,7 +84,7 @@ Nested Wide containers do not introduce a second page gutter.
 
 <a id="typography-resources"></a>
 
-## Typography resources
+### Typography resources
 
 Inter Regular and Inter Italic use matching variable-font
 resources from Inter version 4.001. The italic variant is
@@ -101,7 +105,7 @@ independent font families or duplicate font resources.
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

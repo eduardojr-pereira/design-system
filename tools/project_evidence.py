@@ -7,7 +7,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from plotly_presentation import chart_payload
-from presentation import dictionaries, static_message
+from presentation import dictionaries, static_message, register_message
 from routing import path_name
 from validation import fields, local_file, read_json, require
 
@@ -21,10 +21,12 @@ class ProjectEvidence:
         self.palettes = palettes
         self.prefix = 'content.' + record['translation_namespace'] + '.'
         meta = record['report']
-        fields(meta, {'files', 'charts', 'badges'} | (set(meta) & {'metrics', 'license_exceptions'}), 'report metadata')
+        fields(meta, {'files', 'charts', 'badges'}, 'report metadata',
+               optional={'metrics', 'license_exceptions', 'chart_fallback'})
         require(all(isinstance(meta[k], list) for k in ('files', 'charts', 'badges')), 'Report fields must be lists')
         require(all(isinstance(item, dict) and 'path' in item for item in meta['files']), 'Invalid report file fields')
-        self.artifacts = {path_name(item['path']) for item in meta['files'] if item.get('role') == 'artifact'}
+        self.output_sources = {path_name(item['path']) for item in meta['files']
+                               if item.get('role') in ('artifact', 'evidence')}
         self.report_metrics = meta.get('metrics', {})
         require(isinstance(self.report_metrics, dict), 'Report metrics must be a map')
         require(all(isinstance(key, str) and key.startswith(self.prefix)
@@ -42,12 +44,17 @@ class ProjectEvidence:
         self.charts = {}
         self.specs = {}
         self.outputs = {}
+        default_fallback = meta.get('chart_fallback')
+        if 'chart_fallback' in meta:
+            self.project_message(dictionaries(self.translations, shared=self.shared), default_fallback)
         for item in meta['charts']:
-            fields(item, {'id', 'path', 'label', 'fallback'}, 'report chart')
+            require(isinstance(item, dict), 'Invalid report chart')
+            fields(item, {'id', 'path', 'label'}, 'report chart', optional={'fallback'})
+            require('fallback' in item or 'chart_fallback' in meta, 'Missing chart fallback declaration')
             ident, path = item['id'], path_name(item['path'])
             require(isinstance(ident, str) and ident not in self.charts, 'Invalid or duplicate report chart ID')
             require(path.startswith('content/charts/') and path.endswith('.json'), 'Invalid chart specification path')
-            self.charts[ident] = item
+            self.charts[ident] = {**item, 'fallback': item.get('fallback', default_fallback)}
 
     def merge(self, local):
         require(all(not set(entries) & set(local[lang]) for lang, entries in self.translations.items()), 'Report translation collides with generated metadata or another project')
@@ -56,10 +63,8 @@ class ProjectEvidence:
 
     def bind_report_metrics(self, local):
         for key in self.report_metrics:
-            require(isinstance(key,str) and key.startswith('content.') and all(key not in entries for entries in local.values()), 'Report metric collides with generated metadata or translations')
-            values = self.metric_value(key)
-            for lang in local:
-                local[lang][key] = values[lang]
+            register_message(local, key, self.metric_value(key),
+                             collision='Report metric collides with generated metadata or translations')
 
     def project_message(self, messages, key):
         require(isinstance(key, str) and (key.startswith(self.prefix) or key.startswith('shared.')), 'Project message outside its namespace')
@@ -71,7 +76,8 @@ class ProjectEvidence:
         path = item['path']
         if path not in self.specs:
             spec = read_json(local_file(self.root, path))
-            fields(spec, {'figure', 'translations', 'colors', 'palette', 'config'}, 'chart specification')
+            require(isinstance(spec, dict), 'Invalid chart specification')
+            fields(spec, {'figure', 'translations', 'colors', 'palette'}, 'chart specification', optional={'config'})
             self.specs[path] = spec
         messages = dictionaries(local, shared=self.shared) if messages is None else messages
         def message(key):
@@ -89,7 +95,7 @@ class ProjectEvidence:
     def operand(self, selector):
         require(isinstance(selector, dict), 'Invalid metric selector')
         path = path_name(selector.get('file'))
-        require(path.startswith('outputs/') and path in self.artifacts, 'Metric must reference a declared output artifact')
+        require(path.startswith('outputs/') and path in self.output_sources, 'Metric must reference a declared output source')
         file = local_file(self.root, path)
         if path.endswith('.json'):
             fields(selector, {'file', 'keys', 'divisor'}, 'JSON metric selector')

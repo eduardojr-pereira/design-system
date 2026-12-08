@@ -1,19 +1,34 @@
 /*
- * Responsibility: Manage scroll/load animation triggers, interruption and explicit replay; initialize synchronously in the head.
- * Boundaries: No translation or theme preference ownership.
+ * Responsibility: Manage shared editorial entry, directional scroll and visibility.
+ * Boundaries: No theme, translation or component state ownership.
  */
-
 (() => {
     'use strict';
     const root = document.documentElement;
-    const selector = '[data-motion]:is([data-scroll-trigger="load"], [data-scroll-trigger="once"], [data-scroll-trigger="repeat"])';
+    const selector = '[data-motion]:is([data-scroll-trigger="load"],[data-scroll-trigger="once"],[data-scroll-trigger="repeat"])';
     const state = 'data-ui-motion-state';
-    const inViewThreshold = .25;
-    const editorialRepeats = '[data-motion][data-motion-profile="editorial"][data-scroll-trigger="repeat"]';
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let observer = null;
-    let active = false;
-    let deferredLoad = new WeakSet();
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let active = !reduced.matches && 'IntersectionObserver' in window && document.readyState === 'loading' && !document.body;
+    let observer;
+    let locale = root.lang;
+    const scrolls = new Map();
+    const subscribers = new Set();
+    const position = el => el === document ? scrollY : el.scrollTop;
+    const scrollRoot = el => el.closest('[data-ui-scroll-root]') || document;
+    function track(el) {
+        if (!scrolls.has(el)) scrolls.set(el,{y:position(el),direction:1,fast:false,time:0});
+        return scrolls.get(el);
+    }
+    function onScroll(event) {
+        const el = event.target === document ? document : event.target;
+        if (el !== document && !el.matches?.('[data-ui-scroll-root]')) return;
+        const record=track(el), y=position(el), delta=y-record.y;
+        if (!delta) return;
+        Object.assign(record,{y,direction:Math.sign(delta),fast:Math.abs(delta)>innerHeight*.6,time:performance.now()});
+        for (const listener of subscribers) listener(el,delta,y);
+    }
+    track(document);
+    document.addEventListener('scroll',onScroll,{capture:true,passive:true});
     const visibilityListeners = new Map();
     let visibilityObserver = null;
     function observeVisibility(element, listener) {
@@ -45,181 +60,92 @@
             }
         };
     }
-    const parallaxMedia = matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine)');
-    const parallaxSelector = '[data-ui-parallax]';
-    let parallaxTargets = [], parallaxFrame = 0;
-
-    function parallaxEnabled() { return active && !reduced.matches && parallaxMedia.matches && !document.hidden; }
-    function updateParallax() {
-        parallaxFrame = 0;
-        const enabled = parallaxEnabled();
-        root.toggleAttribute('data-ui-parallax-active', enabled && parallaxTargets.length > 0);
-        if (!enabled) return;
-        const top = document.querySelector('[data-ui-header]')?.offsetHeight || 0;
-        const height = Math.max(1, innerHeight - top);
-        const updates = [];
-        for (const element of parallaxTargets) {
-            const type = element.dataset.uiParallax;
-            const anchor = type === 'hero' ? element.closest('section') || element : element;
-            const rect = anchor.getBoundingClientRect();
-            const available = !element.closest('[hidden],[inert],details:not([open])') && rect.width > 0 && rect.height > 0 && rect.bottom > top && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
-            if (!available) { updates.push([element,0]); continue; }
-            const distance = parseFloat(getComputedStyle(element).getPropertyValue('--ui-parallax-distance')) || 0;
-            const clamp = (value, min, max) => Math.max(min, Math.min(max,value));
-            // Hero holds at rest and moves only during exit; media and panel backgrounds move reversibly around the viewport center.
-            const progress = type === 'hero' ? clamp((top-rect.top)/Math.max(1,rect.height),0,1) : clamp((top+height/2-rect.top-rect.height/2)/(height/2+rect.height/2),-1,1);
-            updates.push([element,progress*distance]);
-        }
-        for (const [element,y] of updates) element.style.setProperty('--ui-parallax-y', `${y.toFixed(2)}px`);
+    const thresholds = Array.from({length:101},(_,i)=>i/100);
+    function show(element,animate=false) {
+        element.setAttribute(state,animate && active?'entering':'visible');
+        if (element.dataset.scrollTrigger==='once') observer?.unobserve(element);
     }
-    function scheduleParallax() {
-        if (!parallaxTargets.length || parallaxFrame) return;
-        parallaxFrame = requestAnimationFrame(updateParallax);
+    function revealPath(element) {
+        if (!element) return;
+        for(let current=element.closest(selector);current;current=current.parentElement?.closest(selector)) show(current);
+        element.querySelectorAll?.(selector).forEach(e=>show(e));
     }
-    function initializeParallax() {
-        parallaxTargets = Array.from(document.querySelectorAll(parallaxSelector));
-        if (!parallaxTargets.length) return;
-        window.addEventListener('scroll',scheduleParallax,{passive:true});
-        window.addEventListener('resize',scheduleParallax,{passive:true});
-        document.addEventListener('toggle',scheduleParallax,true);
-        document.addEventListener('ui:languagechange',scheduleParallax);
-        document.addEventListener('visibilitychange',scheduleParallax);
-        parallaxMedia.addEventListener('change',scheduleParallax);
-        if ('ResizeObserver' in window) {
-            const geometry = new ResizeObserver(scheduleParallax);
-            geometry.observe(document.body);
-            for (const target of parallaxTargets) geometry.observe(target);
-        }
-        scheduleParallax();
+    function revealHash() {
+        try { revealPath(document.getElementById(decodeURIComponent(location.hash.slice(1)))); } catch (_) { /* Invalid fragment. */ }
     }
-
-    function reveal(element, animate = true) {
-        if (element.hasAttribute(state)) return;
-        element.setAttribute(state, animate && active ? 'entering' : 'visible');
-        if (element.dataset.scrollTrigger === 'once') observer?.unobserve(element);
-    }
-
-    function showImmediately(element) {
-        element.setAttribute(state, 'visible');
-        if (element.dataset.scrollTrigger === 'once') observer?.unobserve(element);
-    }
-
-    function stop() {
-        active = false;
-        deferredLoad = new WeakSet();
-        observer?.disconnect();
-        root.removeAttribute('data-ui-motion');
-        document.querySelectorAll(selector).forEach(showImmediately);
-    }
-
-    function initialize(resuming = false) {
+    function initialize(resuming=false) {
         if (!active) return;
-        const entered = new WeakSet();
+        locale = root.lang;
+        const entered=new WeakSet();
+        const lastPosition=new WeakMap();
+        const armedAt=new WeakMap();
         try {
-            observer = new IntersectionObserver(entries => {
-                for (const entry of entries) {
-                    const element = entry.target;
-                    if (entry.isIntersecting) {
-                        if (element.dataset.motionEntry === 'in-view' && entry.intersectionRatio < inViewThreshold) continue;
-                        entered.add(element);
-                        if (deferredLoad.has(element)) {
-                            deferredLoad.delete(element);
-                            observer.unobserve(element);
-                            if (element.matches(':focus-within, :target')) { showImmediately(element); continue; }
-                            element.removeAttribute(state);
-                            void root.offsetWidth;
+            observer=new IntersectionObserver(entries=>{
+                for(const entry of entries) {
+                    const el=entry.target;
+                    const scroll=track(scrollRoot(el));
+                    const previous=lastPosition.get(el);
+                    lastPosition.set(el,scroll.y);
+                    if (!entry.isIntersecting || entry.intersectionRect.width<=0 || entry.intersectionRect.height<=0) {
+                        if ((!resuming || entered.has(el)) && el.dataset.scrollTrigger==='repeat' && !el.matches(':focus-within,:target') && previous!==undefined && previous!==scroll.y && el.hasAttribute(state)) {
+                            const b=entry.boundingClientRect, v=scrollRoot(el)===document?entry.rootBounds:scrollRoot(el).getBoundingClientRect();
+                            if(v && (b.bottom<=v.top || b.top>=v.bottom || b.right<=v.left || b.left>=v.right)){el.removeAttribute(state);armedAt.set(el,scroll.y);}
                         }
-                        reveal(element);
-                    } else if ((!resuming || entered.has(element)) && element.dataset.scrollTrigger === 'repeat' &&
-                               !element.matches(':focus-within, :target')) {
-                        // Rearm only when completely outside the viewport.
-                        const box = element.getBoundingClientRect();
-                        if (box.bottom <= 0 || box.top >= window.innerHeight ||
-                            box.right <= 0 || box.left >= window.innerWidth) {
-                            element.removeAttribute(state);
-                        }
+                        continue;
                     }
+                    entered.add(el);
+                    if(el.hasAttribute(state)) continue;
+                    const box=entry.boundingClientRect, viewport=scrollRoot(el)===document?entry.rootBounds:scrollRoot(el).getBoundingClientRect();
+                    if (!viewport || !box.width || !box.height) continue;
+                    const reachable=Math.min(box.width,viewport.width)*Math.min(box.height,viewport.height);
+                    const visible=entry.intersectionRect.width*entry.intersectionRect.height;
+                    // Very large targets use first intersection when the native ratio resolution is insufficient.
+                    const fast=scroll.fast && performance.now()-scroll.time<220;
+                    if(!fast && visible<reachable*.25 && reachable/(box.width*box.height)>=.04) continue;
+                    el.toggleAttribute('data-ui-motion-reverse',scroll.direction<0);
+                    show(el,!fast && armedAt.get(el)!==scroll.y && !el.matches(':focus-within,:target'));
+                    armedAt.delete(el);
                 }
-            }, { threshold: [0, inViewThreshold] });
-            for (const element of document.querySelectorAll(selector)) {
-                if (element.matches(':focus-within, :target')) {
-                    showImmediately(element);
-                } else if (element.dataset.scrollTrigger === 'load') {
-                    reveal(element);
-                } else if (!(resuming && element.dataset.scrollTrigger === 'once' && element.hasAttribute(state))) {
-                    observer.observe(element);
-                }
+            },{threshold:thresholds});
+            for(const el of document.querySelectorAll(selector)) {
+                track(scrollRoot(el));
+                if(el.matches(':focus-within,:target') || el.closest(':target')) show(el);
+                else if(el.dataset.scrollTrigger==='load') { if(!resuming) show(el,true); }
+                else if(!(resuming && el.dataset.scrollTrigger==='once' && el.hasAttribute(state))) observer.observe(el);
             }
-        } catch (error) {
-            stop();
-            console.error('UI motion initialization failed:', error);
+            revealHash();
+        } catch(error) { stop(); console.error('UI motion initialization failed:',error); }
+    }
+    // Replay only visible editorial targets after an actual locale commit.
+    function replayVisible() {
+        if (root.lang === locale) return;
+        locale = root.lang;
+        if (!active || !observer) return;
+        const targets = [...document.querySelectorAll(selector)].filter(el => {
+            if (el.matches(':focus-within,:target') || el.closest(':target') || !el.getClientRects().length || getComputedStyle(el).visibility !== 'visible') return false;
+            const box = el.getBoundingClientRect(), container = scrollRoot(el);
+            const view = container === document ? {top:0,left:0,bottom:innerHeight,right:innerWidth} : container.getBoundingClientRect();
+            return Math.min(box.bottom,view.bottom,innerHeight)>Math.max(box.top,view.top,0) &&
+                Math.min(box.right,view.right,innerWidth)>Math.max(box.left,view.left,0);
+        });
+        if (!targets.length) return;
+        for (const el of targets) show(el);
+        // One style flush restarts the same CSS animation, even on rapid toggles.
+        void root.offsetWidth;
+        for (const el of targets) {
+            el.toggleAttribute('data-ui-motion-reverse',track(scrollRoot(el)).direction<0);
+            show(el,true);
         }
     }
-
-    // A single synchronous bootstrap prevents a visible-to-hidden flash.
-    // If loaded late or unsupported, leave content visible instead.
-    active = !reduced.matches && 'IntersectionObserver' in window &&
-        document.readyState === 'loading' && !document.body;
-    if (active) root.setAttribute('data-ui-motion', 'active');
-
-    document.addEventListener('DOMContentLoaded', () => { initialize(); initializeParallax(); }, { once: true });
-    document.addEventListener('animationend', event => {
-        if (event.animationName === 'ui-motion-enter' && event.target.matches(selector)) {
-            event.target.setAttribute(state, 'visible');
-        }
-    });
-    document.addEventListener('focusin', event => {
-        let target = event.target.closest(selector);
-        while (target) {
-            showImmediately(target);
-            target = target.parentElement?.closest(selector);
-        }
-    });
-    reduced.addEventListener('change', event => {
-        if (event.matches) { stop(); scheduleParallax(); return; }
-        if (!('IntersectionObserver' in window) || document.readyState === 'loading') return;
-        // Restore explicit replay and repeat-on-reentry, never hide previously visible content.
-        document.querySelectorAll(selector).forEach(showImmediately);
-        active = true;
-        root.setAttribute('data-ui-motion', 'active');
-        initialize(true);
-        scheduleParallax();
-    });
-
-    // For an explicit replay (e.g. after the locale controller swaps content).
-    // The caller owns any fade-out and must perform the text change first.
+    document.addEventListener('ui:languagechange',replayVisible);
+    function stop(){active=false;observer?.disconnect();root.removeAttribute('data-ui-motion');document.querySelectorAll(selector).forEach(e=>show(e));}
+    if(active) root.setAttribute('data-ui-motion','active');
+    document.addEventListener('DOMContentLoaded',()=>initialize(),{once:true});
+    document.addEventListener('animationend',e=>{if(['ui-motion-enter','ui-motion-mask'].includes(e.animationName)&&e.target.matches(selector))e.target.setAttribute(state,'visible');});
+    document.addEventListener('focusin',e=>revealPath(e.target));
+    document.addEventListener('hashchange',revealHash);
+    document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(a){try{revealPath(document.getElementById(decodeURIComponent(a.hash.slice(1))));}catch(_){}}},true);
+    reduced.addEventListener('change',e=>{if(e.matches){stop();return;}if(!('IntersectionObserver' in window)||document.readyState==='loading')return;document.querySelectorAll(selector).forEach(el=>show(el));active=true;root.setAttribute('data-ui-motion','active');initialize(true);});
     window.UI ??= {};
-    window.UI.motion = Object.freeze({
-        observeVisibility,
-        replay(scope, { visibleEditorial = false, deferOffscreenLoad = false, top = 0 } = {}) {
-            if (!active || reduced.matches) return;
-            const replaySelector = visibleEditorial ? editorialRepeats : '[data-motion][data-scroll-trigger="load"]';
-            let targets = Array.from(scope.querySelectorAll(replaySelector));
-            if (scope.matches?.(replaySelector)) targets.unshift(scope);
-            if (deferOffscreenLoad) {
-                targets = targets.filter(element => {
-                    if (element.matches(':focus-within, :target')) return false;
-                    const box = element.getBoundingClientRect();
-                    if (box.bottom > top && box.top < innerHeight && box.right > 0 && box.left < innerWidth) return true;
-                    deferredLoad.add(element);
-                    observer?.observe(element);
-                    return false;
-                });
-            }
-            if (visibleEditorial) {
-                // Do not reveal unreached content, restart offscreen sections or hide keyboard focus.
-                targets = targets.filter(element => {
-                    if (!element.hasAttribute(state) || element.matches(':focus-within, :target')) return false;
-                    const box = element.getBoundingClientRect();
-                    return box.width > 0 && box.height > 0 && box.bottom > top && box.top < innerHeight &&
-                        box.right > 0 && box.left < innerWidth && getComputedStyle(element).visibility === 'visible';
-                });
-            }
-            if (!targets.length) return;
-            for (const element of targets) element.removeAttribute(state);
-            // Force the reset once for the group, not once per element.
-            void root.offsetWidth;
-            targets.forEach(element => reveal(element));
-        }
-    });
+    window.UI.motion=Object.freeze({observeVisibility,subscribeScroll(listener){document.querySelectorAll('[data-ui-scroll-root]').forEach(track);subscribers.add(listener);return()=>subscribers.delete(listener);}});
 })();

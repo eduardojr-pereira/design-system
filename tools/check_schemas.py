@@ -26,9 +26,8 @@ def check(source):
         schemas[name].validate(data)
         checked.append(str(path))
         return data
+    verify('registry', local_file(source, 'config/registry.json'))
     registry = load_registry(source)
-    schemas['registry'].validate(registry)
-    checked.append(str(local_file(source, 'config/registry.json')))
     schemas['site_plan'].validate(derive_plan(registry))
     checked.append('derived site plan (in memory)')
     for record in registry['projects']:
@@ -42,14 +41,16 @@ def check(source):
             for chart in meta['report']['charts']:
                 verify('chart',local_file(project,chart['path']))
     # Negative structural controls. Cross-file semantics remain in domain validators.
-    for schema, data in [('registry',{'schema_version':1,'projects':[]}),
+    negative_controls = [('registry',{'schema_version':1,'projects':[]}),
                          ('project',{'schema_version':3}),
                          ('site_plan',{'schema_version':1,'legal':{},'pages':[]}),
                          ('project_translations',{'en':{'content.title':'x'},'pt-BR':{'content.title':'x'}}),
-                         ('chart',{'figure':{'data':[]},'translations':{},'colors':[],'palette':None})]:
+                         ('chart',{'figure':{},'translations':{},'colors':[],'palette':None}),
+                         ('chart',{'figure':{'data':[]},'translations':{},'colors':[],'palette':None,'config':[]})]
+    for schema, data in negative_controls:
         if schemas[schema].is_valid(data):
             raise ValueError('Schema accepted malformed control: '+schema)
-    return {'schemas':len(schemas),'documents':len(checked),'negative_controls':5,'checked':checked}
+    return {'schemas':len(schemas),'documents':len(checked),'negative_controls':len(negative_controls),'checked':checked}
 
 
 if __name__=='__main__':

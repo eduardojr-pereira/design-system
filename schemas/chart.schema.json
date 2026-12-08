@@ -152,8 +152,7 @@
     "figure",
     "translations",
     "colors",
-    "palette",
-    "config"
+    "palette"
   ],
   "additionalProperties": false
 }

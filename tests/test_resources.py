@@ -102,6 +102,20 @@ class ResourceTests(unittest.TestCase):
         self.assertEqual(set(images), {'logo_src', 'favicon_src', 'webclip_src'})
         self.assertTrue(set(images.values()).issubset(resource_paths()))
 
+    def test_standalone_copy_rejects_existing_unselected_file(self):
+        with TemporaryDirectory(prefix='ui-resource-test-', dir=Path.home() / 'Downloads') as folder:
+            out = Path(folder)
+            with self.assertRaisesRegex(ValueError, 'Unexpected or duplicate'):
+                copy_resources(out, paths=['config/brand.json'])
+            self.assertFalse(list(out.iterdir()))
+
+    def test_standalone_selection_validates_supplied_institutional_media(self):
+        from institutional import institutional_data
+        data = institutional_data(ROOT)
+        data['media']['portrait'] = 'config/brand.json'
+        with self.assertRaisesRegex(ValueError, 'Unsafe institutional media'):
+            resource_paths(landing=True, institutional=data)
+
     def test_missing_and_traversal(self):
         with TemporaryDirectory(prefix='ui-resource-test-', dir=Path.home() / 'Downloads') as folder:
             out = Path(folder)

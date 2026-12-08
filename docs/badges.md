@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="./badges.pt-BR.md">Ler em português</a></p>
 
-| [English](./badges.md) · [Português](./badges.pt-BR.md) |
+<div align="center">
 
 # EP Badge Library
 
@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Visual specification](#visual-specification) · [Usage and maintenance](#usage-and-maintenance) · [Catalog, sources and rights review](#catalog-sources-and-rights-review)  
+[Overview](#overview) · [Visual specification](#visual-specification) · [Usage and maintenance](#usage-and-maintenance) · [Catalog, sources and rights review](#catalog-sources-and-rights-review)  
 [Licensing and third-party attribution](#licensing-and-third-party-attribution) · [Website integration](#website-integration) · [Category rules](#category-rules)  
 [Contact](#contact)
 
@@ -20,7 +20,11 @@
 
 ---
 
-**EP Badge Library — typographic design; R06 local integration accepted and subsequent EP CI successful. R06 deployment and public acceptance remain pending; third-party rights review is separate.**
+<a id="overview"></a>
+
+### Overview
+
+**EP Badge Library — typographic design.** Third-party rights review is separate from technical validation.
 
 This library supports educational documentation, technology identification and noncommercial portfolio projects.
 
@@ -32,7 +36,7 @@ This library supports educational documentation, technology identification and n
 
 <a id="visual-specification"></a>
 
-## Visual specification
+### Visual specification
 
 Flat-square SVG, height 20 px, 11 px Verdana/DejaVu Sans text, variable width. Technologies are typographic; monochrome variants adapt to color scheme with a neutral outline. Licenses retain their separate prefix.
 
@@ -42,7 +46,7 @@ Flat-square SVG, height 20 px, 11 px Verdana/DejaVu Sans text, variable width. T
 
 <a id="usage-and-maintenance"></a>
 
-## Usage and maintenance
+### Usage and maintenance
 
 `config/badges.json` is the single catalog. `tools/badge_catalog.py` validates IDs/paths and preserves declared order. `tools/render_badges.py` generates both variants without external artwork. Do not edit generated SVGs manually.
 
@@ -54,9 +58,9 @@ Markdown: `![Python](relative/path/to/assets/badges/technologies/python.svg)` (a
 
 <a id="catalog-sources-and-rights-review"></a>
 
-## Catalog, sources and rights review
+### Catalog, sources and rights review
 
-The EP typographic compositions retain declared authorship; technology names belong to their respective owners. Historical artwork, source and hash records remain in the prior revision backup. See [third-party notices](../LICENSE.md#third-party-notices).
+The EP typographic compositions retain declared authorship; technology names belong to their respective owners. See [third-party notices](../LICENSE.md#third-party-notices).
 
 <details>
 <summary><strong>Badge catalog and rights review</strong></summary>
@@ -126,11 +130,11 @@ The EP typographic compositions retain declared authorship; technology names bel
 
 <a id="licensing-and-third-party-attribution"></a>
 
-## Licensing and third-party attribution
+### Licensing and third-party attribution
 
 Third-party technology names and trademarks belong to their respective owners. Current canonical technology badges use text, without embedded logos. Technology identification does not imply endorsement, sponsorship or affiliation.
 
-Historical archived artwork references (not dependencies of current typographic generation):
+Third-party artwork attribution (not dependencies of typographic generation):
 
 - [Devicon](https://github.com/devicons/devicon/blob/master/LICENSE)
   — MIT.
@@ -157,7 +161,7 @@ Source attribution does not constitute a grant of additional rights.
 
 <a id="website-integration"></a>
 
-## Website integration
+### Website integration
 
 The library contains 108 SVGs; existing colour paths remain canonical and monochrome paths are under `assets/badges/monochrome/`.
 
@@ -174,7 +178,7 @@ Visual validation of typographic variants must check text fit, contrast and ligh
 
 <a id="category-rules"></a>
 
-## Category rules
+### Category rules
 
 | Category | READMEs | New report/showcase composition | Preserved SVGs |
 |---|---|---|---:|
@@ -187,7 +191,7 @@ Visual validation of typographic variants must check text fit, contrast and ligh
 
 The eleven Knowledge Base areas (00–10) remain the source of Topic links. Topics and Methods have no active SVG entries. Verify actual published consumers before release.
 
-### Approved graphical style
+#### Approved graphical style
 
 - Flat-square SVG, height 20 px, text 11 px Verdana/DejaVu Sans, variable width recorded per entry. Verify text fit before adding/changing widths.
 - Technologies: text with existing colors; monochrome variant with adaptive colors and outline. GitHub has its own ID.
@@ -195,11 +199,11 @@ The eleven Knowledge Base areas (00–10) remain the source of Topic links. Topi
 - Licenses use the approved mineral blue pair (`#505B7A` / `#FFFFFF` light; `#9EA7C4` / `#242424` dark) and inverse monochrome prefix. Status colors are unchanged in the manifest. Data license never implies a license for authored code or content.
 - Minimum contrast of 4.5:1 for all text and license prefixes in both themes.
 
-### Consumption and ordering
+#### Consumption and ordering
 
 Resolve `technology_ids(ids)` to deduplicate canonical IDs while preserving declared order. `active_entry(id)` resolves active metadata without introducing a builder. The HTML renderer receives resolved ordered `{src,label}` items, with optional `href`, `en_src`/`pt_br_src` or `light`/`dark` image pairs. Use `message(key)` for translated references; no additional preference handler. `method_badges(items)` receives a list of localized message references, renders neutral informational text, and uses theme tokens rather than per-method SVGs. Methods do not receive links. Topic links use the existing text-link primitive, and are composed in [References](report_sections.md). Standalone SVGs retain `prefers-color-scheme`; explicit theme and language switching follows [presentation](presentation.md). No theme or language preference is owned by badges.
 
-### Maintenance commands
+#### Maintenance commands
 
 <details>
 <summary><strong>Maintenance commands</strong></summary>
@@ -216,7 +220,7 @@ python tests/test_badges.py
 
 `--check` (default) verifies both variants per ID, contrast, locale pairs and catalog/path parity. `--write` requires `--id` or `--all` and generates only selected SVGs after prevalidation. No automatic regeneration during builds.
 
-### Adding or changing an active badge
+#### Adding or changing an active badge
 
 1. Reuse the canonical ID; for a new technology, define a snake_case ID and text label.
 2. Record `mode: text`, colors, width, `path` and `monochrome_path` in the catalog. Preserve existing IDs and check contrast and fit.
@@ -231,7 +235,7 @@ Report usage: the Hero presents linked original code/content licenses and Techno
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

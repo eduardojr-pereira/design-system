@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="./analytical.pt-BR.md">Ler em português</a></p>
 
-| [English](./analytical.md) · [Português](./analytical.pt-BR.md) |
+<div align="center">
 
 # Analytical components
 
@@ -50,7 +50,7 @@ Verification: `python tests/test_analytical.py` and `python tests/test_interacti
 
 <a id="editorial-indicators"></a>
 
-## Editorial indicators
+### Editorial indicators
 
 The metric component supports two narrative compositions:
 
@@ -70,7 +70,7 @@ Numbers use the principal text colour unless the consumer
 explicitly selects copper for exceptional analytical emphasis.
 Colour must not imply a positive or negative result.
 
-### Structural dividers
+#### Structural dividers
 
 Both editorial compositions use the same canonical one-pixel
 border token for horizontal and vertical rules.
@@ -91,7 +91,7 @@ asymmetric compositions.
 Project content owns values, units, periods and protagonist
 selection. No numerical analysis occurs in the component.
 
-The current integrated Landing and Bike Sharing compositions have local visual acceptance; public delivery remains to be verified.
+Verify integrated Landing and project report compositions separately from component tests and public delivery.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -99,7 +99,7 @@ The current integrated Landing and Bike Sharing compositions have local visual a
 
 <a id="integrated-evidence-composition"></a>
 
-## Integrated evidence composition
+### Integrated evidence composition
 
 The canonical grid accepts evidence=true for one analytical
 figure followed by its interpretation. At widths of at least 64rem, the pair uses an asymmetric 8/4-column composition with the editorial gutter, not an additional vertical rule. `reverse=true` reverses the desktop placement while preserving chart-first source order and narrow-screen stacking.
@@ -118,7 +118,7 @@ composition.
 
 <a id="editorial-tables"></a>
 
-## Editorial tables
+### Editorial tables
 
 Tables use the canonical Analytical Subheading as the external
 title while retaining their native accessible caption.
@@ -163,7 +163,7 @@ Integrated metric bands suppress cell-top rules because the surrounding summary 
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

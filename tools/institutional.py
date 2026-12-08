@@ -5,7 +5,7 @@ import re
 from pathlib import PurePosixPath
 from datetime import date
 from urllib.parse import urlsplit
-from validation import fields, read_json, require, local_file, localized, LOCALES
+from validation import fields, read_json, require, local_file, localized
 
 
 def institutional_data(root):
@@ -81,13 +81,12 @@ def institutional_cv_paths(root, data):
 
 def legal_context(page, local, brand):
     """Project approved institutional legal metadata into canonical page bindings."""
+    # Media validation stays independent of the presentation engine.
+    from presentation import register_message
+
     def bind(key, value):
-        key = 'content.legal.' + key
-        localized(value, key)
-        for locale in LOCALES:
-            require(key not in local[locale], 'Duplicate legal binding')
-            local[locale][key] = value[locale]
-        return key
+        return register_message(local, 'content.legal.' + key, value,
+                                collision='Duplicate legal binding')
 
     references = {}
     for section_id, links in page['references'].items():

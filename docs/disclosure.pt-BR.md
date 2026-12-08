@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="./disclosure.md">Read in English</a></p>
 
-| [English](./disclosure.md) · [Português](./disclosure.pt-BR.md) |
+<div align="center">
 
 # Expansíveis e busca compartilhados
 
@@ -10,9 +10,27 @@
 
 </div>
 
+<div align="center">
+
+[Visão Geral](#overview) · [Contratos](#contracts) · [Contato](#contact)
+
+</div>
+
 ---
 
+<a id="overview"></a>
+
+### Visão Geral
+
 `components/web/disclosure.html`, `styles/disclosure.css` e `scripts/disclosure.js` são responsáveis pelas linhas expansíveis nativas indexadas, pela arte Search-to-X e pelo controle reutilizável de busca. Não são responsáveis pela seleção do consumidor, pelos dados da busca, pela renderização dos resultados ou pelas preferências de idioma/tema.
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="contracts"></a>
+
+### Contratos
 
 `indexed_item(number,label,opened=false,group=none,comment=none,color_token=none,inactive_color_token=none)` aceita conteúdo confiável do chamador Jinja. Um `comment` localizado opcional seleciona a variante editorial: o comentário permanece no summary nativo, o índice usa a cor de legenda quando fechado, e o índice, o rótulo e a arte compartilham a cor de destaque na ativação. O corpo expandido é separado por uma borda canônica. Os elementos details nativos permanecem expansíveis de forma independente quando não possuem nome; o argumento opcional `group` usa seleção exclusiva nativa. Para um grupo exclusivo aprimorado que deve manter sua seleção, coloque as linhas com o mesmo nome (uma inicialmente aberta) diretamente em um contêiner marcado com `data-ui-disclosure-required`. O controlador compartilhado impede o fechamento da linha ativa em uma nova ativação; selecionar outra linha ainda utiliza a semântica de grupo nativa. Sem JavaScript, os expansíveis nativos continuam disponíveis e todas as linhas podem ser fechadas. `search_control(id,label,close_label,placeholder,color_token='--ui-color-accent',editorial=false,persistent=none,clear_label=none)` recebe referências estáticas de mensagens bilíngues e um token de cor canônico. Emite `ui:searchchange` com propagação e `{query}` na entrada de texto e quando explicitamente fechado (Escape ou alternância). O controle é responsável pela expansão, foco, limpeza e rótulos acessíveis; os consumidores filtram seus próprios dados sem reinicialização na mudança de idioma. Com `persistent` definido como uma media query, a busca permanece aberta enquanto a condição for atendida; Escape limpa a consulta em vez de fechar o campo. A variante editorial oculta a arte de alternância e usa o controle nativo de limpeza da busca nesse estado; a variante básica mantém seu botão de limpeza. `clear_label` fornece o rótulo localizado da ação de limpeza (com `close_label` como alternativa). A busca fica indisponível sem JavaScript, enquanto os expansíveis nativos e o conteúdo permanecem acessíveis.
 
@@ -24,7 +42,7 @@ Consumidores indexados podem definir `--ui-disclosure-duration` em seu contêine
 
 `search_control(..., editorial=true)` utiliza a primitiva canônica `.ui-field` / `.ui-field__control` em `styles/fields.css`, com o sublinhado compartilhado exclusivo de foco e seleção nativa de texto de alto contraste. Contact utiliza a mesma primitiva com variáveis contextuais de cor e espaçamento; nem a busca, nem a validação ou o envio específicos de Contact pertencem a essa folha de estilos. A apresentação padrão da busca de artefatos permanece inalterada.
 
-`indexed_item(..., color_token=...)` vincula opcionalmente a arte Search-to-X existente a um token de cor semântica selecionado pelo consumidor; `inactive_color_token` seleciona opcionalmente uma cor distinta para a arte inativa. Os tokens padrão e o comportamento nativo dos expansíveis permanecem inalterados. Não há novo player nem estado de preferências.
+`indexed_item(..., color_token=...)` vincula opcionalmente a arte Search-to-X existente a um token de cor semântica selecionado pelo consumidor; `inactive_color_token` seleciona opcionalmente uma cor distinta para a arte inativa. Aplicam-se os tokens padrão e o comportamento nativo dos expansíveis. A arte usa o player e o estado de preferências compartilhados.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -33,7 +51,7 @@ Consumidores indexados podem definir `--ui-disclosure-duration` em seu contêine
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

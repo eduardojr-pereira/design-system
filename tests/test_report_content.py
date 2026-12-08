@@ -48,7 +48,7 @@ def upgrade(source, ident, profile='plain'):
         (project/'outputs/table.csv').write_text('x,y\n1,2\n2,3\n')
         (project/'outputs/private.csv').write_text('private,fixture')
         meta['report']['files'].append({'path': 'outputs/table.csv', 'role': 'artifact', 'label': None})
-        write_json(project/'content/charts/line.json', {'figure': {'data': [{'type':'scatter','x':[1,2],'y':[2,3]}], 'layout': {'title':{'text':'Observations'}}}, 'translations': {'layout': {'title.text':prefix+'chart'}}, 'colors': [], 'palette': 'ep-muted-pastel', 'config': {'responsive': True}})
+        write_json(project/'content/charts/line.json', {'figure': {'data': [{'type':'scatter','x':[1,2],'y':[2,3]}], 'layout': {'title':{'text':'Observations'}}}, 'translations': {'layout': {'title.text':prefix+'chart'}}, 'colors': [], 'palette': 'ep-muted-pastel'})
         meta['report']['charts'].append({'id':'line-chart','path':'content/charts/line.json','label':prefix+'chart','fallback':prefix+'fallback'})
     elif profile == 'app':
         (project/'content/app.js').write_text(APP, encoding='utf-8')
@@ -80,6 +80,30 @@ class ReportContentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, regex):
             build(self.source, self.plan, self.output)
         self.assertFalse(self.output.exists())
+
+    def test_prepared_hero_and_localized_paragraph(self):
+        from presentation import environment, validate_bindings
+        local = {lang: {'content.fixture.text': value} for lang, value in
+                 (('en', 'Example <text>'), ('pt-BR', 'Exemplo <texto>'))}
+        env = environment(local)
+        message = env.globals['message']('content.fixture.text')
+        report = dict(collection_label=message, licenses=[], intro_title=message,
+                      intro_subtitle=None, description=message, technologies=[],
+                      links={'notebook': '/notebook', 'documentation': {'en': '/en', 'pt-BR': '/pt'}})
+        hero = dict(category=message, licenses=[], title=message, subtitle=None,
+                    description=message, business_context=message, objectives=[message],
+                    notebook_href='/notebook', documentation_href='/en', documentation_href_pt='/pt', technologies=[])
+        module = env.get_template('components/web/hero_projects.html').module
+        for navigable in (True, False):
+            section = {'fragment': 'fixture-intro', 'navigable': navigable}
+            rendered = module.report_hero(report, section, message, [message])
+            self.assertEqual(rendered, module.hero_projects(hero, section['fragment'], navigable))
+            validate_bindings(rendered, local)
+        editorial = env.get_template('components/web/editorial.html').module
+        original = env.from_string('{% import "components/web/localization.html" as t %}<p{{ t.binding(ref) }}>{{ t.value(ref) }}</p>').render(ref=message)
+        self.assertEqual(editorial.paragraph(message), original)
+        self.assertIn('&lt;text&gt;', original)
+        validate_bindings(original, local)
 
     def test_three_consumers_one_builder(self):
         registry = read_json(self.source/'config/registry.json')
@@ -152,7 +176,6 @@ class ReportContentTests(unittest.TestCase):
             registry['projects'].append(registry_entry(ident))
             self.plan['pages'].append({'route':ident+'/reports/index.html','kind':'report','project':registry_entry(ident)['id'],'title':None,'sections':[]})
         for order, entry in enumerate(reversed(registry['projects']), 1):
-            entry['collection_id'] = 'selected'
             entry['featured_order'] = order
             ident=entry['source_path']
             project=self.source/ident
@@ -193,19 +216,25 @@ class ReportContentTests(unittest.TestCase):
         cards = [html.index(f'href="{route}"', card_start) for route in ('learning_labs/demo/reports/index.html', 'selected_projects/second_example/reports/index.html', 'independent_experiments/third_example/reports/index.html')]
         self.assertEqual(cards, sorted(cards))
 
-        # Collection eligibility must not depend on source paths or feature order.
-        registry['projects'][0]['collection_id'] = 'learning'
-        registry['projects'][2]['collection_id'] = 'independent'
+        # Null feature order excludes projects without changing their collections.
+        registry['projects'][0]['featured_order'] = None
+        registry['projects'][1]['featured_order'] = None
         write_json(self.source/'config/registry.json', registry)
         mixed = self.root/'mixed'
         build(self.source, self.plan, mixed, complete_site=True)
         html = (mixed/'index.html').read_text(encoding='utf-8')
         self.assertEqual(html.count('data-ui-plotly-compact'), 1)
-        self.assertIn('id="selected-1-0"', html)
+        self.assertIn('id="selected-2-0"', html)
         self.assertNotIn('id="selected-0-0"', html)
-        self.assertNotIn('id="selected-2-0"', html)
+        self.assertNotIn('id="selected-1-0"', html)
         for collection_id in ('selected', 'learning', 'independent'):
             self.assertIn(f'data-collection="{collection_id}"', html)
+
+    def test_featured_project_requires_showcase(self):
+        registry = read_json(self.source/'config/registry.json')
+        registry['projects'][0]['featured_order'] = 1
+        write_json(self.source/'config/registry.json', registry)
+        self.reject('Featured project requires v3 showcase metadata')
 
     def test_derived_plan_excludes_unpublished_projects(self):
         registry = read_json(self.source/'config/registry.json')
@@ -235,6 +264,108 @@ class ReportContentTests(unittest.TestCase):
     def test_metadata_is_sole_section_source(self):
         self.plan['pages'][1]['sections']=[{'id':'other'}]
         self.reject('sections belong to project metadata')
+
+    def test_optional_section_description_preserves_render(self):
+        from builder import render
+        from catalog import load_projects
+        from jsonschema import Draft202012Validator
+        schema = read_json(Path(__file__).resolve().parents[1] / 'schemas/project.schema.json')
+        validator = Draft202012Validator(schema)
+        section = self.meta['sections'][0]
+        validator.validate(self.meta)
+        before = load_projects(self.source)
+        pages = render(self.source, self.plan)
+        del section['description']
+        self.save()
+        validator.validate(self.meta)
+        self.assertEqual(before, load_projects(self.source))
+        self.assertEqual(pages, render(self.source, self.plan))
+        section['description'] = self.meta['description']
+        self.save()
+        validator.validate(self.meta)
+        record = load_projects(self.source)[0]
+        self.assertEqual(record['sections'][0]['description'], record['description'])
+        self.assertIn('content.section.overview.description', render(self.source, self.plan)['reports/demo/index.html'])
+
+    def test_optional_section_description_rejects_invalid_fields(self):
+        from catalog import load_projects
+        from jsonschema import Draft202012Validator
+        schema = read_json(Path(__file__).resolve().parents[1] / 'schemas/project.schema.json')
+        validator = Draft202012Validator(schema)
+        section = self.meta['sections'][0]
+        for field in ('id', 'label'):
+            with self.subTest(field=field):
+                original = section.pop(field)
+                self.save()
+                self.assertFalse(validator.is_valid(self.meta))
+                with self.assertRaises(ValueError):
+                    load_projects(self.source)
+                section[field] = original
+        for value in (False, {'en': 'inline', 'pt-BR': 'inline'}, 'content.other.description', 'content.demo.missing'):
+            with self.subTest(value=value):
+                section['description'] = value
+                self.save()
+                with self.assertRaises(ValueError):
+                    load_projects(self.source)
+        section.pop('description')
+        section['unknown'] = True
+        self.save()
+        self.assertFalse(validator.is_valid(self.meta))
+        with self.assertRaises(ValueError):
+            load_projects(self.source)
+
+    def test_optional_section_title_preserves_render(self):
+        from builder import render
+        from catalog import load_projects
+        from jsonschema import Draft202012Validator
+        schema = read_json(Path(__file__).resolve().parents[1] / 'schemas/project.schema.json')
+        validator = Draft202012Validator(schema)
+        section = self.meta['sections'][0]
+        distinct_title = section['title']
+        section['title'] = section['label']
+        self.save()
+        before = load_projects(self.source)
+        pages = render(self.source, self.plan)
+        del section['title']
+        self.save()
+        validator.validate(self.meta)
+        self.assertEqual(before, load_projects(self.source))
+        self.assertEqual(pages, render(self.source, self.plan))
+        section['title'] = distinct_title
+        self.save()
+        record = load_projects(self.source)[0]
+        self.assertNotEqual(record['sections'][0]['title'], record['sections'][0]['label'])
+        section['title'] = None
+        self.save()
+        validator.validate(self.meta)
+        record = load_projects(self.source)[0]
+        self.assertEqual(record['sections'][0]['title'], record['name'])
+        self.assertNotEqual(record['sections'][0]['title'], record['sections'][0]['label'])
+
+    def test_optional_section_title_rejects_invalid_overrides(self):
+        from catalog import load_projects
+        from jsonschema import Draft202012Validator
+        schema = read_json(Path(__file__).resolve().parents[1] / 'schemas/project.schema.json')
+        validator = Draft202012Validator(schema)
+        section = self.meta['sections'][0]
+        second = {'id': 'results', 'label': section['label']}
+        self.meta['sections'].append(second)
+        self.save()
+        validator.validate(self.meta)
+        record = load_projects(self.source)[0]
+        self.assertEqual(record['sections'][1]['title'], record['sections'][1]['label'])
+        for value in (None, False, '', {'en': 'inline', 'pt-BR': 'inline'}, 'content.other.title', 'content.demo.missing'):
+            with self.subTest(value=value):
+                second['title'] = value
+                self.save()
+                with self.assertRaises(ValueError):
+                    load_projects(self.source)
+        del second['title']
+        second['unknown'] = True
+        self.save()
+        self.assertFalse(validator.is_valid(self.meta))
+        with self.assertRaises(ValueError):
+            load_projects(self.source)
 
     def test_sections_order(self):
         self.meta['sections'].append({'id':'missing','label':self.meta['sections'][0]['label'],'title':self.meta['title'],'description':None})
@@ -334,6 +465,142 @@ class ReportContentTests(unittest.TestCase):
         build(self.source,self.plan,self.output)
         self.assertIn(key, (self.output/'reports/demo/index.html').read_text(encoding='utf-8'))
 
+    def test_internal_evidence_resolves_metrics_without_publication(self):
+        from builder import prepare
+        key = 'content.demo.metric.fixture_value'
+        json_key = 'content.demo.metric.json_value'
+        self.meta['report']['files'][0]['role'] = 'evidence'
+        write_json(self.project/'outputs/metric.json', {'value': 3})
+        self.meta['report']['files'].append({'path':'outputs/metric.json','role':'evidence','label':None})
+        self.meta['report']['metrics'] = {
+            key: {'format':'number','decimals':0,'operation':'value',
+                  'operands':[{'file':'outputs/table.csv','match':{'x':'1'},'column':'y'}]},
+            json_key: {'format':'number','decimals':0,'operation':'value',
+                       'operands':[{'file':'outputs/metric.json','keys':['value'],'divisor':1}]},
+        }
+        self.save()
+        pages, _, _, _, reports, *_ = prepare(self.source, self.plan)
+        report = reports['reports/demo/index.html']
+        self.assertEqual(report['files'], {})
+        self.assertEqual(report['context']['files'], {})
+        self.assertEqual(report['context']['artifacts'], [])
+        for lang in ('en','pt-BR'):
+            self.assertEqual(pages['reports/demo/index.html'][1][lang][key], '2')
+            self.assertEqual(pages['reports/demo/index.html'][1][lang][json_key], '3')
+
+    def test_invalid_internal_evidence_declarations(self):
+        from builder import prepare
+        invalid = [
+            ({'path':'content/metric.json','role':'evidence','label':None}, 'outside its authorized directory'),
+            ({'path':'outputs/table.png','role':'evidence','label':None}, 'Duplicate or unsupported'),
+            ({'path':'outputs/missing.csv','role':'evidence','label':None}, 'Missing/unsafe'),
+            ({'path':'outputs/table.csv','role':'evidence','label':'content.demo.chart'}, 'Only artifacts have file labels'),
+        ]
+        for item, regex in invalid:
+            with self.subTest(item=item):
+                self.meta['report']['files'] = [item]
+                self.save()
+                with self.assertRaisesRegex(ValueError, regex):
+                    prepare(self.source, self.plan)
+        self.meta['report']['files'] = [
+            {'path':'outputs/table.csv','role':role,'label':None}
+            for role in ('evidence','artifact')]
+        self.save()
+        with self.assertRaisesRegex(ValueError, 'Duplicate or unsupported'):
+            prepare(self.source, self.plan)
+
+    def test_optional_file_label_preserves_prepared_report(self):
+        from builder import prepare
+        from jsonschema import Draft202012Validator
+        schema = read_json(Path(__file__).resolve().parents[1] / 'schemas/project.schema.json')
+        validator = Draft202012Validator(schema)
+        item = self.meta['report']['files'][0]
+        item.update(title='content.demo.chart', type='shared.artifacts.tables')
+        write_json(self.project/'outputs/metric.json', {'value': 3})
+        self.meta['report']['files'].append({'path':'outputs/metric.json','role':'evidence','label':None})
+        (self.project/'content/extra.css').write_text('/* fixture */')
+        self.meta['report']['files'].append({'path':'content/extra.css','role':'style','label':None})
+        self.save()
+        validator.validate(self.meta)
+        before = prepare(self.source, self.plan)
+        for entry in self.meta['report']['files']:
+            del entry['label']
+        self.save()
+        validator.validate(self.meta)
+        after = prepare(self.source, self.plan)
+        self.assertEqual(before[:6], after[:6])
+        item['label'] = 'content.demo.fallback'
+        self.save()
+        _, _, _, _, reports, *_ = prepare(self.source, self.plan)
+        self.assertEqual(reports['reports/demo/index.html']['context']['artifacts'][0]['label']['key'], 'content.demo.fallback')
+
+    def test_optional_file_label_does_not_relax_other_fields(self):
+        from builder import prepare
+        from jsonschema import Draft202012Validator
+        schema = read_json(Path(__file__).resolve().parents[1] / 'schemas/project.schema.json')
+        validator = Draft202012Validator(schema)
+        for item in (
+            {'path':'outputs/table.csv'},
+            {'role':'artifact'},
+            {'path':'outputs/table.csv','role':'artifact','title':'content.demo.chart'},
+            {'path':'outputs/table.csv','role':'artifact','category':'content.demo.chart'},
+            {'path':'outputs/table.csv','role':'artifact','unknown':True},
+        ):
+            with self.subTest(item=item):
+                self.meta['report']['files'] = [item]
+                self.save()
+                self.assertFalse(validator.is_valid(self.meta))
+                with self.assertRaisesRegex(ValueError, 'Invalid report file fields'):
+                    prepare(self.source, self.plan)
+
+    def test_optional_artifact_category(self):
+        from builder import prepare
+        from presentation import environment
+        item = self.meta['report']['files'][0]
+        item.update(title='content.demo.chart', type='shared.artifacts.tables')
+        self.save()
+        pages, _, _, _, reports, *_ = prepare(self.source, self.plan)
+        artifacts = reports['reports/demo/index.html']['context']['artifacts']
+        self.assertEqual(artifacts[0]['type']['key'], 'shared.artifacts.tables')
+        self.assertNotIn('category', artifacts[0])
+        env = environment(pages['reports/demo/index.html'][1])
+        template = env.from_string("{% import 'components/web/report_sections.html' as r %}{{ r.artifact_explorer('fixture', files) }}")
+        second = dict(artifacts[0], type=env.globals['message']('shared.artifacts.figures'))
+        html = template.render(files=[artifacts[0], second])
+        self.assertIn('data-ui-filter="artifact-type"', html)
+        self.assertNotIn('data-ui-filter="artifact-category"', html)
+        item['category'] = 'content.demo.chart'
+        self.save()
+        _, _, _, _, reports, *_ = prepare(self.source, self.plan)
+        artifact = reports['reports/demo/index.html']['context']['artifacts'][0]
+        self.assertEqual(artifact['category']['key'], 'content.demo.chart')
+        html = template.render(files=[artifact, dict(second, category=env.globals['message']('content.demo.fallback'))])
+        self.assertIn('data-ui-filter="artifact-category"', html)
+
+    def test_reject_invalid_optional_artifact_category(self):
+        from builder import prepare
+        item = self.meta['report']['files'][0]
+        for fields, regex in [
+            ({'category':'content.demo.chart'}, 'Invalid report file fields'),
+            ({'title':'content.demo.chart','type':'shared.artifacts.tables','category':None}, 'Artifact display fields require message keys'),
+            ({'title':'content.demo.chart','type':'shared.artifacts.tables','role':'evidence'}, 'Display metadata is exclusive to artifacts'),
+        ]:
+            with self.subTest(fields=fields):
+                self.meta['report']['files'][0] = dict(item, **fields)
+                self.save()
+                with self.assertRaisesRegex(ValueError, regex):
+                    prepare(self.source, self.plan)
+
+    def test_metric_cannot_read_undeclared_evidence(self):
+        from builder import prepare
+        self.meta['report']['files'] = []
+        self.meta['report']['metrics'] = {'content.demo.metric.fixture_value': {
+            'format':'number','decimals':0,'operation':'value',
+            'operands':[{'file':'outputs/table.csv','match':{'x':'1'},'column':'y'}]}}
+        self.save()
+        with self.assertRaisesRegex(ValueError, 'Metric must reference a declared output source'):
+            prepare(self.source, self.plan)
+
     def test_unknown_showcase_metric(self):
         self.meta['showcase'] = {'frames':[{'chart':'line-chart','caption':'content.demo.chart'}],
             'metrics':[{'label':'content.demo.chart','metric':'content.demo.metric.absent'}]}
@@ -362,6 +629,64 @@ class ReportContentTests(unittest.TestCase):
     def test_no_shell(self):
         (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{% endcall %}','<main></main>{% endcall %}'))
         self.reject('document shell')
+
+    def test_chart_fallback_default_preserves_render(self):
+        from builder import render
+        from jsonschema import Draft202012Validator
+        schema = read_json(Path(__file__).resolve().parents[1] / 'schemas/project.schema.json')
+        validator = Draft202012Validator(schema)
+        report = self.meta['report']
+        chart = report['charts'][0]
+        pages = render(self.source, self.plan)
+        report['chart_fallback'] = chart.pop('fallback')
+        self.save()
+        validator.validate(self.meta)
+        self.assertEqual(pages, render(self.source, self.plan))
+        chart['fallback'] = 'content.demo.chart'
+        self.save()
+        validator.validate(self.meta)
+        override = render(self.source, self.plan)
+        self.assertNotEqual(pages, override)
+        del report['chart_fallback']
+        self.save()
+        self.assertEqual(override, render(self.source, self.plan))
+        chart['fallback'] = None
+        self.save()
+        explicit_null = render(self.source, self.plan)
+        report['chart_fallback'] = 'content.demo.fallback'
+        self.save()
+        validator.validate(self.meta)
+        self.assertEqual(explicit_null, render(self.source, self.plan))
+
+    def test_chart_fallback_default_rejects_invalid_declarations(self):
+        from catalog import load_projects
+        from project_evidence import ProjectEvidence
+        from jsonschema import Draft202012Validator
+        schema = read_json(Path(__file__).resolve().parents[1] / 'schemas/project.schema.json')
+        validator = Draft202012Validator(schema)
+        report = self.meta['report']
+        chart = report['charts'][0]
+        original = chart.pop('fallback')
+        self.save()
+        self.assertFalse(validator.is_valid(self.meta))
+        with self.assertRaisesRegex(ValueError, 'Missing chart fallback'):
+            ProjectEvidence(self.source, load_projects(self.source)[0])
+        chart['fallback'] = original
+        for invalid in (None, False, '', 'content.other.fallback', 'content.demo.missing'):
+            with self.subTest(invalid=invalid):
+                report['chart_fallback'] = invalid
+                self.save()
+                if invalid is None or invalid is False or invalid == '':
+                    self.assertFalse(validator.is_valid(self.meta))
+                with self.assertRaises(ValueError):
+                    ProjectEvidence(self.source, load_projects(self.source)[0])
+        report['chart_fallback'] = original
+        del chart['fallback']
+        chart['unknown'] = True
+        self.save()
+        self.assertFalse(validator.is_valid(self.meta))
+        with self.assertRaisesRegex(ValueError, 'Invalid fields: report chart'):
+            ProjectEvidence(self.source, load_projects(self.source)[0])
 
     def test_chart_must_be_used(self):
         (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{{ p.prepared_chart(chart) }}',''))

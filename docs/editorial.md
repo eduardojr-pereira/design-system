@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="./editorial.pt-BR.md">Ler em português</a></p>
 
-| [English](./editorial.md) · [Português](./editorial.pt-BR.md) |
+<div align="center">
 
 # Editorial components
 
@@ -12,12 +12,16 @@
 
 <div align="center">
 
-[Usage](#usage) · [Verification](#verification) · [Approved editorial hierarchy](#approved-editorial-hierarchy)  
+[Overview](#overview) · [Usage](#usage) · [Verification](#verification) · [Approved editorial hierarchy](#approved-editorial-hierarchy)  
 [Project introduction composition](#project-introduction-composition) · [Contact](#contact)
 
 </div>
 
 ---
+
+<a id="overview"></a>
+
+### Overview
 
 `components/web/editorial.html` owns the shared section heading, category eyebrow, project title/subtitle/description and minor heading. `styles/editorial.css` owns their typography and report introduction geometry. `styles/motion.css` owns the section entry timings. All components use the canonical theme tokens and localization bindings. No page-specific theme, translation controller or script is introduced.
 
@@ -27,7 +31,7 @@
 
 <a id="usage"></a>
 
-## Usage
+### Usage
 
 ```jinja
 {% import 'components/web/editorial.html' as e %}
@@ -40,15 +44,17 @@
 
 `hero_projects(project, id='project-intro')` expects `category`, `title`, `description` and optionally `subtitle`, `licenses`, `business_context`, `objectives` (list of references), `notebook_href`, `documentation_href`, `documentation_href_pt`, `technologies`. Text values are `message(key)` references unless invariant. The title is h1; use an ID matching the report navigation and a single intro per page. The license list uses the [shared badge contract](badges.md) with actual `href` values; technologies reuse the existing graphical badges. The consumer resolves assets and legal/source destinations, supplies project-specific text and omits unavailable links and optional groups. No independent reproducibility section is needed; instructions belong in the linked documentation. Badge inventory and generation follow the badge library; analytical components and References are handled separately. The intro has no tabs, fixed height or separate language handler. Its title, subtitle, descriptive text, category and minor heading styles are shared with the existing Selected Projects, cards and shell where applicable.
 
+For prepared report data, `h.report_hero(report, section, business_context, objectives)` maps the existing report fields into the same Hero contract. Consumers supply localized references for the business context and objectives. Use `e.paragraph(message(key))` for an unstyled localized paragraph; the project retains ownership of the message namespace.
+
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
 <a id="verification"></a>
 
-## Verification
+### Verification
 
-`python tests/test_editorial.py` runs the actual shared templates, resources and fonts through the browser fixture: full/minimal intro, heading geometry, shared typography, links and badges, both themes/locales, narrow/short viewport, motion and no-JS fallback. `python tests/support.py` runs the architecture contract and all component suites. The current integrated Landing and Bike Sharing compositions have local visual acceptance; public GitHub Pages verification remains separate.
+`python tests/test_editorial.py` runs the actual shared templates, resources and fonts through the browser fixture: full/minimal intro, heading geometry, shared typography, links and badges, both themes/locales, narrow/short viewport, motion and no-JS fallback. `python tests/support.py` runs the architecture contract and all component suites. Verify integrated consumer compositions and GitHub Pages delivery separately.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -56,7 +62,7 @@
 
 <a id="approved-editorial-hierarchy"></a>
 
-## Approved editorial hierarchy
+### Approved editorial hierarchy
 
 The responsive reference sizes at 360, 768, 1280 and 1920 CSS
 pixels are:
@@ -97,7 +103,7 @@ Fixture tests do not substitute for consumer acceptance or public delivery check
 
 <a id="project-introduction-composition"></a>
 
-## Project introduction composition
+### Project introduction composition
 
 Selected Projects and report introductions share the
 `ui-project-flow` spacing rules. The title follows the
@@ -135,7 +141,7 @@ The optional `section_heading` caller slot places an accessory alongside its tit
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

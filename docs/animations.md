@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="./animations.pt-BR.md">Ler em português</a></p>
 
-| [English](./animations.md) · [Português](./animations.pt-BR.md) |
+<div align="center">
 
 # Animation authorship and provenance
 
@@ -10,9 +10,27 @@
 
 </div>
 
+<div align="center">
+
+[Overview](#overview) · [Source evidence](#source-evidence) · [Licensing and integration](#licensing) · [Contact](#contact)
+
+</div>
+
 ---
 
-EP animation integration and adaptations: Eduardo Junior Pereira. The reported source of third-party animations is LottieFiles; Award and Search-to-X retain the verified useAnimations MIT source. Other individual source pages have not been verified. The canonical runtime registry is `config/ui.json`; its 12 identities and 32 JSON files remain unchanged.
+<a id="overview"></a>
+
+### Overview
+
+EP animation integration and adaptations: Eduardo Junior Pereira. The reported source of third-party animations is LottieFiles; Award and Search-to-X retain the verified useAnimations MIT source. Other individual source pages have not been verified. The canonical runtime registry is `config/ui.json`; it declares 12 identities and 32 JSON files.
+
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="source-evidence"></a>
+
+### Source evidence
 
 <details>
 <summary><strong>Animation authorship and source evidence</strong></summary>
@@ -34,6 +52,14 @@ EP animation integration and adaptations: Eduardo Junior Pereira. The reported s
 
 </details>
 
+<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+---
+
+<a id="licensing"></a>
+
+### Licensing and integration
+
 The Lottie-web runtime (MIT) is separate from animation artwork. Do not infer an artwork license from an exporter or player. The six useAnimations variants retain the upstream notice in [global third-party notices](../LICENSE.md#third-party-notices). No JSON asset, timing, scale, geometry or colour is altered by this documentation.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
@@ -43,7 +69,7 @@ The Lottie-web runtime (MIT) is separate from animation artwork. Do not infer an
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

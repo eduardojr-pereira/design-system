@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="./catalog.md">Read in English</a></p>
 
-| [English](./catalog.md) · [Português](./catalog.pt-BR.md) |
+<div align="center">
 
 # Catálogo de projetos e metadados
 
@@ -20,15 +20,17 @@
 
 <a id="ownership"></a>
 
-## Responsabilidades
+### Responsabilidades
 
-O `config/registry.json` do consumidor usa schema v3: `schema_version`, `legal` e listas ordenadas `collections` e `projects`. Cada entrada possui `id`, `source_path`, `collection_id`, `published`, `featured_order` e `route`. A identidade independe da localização física, coleção e URL. `published` seleciona inclusão no build, não autoriza deploy. `featured_order` é null ou inteiro positivo único; só projetos incluídos podem ser destacados. A ordem de `projects` define o catálogo, independentemente da ordem dos destaques. Não há descoberta implícita de diretórios. Cada coleção define `id`, `label` singular bilíngue e `filter_label` bilíngue. O card e o relatório consomem o mesmo `label`; o filtro usa a variante editorial declarada. IDs desconhecidos, duplicados ou reservados (`all`) são rejeitados.
+O `config/registry.json` do consumidor usa schema v3: `schema_version`, `legal` e listas ordenadas `collections`, `topics`, `domains` e `projects`. Cada entrada exige `id`, `source_path`, `collection_id` e `published`. A omissão de `route` resolve para `<source_path>/reports/index.html`; uma rota explícita preserva um destino público independente. Null não é uma rota. Antes de realocar a origem de um projeto publicado, mantenha explicitamente sua rota pública existente se o padrão a alterar. A identidade independe da localização física, coleção e URL. `published` seleciona inclusão no build, não autoriza deploy. `featured_order` pode ser omitido (equivalente a null) ou ser um inteiro positivo único; só projetos incluídos podem ser destacados. A ordem de `projects` define o catálogo, independentemente da ordem dos destaques. Não há descoberta implícita de diretórios. Cada coleção define `id`, `label` singular bilíngue e `filter_label` bilíngue. O card e o relatório consomem o mesmo `label`; o filtro usa a variante editorial declarada. IDs desconhecidos, duplicados ou reservados (`all`) são rejeitados.
 
-Cada projeto incluído no build possui `project.json` (schema v1 apenas para fixtures técnicas; v3 para relatórios reais): referências estáticas `title`, `subtitle` (opcional) e `description` para `translations.json`, referências de tópicos (`topic_ids`), IDs canônicos de tecnologias, caminhos bilíngues de `documentation` e `notebook` opcional (null quando ausente). Os títulos e as descrições existentes em inglês são preservados literalmente. Esses metadados pertencem ao projeto, não ao EP Brand. As definições e a ordenação das tecnologias pertencem a `config/badges.json` e `tools/badge_catalog.py`; não há duplicação de metadados visuais. O registro `topics` em `config/registry.json` define IDs únicos, rótulos bilíngues e ordem dos filtros. `topic_ids` contém somente IDs conhecidos e não repetidos; rótulos são resolvidos em memória. Os tópicos permanecem na busca textual e na apresentação dos projetos. `en` e `pt-BR` são obrigatórios. Os caminhos da documentação e do notebook são relativos ao projeto e identificam arquivos existentes; uma referência não autoriza a publicação do conteúdo.
+O Registry v3 define `domains`, uma lista plana e ordenada de IDs e rótulos bilíngues. Cada projeto pode declarar `primary_domain_id` (ID conhecido ou null; a omissão significa não classificado) e `secondary_domain_ids` (IDs conhecidos, únicos, sem repetir o principal; a omissão significa lista vazia). Nenhum domínio é inferido da coleção, dos temas ou das tecnologias. O filtro Areas usa a união desses domínios nos projetos incluídos; eventuais contagens profissionais devem usar somente o domínio principal, com projetos sem principal contabilizados separadamente como não classificados. Temas e tecnologias permanecem independentes. Novos domínios são dados, não condições do Builder.
 
-`tools/catalog.py` valida os dois schemas, os caminhos registrados, a unicidade das chaves JSON, a paridade entre idiomas, os IDs canônicos de tecnologias e as referências a arquivos. A validação genérica de JSON, campos, valores bilíngues e arquivos locais é fornecida por [validation.py](validation.pt-BR.md); os schemas de projetos e a política do registro permanecem no catálogo. Retorna registros ordenados e validados ao [builder](builder.pt-BR.md). Campos desconhecidos, duplicidades, travessia de diretórios e links simbólicos são rejeitados. Não escolhe rotas públicas, copia recursos, renderiza páginas nem executa código analítico. O builder estrutural e o módulo de roteamento já validam as rotas de páginas declaradas e a navegação entre seções de relatórios. Para relatórios reais, o v3 exige adicionalmente `sections` ordenadas (ID único, referências de rótulo/título, descrição opcional) e uma declaração `report`. Consulte o [contrato de relatórios genéricos](report_content.pt-BR.md) para a composição e os arquivos/gráficos explícitos; não invente caminhos para relatórios ausentes.
+Cada projeto incluído no build possui `project.json` (schema v1 apenas para fixtures técnicas; v3 para relatórios reais): referências estáticas `title`, `subtitle` (opcional; omissão ou null) e `description` para `translations.json`, referências de tópicos (`topic_ids`), IDs canônicos de tecnologias, caminhos bilíngues opcionais de `documentation` (v3 utiliza `README.md` e `README.pt-BR.md` por padrão; uma substituição explícita deve fornecer ambos os idiomas; v1 exige caminhos explícitos) e `notebook` opcional (omissão ou null no v3; v1 exige valor explícito ou null). Esses metadados pertencem ao projeto, não ao EP Brand. As definições e a ordenação das tecnologias pertencem a `config/badges.json` e `tools/badge_catalog.py`; não há duplicação de metadados visuais. O registro `topics` em `config/registry.json` define IDs únicos, rótulos bilíngues e ordem dos filtros. `topic_ids` contém somente IDs conhecidos e não repetidos; rótulos são resolvidos em memória. Os tópicos permanecem na busca textual e na apresentação dos projetos. `en` e `pt-BR` são obrigatórios. Os caminhos da documentação e do notebook são relativos ao projeto e identificam arquivos existentes; uma referência não autoriza a publicação do conteúdo.
 
-As dependências de build têm versões fixadas no `requirements.txt` da raiz; `requirements_test.txt` inclui essas versões e os pacotes adicionais de testes de navegador. O Chromium permanece uma dependência de sistema separada. O consumo com versão fixada e o plano derivado em memória são documentados no [contrato do builder](builder.pt-BR.md), não no registro. O registro ativo seleciona a Landing institucional e o relatório Bike Sharing; o Hangman foi adiado e não é um consumidor ativo. O deploy permanece pendente.
+`tools/catalog.py` valida os contratos estruturais e semânticos do registro e dos metadados, os caminhos registrados, a unicidade das chaves JSON, a paridade entre idiomas, os IDs canônicos de tecnologias e as referências a arquivos. A validação genérica de JSON, campos, valores bilíngues e arquivos locais é fornecida por [validation.py](validation.pt-BR.md); os schemas de projetos e a política do registro permanecem no catálogo. Retorna registros ordenados e validados ao [builder](builder.pt-BR.md). Campos desconhecidos, duplicidades, travessia de diretórios e links simbólicos são rejeitados. Resolve as rotas canônicas de relatórios conforme o contrato do registro, mas não copia recursos, renderiza páginas nem executa código analítico. O builder e o módulo de roteamento validam as rotas de páginas declaradas e a navegação entre seções de relatórios. Para relatórios reais, o v3 exige adicionalmente `sections` ordenadas (ID único, referência de rótulo obrigatória, título e descrição opcionais) e uma declaração `report`. Consulte o [contrato de relatórios genéricos](report_content.pt-BR.md) para a composição e os arquivos/gráficos explícitos; não invente caminhos para relatórios ausentes.
+
+As dependências de build têm versões fixadas no `requirements.txt` da raiz; `requirements_test.txt` inclui essas versões e os pacotes adicionais de testes de navegador. O Chromium permanece uma dependência de sistema separada. O consumo com versão fixada e o plano derivado em memória são documentados no [contrato do builder](builder.pt-BR.md), não no registro. O registro seleciona os relatórios incluídos no build; a Landing institucional e as páginas legais integram o plano derivado. A inclusão no build não autoriza deploy.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -36,7 +38,7 @@ As dependências de build têm versões fixadas no `requirements.txt` da raiz; `
 
 <a id="validation"></a>
 
-## Validação
+### Validação
 
 Execute `python3 -B tests/test_catalog.py` a partir do EP Brand (fixtures isoladas em `~/Downloads`). Para metadados reais, chame `load_projects` com a raiz do consumidor. A validação arquitetural em `tests/support.py` exige que o cabeçalho do código autoral contenha `Responsibility:` e `Boundaries:` em inglês; a responsabilidade pelo JSON é documentada aqui, sem utilizar comentários inválidos.
 
@@ -49,7 +51,7 @@ Cada projeto v3 declara um `translation_namespace` único (slug em minúsculas; 
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 
@@ -65,5 +67,3 @@ Vamos nos conectar e trocar ideias e oportunidades.
 </div>
 
 <!-- EP-FOOTER:END -->
-
-O Registry v3 define `domains`, uma lista plana e ordenada de IDs e rótulos bilíngues. Cada projeto declara `primary_domain_id` (ID conhecido ou null) e `secondary_domain_ids` (IDs conhecidos, únicos, sem repetir o principal). O filtro Areas usa a união desses domínios nos projetos incluídos; a contagem profissional futura usa somente o principal, com projetos sem principal contabilizados separadamente como não classificados. Temas e tecnologias permanecem independentes. Novos domínios são dados, não condições do Builder.

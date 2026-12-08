@@ -147,9 +147,7 @@
             },
             "required": [
               "id",
-              "label",
-              "title",
-              "description"
+              "label"
             ],
             "additionalProperties": false
           },
@@ -191,8 +189,7 @@
                     },
                     "required": [
                       "path",
-                      "role",
-                      "label"
+                      "role"
                     ],
                     "additionalProperties": false
                   },
@@ -233,15 +230,34 @@
                     "required": [
                       "path",
                       "role",
-                      "label",
                       "title",
-                      "type",
-                      "category"
+                      "type"
                     ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "pattern": "^outputs/.*\\.(csv|json)$"
+                      },
+                      "role": {
+                        "const": "evidence"
+                      },
+                      "label": {
+                        "type": "null"
+                      }
+                    },
+                    "required": ["path", "role"],
                     "additionalProperties": false
                   }
                 ]
               }
+            },
+            "chart_fallback": {
+              "type": "string",
+              "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
             },
             "charts": {
               "type": "array",
@@ -275,8 +291,7 @@
                 "required": [
                   "id",
                   "path",
-                  "label",
-                  "fallback"
+                  "label"
                 ],
                 "additionalProperties": false
               }
@@ -320,6 +335,14 @@
             "charts",
             "badges"
           ],
+          "if": {
+            "not": {"required": ["chart_fallback"]}
+          },
+          "then": {
+            "properties": {
+              "charts": {"items": {"required": ["fallback"]}}
+            }
+          },
           "additionalProperties": false
         },
         "showcase": {
@@ -403,13 +426,10 @@
         "description",
         "topic_ids",
         "technologies",
-        "documentation",
-        "notebook",
         "translation_namespace",
         "sections",
         "report",
-        "title",
-        "subtitle"
+        "title"
       ],
       "additionalProperties": false
     }

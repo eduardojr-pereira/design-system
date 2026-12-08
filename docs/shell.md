@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="./shell.pt-BR.md">Ler em português</a></p>
 
-| [English](./shell.md) · [Português](./shell.pt-BR.md) |
+<div align="center">
 
 # Header and Footer
 
@@ -21,7 +21,7 @@
 
 <a id="ownership"></a>
 
-## Ownership
+### Ownership
 
 - `components/web/header.html` and `components/web/footer.html`: contextual composition; consume the canonical navigation, buttons, localization and social components. `config/brand.json` owns institutional URLs; `config/navigation.json` owns landing section IDs, semantic roles, order, social destinations and labels. Translations are in `config/translations.json`.
 - `styles/header.css` and `styles/footer.css`: shell layout, responsive placement and editorial optical icon geometry; consume the shared foundations, [motion](motion.md), [navigation](navigation.md) and [buttons](buttons.md).
@@ -37,27 +37,29 @@ Footer headings use the shared [editorial primitives](editorial.md); placement a
 
 <a id="usage"></a>
 
-## Usage
+### Usage
 
-Load brand and navigation from the same immutable EP Brand version. The canonical landing destination is `brand.website`; the former Webflow address is retired and is not part of the runtime configuration. Section roles home/about/portfolio resolve to IDs in `navigation.sections` through `navigation.landing_href`. Do not hardcode fragments or repeat URLs. The builder must verify actual target sections before publication.
+Load brand and navigation from the same immutable EP Brand version. The canonical landing destination is `brand.website`. Section roles home/about/portfolio resolve to IDs in `navigation.sections` through `navigation.landing_href`. Do not hardcode fragments or repeat URLs. The builder must verify actual target sections before publication.
 
 ```jinja
 {% import 'components/web/header.html' as h %}
 {% import 'components/web/footer.html' as f %}
 {{ h.landing_header(brand,navigation) }}
-{{ f.footer(brand,navigation,'',logo_src,privacy_href,terms_href) }}
+{{ f.footer(brand,navigation,'',logo_src,privacy_href,terms_href,year=build_year) }}
 ```
 
 Report composition:
 
 ```jinja
 {{ h.report_header(brand,navigation,sections) }}
-{{ f.footer(brand,navigation,none,logo_src,privacy_href,terms_href,report=true) }}
+{{ f.footer(brand,navigation,none,logo_src,privacy_href,terms_href,year=build_year,report=true) }}
 ```
+
+`build_year` is supplied by the Builder from its reference date; direct fixtures must supply an explicit year.
 
 `sections` contains project-local translation keys and local hash hrefs, matching `data-ui-section` IDs. For local fixtures a resolved landing URL without fragment can be supplied to both report macros; `none` selects `brand.website`. The footer logo and Header EP. resolve to the same home role as Navigation/Home. Back to Portfolio is present once in every report Header and points to the portfolio role. Back to Top targets the current `#top`, after Terms of Use, in report Footers only. Both Landing and report footers render the same icon-only social component exactly once, in the last column; the Contact form does not render it. Social order is LinkedIn, GitHub, Gmail, Discord. Labels remain accessible, with localized tooltips; artwork uses theme rest and copper hover/focus, loops for social and plays once for navigation. Mobile social links form a horizontal row. Reduced motion and inactive tabs stop at the final frame.
 
-Desktop Landing navigation preserves Home, Selected Projects, All Projects, About Me, Contact and GitHub click disclosure from 64rem when intrinsic width permits. All reports and legal pages use the shared compact single-row header at every width; Landing uses it below 64rem or when its links do not fit. The same local links move into Sections, preserving active-section tracking; GitHub remains an independent sibling disclosure. Sections is omitted when no local links exist. The contextual return link retains its destination and accessible label, using a compact arrow below 48rem. Native links remain readable without JS and may wrap. The header measures `--ui-sticky-offset`; entry uses shared motion and does not replay for translation. The footer uses an identity column and three equal-width navigation, resources and social columns, with equal gutters; tablet keeps the latter three equal and mobile centers the CV action. Identity is logo/name, two shared bio paragraphs and the canonical CV action; no tagline, About heading or watermark. Navigation uses compact artwork links without descriptions or arrows. Resources contains Portfolio, Knowledge Base and Blog; the latter uses the shared development notice rather than a fabricated destination. The legal links remain beside copyright, with Back to Top only on reports. Tablet and mobile reflow without changing order. Editorial optical scales: Home 136%, Award 100%, All Projects 95%, About Me 180%, Contact 80%. Editorial icons use theme-rest/copper-hover. `logo_src` resolves the canonical logo; legal URLs must be real destinations supplied by the builder, not placeholders. No document migration or legal content is generated here.
+Desktop Landing navigation preserves Home, Selected Projects, All Projects, About Me, Contact and GitHub click disclosure from 64rem when intrinsic width permits. All reports and legal pages use the shared compact single-row header at every width; Landing uses it below 64rem or when its links do not fit. The same local links move into Sections, preserving active-section tracking; GitHub remains an independent sibling disclosure. Sections is omitted when no local links exist. The contextual return link retains its destination and accessible label, using a compact arrow below 48rem. Native links remain readable without JS and may wrap. The header measures `--ui-sticky-offset`; entry uses shared motion and follows the visible-locale replay contract with focus protection. The footer uses an identity column and three equal-width navigation, resources and social columns, with equal gutters; tablet keeps the latter three equal and mobile centers the CV action. Identity is logo/name, two shared bio paragraphs and the canonical CV action; no tagline, About heading or watermark. Navigation uses compact artwork links without descriptions or arrows. Resources contains Portfolio, Knowledge Base and Blog; the latter uses the shared development notice rather than a fabricated destination. The legal links remain beside copyright, with Back to Top only on reports. Tablet and mobile reflow without changing order. Editorial optical scales: Home 136%, Award 100%, All Projects 95%, About Me 180%, Contact 80%. Editorial icons use theme-rest/copper-hover. `logo_src` resolves the canonical logo; legal URLs must be real destinations supplied by the builder, not placeholders. No document migration or legal content is generated here.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -65,9 +67,9 @@ Desktop Landing navigation preserves Home, Selected Projects, All Projects, Abou
 
 <a id="validation"></a>
 
-## Validation
+### Validation
 
-Run `python3 tests/support.py` with canonical assets and the supported browser. Shell fixtures cover contextual destinations, social placement/order, desktop and compact navigation, themes/locales, native fallback and real shared Lottie playback. Local tests are technical checks only. The current Landing and Bike Sharing shell compositions have local visual acceptance; integrated GitHub Pages publication and public verification remain separate.
+Run `python3 tests/support.py` with canonical assets and the supported browser. Shell fixtures cover contextual destinations, social placement/order, desktop and compact navigation, themes/locales, native fallback and real shared Lottie playback. Local tests are technical checks only. Verify integrated shell composition and GitHub Pages delivery separately.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -76,7 +78,7 @@ Run `python3 tests/support.py` with canonical assets and the supported browser. 
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contact
+### Contact
 
 <div align="center">
 

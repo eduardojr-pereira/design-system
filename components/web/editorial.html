@@ -30,3 +30,7 @@
 {% set tag = 'h' ~ level if level in [2, 3, 4, 5, 6] else 'h3' %}
 <{{ tag }} class="{{ 'ui-analytical-subheading' if analytical else 'ui-editorial-heading' }}"{% if id %} id="{{ id }}"{% endif %}{{ t.binding(label) }}>{{ t.value(label) }}</{{ tag }}>
 {%- endmacro %}
+
+{% macro paragraph(reference) -%}
+<p{{ t.binding(reference) }}>{{ t.value(reference) }}</p>
+{%- endmacro %}

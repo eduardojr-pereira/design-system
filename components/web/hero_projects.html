@@ -3,24 +3,34 @@
 {% import 'components/web/localization.html' as t %}
 {% import 'components/web/editorial.html' as e %}
 {% import 'components/web/navigation.html' as n %}
+{% import 'components/web/motion.html' as motion %}
 {% from 'components/web/badges.html' import badges %}
 {% macro hero_projects(project, id='project-intro', navigable=true) -%}
 <section class="ui-project-hero ui-project-flow ui-container ui-container--wide" id="{{ id }}"{% if navigable %} data-ui-section{% endif %} aria-labelledby="{{ id }}-title">
-<div class="ui-project-hero__meta" data-motion="fade" data-scroll-trigger="once">
+<div class="ui-project-hero__meta"{{ motion.section('fade',trigger='once') }}>
 {{ e.eyebrow(project.category) }}
 </div>
-<div class="ui-project-hero__title" data-motion="reveal-up" data-scroll-trigger="once">{{ e.project_title(project.title,1,id+'-title') }}<div class="ui-project-hero__subline">{{ e.project_subtitle(project.subtitle|default(none)) }}{{ badges(project.licenses|default([],true)) }}</div></div>
+<div class="ui-project-hero__title"{{ motion.section(order=1,trigger='once') }}>{{ e.project_title(project.title,1,id+'-title') }}<div class="ui-project-hero__subline">{{ e.project_subtitle(project.subtitle|default(none)) }}{{ badges(project.licenses|default([],true)) }}</div></div>
 <div class="ui-project-hero__details{% if not project.business_context and not project.objectives %} ui-project-hero__details--single{% endif %}">
-<div class="ui-project-hero__overview" data-motion="reveal-up" data-scroll-trigger="once">
+<div class="ui-project-hero__overview"{{ motion.section(order=2,trigger='once') }}>
 {{ e.minor_heading(message('shared.project.overview')) }}{{ e.project_description(project.description) }}
-{% if project.technologies %}<div class="ui-project-hero__technologies" data-motion="fade" data-scroll-trigger="once">{{ e.minor_heading(message('shared.project.technologies')) }}{{ badges(project.technologies) }}</div>{% endif %}
-{% if project.notebook_href or project.documentation_href %}<div class="ui-project-hero__links ui-project-intro-links" data-motion="reveal-up" data-scroll-trigger="once">{% if project.notebook_href %}{{ n.diagonal(message('shared.project.notebook'),project.notebook_href,false,true) }}{% endif %}{% if project.documentation_href %}{{ n.diagonal(message('shared.project.documentation'),project.documentation_href,false,true,href_pt=project.documentation_href_pt|default(none)) }}{% endif %}</div>{% endif %}
+{% if project.technologies %}<div class="ui-project-hero__technologies">{{ e.minor_heading(message('shared.project.technologies')) }}{{ badges(project.technologies) }}</div>{% endif %}
+{% if project.notebook_href or project.documentation_href %}<div class="ui-project-hero__links ui-project-intro-links">{% if project.notebook_href %}{{ n.diagonal(message('shared.project.notebook'),project.notebook_href,false,true) }}{% endif %}{% if project.documentation_href %}{{ n.diagonal(message('shared.project.documentation'),project.documentation_href,false,true,href_pt=project.documentation_href_pt|default(none)) }}{% endif %}</div>{% endif %}
 </div>
-{% if project.business_context or project.objectives %}<div class="ui-project-hero__context" data-motion="reveal-up" data-scroll-trigger="once">
+{% if project.business_context or project.objectives %}<div class="ui-project-hero__context"{{ motion.section(order=3,trigger='once') }}>
 {% if project.business_context %}<div class="ui-project-hero__group">{{ e.minor_heading(message('shared.project.business_context')) }}{{ e.project_description(project.business_context) }}</div>{% endif %}
 {% if project.objectives %}<div class="ui-project-hero__group">{{ e.minor_heading(message('shared.project.objectives')) }}<ul class="ui-project-description ui-project-hero__objectives">{% for objective in project.objectives %}<li{{ t.binding(objective) }}>{{ t.value(objective) }}</li>{% endfor %}</ul></div>{% endif %}
 </div>{% endif %}
 </div>
 
 </section>
+{%- endmacro %}
+
+{% macro report_hero(report, section, business_context=none, objectives=none) -%}
+{{ hero_projects({'category': report.collection_label, 'licenses': report.licenses,
+    'title': report.intro_title, 'subtitle': report.intro_subtitle, 'description': report.description,
+    'business_context': business_context, 'objectives': objectives,
+    'notebook_href': report.links.notebook, 'documentation_href': report.links.documentation.en,
+    'documentation_href_pt': report.links.documentation['pt-BR'], 'technologies': report.technologies},
+    section.fragment, section.navigable) }}
 {%- endmacro %}

@@ -91,6 +91,14 @@ def open_graph_paths(root, brand, selected):
 
 
 def resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=(), report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None, open_graph=()):
+    """Select resources with independent validation for public callers."""
+    return _resource_paths(root, plotly_runtime=plotly_runtime, landing=landing, badges=badges, report_badges=report_badges, brand_data=brand_data, institutional=institutional, cv_paths=cv_paths, badge_data=badge_data, ui_data=ui_data, open_graph=open_graph)
+
+
+def _resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=(), report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None, open_graph=(), institutional_validated=False):
+    """Internal selection; only the Builder may reuse validated landing media."""
+    require(not institutional_validated or (landing and institutional is not None),
+            "Validated institutional media requires prepared landing content")
     root = Path(root)
     ui = read_json(local_file(root, 'config/ui.json')) if ui_data is None else ui_data
     brand = read_json(local_file(root, 'config/brand.json')) if brand_data is None else brand_data
@@ -133,7 +141,8 @@ def resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=(),
         paths.append(PLOTLY_RUNTIME)
     if landing:
         data = institutional_data(root) if institutional is None else institutional
-        paths.extend(institutional_media_paths(root, data))
+        paths.extend(sorted(data['media'].values()) if institutional_validated
+                     else institutional_media_paths(root, data))
         paths.extend((institutional_cv_paths(root, data) if cv_paths is None else cv_paths).values())
         permitted = {e[k] for e in (load_catalog(root) if badge_data is None else badge_data)['entries'] if e['category'] == 'technologies' for k in ('path','monochrome_path')}
         if not set(badges).issubset(permitted):
@@ -157,6 +166,13 @@ def copy_resources(output, root=ROOT, paths=None, *, plotly_runtime=False, landi
     paths = allowed if paths is None else list(paths)
     if len(paths) != len(set(paths)) or not set(paths).issubset(allowed):
         raise ValueError("Unexpected or duplicate canonical resource")
+    return _copy_selected_resources(output, root, paths)
+
+
+def _copy_selected_resources(output, root, paths):
+    """Transfer only an internally selected allowlist; recheck file and destination safety."""
+    paths = list(paths)
+    require(len(paths) == len(set(paths)), 'Duplicate canonical resource')
     output = Path(output).absolute()
     if not output.is_dir() or any(p.is_symlink() for p in (output, *output.parents)):
         raise ValueError(f'Unsafe resource output: {output}')

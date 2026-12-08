@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="./editorial.md">Read in English</a></p>
 
-| [English](./editorial.md) · [Português](./editorial.pt-BR.md) |
+<div align="center">
 
 # Componentes editoriais
 
@@ -12,12 +12,16 @@
 
 <div align="center">
 
-[Uso](#usage) · [Verificação](#verification) · [Hierarquia editorial aprovada](#approved-editorial-hierarchy)  
+[Visão Geral](#overview) · [Uso](#usage) · [Verificação](#verification) · [Hierarquia editorial aprovada](#approved-editorial-hierarchy)  
 [Composição da introdução de projetos](#project-introduction-composition) · [Contato](#contact)
 
 </div>
 
 ---
+
+<a id="overview"></a>
+
+### Visão Geral
 
 `components/web/editorial.html` é responsável pelo título de seção compartilhado, eyebrow de categoria, título/subtítulo/descrição de projeto e título secundário. `styles/editorial.css` é responsável pela tipografia e geometria da introdução do relatório. `styles/motion.css` é responsável pelos tempos de entrada das seções. Todos os componentes usam os tokens canônicos de tema e vinculações de localização. Não se introduz tema, controlador de tradução ou script específico de página.
 
@@ -27,7 +31,7 @@
 
 <a id="usage"></a>
 
-## Uso
+### Uso
 
 ```jinja
 {% import 'components/web/editorial.html' as e %}
@@ -40,15 +44,17 @@
 
 `hero_projects(project, id='project-intro')` espera `category`, `title`, `description` e opcionalmente `subtitle`, `licenses`, `business_context`, `objectives` (lista de referências), `notebook_href`, `documentation_href`, `documentation_href_pt`, `technologies`. Os valores textuais são referências `message(key)` a menos que sejam invariantes. O título é h1; use um ID correspondente à navegação do relatório e uma única introdução por página. A lista de licenças usa o [contrato compartilhado de badges](badges.pt-BR.md) com valores `href` reais; tecnologias reutilizam os badges gráficos existentes. O consumidor resolve recursos e destinos legais/de fontes, fornece textos específicos do projeto e omite links indisponíveis e grupos opcionais. Não é necessária uma seção independente de reprodutibilidade; as instruções pertencem à documentação vinculada. Inventário e geração de badges seguem a biblioteca de badges; componentes analíticos e References são tratados separadamente. A introdução não possui abas, altura fixa ou controlador de idioma separado. Seus estilos de título, subtítulo, texto descritivo, categoria e título secundário são compartilhados com Selected Projects, cards e a estrutura existente quando aplicável.
 
+Para dados preparados do relatório, `h.report_hero(report, section, business_context, objectives)` mapeia os campos existentes para o mesmo contrato Hero. Consumidores fornecem referências localizadas para contexto de negócio e objetivos. Use `e.paragraph(message(key))` para um parágrafo localizado sem estilo próprio; o projeto mantém a responsabilidade pelo namespace da mensagem.
+
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
 <a id="verification"></a>
 
-## Verificação
+### Verificação
 
-`python tests/test_editorial.py` executa os templates, recursos e fontes compartilhados reais no cenário de teste de navegador: introdução completa/mínima, geometria do título, tipografia compartilhada, links e badges, ambos os temas/idiomas, área visível estreita/baixa, movimento e alternativa sem JS. `python tests/support.py` executa o contrato de arquitetura e todas as suítes de componentes. As composições integradas atuais da Landing e do Bike Sharing têm aceite visual local; a verificação pública no GitHub Pages permanece separada.
+`python tests/test_editorial.py` executa os templates, recursos e fontes compartilhados reais no cenário de teste de navegador: introdução completa/mínima, geometria do título, tipografia compartilhada, links e badges, ambos os temas/idiomas, área visível estreita/baixa, movimento e alternativa sem JS. `python tests/support.py` executa o contrato de arquitetura e todas as suítes de componentes. Verifique separadamente as composições integradas dos consumidores e a disponibilização no GitHub Pages.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -56,7 +62,7 @@
 
 <a id="approved-editorial-hierarchy"></a>
 
-## Hierarquia editorial aprovada
+### Hierarquia editorial aprovada
 
 As dimensões responsivas de referência em 360, 768, 1280 e 1920 pixels CSS são:
 
@@ -88,7 +94,7 @@ Testes em cenários isolados não substituem o aceite do consumidor ou verifica�
 
 <a id="project-introduction-composition"></a>
 
-## Composição da introdução de projetos
+### Composição da introdução de projetos
 
 Selected Projects e as introduções de relatório compartilham as regras de espaçamento `ui-project-flow`. O título segue a categoria ou índice existente a 12px; o subtítulo segue o título a 8px. Grupos de conteúdo editorial são separados por 24px, e links após grupos de badges usam 32px.
 
@@ -111,7 +117,7 @@ O slot opcional do chamador de `section_heading` posiciona um acessório ao lado
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

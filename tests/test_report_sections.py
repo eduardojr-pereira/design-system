@@ -47,14 +47,17 @@ def preview_checks():
     print('PASS: explicit allowlist, safe paths, inert formats and bounded previews',flush=True)
 
 
-def markup():
+def markup(categories=False):
     env=environment(LOCAL); m=env.globals['message']
     files=[{'name':'evaluation.csv','format':'CSV','href':'/fixture-data/evaluation.csv','label':m('content.file'),'kind':'csv','columns':[{'label':'RMSE'},{'label':'Model'}],'rows':[['10','<script>test</script>']],'truncated':True},
            {'name':'summary.json','format':'JSON','href':'/fixture-data/summary.json','label':m('content.file'),'kind':'text','text':'{"value":"<script>test</script>"}','truncated':False},
            {'name':'report.pdf','format':'PDF','href':'/fixture-data/report.pdf','kind':'fallback','truncated':False},
-           {'name':'image.png','format':'PNG','href':'/fixture-data/missing.png','kind':'image','truncated':False}]
+           {'name':'image.png','format':'PNG','href':'/fixture-data/missing.png','title':m('content.file'),'kind':'image','truncated':False}]
     for file,kind in zip(files,('tables','metrics','figures','figures'),strict=True):
         file['type']=m('shared.artifacts.'+kind)
+    if categories:
+        files[2]['category']=m('content.topic')
+        files[3]['category']=m('content.method')
     items=[{'label':m('shared.conclusion.results'),'comment':m('content.result'),'body':[m('content.result')]},{'label':m('shared.conclusion.findings'),'comment':m('content.limit'),'body':[m('content.limit')]},{'label':m('shared.conclusion.next_steps'),'comment':m('content.limit'),'body':[]}]
     sources=[{'label':m('content.source'),'href':'/source','overview':[{'label':m('content.metric'),'value':m('content.value')}]}]
     topics=[{'label':m('content.topic'),'href':'/kb/statistics'}];methods=[m('content.method')]
@@ -101,6 +104,7 @@ def browser_checks(html):
             page.locator('[data-ui-artifact-select]:visible').click()
             assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='summary.json'
             assert page.locator('[data-ui-artifact-preview]:visible pre').inner_text()=='{"value":"<script>test</script>"}'
+            expect(page.locator('[data-ui-artifact-preview]:visible pre')).to_have_accessible_name('summary.json')
             assert toggle.get_attribute('aria-label')=='Fechar busca'
             page.wait_for_function("document.querySelector('[data-ui-search-control] [data-ui-toggle-player]').hasAttribute('data-ui-lottie-ready')")
             assert page.evaluate("Math.round(UI.assets.get(document.querySelector('[data-ui-search-control] [data-ui-toggle-player]')).currentFrame) >= 28")
@@ -113,6 +117,8 @@ def browser_checks(html):
                 assert toggle.get_attribute('aria-label')==('Close search' if locale=='en' else 'Fechar busca')
                 assert query.get_attribute('placeholder')==('Search titles, names or formats…' if locale=='en' else 'Buscar títulos, nomes ou formatos…')
                 assert page.locator('[data-ui-artifact-preview]:visible a[download]').inner_text()==('Download file' if locale=='en' else 'Baixar arquivo')
+                expect(page.locator('[data-ui-artifact-preview]:visible a[download]')).to_have_accessible_name(('Download file' if locale=='en' else 'Baixar arquivo')+' summary.json')
+                expect(page.locator('[data-ui-artifact-image]')).to_have_attribute('alt','Model evaluation' if locale=='en' else 'Avaliação do modelo')
             page.evaluate("UI.theme.set('light')")
             assert query.input_value()=='avaliacao json' and page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='summary.json'
             query.fill('no match');assert page.locator('[data-ui-artifact-empty]').is_visible();assert page.locator('[data-ui-artifact-preview]:visible').count()==0
@@ -123,7 +129,7 @@ def browser_checks(html):
             page.wait_for_function("UI.assets.get(document.querySelector('[data-ui-search-control] [data-ui-toggle-player]'))?.currentFrame===0")
             print('PASS: PT-BR cold startup, repeated locale/theme switches preserve query, selection and expansion; localized accessibility and real Lottie settling',flush=True)
             page.close()
-            page=new_page(browser,viewport={'width':360,'height':740},reduced_motion='reduce');load_page(page,html,local=LOCAL,css='main{margin:12px;min-width:0}')
+            page=new_page(browser,viewport={'width':360,'height':740},reduced_motion='reduce');load_page(page,markup(categories=True),local=LOCAL,css='main{margin:12px;min-width:0}')
             page.locator('[data-ui-filter=artifact-type] [data-ui-filter-value]').nth(2).click()
             assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='report.pdf'
             page.locator('[data-ui-artifact-select]').nth(2).click()
@@ -133,7 +139,8 @@ def browser_checks(html):
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
             types=page.locator('[data-ui-filter=artifact-type] [data-ui-filter-value]')
             types.nth(0).click();assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='evaluation.csv'
-            types.nth(2).click();assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='image.png'
+            types.nth(2).click();assert page.locator('[data-ui-artifact-preview]:visible h4').inner_text()=='Avaliação do modelo'
+            expect(page.locator('[data-ui-artifact-preview]:visible a[download]')).to_have_accessible_name('Baixar arquivo Avaliação do modelo')
             assert page.locator('.ui-artifact-previews').evaluate("e=>getComputedStyle(e).borderTopWidth==='0px'")
             assert page.locator('.ui-artifact-layout').evaluate("""e=>{
                 const list=e.querySelector('.ui-artifact-list').getBoundingClientRect();
@@ -142,7 +149,28 @@ def browser_checks(html):
                 return preview.top>=list.bottom-1 && Math.abs(list.left-preview.left)<1 &&
                     Math.abs(list.width-parent.width)<1 && Math.abs(preview.width-parent.width)<1;
             }""")
-            print('PASS: mobile stacking, unsupported/missing image fallback and no overflow',flush=True);page.close()
+            print('PASS: mobile stacking, unsupported/missing image fallback and no overflow',flush=True)
+            preview=page.locator('[data-ui-artifact-preview]:visible h4')
+            links=page.locator('[data-ui-artifact-select]')
+            category=page.locator('[data-ui-filter=artifact-category] [data-ui-filter-value]')
+            category.nth(1).click();expect(preview).to_have_text('report.pdf')
+            category.nth(0).click();expect(preview).to_have_text('Avaliação do modelo')
+            toggle=page.locator('[data-ui-search-toggle]');toggle.click()
+            query=page.locator('[data-ui-search-query]')
+            query.fill('report.pdf');expect(preview).to_have_text('report.pdf')
+            query.fill('no match');expect(preview).to_have_count(0)
+            expect(page.locator('[data-ui-artifact-select][aria-current]')).to_have_count(0)
+            query.press('Escape');expect(preview).to_have_text('Avaliação do modelo')
+            expect(links.nth(3)).to_have_attribute('aria-current','true')
+            toggle.click();query.fill('report.pdf');links.nth(2).click()
+            query.press('Escape');expect(preview).to_have_text('report.pdf')
+            types.nth(0).click();expect(preview).to_have_text('evaluation.csv')
+            types.nth(2).click();expect(preview).to_have_text('report.pdf')
+            page.evaluate("UI.i18n.set('en');UI.theme.set('light')")
+            expect(preview).to_have_text('report.pdf')
+            expect(links.nth(2)).to_have_attribute('aria-current','true')
+            print('PASS: explicit selection survives category, search, no matches, type, locale and theme; explicit replacement wins',flush=True)
+            page.close()
             for motion in ('no-preference','reduce'):
                 page=new_page(browser,java_script_enabled=False,viewport={'width':360,'height':740},reduced_motion=motion)
                 load_page(page,html,local=LOCAL,scripts=False)
@@ -157,7 +185,11 @@ def browser_checks(html):
                 expect(downloads).to_have_count(4)
                 expect(page.locator('[data-ui-artifact-preview]:visible')).to_have_count(4,timeout=5000)
                 expect(page.locator('[data-ui-artifact-preview] a[download]:visible')).to_have_count(4,timeout=5000)
-                for item in downloads.all():
+                for item, name in zip(downloads.all(), ('evaluation.csv','summary.json','report.pdf','Model evaluation'), strict=True):
+                    expect(item).to_have_accessible_name('Download file '+name)
+                    expect(item.locator('svg.ui-link__arrow--download')).to_have_count(1)
+                    expect(item.locator('svg')).to_have_attribute('aria-hidden','true')
+                    assert not item.evaluate("e=>e.classList.contains('ui-action')")
                     expect(item).to_be_visible()
                     item.scroll_into_view_if_needed()
                     expect(item).to_be_in_viewport()
@@ -213,5 +245,36 @@ def persistent_editorial_search_checks():
         finally: close_browser(browser)
     print('PASS: persistent editorial search independent of catalogue wrapper',flush=True)
 
+def preview_motion_checks():
+    with sync_playwright() as pw:
+        browser=launch_browser(pw)
+        try:
+            for motion in ('no-preference','reduce'):
+                page=new_page(browser,viewport={'width':1280,'height':900},reduced_motion=motion)
+                load_page(page,markup(),local=LOCAL,lottie=True)
+                result=page.evaluate("""() => {
+                    const filters=document.querySelectorAll('[data-ui-filter=artifact-type] [data-ui-filter-value]');
+                    filters[1].click();
+                    const panel=document.querySelector('[data-ui-artifact-preview]:not([hidden])');
+                    const animation=panel.getAnimations().find(a=>a.animationName==='ui-motion-enter');
+                    document.querySelector('[data-ui-artifact-select][aria-current=true]').click();
+                    const same=panel.getAnimations().find(a=>a.animationName==='ui-motion-enter');
+                    return {name:panel.querySelector('h4').textContent,animated:!!animation,stable:animation===same,
+                        count:document.querySelectorAll('[data-ui-artifact-preview]:not([hidden])').length};
+                }""")
+                assert result=={'name':'summary.json','animated':motion=='no-preference','stable':True,'count':1},result
+                link=page.locator('[data-ui-artifact-preview]:visible a[download]')
+                expect(link).to_have_accessible_name('Download file summary.json')
+                expect(link.locator('svg.ui-link__arrow--download')).to_have_count(1)
+                assert link.get_attribute('href')=='/fixture-data/summary.json'
+                link.hover()
+                page.wait_for_function("""expected=>{
+                    const icon=document.querySelector('[data-ui-artifact-preview]:not([hidden]) .ui-link__arrow--download');
+                    return Math.abs(new DOMMatrix(getComputedStyle(icon).transform).m42-expected)<.05;
+                }""",arg=3 if motion=='no-preference' else 0)
+                page.close()
+        finally: close_browser(browser)
+    print('PASS: shared download icon, native link, preview entry, unchanged selection and reduced motion',flush=True)
+
 if __name__=='__main__':
-    preview_checks();browser_checks(markup());shared_search_checks();persistent_editorial_search_checks()
+    preview_checks();browser_checks(markup());shared_search_checks();persistent_editorial_search_checks();preview_motion_checks()

@@ -2,3 +2,4 @@
    Boundaries: Literal values are for invariant data only; no dictionaries or behavior. #}
 {% macro value(ref) -%}{{ ref.text if ref is mapping else ref }}{%- endmacro %}
 {% macro binding(ref, target='text') -%}{% if ref is mapping %} data-i18n-{{ target }}="{{ ref.key }}"{% endif %}{%- endmacro %}
+{% macro href_binding(href_en, href_pt) -%}{{ ' ' }}data-ui-href-en="{{ href_en }}" data-ui-href-pt-br="{{ href_pt }}"{%- endmacro %}

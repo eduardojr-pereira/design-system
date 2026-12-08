@@ -1,8 +1,8 @@
 <a id="readme-top"></a>
 
-<div align="center">
+<p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="./navigation.md">Read in English</a></p>
 
-| [English](./navigation.md) · [Português](./navigation.pt-BR.md) |
+<div align="center">
 
 # Links e Navegação
 
@@ -10,9 +10,27 @@
 
 </div>
 
+<div align="center">
+
+[Visão Geral](#overview) · [Contratos](#contracts) · [Contato](#contact)
+
+</div>
+
 ---
 
+<a id="overview"></a>
+
+### Visão Geral
+
 Carregue os estilos e scripts compartilhados na ordem declarada em `config/ui.json`. Use as macros canônicas do Jinja com escape automático de HTML habilitado. Nenhum construtor de páginas separado é definido aqui.
+
+<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+---
+
+<a id="contracts"></a>
+
+### Contratos
 
 - `diagonal(label, href, accent=true, spread=false, underline=true, href_pt=none, muted=false, notice=none, wrap_arrow=false)` fornece a seta diagonal compartilhada, o sublinhado direcional e o deslocamento simultâneo do texto. Cards, links de projetos e links da Knowledge Base usam essa mesma primitiva. Os botões radiais reutilizam sua seta e classes de movimento; consulte [botões](buttons.pt-BR.md).
 - `text_link(label, href, muted=true, href_pt=none)` é o link sublinhado compartilhado comum, sem seta.
@@ -26,7 +44,7 @@ Carregue os estilos e scripts compartilhados na ordem declarada em `config/ui.js
 
 As propriedades CSS contextuais incluem `--ui-link-gap`, `--ui-link-padding`, `--ui-link-arrow-size`, `--ui-link-rule-size`, `--ui-link-rule-offset` e `--ui-link-color`. Somente variantes de layout e semânticas devem sobrescrevê-las. O movimento do texto (8px), da seta e as durações vêm de `styles/motion.css`. Não implemente hover ou sublinhado localmente nas páginas consumidoras.
 
-Execute `python3 tests/test_navigation.py` com Jinja2, Playwright e um navegador compatível com Chromium instalados. Os testes renderizam as macros canônicas em um cenário de teste, não em uma nova prévia de design. A suíte local exercita o runtime Lottie e as fontes reais; os consumidores integrados atuais têm aceite visual local; a disponibilização remota permanece pendente.
+Execute `python3 tests/test_navigation.py` com Jinja2, Playwright e um navegador compatível com Chromium instalados. Os testes renderizam as macros canônicas em um cenário de teste, não em uma nova prévia de design. A suíte local exercita o runtime Lottie e as fontes reais. Verifique separadamente a composição dos consumidores e a disponibilização pública.
 
 Header consome o mesmo controlador de navegação por rolagem e macros de expansão. `nav_link(..., menu_arrow=true)` inclui a seta diagonal canônica para posicionamento compacto; Header seleciona classes de links existentes conforme o layout, sem duplicar o link ou seus efeitos. Os menus independentes Seções (compacto) e GitHub usam `disclosure(..., chevron=true)`, com a mesma rotação e animação de abertura. A ativação de um link interno fecha os expansíveis que o contêm. Consulte [Cabeçalho e Rodapé](shell.pt-BR.md).
 
@@ -43,7 +61,7 @@ Para `diagonal` e `text_link`, `href_pt` declara o destino em português enquant
 <a id="contact"></a>
 
 <!-- EP-FOOTER:START -->
-## Contato
+### Contato
 
 <div align="center">
 

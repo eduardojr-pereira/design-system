@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from catalog import load_projects
+from catalog import load_projects, load_registry
 from test_builder import registry_collections
 
 
@@ -41,6 +41,174 @@ class CatalogTests(unittest.TestCase):
     def test_valid(self):
         self.write()
         self.assertEqual(load_projects(self.root)[0]['source_path'], self.path)
+
+    def test_route_default_preserves_registry_plan_and_records(self):
+        from builder import derive_plan
+        from jsonschema import Draft202012Validator
+        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/registry.schema.json').read_text()))
+        self.write()
+        original = load_registry(self.root)
+        records = load_projects(self.root)
+        entry = self.registry['projects'][0]
+        del entry['route']
+        self.write()
+        self.assertTrue(validator.is_valid(self.registry))
+        derived = load_registry(self.root)
+        self.assertEqual(original, derived)
+        self.assertEqual(derive_plan(original), derive_plan(derived))
+        self.assertEqual(records, load_projects(self.root))
+        entry.update(id='stable_id', collection_id='learning')
+        self.write()
+        self.assertEqual(load_registry(self.root)['projects'][0]['route'], self.path + '/reports/index.html')
+        entry['route'] = 'historical/example/reports/index.html'
+        self.write()
+        self.assertEqual(load_projects(self.root)[0]['route'], entry['route'])
+
+    def test_route_default_rejects_invalid_overrides(self):
+        from jsonschema import Draft202012Validator
+        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/registry.schema.json').read_text()))
+        entry = self.registry['projects'][0]
+        for value in (None, '', '../reports/index.html', 'shared/example/reports/index.html', 'example/report.html', 'https://example.com/reports/index.html'):
+            with self.subTest(value=value):
+                entry['route'] = value
+                self.reject()
+                if value != 'shared/example/reports/index.html':
+                    self.assertFalse(validator.is_valid(self.registry))
+        del entry['route']
+        entry['source_path'] = 'shared/example'
+        self.reject()
+
+    def test_route_default_rejects_collisions_including_drafts(self):
+        entry = self.registry['projects'][0]
+        del entry['route']
+        route = self.path + '/reports/index.html'
+        other = dict(entry, id='draft', source_path='learning_labs/draft', published=False, route=route)
+        self.registry['projects'].append(other)
+        self.reject()
+        self.registry['projects'].pop()
+        self.registry['legal']['privacy'] = route
+        self.reject()
+
+    def test_documentation_default_preserves_links(self):
+        from jsonschema import Draft202012Validator
+        from routing import project_source_links
+        from test_builder import report_fixture
+        self.write()
+        self.metadata = report_fixture(self.root, self.path)
+        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
+        original = load_projects(self.root)[0]
+        del self.metadata['documentation']
+        self.write()
+        self.assertTrue(validator.is_valid(self.metadata))
+        derived = load_projects(self.root)[0]
+        self.assertEqual(original, derived)
+        self.assertEqual(project_source_links('https://example.com/repo', original),
+                         project_source_links('https://example.com/repo', derived))
+        for name in ('guide.md', 'guide.pt-BR.md'):
+            (self.project / name).write_text('fixture', encoding='utf-8')
+        self.metadata['documentation'] = {'en': 'guide.md', 'pt-BR': 'guide.pt-BR.md'}
+        self.write()
+        self.assertTrue(validator.is_valid(self.metadata))
+        record = load_projects(self.root)[0]
+        self.assertEqual(record['documentation'], self.metadata['documentation'])
+        self.assertTrue(project_source_links('https://example.com/repo', record)['documentation']['pt-BR'].endswith('/guide.pt-BR.md'))
+
+    def test_documentation_default_rejects_invalid_paths(self):
+        from jsonschema import Draft202012Validator
+        from test_builder import report_fixture
+        self.write()
+        self.metadata = report_fixture(self.root, self.path)
+        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
+        for value in (None, {}, {'en': 'README.md'}, {'en': 'README.md', 'pt-BR': ''}, {'en': 'README.md', 'pt-BR': 'README.pt-BR.md', 'fr': 'README.md'}):
+            with self.subTest(value=value):
+                self.metadata['documentation'] = value
+                self.assertFalse(validator.is_valid(self.metadata))
+                self.reject()
+        for target in ('../README.md', 'missing.md', 'analysis.ipynb'):
+            with self.subTest(target=target):
+                self.metadata['documentation'] = {'en': target, 'pt-BR': 'README.pt-BR.md'}
+                self.reject()
+        del self.metadata['documentation']
+        (self.project / 'README.pt-BR.md').unlink()
+        self.reject()
+        (self.project / 'README.pt-BR.md').symlink_to(self.project / 'README.md')
+        self.reject()
+
+    def test_documentation_remains_required_for_v1(self):
+        from jsonschema import Draft202012Validator
+        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
+        del self.metadata['documentation']
+        self.assertFalse(validator.is_valid(self.metadata))
+        self.reject()
+
+    def test_optional_project_fields_preserve_records_and_links(self):
+        from jsonschema import Draft202012Validator
+        from routing import project_source_links
+        from test_builder import report_fixture
+        self.write()
+        self.metadata = report_fixture(self.root, self.path)
+        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
+        original = load_projects(self.root)[0]
+        self.assertIsNone(original['subtitle'])
+        self.assertIsNone(original['notebook'])
+        for field in ('subtitle', 'notebook'):
+            del self.metadata[field]
+        self.write()
+        self.assertTrue(validator.is_valid(self.metadata))
+        derived = load_projects(self.root)[0]
+        self.assertEqual(original, derived)
+        self.assertEqual(project_source_links('https://example.com/repo', original),
+                         project_source_links('https://example.com/repo', derived))
+        translations_path = self.project / 'translations.json'
+        translations = json.loads(translations_path.read_text())
+        key = 'content.example.metadata.subtitle'
+        for lang, value in (('en', 'Subtitle'), ('pt-BR', 'Subtítulo')):
+            translations[lang][key] = value
+        translations_path.write_text(json.dumps(translations), encoding='utf-8')
+        self.metadata.update(subtitle=key, notebook='analysis.ipynb')
+        self.write()
+        self.assertTrue(validator.is_valid(self.metadata))
+        record = load_projects(self.root)[0]
+        self.assertEqual(record['name']['en'], original['name']['en'] + ' — Subtitle')
+        self.assertEqual(record['name']['pt-BR'], original['name']['pt-BR'] + ' — Subtítulo')
+        self.assertTrue(project_source_links('https://example.com/repo', record)['notebook'].endswith('/analysis.ipynb'))
+
+    def test_optional_project_fields_preserve_strict_controls(self):
+        from jsonschema import Draft202012Validator
+        from test_builder import report_fixture
+        self.write()
+        self.metadata = report_fixture(self.root, self.path)
+        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
+        for field, value, structural in (
+            ('subtitle', False, True), ('subtitle', '', True),
+            ('subtitle', 'content.example.metadata.missing', False),
+            ('notebook', False, True), ('notebook', '', True),
+            ('notebook', 'missing.ipynb', False), ('notebook', '../outside.ipynb', False),
+            ('notebook', 'README.md', False),
+        ):
+            with self.subTest(field=field, value=value):
+                self.metadata[field] = value
+                if structural:
+                    self.assertFalse(validator.is_valid(self.metadata))
+                self.reject()
+                self.metadata[field] = None
+        (self.project / 'link.ipynb').symlink_to(self.project / 'analysis.ipynb')
+        self.metadata['notebook'] = 'link.ipynb'
+        self.reject()
+        self.metadata['notebook'] = None
+        for field in ('title', 'description', 'topic_ids', 'technologies', 'report', 'sections', 'translation_namespace'):
+            with self.subTest(required=field):
+                value = self.metadata.pop(field)
+                self.assertFalse(validator.is_valid(self.metadata))
+                self.reject()
+                self.metadata[field] = value
+
+    def test_notebook_remains_required_for_v1(self):
+        from jsonschema import Draft202012Validator
+        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
+        del self.metadata['notebook']
+        self.assertFalse(validator.is_valid(self.metadata))
+        self.reject()
 
     def test_duplicate_project(self):
         self.registry['projects'] *= 2
@@ -165,6 +333,46 @@ class CatalogTests(unittest.TestCase):
                 else:
                     self.registry['topics'][0]['id'] = 'Invalid Topic'
                 self.reject()
+
+    def test_registry_optional_metadata_preserves_records(self):
+        from builder import derive_plan
+        from jsonschema import Draft202012Validator
+        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/registry.schema.json').read_text()))
+        self.write()
+        original = load_registry(self.root)
+        records = load_projects(self.root)
+        entry = self.registry['projects'][0]
+        for field in ('featured_order', 'primary_domain_id', 'secondary_domain_ids'):
+            del entry[field]
+        self.write()
+        self.assertTrue(validator.is_valid(self.registry))
+        self.assertEqual(original, load_registry(self.root))
+        self.assertEqual(derive_plan(original), derive_plan(load_registry(self.root)))
+        self.assertEqual(records, load_projects(self.root))
+        entry.update(primary_domain_id='analytics', secondary_domain_ids=['forecasting'])
+        self.write()
+        self.assertEqual(load_projects(self.root)[0]['domains'], self.registry['domains'])
+        self.assertIsNone(load_projects(self.root)[0]['featured_order'])
+
+    def test_registry_optional_metadata_preserves_strict_controls(self):
+        from jsonschema import Draft202012Validator
+        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/registry.schema.json').read_text()))
+        entry = self.registry['projects'][0]
+        for field in ('featured_order', 'primary_domain_id', 'secondary_domain_ids'):
+            del entry[field]
+        entry['published'] = False
+        self.write()
+        self.assertTrue(validator.is_valid(self.registry))
+        self.assertEqual(load_projects(self.root), [])
+        for field, value in (('featured_order', 1), ('primary_domain_id', True), ('secondary_domain_ids', None), ('unexpected', 1)):
+            with self.subTest(field=field):
+                entry[field] = value
+                self.assertFalse(validator.is_valid(self.registry))
+                self.reject()
+                del entry[field]
+        del entry['published']
+        self.assertFalse(validator.is_valid(self.registry))
+        self.reject()
 
     def test_professional_domain_references(self):
         entry = self.registry['projects'][0]

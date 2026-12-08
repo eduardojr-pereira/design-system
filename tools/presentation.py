@@ -7,7 +7,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup, escape
-from validation import LOCALES, read_json
+from validation import LOCALES, localized, read_json, require
 
 ROOT = Path(__file__).resolve().parents[1]
 DEPENDENCIES = read_json(ROOT / 'config/ui.json')
@@ -27,28 +27,49 @@ def inert_json(data):
     """Encode inert script data; never permit literal HTML terminators or NaN."""
     return json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
 
+def validate_dictionary(source, prefix):
+    """Validate locale parity, key ownership and message arguments without composing."""
+    if (not isinstance(source, dict) or set(source) != set(LOCALES)
+            or not all(isinstance(source[locale], dict) for locale in LOCALES)
+            or set(source['en']) != set(source['pt-BR'])):
+        raise ValueError('Translation keys and supported locales must match')
+    for key in source['en']:
+        if not isinstance(key, str) or not key.startswith(prefix) or not re.fullmatch(r'[a-zA-Z0-9_.-]+', key):
+            raise ValueError(f'Invalid translation key: {key}')
+        def fields(value):
+            if isinstance(value, str):
+                return set(MESSAGE_ARGS.findall(value))
+            if isinstance(value, dict) and set(value) == {'one', 'other'} and all(isinstance(v,str) for v in value.values()):
+                if fields(value['one']) != fields(value['other']):
+                    raise ValueError(f'Plural arguments differ: {key}')
+                return fields(value['one'])
+            raise ValueError(f'Invalid translation: {key}')
+        en, pt = (source[locale][key] for locale in LOCALES)
+        if type(en) is not type(pt) or fields(en) != fields(pt):
+            raise ValueError(f'Translation arguments differ: {key}')
+
+
+def register_message(local, key, value, *, collision='Duplicate generated translation'):
+    """Register a bilingual generated string only after checking both locales."""
+    localized(value, key)
+    require(isinstance(key, str), f'Invalid translation key: {key}')
+    require(isinstance(local, dict) and set(local) == set(LOCALES)
+            and all(isinstance(local[lang], dict) for lang in LOCALES),
+            'Translation keys and supported locales must match')
+    require(all(key not in local[lang] for lang in LOCALES), f'{collision}: {key}')
+    validate_dictionary({lang: {key: value[lang]} for lang in LOCALES}, 'content.')
+    for lang in LOCALES:
+        local[lang][key] = value[lang]
+    return key
+
+
 def dictionaries(local=None, *, shared=None):
+    """Validate both sources and compose a fresh page dictionary in canonical order."""
     shared = read_json(ROOT / 'config/translations.json') if shared is None else shared
     local = local if local is not None else {locale: {} for locale in LOCALES}
-    for source, prefix in [(shared, 'shared.'), (local, 'content.')]:
-        if set(source) != set(LOCALES) or set(source['en']) != set(source['pt-BR']):
-            raise ValueError('Translation keys and supported locales must match')
-        for key in source['en']:
-            if not key.startswith(prefix) or not re.fullmatch(r'[a-zA-Z0-9_.-]+', key):
-                raise ValueError(f'Invalid translation key: {key}')
-            def fields(value):
-                if isinstance(value, str):
-                    return set(MESSAGE_ARGS.findall(value))
-                if isinstance(value, dict) and set(value) == {'one', 'other'} and all(isinstance(v,str) for v in value.values()):
-                    if fields(value['one']) != fields(value['other']):
-                        raise ValueError(f'Plural arguments differ: {key}')
-                    return fields(value['one'])
-                raise ValueError(f'Invalid translation: {key}')
-            en, pt = (source[locale][key] for locale in LOCALES)
-            if type(en) is not type(pt) or fields(en) != fields(pt):
-                raise ValueError(f'Translation arguments differ: {key}')
+    validate_dictionary(shared, 'shared.')
+    validate_dictionary(local, 'content.')
     return {locale: {**shared[locale], **local[locale]} for locale in LOCALES}
-
 
 def environment(local=None, *, messages=None):
     data = dictionaries(local) if messages is None else messages

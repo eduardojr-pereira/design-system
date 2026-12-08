@@ -25,8 +25,11 @@ def read_json(path):
                       parse_constant=bad_constant)
 
 
-def fields(value, expected, label):
-    require(isinstance(value, dict) and set(value) == set(expected), f'Invalid fields: {label}')
+def fields(value, expected, label, *, optional=()):
+    """Require every expected key and reject undeclared keys; do not assign defaults."""
+    required = set(expected)
+    require(isinstance(value, dict) and required <= value.keys() <= required | set(optional),
+            f'Invalid fields: {label}')
 
 
 def localized(value, label):

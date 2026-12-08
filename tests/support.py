@@ -200,7 +200,25 @@ def validate_contract():
         properties = {entry.split(':', 1)[0].strip() for entry in contextual[1].split(';') if entry.strip()}
         assert properties <= {'flex', 'min-width', 'justify-content', 'margin'}, 'Artifact search may only own contextual layout'
         css = css[:contextual.start()] + css[contextual.end():]
-    assert not re.search(r'\.ui-(?:indexed-|toggle-art|search-control|file-search)',css),'Disclosure styling belongs to disclosure.css'
+    # Report-specific disclosure composition is allowed; reusable state and search remain canonical.
+    report_selectors = {
+        '.ui-conclusion-columns .ui-indexed-item > summary',
+        '.ui-conclusion-columns .ui-indexed-item:is([open],:hover:where(:root[data-ui-hover] *)) .ui-indexed-item__number',
+        '.ui-conclusion-columns .ui-indexed-item__body',
+        '.ui-conclusion-columns .ui-indexed-item__label',
+        '.ui-conclusion-columns .ui-indexed-item__number',
+        '.ui-report-section > .ui-section-heading + .ui-indexed-list,\n.ui-report-section > .ui-section-heading + .ui-conclusion-columns > .ui-indexed-list',
+    }
+    without_comments = re.sub(r'/\*[\s\S]*?\*/', '', css)
+    found = set()
+    for match in re.finditer(r'([^{}]+)\{', without_comments):
+        selector = match[1].strip()
+        if re.search(r'\.ui-(?:indexed-|toggle-art|search-control|file-search)', selector):
+            assert selector in report_selectors, f'Unowned disclosure styling: {selector}'
+            found.add(selector)
+    assert found == report_selectors, 'Missing report disclosure composition'
+    disclosure_css = (ROOT/'styles/disclosure.css').read_text()
+    assert not re.search(r'\.ui-(?:conclusion-columns|report-section)', disclosure_css)
     assert 'localeModule' not in (ROOT/'tools/plotly_presentation.py').read_text()
     assert 'localeModule' not in (ROOT/'scripts/plotly.js').read_text()
     assert DEPENDENCIES['defer_scripts'].index('scripts/assets.js') < DEPENDENCIES['defer_scripts'].index('scripts/plotly.js')

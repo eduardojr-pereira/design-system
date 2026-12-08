@@ -7,7 +7,7 @@ from pathlib import Path
 
 from artifact_preview import prepare_artifact
 from badge_catalog import active_entry
-from presentation import dictionaries, static_message
+from presentation import dictionaries, static_message, register_message
 from routing import (
     Document, path_name, relative_href, resource_base,
     project_source_links, report_public_root,
@@ -16,10 +16,25 @@ from validation import local_file, require
 
 _FILE_TYPES = {
     'artifact': {'.png', '.jpg', '.jpeg', '.svg', '.csv', '.json', '.txt', '.pdf', '.xlsx'},
+    'evidence': {'.csv', '.json'},
     'asset': {'.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif', '.mp4', '.json', '.csv', '.txt'},
     'script': {'.js'},
     'style': {'.css'},
 }
+
+
+def prepare_report_sections(record, local):
+    """Prepare the report-specific localized section descriptors in metadata order."""
+    register_message(local, 'content.page.description', record['description'])
+    sections = []
+    for section in record['sections']:
+        prefix = 'content.section.' + section['id'] + '.'
+        sections.append({'id': section['id'], 'fragment': section['id'].replace('_', '-'),
+                         'navigable': section['navigable'],
+                         'label': register_message(local, prefix+'label', section['label']),
+                         'title': register_message(local, prefix+'title', section['title']),
+                         'description': register_message(local, prefix+'description', section['description']) if section['description'] is not None else None})
+    return sections
 
 
 def prepare_report(source, record, route, local, sections, brand, catalog, evidence):
@@ -35,9 +50,7 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
         intro_messages['content.project.intro.subtitle'] = display_subtitle
 
     for key, values in intro_messages.items():
-        for lang in local:
-            require(key not in local[lang], 'Project introduction translation collision')
-            local[lang][key] = values[lang]
+        register_message(local, key, values, collision='Project introduction translation collision')
 
     evidence.bind_report_metrics(local)
     messages = dictionaries(local, shared=evidence.shared)
@@ -46,31 +59,37 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
         return {'key': key, 'text': static_message(messages, key)}
 
     template = local_file(root, 'content/project_content.html').read_text(encoding='utf-8')
-    files, media = {}, {}
+    files, media, seen = {}, {}, set()
     artifacts, scripts, styles, badge_files = [], [], [], set()
     for item in meta['files']:
-        base_fields = {'path', 'role', 'label'}
-        display_fields = {'title', 'type', 'category'}
-        require(isinstance(item, dict) and (set(item) == base_fields or set(item) == base_fields | display_fields), 'Invalid report file fields')
+        base_fields = {'path', 'role'}
+        display_fields = {'title', 'type'}
+        require(isinstance(item, dict) and set(item) - {'label'} in (base_fields, base_fields | display_fields, base_fields | display_fields | {'category'}), 'Invalid report file fields')
         require(not (display_fields & set(item)) or item['role'] == 'artifact', 'Display metadata is exclusive to artifacts')
         path, role = path_name(item['path']), item['role']
         require(isinstance(role, str) and role in _FILE_TYPES, 'Unknown report file role')
-        require(path not in files and Path(path).suffix.lower() in _FILE_TYPES[role], 'Duplicate or unsupported report file')
-        require(path.startswith('outputs/') if role == 'artifact' else path.startswith('content/'), 'Report file outside its authorized directory')
+        require(path not in seen and Path(path).suffix.lower() in _FILE_TYPES[role], 'Duplicate or unsupported report file')
+        seen.add(path)
+        require(path.startswith('outputs/') if role in ('artifact', 'evidence') else path.startswith('content/'), 'Report file outside its authorized directory')
         require(not path.startswith('content/charts/'), 'Chart specifications are build-only inputs')
         source_file = local_file(root, path)
+        label = item.get('label')
+        require(label is None or role == 'artifact', 'Only artifacts have file labels')
+        if role == 'evidence':
+            require(Path(path).suffix in _FILE_TYPES[role], 'Evidence extension must be lowercase')
+            continue
         destination = public_root + '/' + path
         media[destination] = source_file.relative_to(Path(source)).as_posix()
         files[path] = relative_href(route, destination)
-        require(item['label'] is None or role == 'artifact', 'Only artifacts have file labels')
         if role == 'artifact':
-            preview = prepare_artifact(root, path, {path}, message(item['label']) if item['label'] is not None else None)
+            preview = prepare_artifact(root, path, {path}, message(label) if label is not None else None)
             preview['href'] = files[path]
             preview['path'] = path
             if display_fields <= set(item):
                 for key in ('title', 'type', 'category'):
-                    require(isinstance(item[key], str) and bool(item[key].strip()), 'Artifact display fields require message keys')
-                    preview[key] = message(item[key])
+                    if key in item:
+                        require(isinstance(item[key], str) and bool(item[key].strip()), 'Artifact display fields require message keys')
+                        preview[key] = message(item[key])
             artifacts.append(preview)
         elif role == 'script':
             scripts.append(files[path])

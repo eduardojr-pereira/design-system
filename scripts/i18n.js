@@ -75,7 +75,7 @@
         if (ready && changed) document.dispatchEvent(new CustomEvent('ui:languagechange', {detail: {locale}}));
     }
     function set(value) { change(value, true); }
-    window.UI.i18n = Object.freeze({current: () => locale, set, format, bind, clear, bindFrom});
+    window.UI.i18n = Object.freeze({current: () => locale, isReady: () => ready, set, format, bind, clear, bindFrom});
     root.lang = locale;
     // Only conceal untranslated markup on cold startup; no arbitrary timeout.
     if (locale !== 'en' && document.readyState === 'loading' && !document.body) root.setAttribute('data-ui-localizing', '');

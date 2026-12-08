@@ -4,16 +4,16 @@
 {% import 'components/web/localization.html' as t %}
 {% macro external_attributes(href) %}{% if href is string and href[:8]|lower == 'https://' %} target="_blank" rel="noopener noreferrer"{% endif %}{%- endmacro %}
 {% macro arrow(variant="diagonal") -%}
-<svg class="ui-link__arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">{% if variant == 'section' %}<path d="M4 4v7a4 4 0 0 0 4 4h12m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>{% elif variant == "download" %}<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" stroke-linecap="round" stroke-linejoin="round"/>{% else %}<path d="M5 19 19 5M6 5h13v13"/>{% endif %}</svg>
+<svg class="ui-link__arrow{% if variant == 'download' %} ui-link__arrow--download{% endif %}" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">{% if variant == 'section' %}<path d="M4 4v7a4 4 0 0 0 4 4h12m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>{% elif variant == "download" %}<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" stroke-linecap="round" stroke-linejoin="round"/>{% else %}<path d="M5 19 19 5M6 5h13v13"/>{% endif %}</svg>
 {%- endmacro %}
 {% macro weight(label) -%}
 <span class="ui-link__weight"><span class="ui-link__regular" data-ui-label{{ t.binding(label) }}>{{ t.value(label) }}</span><span class="ui-link__semibold" aria-hidden="true" data-ui-label{{ t.binding(label) }}>{{ t.value(label) }}</span></span>
 {%- endmacro %}
 {% macro diagonal(label, href, accent=true, spread=false, underline=true, href_pt=none, muted=false, notice=none, wrap_arrow=false) -%}
-<{% if notice %}button type="button" disabled data-ui-notice="{{ notice }}"{% else %}a href="{{ href }}"{{ external_attributes(href) }}{% endif %}{% if href_pt %} data-ui-href-en="{{ href }}" data-ui-href-pt-br="{{ href_pt }}"{% endif %} class="ui-link ui-link--diagonal{% if muted and not accent %} ui-link--muted{% endif %}{% if underline %} ui-underline{% endif %}{% if accent %} ui-link--accent{% endif %}{% if spread %} ui-link--spread{% endif %}"><span class="ui-link__move" data-ui-label{{ t.binding(label) }}>{{ t.value(label) }}</span>{% if wrap_arrow %}&#160;{% endif %}{{ arrow() }}</{% if notice %}button{% else %}a{% endif %}>
+<{% if notice %}button type="button" disabled data-ui-notice="{{ notice }}"{% else %}a href="{{ href }}"{{ external_attributes(href) }}{% endif %}{% if href_pt %}{{ t.href_binding(href, href_pt) }}{% endif %} class="ui-link ui-link--diagonal{% if muted and not accent %} ui-link--muted{% endif %}{% if underline %} ui-underline{% endif %}{% if accent %} ui-link--accent{% endif %}{% if spread %} ui-link--spread{% endif %}"><span class="ui-link__move" data-ui-label{{ t.binding(label) }}>{{ t.value(label) }}</span>{% if wrap_arrow %}&#160;{% endif %}{{ arrow() }}</{% if notice %}button{% else %}a{% endif %}>
 {%- endmacro %}
 {% macro text_link(label, href, muted=true, href_pt=none) -%}
-<a class="ui-link ui-underline{% if muted %} ui-link--muted{% endif %}" href="{{ href }}"{{ external_attributes(href) }}{% if href_pt %} data-ui-href-en="{{ href }}" data-ui-href-pt-br="{{ href_pt }}"{% endif %}{{ t.binding(label) }}>{{ t.value(label) }}</a>
+<a class="ui-link ui-underline{% if muted %} ui-link--muted{% endif %}" href="{{ href }}"{{ external_attributes(href) }}{% if href_pt %}{{ t.href_binding(href, href_pt) }}{% endif %}{{ t.binding(label) }}>{{ t.value(label) }}</a>
 {%- endmacro %}
 {% macro nav_link(label, href, current=false, muted=true, menu_arrow=false) -%}
 <a href="{{ href }}"{{ external_attributes(href) }} class="ui-link ui-underline ui-nav-link{% if muted %} ui-link--muted{% endif %}"{% if current %} aria-current="location"{% endif %}>{% if menu_arrow %}<span class="ui-link__move">{{ weight(label) }}</span>{{ arrow("section") }}{% else %}{{ weight(label) }}{% endif %}</a>

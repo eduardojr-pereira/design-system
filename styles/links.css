@@ -60,6 +60,9 @@
     flex: none;
     transition: transform var(--ui-duration-link) var(--ui-ease-smooth);
 }
+@media (prefers-reduced-motion: no-preference) {
+    :is(a,button):not(:disabled):is(:hover:where(:root[data-ui-hover] *),:focus-visible) .ui-link__arrow--download { transform:translateY(var(--ui-distance-arrow)); }
+}
 .ui-link--diagonal:is(:hover:where(:root[data-ui-hover] *), :focus-visible) .ui-link__move {
     transform: translateX(var(--ui-distance-text));
 }

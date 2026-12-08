@@ -1,5 +1,5 @@
 /*
- * Responsibility: Coordinate landing-specific hero replay, scroll-driven CTA media and contact illustration.
+ * Responsibility: Coordinate landing-specific specialty cycling, scroll-driven CTA media and contact illustration.
  * Boundaries: No duplicated theme, locale, shared component state, analytics, backend, or simulated delivery success.
  */
 (() => {
@@ -9,17 +9,6 @@
     const clamp = value => Math.max(0, Math.min(1, value));
     const headerOffset = () => document.querySelector('[data-ui-header]')?.offsetHeight || 0;
     const hero = document.getElementById('home');
-    let locale = UI.i18n.current();
-    document.addEventListener('ui:languagechange', () => {
-        const next = UI.i18n.current();
-        if (next !== locale) {
-            if (hero) UI.motion.replay(hero, { deferOffscreenLoad: true, top: headerOffset() });
-            // The shared controller replays only reached, visible editorial repeat targets.
-            // Contact uses once and keeps its content and form state stable.
-            UI.motion.replay(document.body, { visibleEditorial: true, top: headerOffset() });
-        }
-        locale = next;
-    });
     function heroSpecialties(section) {
         const control = section.querySelector('[data-landing-specialties]');
         const phrases = [...control.querySelectorAll('.ui-landing-hero__specialty')];
@@ -186,6 +175,8 @@
     }
     function stabilizeAbout(panels) {
         const wide=matchMedia('(min-width:761px)');
+        const railCount=panels.querySelectorAll(':scope > details').length;
+        if(railCount)panels.style.setProperty('--ui-about-rail-count',String(railCount));
         let previousWidth=0, pending=0;
         function measure(){
             pending=0;

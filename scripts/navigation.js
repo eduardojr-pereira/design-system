@@ -219,13 +219,22 @@
         const neutralAreas = [...document.querySelectorAll('[data-ui-footer], [data-ui-nav-neutral]')];
         const header = document.querySelector('[data-ui-header]');
         const usableOffset = () => Math.min(innerHeight, Math.max(0, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ui-sticky-offset')) || 0));
-        function visibleHeight(area, offset) {
-            const rect = area.getBoundingClientRect();
+        function visibleHeight(rect, offset) {
             return Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, offset));
         }
-        function neutralDominates(offset) {
+        function neutralDominates(offset, rectangle) {
             const usable = innerHeight - offset;
-            return usable > 0 && neutralAreas.some(area => visibleHeight(area, offset) > usable / 2);
+            return usable > 0 && neutralAreas.some(area => visibleHeight(rectangle(area), offset) > usable / 2);
+        }
+        function rectangles() {
+            const measured = new Map();
+            return area => {
+                if (!measured.has(area)) measured.set(area, area.getBoundingClientRect());
+                return measured.get(area);
+            };
+        }
+        function orderedItems(items, rectangle) {
+            return items.map(item => ({item, top: rectangle(item.section).top})).sort((a,b) => a.top - b.top);
         }
         function activate(group, item) {
             for (const entry of group.items) {
@@ -244,17 +253,20 @@
             frame = 0;
             const bottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
             const top = usableOffset();
-            const neutralActive = neutralDominates(top);
-            const transitionVisible = neutralAreas.some(area => area.hasAttribute('data-ui-nav-neutral') && visibleHeight(area, top) > 0);
+            const neutralRectangle = rectangles();
+            const neutralActive = neutralDominates(top, neutralRectangle);
+            const transitionVisible = neutralAreas.some(area => area.hasAttribute('data-ui-nav-neutral') && visibleHeight(neutralRectangle(area), top) > 0);
             for (const group of groups) {
+                // Keep measurements local to one group, before activate writes attributes.
+                const rectangle = rectangles();
                 if (group.scrollRoot) {
-                    const viewport = group.scrollRoot.getBoundingClientRect();
-                    const footer = neutralAreas.find(area => group.scrollRoot.contains(area) && visibleHeight(area, viewport.top) > viewport.height / 2);
+                    const viewport = rectangle(group.scrollRoot);
+                    const footer = neutralAreas.find(area => group.scrollRoot.contains(area) && visibleHeight(rectangle(area), viewport.top) > viewport.height / 2);
                     if (footer) { activate(group, null); continue; }
                     const match = locked && group.items.find(entry => entry.section === locked);
                     const offset = parseFloat(getComputedStyle(group.items[0].section).scrollMarginTop) || 0;
-                    const sorted = [...group.items].sort((a,b) => a.section.getBoundingClientRect().top - b.section.getBoundingClientRect().top);
-                    activate(group, match || sorted.filter(entry => entry.section.getBoundingClientRect().top <= viewport.top + offset + 2).at(-1) || sorted[0]);
+                    const sorted = orderedItems(group.items, rectangle);
+                    activate(group, match || (sorted.filter(entry => entry.top <= viewport.top + offset + 2).at(-1) || sorted[0]).item);
                     continue;
                 }
                 if (neutralActive) { activate(group, null); continue; }
@@ -263,14 +275,14 @@
                     if (match) { activate(group, match); continue; }
                 }
                 if (transitionVisible) {
-                    const dominant = group.items.find(entry => visibleHeight(entry.section, top) > (innerHeight - top) / 2);
+                    const dominant = group.items.find(entry => visibleHeight(rectangle(entry.section), top) > (innerHeight - top) / 2);
                     activate(group, dominant || null); continue;
                 }
                 const offset = parseFloat(getComputedStyle(group.items[0].section).scrollMarginTop) || 0;
-                const sorted = [...group.items].sort((a, b) => a.section.getBoundingClientRect().top - b.section.getBoundingClientRect().top);
-                const item = bottom && document.documentElement.scrollHeight > innerHeight ? sorted.at(-1) :
-                    sorted.filter(entry => entry.section.getBoundingClientRect().top <= offset + 2).at(-1) || sorted[0];
-                activate(group, item);
+                const sorted = orderedItems(group.items, rectangle);
+                const entry = bottom && document.documentElement.scrollHeight > innerHeight ? sorted.at(-1) :
+                    sorted.filter(entry => entry.top <= offset + 2).at(-1) || sorted[0];
+                activate(group, entry.item);
             }
         }
         const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -323,8 +335,7 @@
         });
     }
     document.addEventListener('ui:languagechange', localizedLinks);
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', localizedLinks, {once:true});
-    else localizedLinks();
+    if (UI.i18n.isReady()) localizedLinks();
     window.UI ??= {};
     window.UI.navigation = Object.freeze({ select });
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });

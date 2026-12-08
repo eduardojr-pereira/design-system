@@ -5,11 +5,12 @@ import copy
 import json
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from builder import build, render
-from presentation import ROOT
+from presentation import ROOT, dictionaries, environment, register_message, validate_dictionary
 from validation import read_json
 
 
@@ -100,6 +101,44 @@ def inventory(root):
 
 
 class BuilderTests(unittest.TestCase):
+    def test_dictionary_validation_and_composition(self):
+        shared = {'en': {'shared.a': 'A'}, 'pt-BR': {'shared.a': 'A'}}
+        local = {'en': {'content.b': 'B {n}'}, 'pt-BR': {'content.b': 'B {n}'}}
+        original = copy.deepcopy((shared, local))
+        self.assertIsNone(validate_dictionary(local, 'content.'))
+        result = dictionaries(local, shared=shared)
+        self.assertEqual(list(result['en']), ['shared.a', 'content.b'])
+        self.assertEqual((shared, local), original)
+        result['en']['content.b'] = 'Changed'
+        self.assertEqual((shared, local), original)
+        for invalid in (
+            {'en': {}, 'pt-BR': {'content.b': 'B'}},
+            {'en': {'shared.a': 'A'}, 'pt-BR': {'shared.a': 'A'}},
+            {'en': {'content.b': 'B {n}'}, 'pt-BR': {'content.b': 'B'}},
+            {'en': {'content.b': {'one': '{n}', 'other': 'B'}},
+             'pt-BR': {'content.b': {'one': '{n}', 'other': '{n}'}}},
+        ):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                validate_dictionary(invalid, 'content.')
+
+    def test_generated_registration_is_atomic(self):
+        key = 'content.generated'
+        for lang in ('en', 'pt-BR'):
+            local = {'en': {}, 'pt-BR': {}}
+            local[lang][key] = 'Existing'
+            before = copy.deepcopy(local)
+            with self.assertRaisesRegex(ValueError, 'Duplicate generated translation'):
+                register_message(local, key, bilingual('New', 'Novo'))
+            self.assertEqual(local, before)
+        local = {'en': {}, 'pt-BR': {}}
+        for invalid_key, value in ((key, {'en': 'New'}), (key, bilingual('New {n}', 'Novo')),
+                                   ('shared.generated', bilingual('New', 'Novo'))):
+            with self.subTest(key=invalid_key), self.assertRaises(ValueError):
+                register_message(local, invalid_key, value)
+            self.assertEqual(local, {'en': {}, 'pt-BR': {}})
+        self.assertEqual(register_message(local, key, bilingual('New', 'Novo')), key)
+        self.assertEqual(local, {'en': {key: 'New'}, 'pt-BR': {key: 'Novo'}})
+
     def setUp(self):
         self.temp = TemporaryDirectory(prefix='ui-builder-test-', dir=Path.home() / 'Downloads')
         self.addCleanup(self.temp.cleanup)
@@ -110,7 +149,7 @@ class BuilderTests(unittest.TestCase):
 
     def test_build_and_reproducibility(self):
         original = inventory(self.source)
-        pages, resources = build(self.source, self.plan, self.output)
+        pages, resources = build(self.source, self.plan, self.output, build_date=date(2026, 12, 31))
         self.assertEqual(pages, 4)
         files = inventory(self.output)
         self.assertEqual(len(files), 5 + resources)
@@ -118,8 +157,26 @@ class BuilderTests(unittest.TestCase):
         self.assertNotIn('unpublished.csv', '\n'.join(files))
         self.assertNotIn('project.json', '\n'.join(files))
         self.assertEqual(inventory(self.source), original)
-        build(self.source, self.plan, self.root / 'second')
+        build(self.source, self.plan, self.root / 'second', build_date=date(2026, 12, 31))
         self.assertEqual(files, inventory(self.root / 'second'))
+
+    def test_reference_date_changes_only_copyright(self):
+        before = render(self.source, self.plan, build_date=date(2026, 12, 31))
+        after = render(self.source, self.plan, build_date=date(2027, 1, 1))
+        self.assertEqual(before.keys(), after.keys())
+        for route, html in before.items():
+            with self.subTest(route=route):
+                self.assertEqual(after[route], html.replace('<small>© 2026 ', '<small>© 2027 '))
+        self.assertIn('<small>© 2027 ', after['index.html'])
+        self.assertIn('<small>© 2027 ', after['reports/demo/index.html'])
+        with self.assertRaises(ValueError):
+            render(self.source, self.plan, build_date='2027-01-01')
+
+    def test_localized_href_binding(self):
+        macro = environment().get_template('components/web/localization.html').module.href_binding
+        self.assertEqual(str(macro('/en?a=1&b=2', '/pt?x="y"')),
+                         ' data-ui-href-en="/en?a=1&amp;b=2" data-ui-href-pt-br="/pt?x=&#34;y&#34;"')
+        self.assertEqual(str(macro('/en', '')), ' data-ui-href-en="/en" data-ui-href-pt-br=""')
 
     def test_real_shell_links_and_escaped_text(self):
         pages = render(self.source, self.plan)
