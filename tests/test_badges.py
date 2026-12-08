@@ -13,7 +13,7 @@ LOCAL={'en':{'content.method':'Time-series CV'},'pt-BR':{'content.method':'Valid
 
 def catalog_checks():
     entries=CAT['entries']; counts=Counter(e['category'] for e in entries)
-    assert counts['technologies']==44 and counts['licenses']==4 and counts['status']==6,counts
+    assert counts['technologies']==44 and counts['licenses']==5 and counts['status']==6,counts
     assert set(counts)=={'technologies','licenses','status'}
     assert all('legacy_only' not in e for e in entries)
     assert technology_ids(['surprise','python','pyspark','apache_spark','python'])==['surprise','python','pyspark','apache_spark']
@@ -26,7 +26,7 @@ def catalog_checks():
     else: raise AssertionError('Retired Java technology accepted')
     assert contrast('#ffffff','#000000')==21
     print(f'PASS: catalog IDs, retired graphical categories rejected, distinct Spark identities and stable technology order ({dict(counts)})',flush=True)
-    assert verify()==108
+    assert verify()==110
     assert all(e['mode'] in ('text','license_split') for e in entries)
     assert all(e['monochrome_path'] for e in entries)
     assert active_entry('github')['label']=='GitHub'
@@ -51,7 +51,7 @@ def typography_checks(browser):
             })""")
             assert not errors, (theme, errors)
         assert page.locator('svg image').count()==0
-        print('PASS: all 108 SVG labels fit in both color schemes; no embedded artwork',flush=True)
+        print('PASS: all 110 SVG labels fit in both color schemes; no embedded artwork',flush=True)
     finally:
         page.close()
 

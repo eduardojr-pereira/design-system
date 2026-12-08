@@ -610,6 +610,47 @@
       "monochrome_path": "assets/badges/monochrome/licenses/cc_by_4_0_data.svg"
     },
     {
+      "id": "cc_by_sa_4_0_data",
+      "category": "licenses",
+      "path": "assets/badges/licenses/cc_by_sa_4_0_data.svg",
+      "label": "CC BY-SA 4.0",
+      "background": "#505B7A",
+      "foreground": "#FFFFFF",
+      "contrast": 6.73,
+      "width": 178,
+      "mode": "license_split",
+      "note": "Data license for wordfreq adaptations; original third-party rights and notices remain applicable.",
+      "rights_review": "not_applicable",
+      "prefix": "Data License",
+      "prefix_width": 82,
+      "theme_prefix": {
+        "light": {
+          "background": "#000000",
+          "foreground": "#FFFFFF"
+        },
+        "dark": {
+          "background": "#FFFFFF",
+          "foreground": "#000000"
+        }
+      },
+      "theme_colors": {
+        "light": {
+          "background": "#505B7A",
+          "foreground": "#FFFFFF"
+        },
+        "dark": {
+          "background": "#9EA7C4",
+          "foreground": "#242424"
+        }
+      },
+      "theme_palette": {
+        "id": "ep-lipari-adapted",
+        "index": 4
+      },
+      "dark_contrast": 6.49,
+      "monochrome_path": "assets/badges/monochrome/licenses/cc_by_sa_4_0_data.svg"
+    },
+    {
       "id": "cc0_1_0_data",
       "category": "licenses",
       "path": "assets/badges/licenses/cc0_1_0_data.svg",

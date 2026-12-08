@@ -72,7 +72,7 @@ The library contains 12 identities and 32 JSON files registered in [config/ui.js
 <details>
 <summary><strong>Badge Library</strong></summary>
 
-108 SVGs: 54 definitions (44 technologies, 4 licences and 6 statuses), each with a colour and monochrome variant. Reports use Topic text links and informational Method tags. Generator: [`render_badges.py`](./tools/render_badges.py). [Documentation](./docs/badges.md).
+110 SVGs: 55 definitions (44 technologies, 5 licences and 6 statuses), each with a colour and monochrome variant. Reports use Topic text links and informational Method tags. Generator: [`render_badges.py`](./tools/render_badges.py). [Documentation](./docs/badges.md).
 
 </details>
 
@@ -249,12 +249,14 @@ ep-brand-assets/
 │   │   │   ├── cc0_1_0_data.svg
 │   │   │   ├── cc_by_4_0_data.svg
 │   │   │   ├── cc_by_nc_4_0.svg
+│   │   │   ├── cc_by_sa_4_0_data.svg
 │   │   │   └── mit.svg
 │   │   ├── monochrome/
 │   │   │   ├── licenses/
 │   │   │   │   ├── cc0_1_0_data.svg
 │   │   │   │   ├── cc_by_4_0_data.svg
 │   │   │   │   ├── cc_by_nc_4_0.svg
+│   │   │   │   ├── cc_by_sa_4_0_data.svg
 │   │   │   │   └── mit.svg
 │   │   │   ├── status/
 │   │   │   │   ├── partial_en.svg

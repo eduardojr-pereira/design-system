@@ -89,6 +89,8 @@ Licença oficial, texto jurídico e resumo em português:
 - https://creativecommons.org/licenses/by-nc/4.0/legalcode.en
 - https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br
 
+**Data Science Portfolio — Jogo da Forca:** a CC BY-NC 4.0 não se estende aos dados lexicais derivados do wordfreq. Esses dados e suas adaptações seguem [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) na extensão dos direitos licenciáveis; os termos e atribuições originais dos dicionários de terceiros são preservados. A MIT se limita ao código autoral.
+
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
