@@ -1,4 +1,4 @@
-"""Responsibility: Validate chart presentation bindings, resolve analytical palettes from the canonical catalog and serialize inert chart specifications.
+"""Responsibility: Validate chart presentation bindings, resolve analytical palettes from the canonical catalog and prepare shared notebook/web chart presentation.
 Boundaries: No chart calculation, runtime distribution or page building.
 """
 import re
@@ -14,8 +14,8 @@ TRACE_COLOR = re.compile(r'(?:marker\.color|marker\.line\.color|line\.color|fill
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def chart_payload(ident, figure, *, translations=None, colors=(), palette=None, config=None, local=None, root=ROOT, messages=None, palettes=None):
-    """Return inert JSON. `figure` is a JSON-compatible Plotly figure, not a notebook or HTML export."""
+def prepare_chart_payload(ident, figure, *, translations=None, colors=(), palette=None, config=None, local=None, root=ROOT, messages=None, palettes=None):
+    """Validate and resolve the shared chart presentation contract without rendering."""
     if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*', ident):
         raise ValueError('Invalid chart ID')
     if not isinstance(figure, dict) or not isinstance(figure.get('data'), list) or not isinstance(figure.get('layout', {}), dict):
@@ -91,5 +91,62 @@ def chart_payload(ident, figure, *, translations=None, colors=(), palette=None, 
                 variants[theme]=[pick(i) for i in index_spec] if isinstance(index_spec,list) else pick(index_spec)
         color_bindings.append({'trace':index,'path':path,'values':variants})
     payload={'id':ident,'data':figure['data'],'layout':figure.get('layout',{}),'config':{'responsive':True,'displaylogo':False,**(config or {})},'translations':translations,'colorway':colorway,'colors':color_bindings}
-    encoded=inert_json(payload)
+    return payload
+
+
+def chart_payload(ident, figure, *, translations=None, colors=(), palette=None, config=None, local=None, root=ROOT, messages=None, palettes=None):
+    """Serialize the validated presentation contract for the existing web adapter."""
+    payload = prepare_chart_payload(ident, figure, translations=translations, colors=colors,
+                                    palette=palette, config=config, local=local, root=root,
+                                    messages=messages, palettes=palettes)
+    encoded = inert_json(payload)
     return Markup('<script type="application/json" data-ui-plotly-spec>'+encoded+'</script>')
+
+
+def _set_field(container, path, value):
+    """Set an already validated presentation path on a private figure copy."""
+    parts = re.sub(r'\[(\d+)\]', r'.\1', path).split('.')
+    for index, part in enumerate(parts[:-1]):
+        if isinstance(container, list):
+            container = container[int(part)]
+        else:
+            container = container.setdefault(part, [] if parts[index + 1].isdigit() else {})
+    if isinstance(container, list):
+        container[int(parts[-1])] = value
+    else:
+        container[parts[-1]] = value
+
+
+def notebook_figure(ident, specification, *, local=None, root=ROOT, locale='en', theme='light', messages=None, palettes=None):
+    """Return a Plotly Figure and config from the same analytical presentation contract.
+
+    Notebook presentation uses an explicit locale and theme, independent of web state.
+    The input specification and its analytical values are never modified.
+    """
+    from copy import deepcopy
+    import plotly.graph_objects as go
+
+    if locale not in ('en', 'pt-BR') or theme not in ('light', 'dark'):
+        raise ValueError('Unsupported notebook locale or theme')
+    messages = dictionaries(local) if messages is None else messages
+    payload = prepare_chart_payload(
+        ident, specification['figure'], translations=specification.get('translations'),
+        colors=specification.get('colors', ()), palette=specification.get('palette'),
+        config=specification.get('config'), root=root, messages=messages, palettes=palettes)
+    data, layout = deepcopy(payload['data']), deepcopy(payload['layout'])
+
+    def message(value):
+        return [messages[locale][key] for key in value] if isinstance(value, list) else messages[locale][value]
+
+    for path, key in payload['translations'].get('layout', {}).items():
+        _set_field(layout, path, message(key))
+    for binding in payload['translations'].get('traces', []):
+        for path, key in binding['fields'].items():
+            _set_field(data[binding['index']], path, message(key))
+    if payload['colorway'] is not None:
+        layout['colorway'] = payload['colorway'][theme]
+    for binding in payload['colors']:
+        _set_field(data[binding['trace']], binding['path'], deepcopy(binding['values'][theme]))
+    layout.setdefault('template', 'plotly_white' if theme == 'light' else 'plotly_dark')
+    config = dict(payload['config'], locale='pt-BR' if locale == 'pt-BR' else 'en')
+    return go.Figure(data=data, layout=layout), config
