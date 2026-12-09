@@ -148,8 +148,11 @@
 /* Shell colors settle independently of editorial entry. */
 :is(html,.ui-footer) { transition:var(--ui-transition-theme); }
 
+/* A native pointer press must keep its hit target stable through activation. */
+:root[data-ui-motion="active"] [data-motion][data-ui-motion-pointer-held] { animation-play-state:paused; }
+
 /* Keyboard navigation must never leave focus inside invisible content. */
-:root[data-ui-motion="active"] [data-motion]:is([data-scroll-trigger="load"], [data-scroll-trigger="once"], [data-scroll-trigger="repeat"]):is(:focus-within, :target) {
+:root[data-ui-motion="active"] [data-motion]:is([data-scroll-trigger="load"], [data-scroll-trigger="once"], [data-scroll-trigger="repeat"]):is(:focus-within:not([data-ui-motion-pointer-held]), :target) {
     opacity: 1;
     transform: none;
     animation: none;

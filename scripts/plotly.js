@@ -184,9 +184,21 @@
             }
             const wrapped=labels.map(wrap);
             const maxLines=Math.max(1,...wrapped.map(v=>v.split('<br>').length));
-            result['margin.l']=budget+12;
+            const measured=Math.max(...wrapped.flatMap(v=>v.split('<br>').map(line=>context.measureText(line).width)));
+            const dense=values.length>=16 && maxLines===1 && measured<=size*3;
+            result['margin.l']=Math.min(budget+12,Math.max(28,Math.ceil(measured)+18));
             result['margin.r']=16;
-            result.height=Math.max(layout.height,(original.t??30)+(original.b??65)+values.length*Math.max(27,maxLines*size*1.2+8));
+            if(dense) {
+                const legend=layout.legend?.orientation==='h';
+                const top=Math.max(original.t??30,legend?92:38);
+                const bottom=original.b??65;
+                const row=Math.max(20,Math.min(30,traces.length*9+4),size*1.2+5);
+                result['margin.t']=top;
+                result.height=Math.ceil(top+bottom+values.length*row);
+                if(legend) result['legend.y']=1+8/(values.length*row);
+            } else {
+                result.height=Math.max(layout.height,(original.t??30)+(original.b??65)+values.length*Math.max(27,maxLines*size*1.2+8));
+            }
             result['yaxis.ticktext']=wrapped.map(v=>v.replaceAll('&','&amp;'));
         }
         result['yaxis.tickmode']='array';

@@ -8,7 +8,7 @@ from routing import path_name
 from validation import local_file
 
 MAX_BYTES=64*1024
-MAX_ROWS=20
+MAX_ROWS=5
 MAX_COLUMNS=12
 MAX_CELL=300
 IMAGES={'.png','.jpg','.jpeg','.svg'}

@@ -3,7 +3,7 @@ Boundaries: No production shell implementation or integrated visual acceptance.
 """
 import json
 from playwright.sync_api import sync_playwright
-from support import ROOT, environment, load_page, launch_browser, new_page, close_browser
+from support import ROOT, environment, load_page, launch_browser, new_page, close_browser, header_geometry
 from presentation import validate_bindings
 
 BRAND=json.loads((ROOT/'config/brand.json').read_text())
@@ -121,27 +121,28 @@ def compact_geometry(browser):
     # Compare the shared layout, not separate page-specific pixel snapshots.
     for theme in ['dark','light']:
         heights = {}
+        logos = {}
         for report in [False,True]:
             page=new_page(browser,viewport={'width':390,'height':844},reduced_motion='reduce')
             header,_=fixture(page,theme,report=report)
             for locale in ['en','pt-BR']:
                 page.evaluate('locale=>UI.i18n.set(locale)',locale)
                 page.wait_for_function('locale=>document.documentElement.lang===locale',arg=locale)
-                for width in [320,390,650,768,1023,1024,1280,1440]:
+                for width in [320,360,390,430,650,767,768,1023,1024,1280,1440]:
                     page.set_viewport_size({'width':width,'height':844})
                     compact_expected=report or width<1024
                     page.wait_for_function("document.querySelector('[data-ui-header]').hasAttribute('data-ui-compact')=== "+str(compact_expected).lower())
-                    boxes=header.evaluate("""h=>{
-                        const r=h.getBoundingClientRect();
-                        const rects=[...h.querySelectorAll('.ui-header__logo,.ui-header__nav,.ui-header__controls,.ui-header__compact,.ui-header__github,.ui-header__back')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
-                        return {height:h.offsetHeight,aligned:rects.every(b=>Math.abs((b.top+b.bottom)/2-(r.top+r.bottom)/2)<=2),contained:rects.every(b=>b.left>=r.left-1&&b.right<=r.right+1),overflow:document.documentElement.scrollWidth>innerWidth+1};
-                    }""")
-                    assert boxes['aligned'] and boxes['contained'] and not boxes['overflow'],boxes
+                    page.evaluate("async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
+                    boxes=header_geometry(header)
+                    assert boxes['aligned'] and boxes['contained'] and boxes['fullLabel'] and not boxes['overflow'],boxes
                     key=(locale,width)
-                    if report and width<1024: assert abs(boxes['height']-heights[key])<=1,boxes
-                    elif not report: heights[key]=boxes['height']
+                    if report:
+                        assert abs(boxes['logo']-logos[key])<=.1,boxes
+                        if width<768: assert boxes['height']>heights[key],boxes
+                        elif width<1024: assert abs(boxes['height']-heights[key])<=1,boxes
+                    else: heights[key]=boxes['height']; logos[key]=boxes['logo']
             page.close()
-    print('PASS: shared compact and expanded row geometry at 320–1440px, both locales and themes',flush=True)
+    print('PASS: shared logo and responsive return-row geometry at 320–1440px, both locales and themes',flush=True)
 
 def animations(page):
     header,footer=fixture(page,lottie=True)
@@ -254,6 +255,31 @@ def directional_theme(page):
     assert page.evaluate("getComputedStyle(document.documentElement).backgroundColor")=='rgb(36, 36, 36)'
     print('PASS: asymmetric directional header, shared shell color transitions and reduced motion',flush=True)
 
+def footer_return(browser):
+    for width in (320,390,768,1440):
+        for report in (False,True):
+            page=new_page(browser,viewport={'width':width,'height':740},reduced_motion='reduce')
+            header,footer=fixture(page,report=report)
+            page.evaluate("window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
+            assert page.locator('[data-ui-floating-top],.ui-floating-top').count()==0
+            assert page.locator('a[href="#top"]').count()==int(report)
+            if report:
+                link=footer.locator('a[href="#top"]')
+                page.evaluate("UI.i18n.set('pt-BR');UI.theme.set('light')")
+                assert link.is_visible()
+                link.focus();page.keyboard.press('Enter');page.wait_for_function('scrollY<=1')
+            page.close()
+    page=new_page(browser,viewport={'width':390,'height':740},reduced_motion='reduce')
+    body=environment(LOCAL).from_string(FIXTURE).render(brand=BRAND,navigation=NAV,report=True)
+    body=body.replace('<main>','<main data-ui-scroll-root>').replace('</main>','')+'</main>'
+    load_page(page,body,local=LOCAL,css='main{height:400px;overflow:auto}main section{min-height:850px}')
+    link=page.locator('[data-ui-footer] a[href="#top"]');link.scroll_into_view_if_needed()
+    assert page.locator('main').evaluate('e=>e.scrollTop')>0
+    link.click();page.wait_for_function("document.querySelector('main').scrollTop<=1")
+    page.close()
+    print('PASS: footer-only return at all tested widths; keyboard, locale/theme and internal root',flush=True)
+
+
 def fallback(page):
     header,footer=fixture(page,scripts=False)
     assert header.get_by_role('link',name='Home',exact=True).is_visible()
@@ -271,6 +297,7 @@ if __name__=='__main__':
         for report in [False,True]:
             page=new_page(browser,viewport={'width':360,'height':740});compact(page,report);page.close()
         compact_geometry(browser)
+        footer_return(browser)
         page=new_page(browser,viewport={'width':1440,'height':900});directional_theme(page);page.close()
         page=new_page(browser,viewport={'width':1440,'height':900});animations(page);page.close()
         page=new_page(browser,viewport={'width':1440,'height':900},reduced_motion='reduce');pending_animations(page);page.close()
