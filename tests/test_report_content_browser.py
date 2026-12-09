@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlparse
 
 from playwright.sync_api import sync_playwright
-from support import launch_browser, ORIGIN
+from support import launch_browser, ORIGIN, header_geometry
 from test_builder import fixture, write_json, registry_entry, technical_metadata
 from test_report_content import upgrade
 from builder import build
@@ -185,8 +185,9 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                 header=page.locator('[data-ui-header]')
                 if compact is not None:
                     assert (header.get_attribute('data-ui-compact') is not None)==compact
-                assert header.evaluate("""h=>{const r=h.getBoundingClientRect();const boxes=[...h.querySelectorAll('.ui-header__logo,.ui-header__controls,.ui-header__compact,.ui-header__github,.ui-header__back')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());return boxes.every(b=>b.left>=r.left-1&&b.right<=r.right+1)&&boxes.every(b=>Math.abs((b.top+b.bottom)/2-(r.top+r.bottom)/2)<=2);}""")
-                return header.evaluate('h=>h.offsetHeight')
+                boxes=header_geometry(header)
+                assert boxes['aligned'] and boxes['contained'] and boxes['fullLabel'] and not boxes['overflow'],boxes
+                return boxes['height']
             for theme in ['dark','light']:
                 for locale in ['en','pt-BR']:
                     page.evaluate('([t,l])=>{UI.theme.set(t);UI.i18n.set(l);return UI.plotly.refresh()}',[theme,locale])
@@ -231,7 +232,8 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                             empty_label = 'Coming soon' if locale == 'en' else 'Em breve'
                             assert selected_section.locator('.ui-section-heading__description').inner_text().strip() == empty_label
                         height=header_height(width<1024)
-                        if width<1024: assert abs(height-header_heights[(theme,locale,width)])<=1,(theme,locale,width,'Compact header heights differ')
+                        if width<768: assert height<header_heights[(theme,locale,width)],(theme,locale,width,'Mobile contextual return row missing')
+                        elif width<1024: assert abs(height-header_heights[(theme,locale,width)])<=1,(theme,locale,width,'Compact header heights differ')
                         seen=set()
                         for evidence in page.locator('[data-ui-evidence]').all():
                             if not evidence.is_visible(): continue

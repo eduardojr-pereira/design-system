@@ -7,6 +7,38 @@ fixture='''<section id="hero" data-motion="reveal-left" data-scroll-trigger="loa
 def load(page):
     load_page(page, fixture, css='body{margin:0}section{height:120px}.spacer{height:1200px}')
 
+
+def pointer_activation(browser):
+    # Native pointer hit testing during actual locale-triggered entry, not a JS click.
+    body = '''<section id="pointer-motion" data-motion="reveal-up" data-scroll-trigger="repeat" data-motion-order="2"><details class="ui-dropdown" data-ui-dropdown><summary>Mode</summary><div class="ui-dropdown__panel"><button type="button">Choice</button></div></details></section>'''
+    for width,touch in ((1100,False),(390,True)):
+        page=new_page(browser,viewport={'width':width,'height':780},has_touch=touch)
+        load_page(page,body,css='body{margin:0;padding:120px 30px} #pointer-motion{width:260px;height:180px} summary{width:160px;height:25px;cursor:pointer}')
+        wrapper=page.locator('#pointer-motion');menu=wrapper.locator('details');summary=menu.locator('summary')
+        page.wait_for_function("document.querySelector('#pointer-motion').dataset.uiMotionState==='visible'")
+        # Initiate real locale replay with a free focus path.
+        page.evaluate("UI.i18n.set(UI.i18n.current()==='en'?'pt-BR':'en')")
+        assert wrapper.get_attribute('data-ui-motion-state')=='entering'
+        box=summary.bounding_box();assert box and box['height']>0
+        x,y=box['x']+40,box['y']+box['height']/2
+        if touch:
+            page.touchscreen.tap(x,y)
+        else:
+            page.mouse.move(x,y);page.mouse.down()
+            assert wrapper.get_attribute('data-ui-motion-pointer-held') is not None
+            down=summary.bounding_box();assert abs(down['y']-box['y'])<=2,(box,down)
+            page.mouse.up()
+        page.wait_for_function("document.querySelector('#pointer-motion details').open")
+        assert wrapper.get_attribute('data-ui-motion-pointer-held') is None
+        assert wrapper.get_attribute('data-ui-motion-state')=='visible'
+        page.keyboard.press('Escape')
+        page.wait_for_function("!document.querySelector('#pointer-motion details').open")
+        summary.blur();page.evaluate("UI.i18n.set(UI.i18n.current()==='en'?'pt-BR':'en')")
+        summary.focus();assert wrapper.get_attribute('data-ui-motion-state')=='visible'
+        page.keyboard.press('Enter');assert menu.evaluate('e=>e.open')
+        page.close()
+        print('PASS: native pointer activation during locale replay, cleanup and keyboard focus',width,'touch' if touch else 'mouse',flush=True)
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
 
@@ -74,4 +106,5 @@ if __name__ == '__main__':
         page=new_page(browser, reduced_motion='reduce');load(page);assert page.evaluate('window.initialOpacity')=='1';assert page.locator('#once').evaluate('(e)=>getComputedStyle(e).opacity')=='1';print('PASS: reduced motion on load')
         page=new_page(browser, java_script_enabled=False);load(page);assert page.locator('#hero').evaluate('(e)=>getComputedStyle(e).opacity')=='1';assert page.locator('#once').evaluate('(e)=>getComputedStyle(e).opacity')=='1';print('PASS: without JavaScript')
         page=new_page(browser);page.add_init_script('delete window.IntersectionObserver');load(page);assert page.evaluate('window.initialOpacity')=='1';assert page.locator('#once').evaluate('(e)=>getComputedStyle(e).opacity')=='1';print('PASS: without IntersectionObserver')
+        pointer_activation(browser)
         close_browser(browser)

@@ -20,6 +20,12 @@ def preview_checks():
         allowed={p.name for p in root.iterdir()}
         csv_item=prepare_artifact(root,'data.csv',allowed)
         assert csv_item['kind']=='csv' and len(csv_item['rows'])==MAX_ROWS and csv_item['truncated'] and csv_item['rows'][0][0]=='<tag>'
+        assert MAX_ROWS==5
+        (root/'ordered.csv').write_text('name,value\n'+''.join(f'row-{i},{i}\n' for i in range(8)))
+        ordered=prepare_artifact(root,'ordered.csv',{'ordered.csv'})
+        assert ordered['rows']==[[f'row-{i}',str(i)] for i in range(5)] and ordered['truncated'] and ordered['href']=='ordered.csv'
+        (root/'exact.csv').write_text('name,value\n'+''.join(f'row-{i},{i}\n' for i in range(5)))
+        assert not prepare_artifact(root,'exact.csv',{'exact.csv'})['truncated']
         (root/'wide.csv').write_text(','.join('x' for _ in range(MAX_COLUMNS+2))+'\n'+','.join('y'*400 for _ in range(MAX_COLUMNS+2)))
         wide=prepare_artifact(root,'wide.csv',{'wide.csv'}); assert wide['truncated'] and len(wide['columns'])==MAX_COLUMNS and len(wide['rows'][0][0])==300
         assert len(prepare_artifact(root,'long.txt',allowed)['text'])==MAX_BYTES

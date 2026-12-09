@@ -40,6 +40,11 @@ def close_browser(browser):
         browser.close()
 
 
+def header_geometry(header):
+    """Shared compact/expanded shell contract, including the mobile return row."""
+    return header.evaluate("h=>{\n    const r=h.getBoundingClientRect(), get=sel=>h.querySelector(sel)?.getBoundingClientRect();\n    const logo=get('.ui-header__logo img'), controls=get('.ui-header__controls'), back=h.querySelector('.ui-header__back'), b=back?.getBoundingClientRect();\n    const twoRows=!!back&&matchMedia('(max-width:47.999rem)').matches;\n    const rects=[...h.querySelectorAll('.ui-header__logo,.ui-header__nav,.ui-header__controls,.ui-header__compact,.ui-header__github,.ui-header__back')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());\n    const first=[...h.querySelectorAll('.ui-header__logo,.ui-header__nav,.ui-header__controls,.ui-header__compact,.ui-header__github')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());\n    const center=q=>(q.top+q.bottom)/2;\n    const aligned=first.every(q=>Math.abs(center(q)-center(controls))<=2) && (!b || (twoRows ? b.top>=controls.bottom-1 && Math.abs(b.right-controls.right)<=2 && back.parentElement.matches('.ui-header__entry') : Math.abs(center(b)-center(controls))<=2 && back.parentElement.matches('.ui-header__nav')));\n    const fullLabel=!back || (back.querySelector('.ui-return__clip').getBoundingClientRect().width>32 && back.querySelector('.ui-return__current').getBoundingClientRect().width<=back.querySelector('.ui-return__clip').getBoundingClientRect().width+1);\n    return {height:h.offsetHeight,logo:logo.width,aligned,fullLabel,contained:rects.every(q=>q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1),overflow:document.documentElement.scrollWidth>innerWidth+1};\n}")
+
+
 def load_page(page, body, theme='dark', *, css='', scripts=True, local=None, lottie=False, title='Fixture', title_key=None):
     """Serve a same-origin browser fixture from actual canonical files, without a live network."""
     missing = [name for name in FONT_PATHS if not (ROOT / name).is_file()]

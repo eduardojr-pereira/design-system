@@ -22,10 +22,19 @@
         controls.querySelector('[data-ui-language-control]').addEventListener('click', () => UI.i18n.set(UI.i18n.current() === 'en' ? 'pt-BR' : 'en'));
         controls.querySelector('[data-ui-theme-control]').addEventListener('click', () => UI.theme.set(UI.theme.current() === 'dark' ? 'light' : 'dark'));
         const expanded = window.matchMedia('(min-width: 64rem)');
+        const returnRow = window.matchMedia('(max-width:47.999rem)');
         const allowsExpanded = header.hasAttribute('data-ui-header-landing');
         let frame = 0;
         function layout() {
             frame = 0;
+            if (back) {
+                const destination = returnRow.matches ? entry : nav;
+                if (back.parentElement !== destination) {
+                    const focus = back.contains(document.activeElement) ? document.activeElement : null;
+                    destination.append(back);
+                    focus?.focus({preventScroll:true});
+                }
+            }
             const was = header.hasAttribute('data-ui-compact');
             if (was && (!allowsExpanded || !expanded.matches)) {
                 document.documentElement.style.setProperty('--ui-sticky-offset',`${header.offsetHeight}px`);
@@ -68,6 +77,7 @@
         const schedule = () => { if (!frame) frame = requestAnimationFrame(layout); };
         window.addEventListener('resize',schedule);
         expanded.addEventListener('change',schedule);
+        returnRow.addEventListener('change',schedule);
         document.addEventListener('ui:languagechange',schedule);
         document.fonts?.ready.then(schedule);
         if ('ResizeObserver' in window) {

@@ -15,21 +15,20 @@
 .ui-header__controls svg { width:17px; height:17px; }
 :root[data-theme="light"] .ui-header__sun, :root:not([data-theme="light"]) .ui-header__moon { display:none; }
 .ui-header__back { flex:none; font-size:clamp(11px,1vw,14px); }
-/* Collapsing links to a disclosure does not require a second header row. */
+/* Compact disclosure placement is independent of the contextual return row. */
 .ui-header[data-ui-compact] .ui-header__links { display:flex; flex-direction:column; align-items:stretch; gap:0; }
 .ui-header[data-ui-compact] .ui-header__links > a > .ui-link__arrow { display:block; }
 .ui-header[data-ui-compact] .ui-header__links > a[aria-current] { background:var(--ui-color-bg); }
 /* Compact is shared by reports, legal pages and narrow Landing viewports. */
 .ui-header[data-ui-compact] .ui-header__entry { position:relative; min-height:64px; padding-block:8px; gap:clamp(4px,1vw,12px); }
-.ui-header[data-ui-compact] .ui-header__logo img { width:34px; }
 .ui-header[data-ui-compact] .ui-header__nav { gap:clamp(4px,1vw,12px); }
 .ui-header[data-ui-compact] .ui-header__controls { gap:4px; }
 .ui-header[data-ui-compact] .ui-header__nav summary { min-height:40px; }
 @media (max-width:47.999rem) {
- /* Keep the contextual return destination and accessible label in a narrow row. */
- .ui-header[data-ui-compact] .ui-header__back a { position:relative; width:32px; min-height:40px; justify-content:center; }
- .ui-header[data-ui-compact] .ui-header__back .ui-return__clip { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
- .ui-header[data-ui-compact] .ui-header__back a::before { content:""; width:10px; height:10px; border-inline-start:1.5px solid currentColor; border-block-end:1.5px solid currentColor; transform:rotate(45deg); }
+    .ui-header__entry:has(> .ui-header__back) { display:grid; grid-template-columns:minmax(0,1fr) auto auto; column-gap:clamp(4px,1vw,12px); row-gap:0; }
+    .ui-header__entry > .ui-header__logo { justify-self:start; }
+    .ui-header__entry > .ui-header__back { grid-column:1/-1; justify-self:end; }
+    .ui-header__entry > .ui-header__back a { min-height:44px; }
 }
 /* Native fallback may wrap; all section destinations remain readable without JS. */
 .ui-header:not([data-ui-enhanced]) { position:static; }

@@ -67,8 +67,10 @@
     }
     function revealPath(element) {
         if (!element) return;
-        for(let current=element.closest(selector);current;current=current.parentElement?.closest(selector)) show(current);
-        element.querySelectorAll?.(selector).forEach(e=>show(e));
+        for(let current=element.closest(selector);current;current=current.parentElement?.closest(selector)) {
+            if (!current.hasAttribute('data-ui-motion-pointer-held')) show(current);
+        }
+        element.querySelectorAll?.(selector).forEach(e=>{if(!e.hasAttribute('data-ui-motion-pointer-held')) show(e);});
     }
     function revealHash() {
         try { revealPath(document.getElementById(decodeURIComponent(location.hash.slice(1)))); } catch (_) { /* Invalid fragment. */ }
@@ -122,7 +124,7 @@
         locale = root.lang;
         if (!active || !observer) return;
         const targets = [...document.querySelectorAll(selector)].filter(el => {
-            if (el.matches(':focus-within,:target') || el.closest(':target') || !el.getClientRects().length || getComputedStyle(el).visibility !== 'visible') return false;
+            if (el.hasAttribute('data-ui-motion-pointer-held') || el.matches(':focus-within,:target') || el.closest(':target') || !el.getClientRects().length || getComputedStyle(el).visibility !== 'visible') return false;
             const box = el.getBoundingClientRect(), container = scrollRoot(el);
             const view = container === document ? {top:0,left:0,bottom:innerHeight,right:innerWidth} : container.getBoundingClientRect();
             return Math.min(box.bottom,view.bottom,innerHeight)>Math.max(box.top,view.top,0) &&
@@ -142,6 +144,37 @@
     if(active) root.setAttribute('data-ui-motion','active');
     document.addEventListener('DOMContentLoaded',()=>initialize(),{once:true});
     document.addEventListener('animationend',e=>{if(['ui-motion-enter','ui-motion-mask'].includes(e.animationName)&&e.target.matches(selector))e.target.setAttribute(state,'visible');});
+    // Keep the hit target stable from native pointer press through click.
+    // Focus can otherwise cancel a translating reveal between down and up.
+    const held = new Set();
+    let releaseTimer=0, heldPointer=null;
+    function releasePointer() {
+        clearTimeout(releaseTimer); releaseTimer=0; heldPointer=null;
+        for (const el of held) {
+            el.removeAttribute('data-ui-motion-pointer-held');
+            if (el.matches(':focus-within,:target')) show(el);
+        }
+        held.clear();
+    }
+    document.addEventListener('pointerdown',e=>{
+        if (!e.isPrimary || e.button!==0) return;
+        releasePointer();
+        heldPointer=e.pointerId;
+        for(let el=e.target.closest?.(selector);el;el=el.parentElement?.closest(selector)) {
+            if(el.getAttribute(state)==='entering') {
+                el.setAttribute('data-ui-motion-pointer-held',''); held.add(el);
+            }
+        }
+    },true);
+    document.addEventListener('pointerup',e=>{
+        if(e.pointerId===heldPointer) releaseTimer=setTimeout(releasePointer,0);
+    },true);
+    document.addEventListener('pointercancel',e=>{if(e.pointerId===heldPointer) releasePointer();},true);
+    // Click's target is fixed before capture; release before native activation.
+    document.addEventListener('click',releasePointer,true);
+    document.addEventListener('keydown',releasePointer,true);
+    window.addEventListener('blur',releasePointer);
+    window.addEventListener('pagehide',releasePointer);
     document.addEventListener('focusin',e=>revealPath(e.target));
     document.addEventListener('hashchange',revealHash);
     document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(a){try{revealPath(document.getElementById(decodeURIComponent(a.hash.slice(1))));}catch(_){}}},true);
