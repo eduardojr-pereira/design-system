@@ -22,7 +22,7 @@ jobs:
       PYTHONDONTWRITEBYTECODE: '1'
       TMPDIR: /tmp
       # Immutable Portfolio reference validated with this EP integration.
-      PORTFOLIO_COMMIT: 'fe0187e780971bfd8635f873fb7851fc3f20ffd6'
+      PORTFOLIO_COMMIT: '927aa74ffc40afc37ee919753156d519cbbe8154'
 
     steps:
       - name: Check out Brand Assets

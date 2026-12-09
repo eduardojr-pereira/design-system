@@ -196,6 +196,61 @@
 
     // Compute display geometry from the immutable editorial base, never from
     // previous responsive patches. Only presentation fields are returned.
+    // Opt-in responsive panel metadata; charts without it retain their existing presentation.
+    function panelGeometry(node,state,patch,result,traces,base,narrow) {
+        const meta=state.spec.layout.meta || {};
+        const profile=meta.uiPanels;
+        const msg=key=>UI.i18n.format(key);
+        if (meta.uiShortTicks) {
+            for (const [axis,keys] of Object.entries(meta.uiShortTicks)) {
+                if (narrow) result[axis+'.ticktext']=keys.map(msg);
+                else result[axis+'.ticktext']=patch[axis+'.ticktext'] || base[axis].ticktext;
+            }
+        }
+        if (!profile) return;
+        const {mode,count,panelHeight}=profile;
+        if (mode==='select' && !state.panelPicker) {
+            const label=document.createElement('label'); label.className='ui-plotly-panel-picker';
+            const text=document.createElement('span'); UI.i18n.bind(text,'text',profile.picker);
+            const select=document.createElement('select');
+            profile.panels.forEach((panel,i)=>{const o=document.createElement('option');o.value=String(i);UI.i18n.bind(o,'text',panel.label);select.append(o);});
+            state.panelSelected=profile.initial; select.value=String(state.panelSelected);
+            label.append(text,select);node.parentElement.before(label);state.panelPicker=label;
+            select.addEventListener('change',()=>{state.panelSelected=Number(select.value);state.panelDirty=true;schedule(node,state);});
+        }
+        if (state.panelPicker) state.panelPicker.hidden=!narrow;
+        const selected=state.panelSelected;
+        const panelKey=narrow ? mode+':'+(mode==='select'?selected:'all') : 'desktop';
+        const changed=state.panelKey!==panelKey;
+        const axis=(letter,i)=>letter+'axis'+(i?String(i+1):'');
+        const axisRef=(letter,i)=>letter+(i?String(i+1):'');
+        const span=mode==='stack' ? panelHeight/(count*panelHeight+(count-1)*90) : 1;
+        if (narrow) result.height=mode==='stack' ? count*panelHeight+(count-1)*90+result['margin.t']+result['margin.b'] : panelHeight+result['margin.t']+result['margin.b'];
+        for(let i=0;i<count;i++) {
+            const x=axis('x',i), y=axis('y',i);
+            const on=mode!=='select'||i===selected;
+            result[x+'.domain']=narrow&&on?[0,1]:base[x].domain;
+            result[y+'.domain']=narrow&&on?(mode==='stack'?[Math.max(0,1-i*(1-span)/(count-1)-span),1-i*(1-span)/(count-1)]:[0,1]):base[y].domain;
+            if (mode==='select') {
+                for(const a of [x,y]) {
+                    result[a+'.visible']=narrow?on:(base[a].visible??true);
+                    result[a+'.showticklabels']=narrow?on:(base[a].showticklabels??true);
+                    const title=profile.panels[i][a===x?'x':'y'];
+                    result[a+'.title.text']=narrow&&on?msg(title):(patch[a+'.title.text']??base[a].title?.text??'');
+                }
+            }
+        }
+        if (profile.annotationPanels) profile.annotationPanels.forEach((i,j)=>{
+            const a=base.annotations[j]; result[`annotations[${j}].x`]=narrow?.5:a.x;
+            result[`annotations[${j}].y`]=narrow?result[axis('y',i)+'.domain'][1]:a.y;
+        });
+        if (mode==='select' && changed) state.spec.data.forEach((trace,i)=>{
+            const on=trace.xaxis===axisRef('x',selected);
+            traces.set(i,{...traces.get(i),visible:narrow?on:(trace.visible??true),showlegend:narrow?on:(trace.showlegend??true)});
+        });
+        state.panelKey=panelKey;state.panelDirty=false;
+    }
+
     function editorialGeometry(node, state, patch) {
         const width=node.clientWidth;
         if (!width) return {layout:{}, traces:new Map()};
@@ -248,6 +303,7 @@
             result['xaxis.tickfont.size']=parseFloat(getComputedStyle(document.documentElement).fontSize)*(narrow?.625:.75);
         }
         if (!singleScale && !selectors.length && !menus.length) Object.assign(result,horizontalGeometry(width,spec,patch,base));
+        panelGeometry(node,state,patch,result,traces,base,narrow);
         return {layout:result,traces};
     }
     function mergeGeometry(target,geometry) {
@@ -255,7 +311,12 @@
         for(const [index,fields] of geometry.traces) target.traces.set(index,{...target.traces.get(index),...fields});
     }
     async function restyleTraces(runtime,node,traces) {
-        for (const [index,update] of traces) {
+        const panelUpdates=[...traces].filter(([,u])=>Object.hasOwn(u,'visible') && Object.hasOwn(u,'showlegend'));
+        if(panelUpdates.length) await runtime.restyle(node,{visible:panelUpdates.map(([,u])=>u.visible),showlegend:panelUpdates.map(([,u])=>u.showlegend)},panelUpdates.map(([i])=>i));
+        for (const [index,original] of traces) {
+            const update={...original};
+            if(Object.hasOwn(update,'visible') && Object.hasOwn(update,'showlegend')) {delete update.visible;delete update.showlegend;}
+            if(!Object.keys(update).length) continue;
             const values=Object.fromEntries(Object.entries(update).map(([path,value])=>[path,[copy(value)]]));
             await runtime.restyle(node,values,[index]);
         }
@@ -307,7 +368,7 @@
         if (compact && (node.closest('[hidden],[inert]') || !node.clientWidth || !node.clientHeight)) return;
         const editorial = node.hasAttribute('data-ui-plotly-editorial');
         if (state.ready && state.theme===theme && state.locale===locale) {
-            if (editorial && state.width!==node.clientWidth && node.clientWidth) {
+            if (editorial && (state.width!==node.clientWidth || state.panelDirty) && node.clientWidth) {
                 const {patch}=presentation(state.spec,node.layout,theme,locale,true);
                 const geometry=editorialGeometry(node,state,patch);
                 await runtime.relayout(node,geometry.layout);

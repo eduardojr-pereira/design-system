@@ -91,6 +91,56 @@ def main():
                 browser.close()
 
 
+import json
+TRACE_STATE_CHECK = "() => {\n const issues=[], panels=[];\n const originals=JSON.parse(JSON.stringify(originalSpecs));\n const current=[...document.querySelectorAll('script[data-ui-plotly-spec]')].map(e=>e.textContent);\n if(JSON.stringify(current)!==JSON.stringify(originals)) issues.push({kind:'specification_changed'});\n const specs=new Map(originals.map(s=>{const v=JSON.parse(s);return [v.id,v]}));\n for(const entry of chartState){\n   const {node,data}=entry;\n   const baseline=JSON.parse(data), spec=specs.get(node.id);\n   if(!node.isConnected||!node.hasAttribute('data-ui-plotly-ready')||!spec||!Array.isArray(node.data)||node.data.length!==baseline.length||spec.data.length!==baseline.length){issues.push({id:node.id,kind:'mount_or_trace_count'});continue;}\n   const profile=spec.layout?.meta?.uiPanels;\n   const selectMode=profile?.mode==='select';\n   let narrow=false, selected=null, picker=null, changed=0, visibleCount=0;\n   if(selectMode){\n     narrow=node.clientWidth<640;\n     picker=node.parentElement.previousElementSibling;\n     const select=picker?.matches('.ui-plotly-panel-picker')?picker.querySelector('select'):null;\n     selected=select?Number(select.value):-1;\n     if(!select||!Number.isInteger(selected)||selected<0||selected>=profile.count||select.options.length!==profile.count||picker.hidden!==!narrow)issues.push({id:node.id,kind:'picker_contract',selected,narrow});\n     if(!Object.hasOwn(entry,'panelSelection'))entry.panelSelection=profile.initial;\n     if(selected!==entry.panelSelection)issues.push({id:node.id,kind:'selection_changed_during_preferences_or_resize',expected:entry.panelSelection,selected});\n   }\n   node.data.forEach((t,i)=>{\n     const now=[t.x,t.y,t.z,t.error_x?.array,t.error_y?.array,t.visible];\n     const prev=baseline[i];\n     const fields=['x','y','z','error_x.array','error_y.array'];\n     fields.forEach((key,j)=>{if(JSON.stringify(now[j]??null)!==JSON.stringify(prev[j]))issues.push({id:node.id,trace:i,kind:'scientific_data_changed',field:key});});\n     if(JSON.stringify(t.visible??null)!==JSON.stringify(prev[5]))changed++;\n     if(!selectMode){\n       if(JSON.stringify(t.visible??null)!==JSON.stringify(prev[5]))issues.push({id:node.id,trace:i,kind:'legacy_visibility_changed'});\n       return;\n     }\n     const original=spec.data[i], axis=selected===0?'x':'x'+(selected+1);\n     const expected=narrow?original.xaxis===axis:(original.visible??true);\n     const expectedLegend=narrow?original.xaxis===axis:(original.showlegend??true);\n     if(t.xaxis!==original.xaxis)issues.push({id:node.id,trace:i,kind:'axis_assignment_changed'});\n     if(t.visible!==expected||t.showlegend!==expectedLegend)issues.push({id:node.id,trace:i,kind:'panel_visibility_mismatch',expected,actual:t.visible,expectedLegend,actualLegend:t.showlegend});\n     if(t.visible===true)visibleCount++;\n   });\n   if(selectMode)panels.push({id:node.id,width:node.clientWidth,narrow,selected,visibleCount,traceCount:node.data.length,visibilityDifferencesFromStartup:changed});\n }\n return {issues,panels,charts:chartState.length};\n}"
+
+def assert_chart_state(page):
+    """Preserve scientific arrays and validate the explicit responsive visibility contract."""
+    result = page.evaluate(TRACE_STATE_CHECK)
+    print('TRACE CONTRACT:', json.dumps(result, ensure_ascii=False), flush=True)
+    assert not result['issues'], result
+    return result
+
+
+def assert_editorial_reentry(page):
+    """Observe actual entry and exit before asserting repeat motion and reduced motion."""
+    wrapper=page.locator('.ui-plotly--editorial').last
+    selector='.ui-plotly--editorial'
+    geometry="""e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {id:e.querySelector('[data-ui-plotly-editorial]')?.id,state:e.getAttribute('data-ui-motion-state'),trigger:e.dataset.scrollTrigger,top:r.top,bottom:r.bottom,height:r.height,viewport:innerHeight,scrollY:scrollY,overlap:Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0)),focus:e.matches(':focus-within,:target'),opacity:s.opacity,transform:s.transform,animation:s.animationName,root:document.documentElement.getAttribute('data-ui-motion')}}"""
+    def record(phase):
+        print('MOTION PHASE:', json.dumps({'phase':phase,**wrapper.evaluate(geometry)},ensure_ascii=False),flush=True)
+    def center():
+        wrapper.evaluate('e=>e.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"})')
+        page.wait_for_function("""s=>{const e=[...document.querySelectorAll(s)].at(-1),r=e.getBoundingClientRect();return Math.min(r.bottom,innerHeight)-Math.max(r.top,0)>=Math.min(r.height,innerHeight)*.25}""",arg=selector,timeout=15000)
+        # Let the actual intersection observation settle before the next scroll.
+        page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+    try:
+        assert wrapper.get_attribute('data-scroll-trigger')=='repeat'
+        page.emulate_media(reduced_motion='no-preference')
+        page.wait_for_function("document.documentElement.dataset.uiMotion==='active'",timeout=15000)
+        record('motion_enabled')
+        center()
+        page.wait_for_function("s=>[...document.querySelectorAll(s)].at(-1).dataset.uiMotionState==='visible'",arg=selector,timeout=15000)
+        page.wait_for_timeout(350)
+        record('initial_entry_confirmed')
+        assert not wrapper.evaluate("e=>e.matches(':focus-within,:target')"), 'Focused or targeted wrapper is deliberately exempt from repeat rearm'
+        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+        page.wait_for_function("s=>{const r=[...document.querySelectorAll(s)].at(-1).getBoundingClientRect();return r.top>=innerHeight||r.bottom<=0}",arg=selector,timeout=15000)
+        record('exit_geometry_confirmed')
+        page.wait_for_function("s=>![...document.querySelectorAll(s)].at(-1).hasAttribute('data-ui-motion-state')",arg=selector,timeout=15000)
+        record('rearmed')
+        center()
+        page.wait_for_function("s=>[...document.querySelectorAll(s)].at(-1).dataset.uiMotionState==='visible'",arg=selector,timeout=15000)
+        record('reentry_confirmed')
+        page.emulate_media(reduced_motion='reduce')
+        page.wait_for_function("!document.documentElement.hasAttribute('data-ui-motion')",timeout=15000)
+        assert wrapper.evaluate("e=>getComputedStyle(e).opacity==='1'&&getComputedStyle(e).transform==='none'")
+        record('reduced_motion_confirmed')
+    except Exception:
+        record('failure')
+        raise
+
+
 def validate_existing_site(site, report_route, selected_count=None, *,
                            expected_chart_count=None, check_shared=True,
                            legal_routes=('legal/terms.html', 'legal/privacy.html')):
@@ -146,25 +196,14 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                         page.wait_for_function("""()=>[...document.querySelectorAll('[data-ui-plotly-editorial]')].every(g=>Math.abs(g._fullLayout.width-g.clientWidth)<=1)""",timeout=30000)
                         geometry=page.evaluate("""()=>[...document.querySelectorAll('[data-ui-plotly-editorial]')].map(g=>({id:g.id,width:g.clientWidth,overflow:g.parentElement.scrollWidth-g.parentElement.clientWidth,plot:g._fullLayout._size.w,height:g._fullLayout._size.h}))""")
                         assert all(x['overflow']<=1 and x['plot']>=100 and x['height']>=100 for x in geometry),(theme,locale,width,geometry)
-                        assert page.evaluate("""()=>chartState.every(({node,data})=>node.isConnected&&JSON.stringify(node.data.map(t=>[t.x,t.y,t.z,t.error_x?.array,t.error_y?.array,t.visible]))===data)&&JSON.stringify(Array.from(document.querySelectorAll('script[data-ui-plotly-spec]')).map(e=>e.textContent))===JSON.stringify(originalSpecs)""")
+                        assert_chart_state(page)
                         header_heights[(theme,locale,width)] = header_height(True)
                         assert page.evaluate("""()=>[...document.querySelectorAll('[data-ui-plotly-editorial]')].every(g=>{const box=g.getBoundingClientRect();return [...g.querySelectorAll('.cbbg,.rangeselector,.updatemenu-header-group')].every(e=>{const r=e.getBoundingClientRect();return r.width===0||(r.left>=box.left-2&&r.right<=box.right+2&&r.top>=box.top-2&&r.bottom<=box.bottom+2);});})"""), (theme,locale,width,'Native control/scale clipped')
                         print(f'PASS: {count} real report charts, {width}px, {locale}, {theme}',flush=True)
             if count:
                 # Editorial wrappers rearm; the scientific graph mounts/data remain intact.
-                page.emulate_media(reduced_motion='no-preference')
-                page.wait_for_function("document.documentElement.dataset.uiMotion==='active'")
-                wrapper=page.locator('.ui-plotly--editorial').last
-                wrapper.scroll_into_view_if_needed()
-                page.wait_for_timeout(250)
-                page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-                page.wait_for_function("!document.querySelectorAll('.ui-plotly--editorial')[document.querySelectorAll('.ui-plotly--editorial').length-1].hasAttribute('data-ui-motion-state')")
-                wrapper.scroll_into_view_if_needed()
-                page.wait_for_function("document.querySelectorAll('.ui-plotly--editorial')[document.querySelectorAll('.ui-plotly--editorial').length-1].dataset.uiMotionState==='visible'")
-                page.emulate_media(reduced_motion='reduce')
-                page.wait_for_function("!document.documentElement.hasAttribute('data-ui-motion')")
-                assert wrapper.evaluate("e=>getComputedStyle(e).opacity==='1'&&getComputedStyle(e).transform==='none'")
-                assert page.evaluate('()=>chartState.every(({node,data})=>node.isConnected&&node.hasAttribute("data-ui-plotly-ready")&&JSON.stringify(node.data.map(t=>[t.x,t.y,t.z,t.error_x?.array,t.error_y?.array,t.visible]))===data)&&JSON.stringify(Array.from(document.querySelectorAll("script[data-ui-plotly-spec]")).map(e=>e.textContent))===JSON.stringify(originalSpecs)')
+                assert_editorial_reentry(page)
+                assert_chart_state(page)
                 print('PASS: scientific wrapper reentry, reduced motion and preserved charts/data',flush=True)
             if not check_shared:
                 assert not errors, errors
