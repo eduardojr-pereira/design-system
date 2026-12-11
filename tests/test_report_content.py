@@ -740,7 +740,7 @@ class ReportContentTests(unittest.TestCase):
         (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{{ b.badges(report.technologies) }}','{{ b.badges(report.licenses) }}'),encoding='utf-8')
         build(self.source,self.plan,self.output)
         html=(self.output/'reports/demo/index.html').read_text(encoding='utf-8')
-        base = 'https://github.com/eduardojr-pereira/ep-brand-assets/blob/main/'
+        base = 'https://github.com/eduardojr-pereira/design-system/blob/main/'
         for section in ('mit', 'cc-by-nc-4-0'):
             en = base + 'LICENSE.md#' + section
             pt = base + 'LICENSE.pt-BR.md#' + section

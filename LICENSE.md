@@ -34,7 +34,7 @@ This document consolidates the terms applicable to the three core repositories. 
 
 The complete text below applies to the listed resources, retaining each original copyright notice.
 
-- **EP Brand Assets, Data Science Portfolio, Data Science Knowledge Base:** Copyright (c) 2026 Eduardo Junior Pereira
+- **Design System, Data Science Portfolio, Data Science Knowledge Base:** Copyright (c) 2026 Eduardo Junior Pereira
 - **Lottie-web 5.12.2:** Copyright (c) 2015 Bodymovin
 - **Plotly.js 4.1.1 / locale:** Copyright (c) 2016-2024 Plotly Technologies Inc.
 - **Scientific Colour Maps 9.0.0:** Copyright (c) 2026, Fabio Crameri
@@ -76,13 +76,13 @@ Original content for which the author holds the necessary rights is licensed und
 
 | Repository | Included material, when original and appropriately owned |
 |---|---|
-| EP Brand Assets | README prose, original technical and editorial prose, explanations, methodological explanations and documentation diagrams in `docs/`. |
+| Design System | README prose, original technical and editorial prose, explanations, methodological explanations and documentation diagrams in `docs/`. |
 | Data Science Portfolio | README prose, original notebook narrative/Markdown, case studies, methodological explanations, report narratives, diagrams and original visual content. |
 | Data Science Knowledge Base | README prose, original notebook narrative/Markdown, original explanatory material in PDFs in `reference_materials/` and `cheat_sheets/`, educational prose and diagrams. |
 
 Original executable code, including scripts, notebook code cells, components, renderers, reports and tests, is governed by MIT. Externally sourced datasets, third-party materials, libraries, marks, logos, icons, animations and protected EP identity assets are not automatically included. Mixed files follow the applicable license for each part and retain third-party notices.
 
-Suggested attribution: *Eduardo Junior Pereira — EP Brand Assets / Data Science Portfolio / EP Data Science Knowledge Base*, as applicable, with links to the source and CC BY-NC 4.0 and a note describing changes.
+Suggested attribution: *Eduardo Junior Pereira — Design System / Data Science Portfolio / EP Data Science Knowledge Base*, as applicable, with links to the source and CC BY-NC 4.0 and a note describing changes.
 
 Official license, legal code and Portuguese overview:
 - https://creativecommons.org/licenses/by-nc/4.0/

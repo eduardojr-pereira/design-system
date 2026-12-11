@@ -1,0 +1,9 @@
+# Responsibility: Propose periodic updates to pinned GitHub Actions.
+# Boundaries: Review through pull requests; no automatic merge or scientific dependency changes.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3

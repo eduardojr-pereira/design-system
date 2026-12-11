@@ -1,94 +1,58 @@
 /*
- * Responsibility: Place the same navigation nodes in responsive disclosure and measure the sticky offset.
+ * Responsibility: Measure the universal header, coordinate optional menu animation and preserve directional sticky behavior.
  * Boundaries: Preference buttons call global services; no local preference state.
  */
 (() => {
     'use strict';
     function init(header) {
-        const entry = header.querySelector('.ui-header__entry');
-        const desktop = header.querySelector('.ui-header__desktop');
-        const compact = header.querySelector('.ui-header__compact');
-        const details = compact.querySelector('details');
-        const panel = details.querySelector('.ui-dropdown__panel');
-        const links = desktop.firstElementChild;
+        const details = header.querySelector('[data-ui-header-menu]');
         const controls = header.querySelector('.ui-header__controls');
-        const nav = header.querySelector('.ui-header__nav');
-        const logo = header.querySelector('.ui-header__logo');
-        const back = header.querySelector('.ui-header__back');
-        const items = [...links.children].filter(node => node.matches('a'));
-        const github = links.querySelector(':scope > [data-ui-dropdown]');
+        const host = header.querySelector('[data-ui-header-player]');
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
         controls.hidden = false;
         header.setAttribute('data-ui-enhanced','');
         controls.querySelector('[data-ui-language-control]').addEventListener('click', () => UI.i18n.set(UI.i18n.current() === 'en' ? 'pt-BR' : 'en'));
         controls.querySelector('[data-ui-theme-control]').addEventListener('click', () => UI.theme.set(UI.theme.current() === 'dark' ? 'light' : 'dark'));
-        const expanded = window.matchMedia('(min-width: 64rem)');
-        const returnRow = window.matchMedia('(max-width:47.999rem)');
-        const allowsExpanded = header.hasAttribute('data-ui-header-landing');
-        let frame = 0;
-        function layout() {
-            frame = 0;
-            if (back) {
-                const destination = returnRow.matches ? entry : nav;
-                if (back.parentElement !== destination) {
-                    const focus = back.contains(document.activeElement) ? document.activeElement : null;
-                    destination.append(back);
-                    focus?.focus({preventScroll:true});
-                }
-            }
-            const was = header.hasAttribute('data-ui-compact');
-            if (was && (!allowsExpanded || !expanded.matches)) {
-                document.documentElement.style.setProperty('--ui-sticky-offset',`${header.offsetHeight}px`);
+        const measure = () => document.documentElement.style.setProperty('--ui-sticky-offset',`${header.offsetHeight}px`);
+        window.addEventListener('resize',measure,{passive:true});
+        document.fonts?.ready.then(measure);
+        if ('ResizeObserver' in window) new ResizeObserver(measure).observe(header);
+        measure();
+        // The native disclosure owns state. Animation is an optional enhancement,
+        // available only when a provenance-approved animation is in the asset manifest.
+        const hasAnimation = !!JSON.parse(document.getElementById('ui-config').textContent).lottie.animations.hamburger;
+        const openedFrame = 230;
+        let target = null;
+        function synchronizeAnimation(animate) {
+            const player = UI.assets.get(host);
+            if (!player) return;
+            const end = details.open ? openedFrame : 0;
+            target = null;
+            if (!animate || reducedMotion.matches || Math.abs(player.currentFrame-end)<1) {
+                player.goToAndStop(end,true);
                 return;
             }
-            const focused = document.activeElement;
-            const inside = links.contains(focused) && !github.contains(focused);
-            const githubFocused = github.contains(focused);
-            // Measure natural desktop width synchronously, then restore the single node tree.
-            header.removeAttribute('data-ui-compact');
-            desktop.hidden = false; compact.hidden = true;
-            if (links.parentElement !== desktop) desktop.append(links);
-            if (github.parentElement !== links) links.append(github);
-            items.forEach(a => { a.classList.remove('ui-link--diagonal','ui-dropdown__item'); a.classList.add('ui-underline'); });
-            const css = getComputedStyle(entry);
-            const available = header.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) - 2*parseFloat(css.columnGap) - logo.offsetWidth - controls.offsetWidth;
-            const required = links.scrollWidth + (back ? back.scrollWidth + parseFloat(getComputedStyle(nav).columnGap) : 0);
-            const narrow = !allowsExpanded || !expanded.matches || required > available + 1;
-            if (narrow) {
-                header.setAttribute('data-ui-compact','');
-                compact.hidden = !items.length; desktop.hidden = true;
-                panel.append(links);
-                nav.insertBefore(github, compact.nextSibling);
-                github.classList.add('ui-header__github');
-                items.forEach(a => { a.classList.remove('ui-underline'); a.classList.add('ui-link--diagonal','ui-dropdown__item'); });
-                if (!was) details.open = false;
-            } else {
-                github.classList.remove('ui-header__github');
-                if (was) details.open = false;
-            }
-            if (was !== narrow) github.open=false;
-            if (githubFocused && document.activeElement !== focused) {
-                github.querySelector('summary').focus({preventScroll:true});
-            } else if (inside && document.activeElement !== focused) {
-                if (narrow && !details.open) details.querySelector('summary').focus({preventScroll:true});
-                else focused.focus({preventScroll:true});
-            } else if (was && !narrow && compact.contains(focused)) (items[0] || github.querySelector('summary')).focus({preventScroll:true});
-            document.documentElement.style.setProperty('--ui-sticky-offset',`${header.offsetHeight}px`);
+            target = end;
+            player.setDirection(end>player.currentFrame?1:-1);
+            player.setSpeed(6);
+            player.play();
         }
-        const schedule = () => { if (!frame) frame = requestAnimationFrame(layout); };
-        window.addEventListener('resize',schedule);
-        expanded.addEventListener('change',schedule);
-        returnRow.addEventListener('change',schedule);
-        document.addEventListener('ui:languagechange',schedule);
-        document.fonts?.ready.then(schedule);
-        if ('ResizeObserver' in window) {
-            let width = header.clientWidth;
-            new ResizeObserver(() => {
-                document.documentElement.style.setProperty('--ui-sticky-offset',`${header.offsetHeight}px`);
-                if (width !== header.clientWidth) { width = header.clientWidth; schedule(); }
-            }).observe(header);
+        function configureAnimation() {
+            target = null;
+            if (!hasAnimation || reducedMotion.matches) { UI.assets.unmount(host); return; }
+            UI.assets.mount(host,{id:'hamburger',variant:'theme',onReady:player=>{
+                player.addEventListener('enterFrame',()=>{
+                    if (target===null || UI.assets.get(host)!==player) return;
+                    if ((target===openedFrame && player.currentFrame>=target) || (target===0 && player.currentFrame<=target)) {
+                        const end=target; target=null; player.goToAndStop(end,true);
+                    }
+                });
+                synchronizeAnimation(false);
+            }});
         }
-        layout();
-        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        details.addEventListener('toggle',()=>synchronizeAnimation(true));
+        reducedMotion.addEventListener('change',configureAnimation);
+        configureAnimation();
         const readingRoot = document.querySelector('[data-ui-scroll-root]') || document;
         let travel=0, direction=0, anchorUntil=0;
         const show=()=>{header.removeAttribute('data-ui-header-hidden');travel=0;};

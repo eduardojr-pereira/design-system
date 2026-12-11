@@ -33,9 +33,9 @@
 </section>
 <section class="ui-landing-section ui-landing-catalog ui-container ui-container--wide" id="all-projects" data-ui-section aria-labelledby="landing-catalog-title">
   {{ e.section_heading(message('shared.nav.all_projects'),c['catalog.description'],'landing-catalog-title',section_motion=true,align='end') }}
-  {{ i.catalog('landing-catalog',landing.projects,landing.areas,landing.collections,true) }}
+  {{ i.catalog('landing-catalog',landing.projects,landing.areas,landing.collections,true,editorial=true) }}
 </section>
-{{ i.marquee(brand.email,'#contact',true) }}
+{{ i.marquee(brand.email,'#contact',true,c['marquee.ring']) }}
 <section class="ui-landing-section ui-landing-about ui-container ui-container--wide" id="about" data-ui-section aria-labelledby="landing-about-title">
   {{ e.section_heading(message('shared.nav.about'),c['about.description'],'landing-about-title',section_motion=true) }}
   <div class="ui-landing-about__composition">

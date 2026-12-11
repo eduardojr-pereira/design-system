@@ -2,10 +2,10 @@
  * Responsibility: Style shared badge group geometry and informational method tags.
  * Boundaries: Graphical badge artwork is generated offline; the global theme owns semantic colors.
  */
-.ui-badges { display:flex; flex-wrap:wrap; align-items:center; gap:var(--ui-space-2); }
+.ui-badges { --ui-badge-height:24px; display:flex; flex-wrap:wrap; align-items:center; gap:var(--ui-space-2); }
 .ui-badges .ui-badge-link { display:block; min-width:0; max-width:100%; }
-.ui-badges img { display:block; height:var(--ui-badge-height,22px); width:auto; max-width:100%; object-fit:contain; }
-.ui-method-badge { display:inline-block; max-width:100%; padding:var(--ui-space-1) var(--ui-space-2); border:1px solid var(--ui-color-border); color:var(--ui-color-text); font:var(--ui-weight-medium) var(--ui-text-xs)/1.4 var(--ui-font-body); overflow-wrap:anywhere; }
+.ui-badges img { display:block; height:var(--ui-badge-height); width:auto; max-width:100%; object-fit:contain; }
+.ui-method-badge { display:inline-flex; align-items:center; min-block-size:var(--ui-badge-height); max-width:100%; padding:2px var(--ui-space-2); border:1px solid var(--ui-color-border); color:var(--ui-color-text); font:var(--ui-weight-medium) var(--ui-text-xs)/1.4 var(--ui-font-body); overflow-wrap:anywhere; }
 
 .ui-badge-link:focus-visible { outline:1px solid var(--ui-color-focus); outline-offset:var(--ui-space-1); }
 

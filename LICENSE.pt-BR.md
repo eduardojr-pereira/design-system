@@ -34,7 +34,7 @@ Esta licença consolida os termos aplicáveis aos três repositórios principais
 
 O texto integral abaixo aplica-se aos recursos indicados, preservando cada aviso de copyright original.
 
-- **EP Brand Assets, Data Science Portfolio, Data Science Knowledge Base:** Copyright (c) 2026 Eduardo Junior Pereira
+- **Design System, Data Science Portfolio, Data Science Knowledge Base:** Copyright (c) 2026 Eduardo Junior Pereira
 - **Lottie-web 5.12.2:** Copyright (c) 2015 Bodymovin
 - **Plotly.js 4.1.1 / locale:** Copyright (c) 2016-2024 Plotly Technologies Inc.
 - **Scientific Colour Maps 9.0.0:** Copyright (c) 2026, Fabio Crameri
@@ -76,13 +76,13 @@ O conteúdo autoral para o qual o autor detenha os direitos necessários é lice
 
 | Repositório | Material abrangido, quando autoral e devidamente titularizado |
 |---|---|
-| EP Brand Assets | Textos dos READMEs, textos técnicos e editoriais, explicações, explicações metodológicas e diagramas de documentação autorais em `docs/`. |
+| Design System | Textos dos READMEs, textos técnicos e editoriais, explicações, explicações metodológicas e diagramas de documentação autorais em `docs/`. |
 | Data Science Portfolio | Textos dos READMEs, narrativa e Markdown autorais dos notebooks, estudos de caso, explicações metodológicas, narrativas de relatórios, diagramas e conteúdo visual autoral. |
 | Data Science Knowledge Base | Textos dos READMEs, narrativa e Markdown autorais dos notebooks, materiais explicativos autorais em PDFs de `reference_materials/` e `cheat_sheets/`, textos didáticos e diagramas. |
 
 Código executável autoral, inclusive scripts, células de código dos notebooks, componentes, renderizadores, implementação de relatórios e testes, segue a MIT. Datasets externos, materiais de terceiros, bibliotecas, marcas, logotipos, ícones, animações e ativos protegidos da identidade EP não são automaticamente abrangidos. Em arquivos mistos, aplica-se a licença pertinente a cada parte, preservando os avisos de terceiros.
 
-Sugestão de atribuição: *Eduardo Junior Pereira — EP Brand Assets / Data Science Portfolio / EP Data Science Knowledge Base*, conforme o caso, com links para a fonte e para CC BY-NC 4.0 e indicação de alterações.
+Sugestão de atribuição: *Eduardo Junior Pereira — Design System / Data Science Portfolio / EP Data Science Knowledge Base*, conforme o caso, com links para a fonte e para CC BY-NC 4.0 e indicação de alterações.
 
 Licença oficial, texto jurídico e resumo em português:
 - https://creativecommons.org/licenses/by-nc/4.0/

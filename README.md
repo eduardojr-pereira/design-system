@@ -4,7 +4,7 @@
 
 <div align="center">
 
-# EP Brand Assets
+# Design System
 
 *Visual identity, shared components and presentation infrastructure for the EP ecosystem.*
 
@@ -23,7 +23,7 @@
 
 ### Overview
 
-EP Brand Assets is the canonical source of visual identity and shared presentation infrastructure for the EP ecosystem. It centralizes design tokens, typography, themes, bilingual interface mechanisms, visual assets, components and renderers for the interactive portfolio, project reports and professional READMEs.
+Design System is the canonical source of visual identity and shared presentation infrastructure for the EP ecosystem. It centralizes design tokens, typography, themes, bilingual interface mechanisms, visual assets, components and renderers for the interactive portfolio, project reports and professional READMEs.
 
 Consuming projects retain their own data, analyses and project-specific content. Shared components are maintained here rather than duplicated across repositories.
 
@@ -198,7 +198,7 @@ The tree lists the repository files; ignored files and local builds are excluded
 <summary><strong>Repository tree</strong></summary>
 
 ```text
-ep-brand-assets/
+design-system/
 ├── .gitignore
 ├── LICENSE.md
 ├── LICENSE.pt-BR.md
@@ -634,7 +634,7 @@ ep-brand-assets/
 
 ### Testing and Validation
 
-Run the following procedures from the EP Brand Assets root. Use Python 3.14.4 and a Chromium-compatible browser installed separately.
+Run the following procedures from the Design System root. Use Python 3.14.4 and a Chromium-compatible browser installed separately.
 
 **1. Prepare an isolated environment**
 

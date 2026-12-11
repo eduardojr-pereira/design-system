@@ -120,13 +120,13 @@
         root.setAttribute('data-ui-enhanced','');update(0);
     }
     function marquee(root) {
-        const link=root.querySelector('[data-ui-lens]'), lanes=root.querySelector('.ui-marquee__lanes'), toggle=root.querySelector('[data-ui-marquee-toggle]');
+        const link=root.querySelector('[data-ui-marquee-link]'), lanes=root.querySelector('.ui-marquee__lanes'), toggle=root.querySelector('[data-ui-marquee-toggle]');
         const tracks=all(lanes,'.ui-marquee__track');
-        let lens=null,lensTracks=[], widths=[1,1], offsets=[0,0], paused=false, hover=false, focused=false, visible=!('IntersectionObserver' in window), raf=0,last=0,velocity=1,boost=0,scroll=window.scrollY;
+        let widths=tracks.map(()=>1), offsets=tracks.map(()=>0), paused=false, hover=false, focused=false, visible=!('IntersectionObserver' in window), raf=0,last=0,velocity=1,boost=0,scroll=window.scrollY;
         const motion = getComputedStyle(root);
         const speeds = {compact:parseFloat(motion.getPropertyValue('--ui-speed-marquee-compact')), full:parseFloat(motion.getPropertyValue('--ui-speed-marquee')), secondary:parseFloat(motion.getPropertyValue('--ui-speed-marquee-secondary')), hover:parseFloat(motion.getPropertyValue('--ui-speed-marquee-hover'))};
         const ramp=parseFloat(motion.getPropertyValue('--ui-marquee-ramp')), maxBoost=parseFloat(motion.getPropertyValue('--ui-marquee-scroll-boost')), scrollReference=parseFloat(motion.getPropertyValue('--ui-marquee-scroll-reference'));
-        function paint(){tracks.forEach((track,i)=>{const transform=`translate3d(${i===0?offsets[i]-widths[i]:-offsets[i]}px,0,0)`;track.style.transform=transform;if(lensTracks[i])lensTracks[i].style.transform=transform;});}
+        function paint(){tracks.forEach((track,i)=>{const transform=`translate3d(${i===0?offsets[i]-widths[i]:-offsets[i]}px,0,0)`;track.style.transform=transform;});}
         function stop(){cancelAnimationFrame(raf);raf=0;last=0;scroll=window.scrollY;}
         function eligible(){return !reduced.matches&&!paused&&visible&&!document.hidden;}
         function target(){return focused&&!hover?0:hover?speeds.hover:1;}
@@ -151,18 +151,18 @@
             if(eligible()){
                 if(!raf&&(target()||velocity>0)){scroll=window.scrollY;last=0;raf=requestAnimationFrame(tick);}
             }else{stop();boost=0;velocity=paused?0:target();}
-            toggle.textContent=paused?'▶':'Ⅱ';UI.i18n.bind(toggle,'aria-label',paused?'shared.marquee.play':'shared.marquee.pause');
+            root.toggleAttribute('data-ui-marquee-paused',paused);toggle.textContent=paused?'▶':'Ⅱ';UI.i18n.bind(toggle,'aria-label',paused?'shared.marquee.play':'shared.marquee.pause');
         }
         function decorativeCopy(node){const copy=node.cloneNode(true);for(const element of [copy,...copy.querySelectorAll("*")])for(const attr of [...element.attributes])if(attr.name.startsWith("data-i18n-"))element.removeAttribute(attr.name);return copy;}
-        function layout(){stop();lens?.remove();lens=null;lensTracks=[];link.removeAttribute('data-lens-active');root.toggleAttribute('data-ui-running',!reduced.matches);tracks.forEach((track,i)=>{const first=track.firstElementChild;track.replaceChildren(first);if(reduced.matches)return;const ratio=offsets[i]/widths[i];widths[i]=Math.max(1,first.getBoundingClientRect().width);offsets[i]=ratio*widths[i];const count=Math.ceil(root.clientWidth/widths[i])+2;for(let n=1;n<count;n++)track.append(decorativeCopy(first));});if(!reduced.matches){lens=decorativeCopy(lanes);lens.classList.add('ui-marquee__lens');lens.setAttribute('aria-hidden','true');link.append(lens);lensTracks=all(lens,'.ui-marquee__track');paint();}schedule();}
+        function layout(){stop();link.removeAttribute('data-marquee-hover');root.toggleAttribute('data-ui-running',!reduced.matches);tracks.forEach((track,i)=>{const first=track.firstElementChild;track.replaceChildren(first);if(reduced.matches)return;const ratio=offsets[i]/widths[i];widths[i]=Math.max(1,first.getBoundingClientRect().width);offsets[i]=ratio*widths[i];const count=Math.ceil(root.clientWidth/widths[i])+2;for(let n=1;n<count;n++)track.append(decorativeCopy(first));});if(!reduced.matches)paint();schedule();}
         link.addEventListener('pointerenter',e=>{if(fine.matches&&e.pointerType==='mouse'){hover=true;schedule();}});
-        link.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches||e.pointerType!=='mouse'||!lens)return;const r=link.getBoundingClientRect();link.style.setProperty('--ui-lens-x',`${e.clientX-r.left}px`);link.style.setProperty('--ui-lens-y',`${e.clientY-r.top}px`);link.setAttribute('data-lens-active','');});
-        link.addEventListener('pointerleave',()=>{hover=false;link.removeAttribute('data-lens-active');schedule();});
+        link.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches||e.pointerType!=='mouse')return;const r=link.getBoundingClientRect();link.style.setProperty('--ui-marquee-x',`${e.clientX-r.left}px`);link.style.setProperty('--ui-marquee-y',`${e.clientY-r.top}px`);link.setAttribute('data-marquee-hover','');});
+        link.addEventListener('pointerleave',()=>{hover=false;link.removeAttribute('data-marquee-hover');schedule();});
         link.addEventListener('focus',()=>{focused=true;schedule();});link.addEventListener('blur',()=>{focused=false;schedule();});
         toggle.addEventListener('click',()=>{paused=!paused;schedule();});
         document.addEventListener('visibilitychange',schedule);
         document.addEventListener('ui:languagechange',layout);
-        reduced.addEventListener('change',layout);fine.addEventListener('change',()=>{hover=false;link.removeAttribute('data-lens-active');schedule();});
+        reduced.addEventListener('change',layout);fine.addEventListener('change',()=>{hover=false;link.removeAttribute('data-marquee-hover');schedule();});
         if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();}).observe(root);
         window.addEventListener('resize',layout);document.fonts?.ready.then(layout);layout();
     }

@@ -1,52 +1,41 @@
 /*
- * Responsibility: Style header layout, responsive placement and preference controls.
- * Boundaries: Use canonical link, disclosure and entry primitives; no preference or scroll behavior ownership.
+ * Responsibility: Style the universal single-row header and its navigation disclosure.
+ * Boundaries: Consume canonical link, disclosure, color and motion primitives; no preference or scroll ownership.
  */
 .ui-header { position:sticky; top:0; z-index:40; min-width:0; background:var(--ui-color-bg); color:var(--ui-color-text); }
-.ui-header__entry { display:flex; align-items:center; gap:clamp(12px,2.4vw,40px); min-height:70px; padding:14px var(--ui-page-gutter); }
+.ui-header__entry { position:relative; display:flex; align-items:center; min-height:64px; padding:8px var(--ui-page-gutter); gap:clamp(4px,1vw,16px); }
 .ui-header__logo { flex:none; margin-inline-end:auto; display:inline-flex; align-items:center; justify-content:center; color:inherit; text-decoration:none; }
 .ui-header__logo img { display:block; width:clamp(34px,3.2vw,44px); height:auto; aspect-ratio:1; object-fit:contain; }
-.ui-header__nav { display:flex; align-items:center; gap:clamp(12px,1.5vw,24px); min-width:0; }
-.ui-header__links { display:flex; align-items:center; gap:clamp(14px,2.25vw,34px); font-size:clamp(11px,1vw,14px); }
-.ui-header__links > a > .ui-link__arrow { display:none; }
-.ui-header__controls { flex:none; display:flex; align-items:center; gap:15px; }
+.ui-header__controls { flex:none; display:flex; align-items:center; gap:clamp(4px,1vw,15px); }
 .ui-header [hidden] { display:none !important; }
-.ui-header__controls button { --ui-link-padding:0; min-width:32px; min-height:40px; justify-content:center; font-size:var(--ui-text-sm); }
+.ui-header__controls button { --ui-link-padding:0; min-width:44px; min-height:44px; justify-content:center; font-size:var(--ui-text-sm); }
 .ui-header__controls svg { width:17px; height:17px; }
 :root[data-theme="light"] .ui-header__sun, :root:not([data-theme="light"]) .ui-header__moon { display:none; }
-.ui-header__back { flex:none; font-size:clamp(11px,1vw,14px); }
-/* Compact disclosure placement is independent of the contextual return row. */
-.ui-header[data-ui-compact] .ui-header__links { display:flex; flex-direction:column; align-items:stretch; gap:0; }
-.ui-header[data-ui-compact] .ui-header__links > a > .ui-link__arrow { display:block; }
-.ui-header[data-ui-compact] .ui-header__links > a[aria-current] { background:var(--ui-color-bg); }
-/* Compact is shared by reports, legal pages and narrow Landing viewports. */
-.ui-header[data-ui-compact] .ui-header__entry { position:relative; min-height:64px; padding-block:8px; gap:clamp(4px,1vw,12px); }
-.ui-header[data-ui-compact] .ui-header__nav { gap:clamp(4px,1vw,12px); }
-.ui-header[data-ui-compact] .ui-header__controls { gap:4px; }
-.ui-header[data-ui-compact] .ui-header__nav summary { min-height:40px; }
-@media (max-width:47.999rem) {
-    .ui-header__entry:has(> .ui-header__back) { display:grid; grid-template-columns:minmax(0,1fr) auto auto; column-gap:clamp(4px,1vw,12px); row-gap:0; }
-    .ui-header__entry > .ui-header__logo { justify-self:start; }
-    .ui-header__entry > .ui-header__back { grid-column:1/-1; justify-self:end; }
-    .ui-header__entry > .ui-header__back a { min-height:44px; }
-}
-/* Native fallback may wrap; all section destinations remain readable without JS. */
+.ui-header__nav,.ui-header__compact { flex:none; min-width:0; }
+.ui-header__compact > details { position:static; }
+.ui-header__toggle { --ui-link-padding:0; display:grid; place-items:center; width:52px; height:48px; }
+.ui-header__toggle > * { grid-area:1/1; pointer-events:none; }
+.ui-header__menu-fallback { width:25px; height:25px; }
+.ui-header__menu-player { display:none; width:48px; height:48px; }
+.ui-header__menu-player[data-ui-lottie-ready] { display:block; }
+.ui-header__toggle:has([data-ui-lottie-ready]) .ui-header__menu-fallback { visibility:hidden; }
+.ui-header__menu-close,.ui-header__compact details[open] .ui-header__menu-bars { display:none; }
+.ui-header__compact details[open] .ui-header__menu-close { display:inline; }
+.ui-header__compact > details > .ui-dropdown__panel { inset-block-start:100%; inset-inline-start:auto; inset-inline-end:var(--ui-page-gutter); width:min(340px,calc(100% - 2 * var(--ui-page-gutter))); min-width:0; max-width:none; max-height:min(60vh,calc(100dvh - 80px)); overscroll-behavior:contain; }
+.ui-header__links,.ui-header__github { display:flex; flex-direction:column; align-items:stretch; gap:0; }
+.ui-header__links > a { --ui-link-padding:10px 14px; display:flex; justify-content:space-between; min-height:44px; font-size:13px; line-height:1.35; border-radius:4px; white-space:normal; overflow-wrap:anywhere; }
+.ui-header__links > a::after { display:none; }
+.ui-header__links > a > .ui-link__arrow { display:block; color:var(--ui-color-accent); }
+.ui-header__links > a[aria-current] { background:var(--ui-color-bg); color:var(--ui-color-accent); }
+.ui-header__group-label { padding:6px 14px; font-size:var(--ui-text-sm); color:var(--ui-color-muted); }
 .ui-header:not([data-ui-enhanced]) { position:static; }
-.ui-header:not([data-ui-enhanced]) .ui-header__entry,
-.ui-header:not([data-ui-enhanced]) .ui-header__nav,
-.ui-header:not([data-ui-enhanced]) .ui-header__links { flex-wrap:wrap; }
-/* Independent disclosures are anchored to the header, not their summaries. */
-.ui-header[data-ui-compact] .ui-header__compact > .ui-dropdown,
-.ui-header[data-ui-compact] .ui-header__github { position:static; flex:none; }
-.ui-header[data-ui-compact] .ui-header__compact > .ui-dropdown > .ui-dropdown__panel,
-.ui-header[data-ui-compact] .ui-header__github > .ui-dropdown__panel {
-    inset-block-start:100%; inset-inline-start:auto; inset-inline-end:var(--ui-page-gutter);
-    width:min(320px,calc(100% - 40px)); min-width:0; max-width:none;
-}
-.ui-header[data-ui-compact] .ui-header__nav > .ui-header__compact > details > summary,
-.ui-header[data-ui-compact] .ui-header__github > summary { white-space:nowrap; }
 @media(max-width:360px) {
-    .ui-header[data-ui-compact] .ui-header__entry { gap:4px; padding-inline:min(var(--ui-page-gutter),12px); }
+    .ui-header__entry { gap:4px; padding-inline:min(var(--ui-page-gutter),12px); }
+    .ui-header__compact > details > .ui-dropdown__panel { inset-inline-end:12px; width:calc(100% - 24px); }
+}
+@media(prefers-reduced-motion:reduce) {
+    .ui-header__menu-player[data-ui-lottie-ready] { display:none; }
+    .ui-header__toggle:has([data-ui-lottie-ready]) .ui-header__menu-fallback { visibility:visible; }
 }
 
 /* Directional header; normal sticky geometry stays allocated. */

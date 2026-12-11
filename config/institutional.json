@@ -702,8 +702,8 @@
               "pt-BR": "Os materiais autorais apresentados neste website são protegidos pela legislação aplicável à propriedade intelectual, observadas as licenças expressamente atribuídas a cada recurso."
             },
             {
-              "en": "The EP visual identity, its graphic elements and other original brand assets are subject to the specific conditions established in the EP Brand Assets repository.",
-              "pt-BR": "A identidade visual EP, seus elementos gráficos e demais recursos autorais de marca estão sujeitos às condições específicas estabelecidas no repositório EP Brand Assets."
+              "en": "The EP visual identity, its graphic elements and other original brand assets are subject to the specific conditions established in the Design System repository.",
+              "pt-BR": "A identidade visual EP, seus elementos gráficos e demais recursos autorais de marca estão sujeitos às condições específicas estabelecidas no repositório Design System."
             },
             {
               "en": "Public availability does not place a material in the public domain.",
@@ -727,8 +727,8 @@
               "pt-BR": "A reutilização deverá respeitar as condições da licença correspondente, incluindo atribuição de autoria e preservação dos avisos exigidos."
             },
             {
-              "en": "Consolidated licensing terms are available in the EP Brand Assets repository. Project-specific information is provided in the corresponding documentation and references.",
-              "pt-BR": "Os termos consolidados de licenciamento estão disponíveis no repositório EP Brand Assets. Informações específicas de cada projeto encontram-se em sua documentação e referências."
+              "en": "Consolidated licensing terms are available in the Design System repository. Project-specific information is provided in the corresponding documentation and references.",
+              "pt-BR": "Os termos consolidados de licenciamento estão disponíveis no repositório Design System. Informações específicas de cada projeto encontram-se em sua documentação e referências."
             }
           ]
         },

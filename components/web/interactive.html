@@ -12,19 +12,18 @@
 {% import 'components/web/plotly.html' as plotly %}
 {% import 'components/web/disclosure.html' as d %}
 {% from 'components/web/badges.html' import badges %}
-{% macro project_card(project, section_motion=false, order=0) -%}
-<article class="ui-project-card ui-surface" data-ui-project{% if section_motion %}{{ motion.section(order=order) }}{% endif %} data-collection="{{ project.collection }}" data-areas="{{ project.areas|join(' ') }}" data-search="{{ search_text([project.title, project.description, project.collection_label, project.search|default('')] + (project.topics|default([],true)|list) + (project.domains|default([],true)|list) + (project.badges|default([],true)|map(attribute='label')|list) + (project.links|default([],true)|map(attribute='label')|list)) }}">
+{% macro project_card(project, section_motion=false, order=0, editorial=false) -%}
+<article class="ui-project-card ui-surface{% if editorial %} ui-project-card--editorial{% endif %}" data-ui-project{% if section_motion %}{{ motion.section(order=order) }}{% endif %} data-collection="{{ project.collection }}" data-areas="{{ project.areas|join(' ') }}" data-search="{{ search_text([project.title, project.subtitle|default(''), project.search_title|default(''), project.description, project.collection_label, project.search|default('')] + (project.topics|default([],true)|list) + (project.domains|default([],true)|list) + (project.badges|default([],true)|map(attribute='label')|list) + (project.links|default([],true)|map(attribute='label')|list)) }}">
 <div class="ui-project-card__head">{{ e.eyebrow(project.collection_label) }}</div>
-<h3{{ t.binding(project.title) }}>{{ t.value(project.title) }}</h3>{{ e.project_description(project.description) }}
-{% if project.topics %}<div class="ui-project-card__topics">{% for topic in project.topics %}{% if not loop.first %} · {% endif %}<span{{ t.binding(topic) }}>{{ t.value(topic) }}</span>{% endfor %}</div>{% endif %}
-{{ badges(project.badges) }}
-<div class="ui-project-card__links">{% for item in project.links %}{% if item.primary %}<span class="ui-project-card__primary">{{ n.diagonal(item.label,item.href) }}</span>{% else %}{% if item.href[:8]|lower == 'https://' %}{{ n.diagonal(item.label,item.href,false,href_pt=item.href_pt|default(none),muted=true) }}{% else %}{{ n.text_link(item.label,item.href,href_pt=item.href_pt|default(none)) }}{% endif %}{% endif %}{% endfor %}</div>
+<div class="ui-project-card__copy"><h3{{ t.binding(project.title) }}>{{ t.value(project.title) }}</h3><p class="ui-project-card__subtitle"{{ t.binding(project.subtitle|default(project.description,true)) }}>{{ t.value(project.subtitle|default(project.description,true)) }}</p></div>
+{% if not editorial %}{{ badges(project.badges) }}{% endif %}
+<div class="ui-project-card__links">{% for item in project.links if item.primary %}<span class="ui-project-card__primary">{{ n.diagonal(item.label,item.href) }}</span>{% endfor %}</div>
 </article>
 {%- endmacro %}
 {% macro reset_filters(hidden=false) -%}
 <button class="ui-link ui-underline ui-underline--always ui-link--accent" type="button" data-ui-reset{% if hidden %} hidden{% endif %}{{ t.binding(message("shared.catalog.clear")) }}>{{ t.value(message("shared.catalog.clear")) }}</button>
 {%- endmacro %}
-{% macro catalog(id, projects, areas, collections, section_motion=false) -%}
+{% macro catalog(id, projects, areas, collections, section_motion=false, editorial=false) -%}
 <div class="ui-catalog" data-ui-catalog>
 <div class="ui-catalog__controls"{% if section_motion %}{{ motion.section(order=1) }}{% endif %}>
 <div class="ui-catalog__collections" data-ui-filter="collection" role="group" aria-label="{{ t.value(message("shared.catalog.collection")) }}"{{ t.binding(message("shared.catalog.collection"),"aria-label") }}>{{ n.filter_button(message("shared.catalog.all"),'all',true) }}{% for collection in collections %}{{ n.filter_button(collection.label,collection.value) }}{% endfor %}</div>
@@ -33,7 +32,7 @@
 <div class="ui-catalog__chips" data-ui-area-chips hidden>{% for area in areas %}<button class="ui-link ui-catalog__chip" type="button" data-ui-area-chip="{{ area.value }}" hidden title="{{ t.value(message('shared.catalog.remove_area')) }}"{{ t.binding(message('shared.catalog.remove_area'),'title') }}><span class="ui-catalog__sr"{{ t.binding(message('shared.catalog.remove_area')) }}>{{ t.value(message('shared.catalog.remove_area')) }}</span> <span{{ t.binding(area.label) }}>{{ t.value(area.label) }}</span><span aria-hidden="true">×</span></button>{% endfor %}</div>
 <div class="ui-catalog__info">{{ reset_filters(true) }}<span role="status" data-ui-count></span></div>
 </div>
-<div class="ui-catalog__grid ui-editorial-grid ui-grid--three">{% for project in projects %}{{ project_card(project,section_motion,[loop.index+1,4]|min) }}{% endfor %}</div>
+<div class="ui-catalog__grid ui-editorial-grid ui-grid--three">{% for project in projects %}{{ project_card(project,section_motion,[loop.index+1,4]|min,editorial=editorial) }}{% endfor %}</div>
 <div class="ui-catalog__empty" data-ui-empty hidden><span{{ t.binding(message("shared.catalog.empty")) }}>{{ t.value(message("shared.catalog.empty")) }}</span><div>{{ reset_filters() }}</div></div>
 </div>
 {%- endmacro %}
@@ -56,8 +55,9 @@
 </article>{% endfor %}</div>
 </div>{% elif title %}{{ e.section_heading(title,description,heading_id,section_motion=section_motion) }}{% endif %}
 {%- endmacro %}
-{% macro marquee(email, href, section_motion=false) -%}
-<div class="ui-marquee" data-ui-marquee{% if section_motion %} data-ui-nav-neutral{{ motion.section(order=0) }}{% endif %}><a class="ui-marquee__link" href="{{ href }}"{{ external_attributes(href) }} aria-label="{{ t.value(message("shared.marquee.label")) }}"{{ t.binding(message("shared.marquee.label"),"aria-label") }} data-ui-lens>
-<div class="ui-marquee__lanes" aria-hidden="true">{% for word in [message("shared.marquee.heading"),email] %}<div class="ui-marquee__lane{% if loop.last %} ui-marquee__lane--email{% endif %}"><div class="ui-marquee__track"><span class="ui-marquee__unit"><span{{ t.binding(word) }}>{{ t.value(word) }}</span>{{ n.arrow() }}</span></div></div>{% endfor %}</div>
+{% macro marquee(email, href, section_motion=false, ring_label=none) -%}
+<div class="ui-marquee" data-ui-marquee{% if section_motion %} data-ui-nav-neutral{{ motion.section(order=0) }}{% endif %}><a class="ui-marquee__link" href="{{ href }}"{{ external_attributes(href) }} aria-label="{{ t.value(message("shared.marquee.label")) }}"{{ t.binding(message("shared.marquee.label"),"aria-label") }} data-ui-marquee-link>
+<div class="ui-marquee__lanes" aria-hidden="true"><div class="ui-marquee__lane"><div class="ui-marquee__track"><span class="ui-marquee__unit"><span{{ t.binding(message("shared.marquee.heading")) }}>{{ t.value(message("shared.marquee.heading")) }}</span><span class="ui-marquee__asterisk" aria-hidden="true">✳</span></span></div></div></div>
+<svg class="ui-marquee__cursor" aria-hidden="true" focusable="false" viewBox="0 0 144 144"><defs><path id="marquee-contact-ring" d="M72 12a60 60 0 1 1 0 120a60 60 0 1 1 0-120"/></defs><g class="ui-action__ring"><text><textPath href="#marquee-contact-ring" textLength="374" lengthAdjust="spacing"{{ t.binding(ring_label or message('shared.action.hello_ring')) }}>{{ t.value(ring_label or message('shared.action.hello_ring')) }}</textPath></text></g></svg>
 </a><div class="ui-marquee__control"><button class="ui-link" type="button" data-ui-marquee-toggle aria-label="{{ t.value(message("shared.marquee.pause")) }}"{{ t.binding(message("shared.marquee.pause"),"aria-label") }}>Ⅱ</button></div></div>
 {%- endmacro %}

@@ -245,3 +245,11 @@
 .ui-landing-about__panels .ui-indexed-item[open] .ui-landing-about__copy > :not(.ui-landing-about__background-clip) { opacity:1; transform:none; transition-delay:var(--ui-delay-editorial-step); transition-duration:calc(var(--ui-disclosure-duration) - var(--ui-delay-editorial-step)); }
 .ui-landing-about__panels .ui-indexed-item[open]:has(:focus-visible) .ui-landing-about__copy > :not(.ui-landing-about__background-clip) { opacity:1; transform:none; transition:none; }
 @media(prefers-reduced-motion:reduce) { .ui-landing-about__panels *,.ui-landing-about__panels *::details-content { transition:none!important; } }
+
+/* Landing editorial atmosphere; keep report and legal surfaces unchanged. */
+.ui-landing-hero { background:radial-gradient(ellipse at 95% 0%,#303B4B 0%,var(--ui-color-bg) 64%); }
+/* Approved Light study: intensity 90%, extent 95%; SVG radius translated to elliptical CSS percentages. */
+:root[data-theme="light"] .ui-landing-hero { background:radial-gradient(ellipse 156.75% 156.75% at 100% 0%,#93A0B7 0%,rgb(147 160 183 / .5) 55%,transparent 100%),var(--ui-color-bg); }
+.ui-landing-section .ui-section-heading__title::before,#landing-contact-title::before { content:""; display:block; width:clamp(24px,3vw,36px); height:2px; background:var(--ui-color-accent); margin-block-end:var(--ui-space-2); }
+.ui-landing-section .ui-section-heading--end .ui-section-heading__title::before { margin-inline-start:0; }
+@media(min-width:64rem) { .ui-landing-section .ui-section-heading--end .ui-section-heading__title::before { margin-inline-start:auto; } }
