@@ -78,7 +78,11 @@ def load_registry(source):
     for entry in registry['projects']:
         require(isinstance(entry, dict), 'Invalid registry entry')
         fields(entry, {'id', 'source_path', 'collection_id', 'published'}, 'registry entry',
-               optional={'route', 'featured_order', 'primary_domain_id', 'secondary_domain_ids'})
+               optional={'route', 'featured_order', 'primary_domain_id', 'secondary_domain_ids', 'landing_card'})
+        if 'landing_card' in entry:
+            fields(entry['landing_card'], {'title', 'subtitle'}, 'landing card')
+            for field in ('title', 'subtitle'):
+                localized(entry['landing_card'][field], 'landing card '+field)
         entry.setdefault('featured_order', None)
         entry.setdefault('primary_domain_id', None)
         entry.setdefault('secondary_domain_ids', [])

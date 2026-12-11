@@ -46,7 +46,7 @@ As propriedades CSS contextuais incluem `--ui-link-gap`, `--ui-link-padding`, `-
 
 Execute `python3 tests/test_navigation.py` com Jinja2, Playwright e um navegador compatível com Chromium instalados. Os testes renderizam as macros canônicas em um cenário de teste, não em uma nova prévia de design. A suíte local exercita o runtime Lottie e as fontes reais. Verifique separadamente a composição dos consumidores e a disponibilização pública.
 
-Header consome o mesmo controlador de navegação por rolagem e macros de expansão. `nav_link(..., menu_arrow=true)` inclui a seta diagonal canônica para posicionamento compacto; Header seleciona classes de links existentes conforme o layout, sem duplicar o link ou seus efeitos. Os menus independentes Seções (compacto) e GitHub usam `disclosure(..., chevron=true)`, com a mesma rotação e animação de abertura. A ativação de um link interno fecha os expansíveis que o contêm. Consulte [Cabeçalho e Rodapé](shell.pt-BR.md).
+Header consome o controlador de navegação por rolagem e um expansível nativo único em todas as larguras. Links de seção usam `nav_link(..., menu_arrow=true)`, e os destinos contextuais e GitHub usam `menu_link`. A ativação de um link interno fecha o expansível. Consulte [Cabeçalho e Rodapé](shell.pt-BR.md).
 
 Uma área de transição sem link pode declarar `data-ui-nav-neutral`; a mesma regra de maioria estrita da área visível utilizável do rodapé limpa a seção ativa. `ui-underline[data-ui-focus-within]` reutiliza a primitiva de sublinhado para um descendente focalizável; essa opção ativa o efeito no foco do descendente, não em hover do ponteiro.
 
@@ -65,14 +65,14 @@ Para `diagonal` e `text_link`, `href_pt` declara o destino em português enquant
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
 
 Vamos nos conectar e trocar ideias e oportunidades.
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/ep-brand-assets/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
+<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
+<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
 
 </div>
 

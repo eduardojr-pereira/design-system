@@ -22,12 +22,12 @@ def fixture(page, theme='dark', *,report=False,scripts=True,lottie=False):
 
 def desktop(page,theme):
     header,footer=fixture(page,theme)
-    page.wait_for_function("!document.querySelector('[data-ui-header]').hasAttribute('data-ui-compact')")
+    page.wait_for_function("document.querySelector('[data-ui-header]').hasAttribute('data-ui-compact')")
     assert header.locator('.ui-header__links > a').count()==5
-    assert header.get_by_role('link',name='Home',exact=True).get_attribute('aria-current')=='location'
+    assert header.locator('.ui-header__links a[href="#home"]').get_attribute('aria-current')=='location'
     page.evaluate("document.querySelector('#all-projects').scrollIntoView()")
     page.wait_for_function("document.querySelector('.ui-header__links > a[href=\"#all-projects\"]').getAttribute('aria-current')==='location'")
-    github=header.locator('.ui-header__links > details')
+    github=header.locator('[data-ui-header-menu]')
     # Reveal the smart header by focus before clicking an offscreen control.
     section_scroll=page.evaluate('window.scrollY')
     github.locator('summary').evaluate('e=>e.focus({preventScroll:true})')
@@ -39,7 +39,7 @@ def desktop(page,theme):
     github.locator('summary').press('Escape');assert github.get_attribute('open') is None
     header.get_by_role('button',name='Switch language').click()
     page.wait_for_function("document.documentElement.lang==='pt-BR'")
-    assert header.get_by_role('link',name='Todos os projetos').get_attribute('aria-current')=='location'
+    assert header.locator('.ui-header__links a[href="#all-projects"]').get_attribute('aria-current')=='location'
     assert abs(page.evaluate('window.scrollY')-section_scroll)<=1
     assert header.get_by_role('button',name='Alterar idioma').inner_text()=='PT'
     assert footer.get_by_role('link',name='Política de Privacidade').get_attribute('href')=='/privacy/'
@@ -64,45 +64,37 @@ def compact(page,report=False):
     expected=2 if report else 5
     assert header.locator('.ui-header__links > a').count()==expected
     summary=header.locator('.ui-header__compact > details > summary')
-    github_summary=header.locator('.ui-header__nav > .ui-header__github > summary')
-    for trigger in [summary,github_summary]:
-        icon=trigger.locator('.ui-dropdown__chevron')
-        assert icon.count()==1 and icon.is_visible()
-        assert icon.get_attribute('aria-hidden')=='true'
-        assert icon.evaluate('e=>getComputedStyle(e).transform')=='none'
-        trigger.click()
-        page.wait_for_function("""e=>getComputedStyle(e).transform==='matrix(-1, 0, 0, -1, 0, 0)'""",arg=icon.element_handle())
-        assert trigger.locator('..').locator('.ui-dropdown__panel').evaluate('e=>getComputedStyle(e).animationName')=='ui-disclosure-in'
-        trigger.press('Escape')
-        page.wait_for_function("e=>getComputedStyle(e).transform==='none'",arg=icon.element_handle())
-    summary.click()
-    assert header.locator('.ui-header__compact .ui-header__links').is_visible()
-    panel=header.locator('.ui-header__compact > details > .ui-dropdown__panel')
+    menu=header.locator('[data-ui-header-menu]')
+    assert header.locator('[data-ui-dropdown]').count()==1
+    assert summary.locator('.ui-header__menu-bars').is_visible()
+    summary.press('Enter')
+    assert menu.get_attribute('open') is not None
+    assert summary.locator('.ui-header__menu-close').is_visible()
+    panel=menu.locator('.ui-dropdown__panel')
+    assert panel.locator('[data-ui-dropdown]').count()==0
+    assert panel.locator('.ui-header__github a').count()==3
+    assert panel.locator('.ui-header__github a').first.is_visible()
     page.wait_for_timeout(250)
     box=panel.bounding_box();assert box['x']>=-1 and box['x']+box['width']<=page.viewport_size['width']+1,box
     assert header.locator('.ui-header__links > a').first.locator('.ui-link__arrow').is_visible()
-    assert panel.locator('[data-ui-dropdown]').count()==0
-    github=header.locator('.ui-header__nav > .ui-header__github');github.locator('summary').click()
-    assert github.get_attribute('open') is not None
-    page.wait_for_function("!document.querySelector('.ui-header__compact > details').open")
-    github.locator('summary').press('Escape');assert github.get_attribute('open') is None
+    summary.press('Escape');assert menu.get_attribute('open') is None
+    assert summary.evaluate('e=>e===document.activeElement')
     summary.click()
     last=header.locator('.ui-header__links > a').last
     last.click()
-    assert header.locator('.ui-header__compact > details').get_attribute('open') is None
+    assert menu.get_attribute('open') is None
     page.wait_for_function("document.querySelector('.ui-header__links > a:last-child').getAttribute('aria-current')==='location'")
     summary.click()
     assert last.get_attribute('aria-current')=='location'
-    summary.press('Escape')
     if report: assert header.locator('.ui-header__back a').get_attribute('href')=='/portfolio/index.html#all-projects'
     page.set_viewport_size({'width':1440,'height':900})
-    page.wait_for_function("document.querySelector('[data-ui-header]').hasAttribute('data-ui-compact')=== "+str(report).lower())
-    assert header.locator(('.ui-header__compact' if report else '.ui-header__desktop')+' .ui-header__links > a').count()==expected
+    assert menu.get_attribute('open') is not None
     assert header.locator('.ui-header__links').count()==1
+    assert header.locator('.ui-header__links > a').count()==expected
+    summary.press('Escape')
     page.set_viewport_size({'width':360,'height':740})
-    page.wait_for_function("document.querySelector('[data-ui-header]').hasAttribute('data-ui-compact')")
     header.get_by_role('button',name='Switch language').click()
-    page.wait_for_function("document.querySelector('.ui-header__compact summary').textContent.includes('Seções')")
+    page.wait_for_function("document.querySelector('[data-ui-header-menu] summary').getAttribute('aria-label')==='Menu de navegação'")
     assert page.locator('.ui-social').count()==1
     if report:
         social=footer.locator('.ui-social')
@@ -115,7 +107,7 @@ def compact(page,report=False):
     assert page.locator('.ui-social__links').evaluate('e=>getComputedStyle(e).flexDirection')=='row'
     assert page.locator('.ui-social a').evaluate_all('es=>es.map(e=>e.getAttribute("href"))')==[BRAND['linkedin'],BRAND['github'],'mailto:'+BRAND['email'],BRAND['discord']]
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-    print(f'PASS: {"report" if report else "landing"} compact layout, independent menus, single navigation tree, translation and mobile footer',flush=True)
+    print(f'PASS: {"report" if report else "landing"} compact layout, single disclosure, single navigation tree, translation and mobile footer',flush=True)
 
 def compact_geometry(browser):
     # Compare the shared layout, not separate page-specific pixel snapshots.
@@ -130,7 +122,7 @@ def compact_geometry(browser):
                 page.wait_for_function('locale=>document.documentElement.lang===locale',arg=locale)
                 for width in [320,360,390,430,650,767,768,1023,1024,1280,1440]:
                     page.set_viewport_size({'width':width,'height':844})
-                    compact_expected=report or width<1024
+                    compact_expected=True
                     page.wait_for_function("document.querySelector('[data-ui-header]').hasAttribute('data-ui-compact')=== "+str(compact_expected).lower())
                     page.evaluate("async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
                     boxes=header_geometry(header)
@@ -138,11 +130,10 @@ def compact_geometry(browser):
                     key=(locale,width)
                     if report:
                         assert abs(boxes['logo']-logos[key])<=.1,boxes
-                        if width<768: assert boxes['height']>heights[key],boxes
-                        elif width<1024: assert abs(boxes['height']-heights[key])<=1,boxes
+                        assert abs(boxes['height']-heights[key])<=1,boxes
                     else: heights[key]=boxes['height']; logos[key]=boxes['logo']
             page.close()
-    print('PASS: shared logo and responsive return-row geometry at 320–1440px, both locales and themes',flush=True)
+    print('PASS: shared logo and single-row geometry at 320–1440px, both locales and themes',flush=True)
 
 def animations(page):
     header,footer=fixture(page,lottie=True)
@@ -282,6 +273,7 @@ def footer_return(browser):
 
 def fallback(page):
     header,footer=fixture(page,scripts=False)
+    header.locator('[data-ui-header-menu] summary').click()
     assert header.get_by_role('link',name='Home',exact=True).is_visible()
     assert not header.locator('[data-ui-language-control]').is_visible()
     assert footer.get_by_role('link',name='Privacy Policy').is_visible()

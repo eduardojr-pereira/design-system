@@ -124,7 +124,7 @@
 .ui-project-hero__links .ui-link { min-width:min(100%,180px); font-size:15px; font-weight:var(--ui-weight-semibold); --ui-link-hover:var(--ui-color-accent); --ui-link-rule-offset:-1px; border-block-end:1px solid var(--ui-color-border); }
 .ui-project-hero__objectives { padding-inline-start:1.2em; }
 .ui-project-hero__objectives li + li { margin-top:var(--ui-space-2); }
-.ui-project-hero__technologies { display:grid; align-items:start; gap:var(--ui-space-3); margin-block-start:var(--ui-space-3); min-width:0; --ui-badge-height:24px; }
+.ui-project-hero__technologies { display:grid; align-items:start; gap:var(--ui-space-3); margin-block-start:var(--ui-space-3); min-width:0; }
 @media(max-width:850px) {
     .ui-project-hero__details { grid-template-columns:minmax(0,1fr); gap:var(--ui-space-6); }
 }

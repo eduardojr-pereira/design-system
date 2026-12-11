@@ -55,7 +55,7 @@ def selected_action(page, hover=False):
 def marquee_spacing(page):
     marquee = page.locator('[data-ui-marquee]')
     assert marquee.evaluate("e=>{const s=getComputedStyle(e);return s.borderBlockStartWidth==='0px'&&s.borderBlockEndWidth==='0px'}")
-    lanes = marquee.locator('.ui-marquee__lanes:not(.ui-marquee__lens)').first
+    lanes = marquee.locator('.ui-marquee__lanes').first
     assert lanes.evaluate("e=>{const s=getComputedStyle(e);return parseFloat(s.paddingBlockStart)>=56&&s.paddingBlockStart===s.paddingBlockEnd}")
     assert lanes.locator('.ui-marquee__unit').first.evaluate("e=>parseFloat(getComputedStyle(e).columnGap)>=40")
 
@@ -90,16 +90,19 @@ def desktop(page, theme):
     m=page.locator('[data-ui-marquee]')
     marquee_spacing(page)
     m.scroll_into_view_if_needed();page.mouse.move(0,0);page.wait_for_timeout(400)
-    t=m.locator('.ui-marquee__lanes:not(.ui-marquee__lens) .ui-marquee__track').first
+    t=m.locator('.ui-marquee__lanes .ui-marquee__track').first
     before=t.evaluate('e=>e.style.transform');page.wait_for_timeout(200);assert t.evaluate('e=>e.style.transform')!=before
-    m.get_by_role('link',name='Contact invitation').hover();page.wait_for_timeout(650);assert m.locator('[data-lens-active]').count()==1
+    m.get_by_role('link',name='Contact invitation').hover();page.wait_for_timeout(650);assert m.locator('[data-marquee-hover]').count()==1
     before=t.evaluate('e=>e.style.transform');page.wait_for_timeout(250);assert t.evaluate('e=>e.style.transform')!=before
-    assert m.evaluate("e=>{const a=e.querySelector('.ui-marquee__lanes:not(.ui-marquee__lens) .ui-marquee__track');const b=e.querySelector('.ui-marquee__lens .ui-marquee__track');return a.style.transform===b.style.transform;}")
-    assert m.locator('.ui-marquee__lens').evaluate('e=>getComputedStyle(e).backgroundColor')==('rgb(255, 255, 255)' if theme=='dark' else 'rgb(0, 0, 0)')
+    assert m.locator('.ui-marquee__lane').count()==1 and m.locator('.ui-link__arrow').count()==0
+    assert m.evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(70, 86, 107)'
+    assert m.locator('.ui-marquee__cursor').evaluate('e=>getComputedStyle(e).backgroundColor')=='rgba(0, 0, 0, 0)'
+    assert m.locator('[data-ui-marquee-link]').evaluate('e=>getComputedStyle(e).cursor')=='pointer'
+    assert m.locator('.ui-marquee__cursor').evaluate('e=>getComputedStyle(e).pointerEvents')=='none'
     m.get_by_role('button',name='Pause marquee').click();page.mouse.move(0,0);before=t.evaluate('e=>e.style.transform');page.wait_for_timeout(250);assert t.evaluate('e=>e.style.transform')==before
-    m.get_by_role('button',name='Play marquee').click();page.mouse.move(0,0);m.scroll_into_view_if_needed();page.wait_for_function('(before)=>document.querySelector(".ui-marquee__lanes:not(.ui-marquee__lens) .ui-marquee__track").style.transform!==before',arg=before,timeout=3000)
+    m.get_by_role('button',name='Play marquee').click();page.mouse.move(0,0);m.scroll_into_view_if_needed();page.wait_for_function('(before)=>document.querySelector(".ui-marquee__lanes .ui-marquee__track").style.transform!==before',arg=before,timeout=3000)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    print(f'PASS: {theme} catalogue, shared diagonal, carousel, evidence, synchronized monochrome lens and pause')
+    print(f'PASS: {theme} catalogue, shared diagonal, carousel, evidence, single slate band, transparent orbit and pause')
 
 def main():
     with sync_playwright() as p:
@@ -111,8 +114,14 @@ def main():
         search_focus(mobile)
         selected_action(mobile)
         direct=new_page(browser,viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce')
-        html=ENV.from_string(FIXTURE.replace("i.catalog('catalog', projects, areas, collections)","i.catalog('catalog', projects, areas, collections, section_motion=true)")).render(projects=PROJECTS,collections=COLLECTION_FILTERS,areas=[dict(value='analytics',label='Analytics'),dict(value='forecasting',label='Predictive Modeling'),dict(value='python',label='Python')])
+        html=ENV.from_string(FIXTURE.replace("i.catalog('catalog', projects, areas, collections)","i.catalog('catalog', projects, areas, collections, section_motion=true, editorial=true)")).render(projects=PROJECTS,collections=COLLECTION_FILTERS,areas=[dict(value='analytics',label='Analytics'),dict(value='forecasting',label='Predictive Modeling'),dict(value='python',label='Python')])
         load_page(direct,html)
+        editorial=direct.locator('[data-ui-project].ui-project-card--editorial')
+        assert editorial.count()==2 and editorial.locator('.ui-badges').count()==0
+        assert 'Pandas' in editorial.first.get_attribute('data-search')
+        assert editorial.first.locator('.ui-eyebrow').evaluate("e=>getComputedStyle(e).textTransform==='uppercase'&&getComputedStyle(e).fontStyle==='normal'&&parseFloat(getComputedStyle(e,'::before').width)>0")
+        assert editorial.first.locator('.ui-project-card__links').evaluate("e=>getComputedStyle(e).justifyContent==='flex-end'")
+        assert direct.locator('.ui-feature .ui-badges img').count()==1
         field=direct.get_by_role('searchbox',name='Search',exact=True)
         assert field.is_visible() and not direct.locator('[data-ui-search-toggle]').is_visible()
         assert direct.locator('[data-ui-search-control] [data-ui-toggle-player]').get_attribute('data-ui-lottie-ready') is None

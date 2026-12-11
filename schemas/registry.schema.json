@@ -77,6 +77,52 @@
               "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
             },
             "uniqueItems": true
+          },
+          "landing_card": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "pt-BR": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "en",
+                  "pt-BR"
+                ],
+                "additionalProperties": false
+              },
+              "subtitle": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "pt-BR": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "en",
+                  "pt-BR"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "title",
+              "subtitle"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

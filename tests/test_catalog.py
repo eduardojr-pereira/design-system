@@ -38,6 +38,22 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             load_projects(self.root)
 
+    def test_landing_card_editorial(self):
+        from jsonschema import Draft202012Validator
+        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/registry.schema.json').read_text()))
+        entry = self.registry['projects'][0]
+        card = {'title':{'en':'Card','pt-BR':'Card'},'subtitle':{'en':'One sentence','pt-BR':'Uma frase'}}
+        entry['landing_card'] = card
+        self.write()
+        self.assertTrue(validator.is_valid(self.registry))
+        record = load_projects(self.root)[0]
+        self.assertEqual(record['landing_card'], card)
+        self.assertEqual(record['name'], self.metadata['name'])
+        for invalid in (None, {}, {'title':card['title']}, {**card,'extra':True}, {**card,'subtitle':{'en':'','pt-BR':'Uma frase'}}):
+            entry['landing_card'] = invalid
+            self.assertFalse(validator.is_valid(self.registry))
+            self.reject()
+
     def test_valid(self):
         self.write()
         self.assertEqual(load_projects(self.root)[0]['source_path'], self.path)

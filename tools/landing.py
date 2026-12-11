@@ -3,7 +3,7 @@ Boundaries: No preference state, analytical execution, URL discovery, generic bu
 """
 from pathlib import Path
 from validation import fields, require
-from routing import relative_href, project_source_links
+from routing import relative_href
 from badge_catalog import active_entry
 from presentation import inert_json, dictionaries, static_message, register_message
 from institutional import institutional_data, institutional_media_paths
@@ -47,9 +47,13 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
     collection_labels = {item['id']: ref('collection.' + item['id'] + '.label', item['label']) for item in collections}
     filters = [{'value': item['id'], 'label': ref('collection.' + item['id'] + '.filter_label', item['filter_label'])} for item in collections]
     projects=[]; selected=[]; areas={}; topic_labels={}
+    explore=ref('catalog.explore',{'en':'Explore Project','pt-BR':'Explorar Projeto'})
+    copy['marquee.ring']=ref('marquee.ring',{'en':'GET IN TOUCH ✳ GET IN TOUCH ✳ ','pt-BR':'ENTRE EM CONTATO ✳ ENTRE EM CONTATO ✳ '})
     for index,record in enumerate(records):
         project_id=record['id']; prefix=f'project.{project_id}'; kind=record['collection_id']
-        title=ref(prefix+'.title',record['name']); desc=ref(prefix+'.description',record['description']); topic_refs=[]
+        editorial=record.get('landing_card',{'title':record['name'],'subtitle':record['description']})
+        title=ref(prefix+'.title',editorial['title']); subtitle=ref(prefix+'.subtitle',editorial['subtitle'])
+        desc=ref(prefix+'.description',record['description']); search_title=ref(prefix+'.search_title',record['name']); topic_refs=[]
         for topic in record['topics']:
             if topic['id'] not in topic_labels:
                 topic_labels[topic['id']]=ref('topic.'+topic['id'],topic['label'])
@@ -63,14 +67,9 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
         for ident in record['technologies']:
             entry=active_entry(ident,catalog); label=entry['label']
             badges.append({'src':base+entry['path'],'label':label})
-        source_links=project_source_links(brand['portfolio'],record)
         report=relative_href('index.html', report_routes[project_id])
-        links=[]
-        if source_links['notebook']:
-            links.append({'label':shared('shared.project.notebook'),'href':source_links['notebook'],'primary':False})
-        links.append({'label':shared('shared.project.documentation'),'href':source_links['documentation']['en'],'href_pt':source_links['documentation']['pt-BR'],'primary':False})
-        links.append({'label':shared('shared.project.view'),'href':report,'primary':True})
-        p={'title':title,'description':desc,'collection':kind,'collection_label':collection_labels[kind],'areas':[domain['id'] for domain in record['domains']],'domains':domain_refs,'topics':topic_refs,'badges':badges,'links':links,'href':report}
+        links=[{'label':explore,'href':report,'primary':True}]
+        p={'title':title,'subtitle':subtitle,'description':desc,'search_title':search_title,'collection':kind,'collection_label':collection_labels[kind],'areas':[domain['id'] for domain in record['domains']],'domains':domain_refs,'topics':topic_refs,'badges':badges,'links':links,'href':report}
         projects.append(p)
         if record['featured_order'] is not None:
             entry=record.get('showcase')

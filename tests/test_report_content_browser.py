@@ -75,8 +75,11 @@ def main():
                     page.goto(origin+'/'+app_ident+'/reports/index.html',wait_until='load')
                     assert page.locator('#overview').is_visible()
                     assert page.locator('#overview[data-ui-section]').count()==0
-                    assert not page.locator('.ui-header__compact').is_visible()
+                    assert page.locator('.ui-header__compact').is_visible()
+                    page.locator('[data-ui-header-menu] summary').click()
                     assert page.locator('.ui-header__back a').is_visible()
+                    assert page.locator('.ui-header__github a').count()==3
+                    page.locator('[data-ui-header-menu] summary').press('Escape')
                     assert page.locator('#play').inner_text()=='Jogar'
                     assert page.evaluate('typeof window.Plotly')=='undefined'
                     page.locator('#play').click()
@@ -231,9 +234,8 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                         if selected_count == 0:
                             empty_label = 'Coming soon' if locale == 'en' else 'Em breve'
                             assert selected_section.locator('.ui-section-heading__description').inner_text().strip() == empty_label
-                        height=header_height(width<1024)
-                        if width<768: assert height<header_heights[(theme,locale,width)],(theme,locale,width,'Mobile contextual return row missing')
-                        elif width<1024: assert abs(height-header_heights[(theme,locale,width)])<=1,(theme,locale,width,'Compact header heights differ')
+                        height=header_height(True)
+                        assert abs(height-header_heights[(theme,locale,width)])<=1,(theme,locale,width,'Universal header heights differ')
                         seen=set()
                         for evidence in page.locator('[data-ui-evidence]').all():
                             if not evidence.is_visible(): continue
@@ -256,9 +258,12 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                         for width in [320,390,650,768,1023,1280]:
                             page.set_viewport_size({'width':width,'height':844})
                             header_height(True)
-                            assert not page.locator('.ui-header__compact').is_visible()
-                            assert page.locator('.ui-header__github').is_visible()
+                            assert page.locator('.ui-header__compact').is_visible()
+                            page.locator('[data-ui-header-menu] summary').click()
+                            assert page.locator('.ui-header__github a').count()==3
                             assert page.locator('.ui-header__back a').is_visible()
+                            assert page.locator('.ui-header__links a').count()==0
+                            page.locator('[data-ui-header-menu] summary').press('Escape')
                 print(f'PASS: {legal_route} compact header, no local Sections',flush=True)
             assert not errors,errors
             page.close()
