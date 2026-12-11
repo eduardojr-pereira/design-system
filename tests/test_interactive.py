@@ -120,7 +120,15 @@ def main():
         assert editorial.count()==2 and editorial.locator('.ui-badges').count()==0
         assert 'Pandas' in editorial.first.get_attribute('data-search')
         assert editorial.first.locator('.ui-eyebrow').evaluate("e=>getComputedStyle(e).textTransform==='uppercase'&&getComputedStyle(e).fontStyle==='normal'&&parseFloat(getComputedStyle(e,'::before').width)>0")
-        assert editorial.first.locator('.ui-project-card__links').evaluate("e=>getComputedStyle(e).justifyContent==='flex-end'")
+        # Check the actual right alignment, not CSSOM keyword serialization.
+        # Reduced motion and scrolling stabilize the fixture before measuring.
+        direct.mouse.move(0,0)
+        for card in editorial.all():
+            card.scroll_into_view_if_needed(timeout=5000)
+            row=card.locator('.ui-project-card__links')
+            geometry=row.evaluate("""e=>{const c=e.closest('.ui-project-card'),s=getComputedStyle(c),r=e.getBoundingClientRect(),b=e.querySelector('.ui-project-card__primary').getBoundingClientRect(),q=c.getBoundingClientRect();return {display:getComputedStyle(e).display,justify:getComputedStyle(e).justifyContent,rowWidth:r.width,ctaWidth:b.width,rightGap:Math.abs(r.right-b.right),leftGap:b.left-r.left,cardGap:Math.abs(q.right-parseFloat(s.borderRightWidth)-parseFloat(s.paddingRight)-r.right)}}""")
+            print('Editorial CTA geometry:',geometry,flush=True)
+            assert geometry['display']=='flex' and geometry['ctaWidth']>0 and geometry['rowWidth']>geometry['ctaWidth']+8 and geometry['rightGap']<=1 and geometry['leftGap']>8 and geometry['cardGap']<=1, geometry
         assert direct.locator('.ui-feature .ui-badges img').count()==1
         field=direct.get_by_role('searchbox',name='Search',exact=True)
         assert field.is_visible() and not direct.locator('[data-ui-search-toggle]').is_visible()
