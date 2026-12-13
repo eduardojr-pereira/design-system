@@ -1,6 +1,6 @@
 /*
  * Responsibility: Style shared badge group geometry and informational method tags.
- * Boundaries: Graphical badge artwork is generated offline; the global theme owns semantic colors.
+ * Boundaries: Licence artwork is static; the global theme owns semantic colors.
  */
 .ui-badges { --ui-badge-height:24px; display:flex; flex-wrap:wrap; align-items:center; gap:var(--ui-space-2); }
 .ui-badges .ui-badge-link { display:block; min-width:0; max-width:100%; }
@@ -9,5 +9,3 @@
 
 .ui-badge-link:focus-visible { outline:1px solid var(--ui-color-focus); outline-offset:var(--ui-space-1); }
 
-/* Delimit pale artwork against light surfaces without recoloring technology marks. */
-:root[data-theme="light"] .ui-badges img { outline:1px solid var(--ui-color-muted); outline-offset:-1px; }

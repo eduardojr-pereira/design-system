@@ -21,7 +21,7 @@
         </button>
       </div>
     </div>
-    <div class="ui-landing-hero__orbit"{{ motion.section('reveal-right',order=3,trigger='load') }}>{{ b.orbit_link('hero-selected',message('shared.action.explore'),message('shared.action.explore_ring'),'#selected-works') }}</div>
+    <div class="ui-landing-hero__orbit"{{ motion.section('reveal-right',order=3,trigger='load') }}>{{ b.orbit_link('hero-selected',message('shared.action.explore'),message('shared.action.explore_ring'),'#selected-works' if landing.selected else '#all-projects') }}</div>
   </div>
   <div class="ui-landing-hero__bottom">
     <div class="ui-landing-hero__cv"{{ motion.section('reveal-left',order=4,trigger='load') }}>{{ b.cv_action() }}</div>

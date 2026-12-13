@@ -1,6 +1,5 @@
 {
   "en": {
-    "shared.nav.submenu_back": "Back",
     "shared.nav.home": "Home",
     "shared.nav.projects": "Projects",
     "shared.nav.contact": "Contact",
@@ -103,10 +102,10 @@
     "shared.action.cv_pending": "Under construction",
     "shared.action.blog_pending": "Under development",
     "shared.legal.contents": "Contents",
-    "shared.legal.updated": "Last updated"
+    "shared.legal.updated": "Last updated",
+    "shared.plotly.unavailable": "Interactive chart unavailable. Consult the notebook and available tables."
   },
   "pt-BR": {
-    "shared.nav.submenu_back": "Voltar",
     "shared.nav.home": "Início",
     "shared.nav.projects": "Projetos",
     "shared.nav.contact": "Contato",
@@ -209,6 +208,7 @@
     "shared.action.cv_pending": "Em construção",
     "shared.action.blog_pending": "Em desenvolvimento",
     "shared.legal.contents": "Sumário",
-    "shared.legal.updated": "Última atualização"
+    "shared.legal.updated": "Última atualização",
+    "shared.plotly.unavailable": "Gráfico interativo indisponível. Consulte o notebook e as tabelas disponíveis."
   }
 }

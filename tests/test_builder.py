@@ -44,11 +44,6 @@ def registry_entry(source_path, featured_order=None, *, published=True):
             'primary_domain_id': None, 'secondary_domain_ids': []}
 
 
-def technical_metadata():
-    """Text-only metadata for low-level synthetic routing tests."""
-    return {'schema_version': 1, 'name': bilingual('Fixture report', 'Relatório de teste'), 'description': bilingual('Test only'), 'topic_ids': [], 'technologies': ['python'], 'documentation': {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'}, 'notebook': None}
-
-
 def fixture(source):
     """Construct a synthetic catalog and technical-only plan, never actual legal content."""
     ident = 'learning_labs/demo'
@@ -58,7 +53,7 @@ def fixture(source):
     (project / 'README.pt-BR.md').write_text('Apenas teste', encoding='utf-8')
     (project / 'unpublished.csv').write_text('not,published', encoding='utf-8')
     write_json(source / 'config/registry.json', {'schema_version': 3, 'legal': {'privacy': 'legal/privacy.html', 'terms': 'legal/terms.html'}, 'collections': registry_collections(), 'topics': [], 'domains': [], 'projects': [registry_entry(ident)]})
-    write_json(project / 'project.json', technical_metadata())
+    report_fixture(source, ident)
     def section(id, title):
         return {'id': id, 'title': title, 'paragraphs': [bilingual('Test <text>', 'Teste <texto>')]}
     nav = read_json(ROOT / 'config/navigation.json')
@@ -66,20 +61,22 @@ def fixture(source):
         return {'route': route, 'kind': kind, 'project': project, 'title': title, 'sections': sections}
     return {'schema_version': 1, 'legal': {'privacy': 'legal/fixture-one.html', 'terms': 'legal/fixture-two.html'}, 'pages': [
         page('index.html', 'landing', bilingual('Fixture landing', 'Página de teste'), [section(n['id'], None) for n in nav['sections']]),
-        page('reports/demo/index.html', 'report', None, [section('overview', bilingual('Overview', 'Visão geral'))], 'demo'),
+        page('reports/demo/index.html', 'report', None, [], 'demo'),
         page('legal/fixture-one.html', 'plain', bilingual('Fixture only'), [section('example', bilingual('Fixture only'))]),
         page('legal/fixture-two.html', 'plain', bilingual('Fixture only'), [section('example', bilingual('Fixture only'))])]}
 
 
 def report_fixture(source, ident):
-    """Upgrade a synthetic v1 registry entry to the generic report contract."""
+    """Create a synthetic project using the current report contract."""
     project = source / ident
-    meta = technical_metadata()
-    meta['schema_version'] = 3
-    meta['translation_namespace'] = ident.split('/')[-1]
-    prefix = 'content.' + meta['translation_namespace'] + '.metadata.'
-    title, description = meta.pop('name'), meta['description']
-    meta.update(title=prefix+'title', subtitle=None, description=prefix+'description')
+    namespace = ident.split('/')[-1]
+    prefix = 'content.' + namespace + '.metadata.'
+    title = bilingual('Fixture report', 'Relatório de teste')
+    description = bilingual('Test <text>', 'Teste <texto>')
+    meta = {'schema_version': 3, 'translation_namespace': namespace,
+            'title': prefix+'title', 'subtitle': None, 'description': prefix+'description',
+            'topic_ids': [], 'technologies': ['python'],
+            'documentation': {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'}, 'notebook': None}
     filename = 'LICENSE-CODE.txt'
     if not (source/filename).exists():
         (source/filename).write_text('synthetic fixture', encoding='utf-8')
@@ -101,6 +98,20 @@ def inventory(root):
 
 
 class BuilderTests(unittest.TestCase):
+    def test_page_title_rejected_at_message_registration(self):
+        from builder import prepare
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp)
+            plan = fixture(source)
+            for page_index in (0, 2):
+                original = plan['pages'][page_index]['title']
+                for invalid in (None, {'en': 'Title'}, {'en': 'Title', 'pt-BR': ' '},
+                                {'en': 42, 'pt-BR': 'Title'}, {'en': 'Title', 'pt-BR': 'Title', 'es': 'Title'}):
+                    with self.subTest(page=page_index, title=invalid), self.assertRaisesRegex(ValueError, 'content.page.title'):
+                        plan['pages'][page_index]['title'] = invalid
+                        prepare(source, plan)
+                plan['pages'][page_index]['title'] = original
+
     def test_dictionary_validation_and_composition(self):
         shared = {'en': {'shared.a': 'A'}, 'pt-BR': {'shared.a': 'A'}}
         local = {'en': {'content.b': 'B {n}'}, 'pt-BR': {'content.b': 'B {n}'}}
@@ -210,9 +221,9 @@ class BuilderTests(unittest.TestCase):
         self.plan['legal'] = {'privacy': 'legal/privacy.html', 'terms': 'legal/terms.html'}
         self.plan['pages'][2]['route'] = self.plan['legal']['privacy']
         self.plan['pages'][3]['route'] = self.plan['legal']['terms']
-        with self.assertRaisesRegex(ValueError, 'real report content'):
+        report['sections'] = [{'id': 'legacy'}]
+        with self.assertRaisesRegex(ValueError, 'sections belong to project metadata'):
             prepare(self.source, self.plan, complete_site=True)
-        report_fixture(self.source, 'learning_labs/demo')
         report['sections'] = []
         prepare(self.source, self.plan, complete_site=True)
 
@@ -251,7 +262,7 @@ class BuilderTests(unittest.TestCase):
         self.reject()
 
     def test_reject_incomplete_locale(self):
-        self.plan['pages'][1]['sections'][0]['title'] = {'en': 'Only English'}
+        self.plan['pages'][2]['sections'][0]['title'] = {'en': 'Only English'}
         self.reject()
 
     def test_no_overwrite_or_source_output(self):

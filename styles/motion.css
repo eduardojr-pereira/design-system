@@ -51,7 +51,7 @@
     --ui-duration-editorial-reveal: 1400ms;
     --ui-delay-editorial-step: 160ms;
     --ui-ease-editorial: cubic-bezier(.16,1,.3,1);
-    --ui-duration-header-motion: 400ms;
+
     --ui-duration-accordion: 1100ms;
     --ui-scale-reveal: .96;
 
@@ -69,7 +69,7 @@
         --ui-distance-editorial-reveal: 0px;
         --ui-duration-editorial-reveal: 0ms;
         --ui-delay-editorial-step: 0ms;
-        --ui-duration-header-motion: 0ms;
+
         --ui-duration-accordion: 0ms;
 
         --ui-duration-evidence-entry: 0ms;

@@ -40,7 +40,7 @@ See [report sections](report_sections.md) for artifact-specific behavior and `te
 
 Indexed consumers may set `--ui-disclosure-duration` on their container to synchronize Search-to-X playback with their layout transition; the default remains `--ui-duration-link`. Required selection and optional native exclusive selection use the same shared controller.
 
-`search_control(..., editorial=true)` uses the canonical `.ui-field` / `.ui-field__control` primitive in `styles/fields.css` with the shared focus-only underline and high-contrast native text selection. Contact uses the same primitive with contextual color and spacing variables; neither search nor Contact-specific validation or submission belongs to that stylesheet. The standard artifact-search presentation remains unchanged.
+`search_control(..., editorial=true)` uses the canonical `.ui-field` / `.ui-field__control` primitive in `styles/links.css` with the shared focus-only underline and high-contrast native text selection. Contact uses the same primitive with contextual color and spacing variables; neither search nor Contact-specific validation or submission belongs to that stylesheet. The standard artifact-search presentation remains unchanged.
 
 `indexed_item(..., color_token=...)` optionally binds the existing Search-to-X artwork to a consumer-selected semantic color token; `inactive_color_token` optionally selects a separate inactive artwork colour. The default tokens and native disclosure behavior apply. Artwork uses the shared player and preference state.
 

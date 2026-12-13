@@ -13,6 +13,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: design-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validation:
     runs-on: ubuntu-24.04
@@ -22,18 +26,18 @@ jobs:
       PYTHONDONTWRITEBYTECODE: '1'
       TMPDIR: /tmp
       # Immutable Portfolio reference validated with this EP integration.
-      PORTFOLIO_COMMIT: 'a9572bfdc55acd281c9796470bc78bf3002935f7'
-      EP_BRAND_ROOT: ${{ github.workspace }}/brand
+      PORTFOLIO_COMMIT: 'abfd8d2ba894f18436c2aa2b1ac5c49aa51e53a3'
+      DESIGN_SYSTEM_ROOT: ${{ github.workspace }}/brand
 
     steps:
       - name: Check out Brand Assets
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: brand
           persist-credentials: false
 
       - name: Check out reference Portfolio
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: eduardojr-pereira/data-science-portfolio
           ref: ${{ env.PORTFOLIO_COMMIT }}
@@ -47,12 +51,12 @@ jobs:
             "$PORTFOLIO_COMMIT"
 
       - name: Set up Python
-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14.4'
 
       - name: Set up Node.js
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.23.0'
 
@@ -154,13 +158,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -B "$REFERENCE_PROJECT/prepare_charts.py" \
-            --project "$REFERENCE_PROJECT" \
-            --output "$RUNNER_TEMP/ci-charts"
           python -B "$REFERENCE_PROJECT/tests/test_chart_specs.py" \
-            --project "$REFERENCE_PROJECT" \
-            --prepared "$RUNNER_TEMP/ci-charts" \
-            --brand "$GITHUB_WORKSPACE/brand"
+            --project "$REFERENCE_PROJECT"
           python -B "$CREDIT_PROJECT/tests/test_saved_evidence.py"
 
       - name: Verify registered responsive reports and shared pages

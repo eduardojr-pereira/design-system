@@ -5,7 +5,6 @@ import json
 from html.parser import HTMLParser
 from pathlib import Path
 
-from artifact_preview import prepare_artifact
 from badge_catalog import active_entry
 from presentation import dictionaries, static_message, register_message
 from routing import (
@@ -71,7 +70,7 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
         require(path not in seen and Path(path).suffix.lower() in _FILE_TYPES[role], 'Duplicate or unsupported report file')
         seen.add(path)
         require(path.startswith('outputs/') if role in ('artifact', 'evidence') else path.startswith('content/'), 'Report file outside its authorized directory')
-        require(not path.startswith('content/charts/'), 'Chart specifications are build-only inputs')
+        require(not path.startswith(('content/charts/', 'outputs/figures/')) or not path.endswith('.json'), 'Native chart inputs are build-only')
         source_file = local_file(root, path)
         label = item.get('label')
         require(label is None or role == 'artifact', 'Only artifacts have file labels')
@@ -82,7 +81,7 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
         media[destination] = source_file.relative_to(Path(source)).as_posix()
         files[path] = relative_href(route, destination)
         if role == 'artifact':
-            preview = prepare_artifact(root, path, {path}, message(label) if label is not None else None)
+            preview = {'name': source_file.name, 'format': source_file.suffix[1:].upper(), 'label': message(label) if label is not None else None}
             preview['href'] = files[path]
             preview['path'] = path
             if display_fields <= set(item):
@@ -108,8 +107,11 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
     inherited = [ident for ident in license_sections if ident not in exceptions]
     for ident in dict.fromkeys(record['technologies'] + meta['badges'] + inherited):
         entry = active_entry(ident, catalog)
-        badge_files.add(entry['path'])
-        badges[ident] = {'src': base + entry['path'], 'label': entry['label']}
+        require(ident not in meta['badges'] or entry['category'] == 'licenses', 'Report graphical badges must be licenses')
+        badges[ident] = {'label': entry['label']}
+        if entry['category'] == 'licenses':
+            badge_files.add(entry['path'])
+            badges[ident]['src'] = base + entry['path']
         if ident in license_sections:
             # Independently distributed portfolio code retains its local MIT notice.
             if ident == 'mit':

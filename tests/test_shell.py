@@ -22,16 +22,15 @@ def fixture(page, theme='dark', *,report=False,scripts=True,lottie=False):
 
 def desktop(page,theme):
     header,footer=fixture(page,theme)
-    page.wait_for_function("document.querySelector('[data-ui-header]').hasAttribute('data-ui-compact')")
+    header.locator("[data-ui-header-menu] summary").wait_for(state="visible")
     assert header.locator('.ui-header__links > a').count()==5
     assert header.locator('.ui-header__links a[href="#home"]').get_attribute('aria-current')=='location'
     page.evaluate("document.querySelector('#all-projects').scrollIntoView()")
     page.wait_for_function("document.querySelector('.ui-header__links > a[href=\"#all-projects\"]').getAttribute('aria-current')==='location'")
     github=header.locator('[data-ui-header-menu]')
-    # Reveal the smart header by focus before clicking an offscreen control.
+    # The sticky header must stay accessible without a focus-driven reveal.
     section_scroll=page.evaluate('window.scrollY')
-    github.locator('summary').evaluate('e=>e.focus({preventScroll:true})')
-    page.wait_for_function("!document.querySelector('[data-ui-header]').hasAttribute('data-ui-header-hidden')")
+    assert abs(header.bounding_box()['y'])<=1
     assert abs(page.evaluate('window.scrollY')-section_scroll)<=1
     github.locator('summary').click();assert github.get_attribute('open') is not None
     assert abs(page.evaluate('window.scrollY')-section_scroll)<=1
@@ -60,7 +59,7 @@ def desktop(page,theme):
 
 def compact(page,report=False):
     header,footer=fixture(page,report=report)
-    page.wait_for_function("document.querySelector('[data-ui-header]').hasAttribute('data-ui-compact')")
+    header.locator("[data-ui-header-menu] summary").wait_for(state="visible")
     expected=2 if report else 5
     assert header.locator('.ui-header__links > a').count()==expected
     summary=header.locator('.ui-header__compact > details > summary')
@@ -122,8 +121,6 @@ def compact_geometry(browser):
                 page.wait_for_function('locale=>document.documentElement.lang===locale',arg=locale)
                 for width in [320,360,390,430,650,767,768,1023,1024,1280,1440]:
                     page.set_viewport_size({'width':width,'height':844})
-                    compact_expected=True
-                    page.wait_for_function("document.querySelector('[data-ui-header]').hasAttribute('data-ui-compact')=== "+str(compact_expected).lower())
                     page.evaluate("async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
                     boxes=header_geometry(header)
                     assert boxes['aligned'] and boxes['contained'] and boxes['fullLabel'] and not boxes['overflow'],boxes
@@ -180,7 +177,7 @@ def pending_animations(page):
         const fetchOriginal = window.fetch;
         window.fetch = function(input, ...args) {
             const path = new URL(typeof input === 'string' ? input : input.url || input.href, document.baseURI).pathname;
-            const home = /\\/animations\\/lottie_home_(white|graphite|copper)\\.json$/.test(path);
+            const home = /\\/animations\\/lottie_home_graphite\\.json$/.test(path);
             if (home) state.fetches++;
             const response = fetchOriginal.call(this, input, ...args);
             return home ? response.then(value => { state.held++; return gate.then(() => value); }) : response;
@@ -198,7 +195,7 @@ def pending_animations(page):
     link=art.locator('xpath=ancestor::a[1]')
     page.mouse.move(1,1)
     link.scroll_into_view_if_needed()
-    page.wait_for_function('__pendingIconTest.held===2 && __pendingIconTest.clears===2')
+    page.wait_for_function('__pendingIconTest.held===1 && __pendingIconTest.clears===2')
     for _ in range(3):
         link.hover();page.mouse.move(1,1)
     for _ in range(120):
@@ -206,27 +203,20 @@ def pending_animations(page):
         if link.evaluate('e=>document.activeElement===e && e.matches(":focus-visible")'): break
     else: raise AssertionError('Keyboard focus not reached')
     assert art.evaluate("e=>[...e.querySelectorAll('[data-ui-icon-rest],[data-ui-icon-hover]')].every(h=>UI.assets.isPending(h) && !UI.assets.get(h))")
-    assert page.evaluate('({fetches:__pendingIconTest.fetches,clears:__pendingIconTest.clears})')=={'fetches':2,'clears':2}
+    assert page.evaluate('({fetches:__pendingIconTest.fetches,clears:__pendingIconTest.clears})')=={'fetches':1,'clears':2}
     page.evaluate('__pendingIconTest.release()')
     page.wait_for_function("[...document.querySelectorAll('footer [data-ui-icon-animation=home] :is([data-ui-icon-rest],[data-ui-icon-hover])')].every(h=>UI.assets.get(h) && !UI.assets.isPending(h))")
     assert art.evaluate("e=>[...e.querySelectorAll('[data-ui-icon-rest],[data-ui-icon-hover]')].every(h=>h.querySelectorAll('svg').length===1)")
     print('PASS: pending footer mount survives repeated hover and keyboard focus',flush=True)
 
-def directional_theme(page):
+def sticky_theme(page):
     header,footer=fixture(page)
     def move(y):
         page.evaluate("""async y=>{scrollTo({top:y,behavior:'instant'});await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));} """,y)
         assert page.evaluate('scrollY')==y
-    def hidden():
-        return header.get_attribute('data-ui-header-hidden') is not None
-    move(22); assert not hidden()
-    move(30); assert hidden()
-    move(24); assert hidden()
-    move(17); assert not hidden()
-    move(100); assert hidden()
-    move(94); assert hidden()
-    move(87); assert not hidden()
-    move(0); assert not hidden()
+        assert abs(header.bounding_box()['y'])<=1
+        assert header.evaluate('e=>getComputedStyle(e).transform')=='none'
+    for y in (22,30,24,17,100,94,87,800,0): move(y)
     # Check the actual CSS transition, not a synthetic theme event.
     result=page.evaluate("""()=>{
         const root=document.documentElement, header=document.querySelector('[data-ui-header]');
@@ -241,10 +231,10 @@ def directional_theme(page):
     page.wait_for_function("getComputedStyle(document.documentElement).backgroundColor==='rgb(244, 240, 233)'")
     page.emulate_media(reduced_motion='reduce')
     page.wait_for_function("getComputedStyle(document.documentElement).transitionDuration.split(',').every(s=>parseFloat(s)===0)")
-    move(100); assert not hidden()
+    move(100)
     page.evaluate("UI.theme.set('dark')")
     assert page.evaluate("getComputedStyle(document.documentElement).backgroundColor")=='rgb(36, 36, 36)'
-    print('PASS: asymmetric directional header, shared shell color transitions and reduced motion',flush=True)
+    print('PASS: always-visible sticky header, shared shell color transitions and reduced motion',flush=True)
 
 def footer_return(browser):
     for width in (320,390,768,1440):
@@ -290,7 +280,8 @@ if __name__=='__main__':
             page=new_page(browser,viewport={'width':360,'height':740});compact(page,report);page.close()
         compact_geometry(browser)
         footer_return(browser)
-        page=new_page(browser,viewport={'width':1440,'height':900});directional_theme(page);page.close()
+        for width in (390,1440):
+            page=new_page(browser,viewport={'width':width,'height':900});sticky_theme(page);page.close()
         page=new_page(browser,viewport={'width':1440,'height':900});animations(page);page.close()
         page=new_page(browser,viewport={'width':1440,'height':900},reduced_motion='reduce');pending_animations(page);page.close()
         page=new_page(browser,viewport={'width':360,'height':740},java_script_enabled=False);fallback(page);page.close()

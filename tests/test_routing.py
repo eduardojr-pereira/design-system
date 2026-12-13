@@ -100,6 +100,11 @@ class RoutingTests(unittest.TestCase):
             with self.subTest(html=html), self.assertRaises(ValueError):
                 validate_links({'index.html': html}, set())
 
+    def test_retired_image_variant_attributes(self):
+        for attr in ('data-light-src', 'data-dark-src', 'data-en-src', 'data-pt-br-src'):
+            with self.subTest(attr=attr), self.assertRaises(ValueError):
+                validate_links({'index.html': f'<img {attr}="image.svg">'}, {'image.svg'})
+
     def test_duplicate_attributes_and_empty_id(self):
         for html in ('<a href="index.html" HREF="missing.html">x</a>', '<div id>', '<div id="">'):
             with self.subTest(html=html), self.assertRaises(ValueError):

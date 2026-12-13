@@ -8,11 +8,11 @@ import tempfile
 from datetime import date, datetime, timezone
 from pathlib import Path
 from catalog import load_projects, load_registry
-from landing import landing_data, landing_context, badge_paths
+from landing import landing_data, landing_context
 from institutional import institutional_cv_paths, legal_context
 from badge_catalog import load_catalog
 from project_evidence import ProjectEvidence
-from validation import fields, local_file, localized, read_json, require
+from validation import fields, local_file, read_json, require
 from presentation import open_graph_metadata, DEPENDENCIES, dictionaries, environment, head_resources, validate_bindings, register_message
 from routing import page_path, relative_href, resource_base, validate_links, validate_page_routes
 from resources import open_graph_image, _resource_paths, _copy_selected_resources, shell_images, PLOTLY_RUNTIME
@@ -32,10 +32,9 @@ def derive_plan(registry):
     return {'schema_version': 1, 'landing_content': True, 'legal': legal, 'pages': pages}
 
 
-def prepare(source, plan=None, *, complete_site=False, shared=None, palettes=None, registry=None):
+def prepare(source, plan=None, *, complete_site=False, shared=None, registry=None):
     shared = dictionaries() if shared is None else shared
     catalog = load_catalog()
-    palettes = read_json(ROOT / 'config/colormaps.json')['palettes'] if palettes is None else palettes
     registry = load_registry(source) if registry is None else registry
     plan = derive_plan(registry) if plan is None else plan
     records = {r['id']: r for r in load_projects(source, catalog, registry=registry)}
@@ -43,7 +42,7 @@ def prepare(source, plan=None, *, complete_site=False, shared=None, palettes=Non
     def inputs(record):
         ident = record['id']
         if ident not in evidence:
-            evidence[ident] = ProjectEvidence(source, record, shared=shared, palettes=palettes)
+            evidence[ident] = ProjectEvidence(source, record, shared=shared)
         return evidence[ident]
     brand = read_json(ROOT / 'config/brand.json')
     navigation = read_json(ROOT / 'config/navigation.json')
@@ -65,7 +64,7 @@ def prepare(source, plan=None, *, complete_site=False, shared=None, palettes=Non
         project = item['project']
         # The publication plan selects routes, not institutional editorial copy.
         if landing is not None and (kind == 'landing' or route in legal.values()):
-            require(item['title'] is None and item['sections'] == [], 'Institutional content belongs to EP Brand')
+            require(item['title'] is None and item['sections'] == [], 'Institutional content belongs to the Design System')
             if kind == 'landing':
                 content = {'title': landing['page_title'], 'sections': [
                     {'id': ident, 'title': None, 'paragraphs': []} for ident in nav]}
@@ -81,12 +80,11 @@ def prepare(source, plan=None, *, complete_site=False, shared=None, palettes=Non
         else:
             require(project is None, 'Only reports have a project')
             title = item['title']
-            localized(title, 'page title')
         local = {'en': {}, 'pt-BR': {}}
         def add(key, value):
             return register_message(local, key, value)
         title_key = add('content.page.title', title)
-        if kind == 'report' and records[project]['schema_version'] == 3:
+        if kind == 'report':
             require(item['sections'] == [], 'Real report sections belong to project metadata, not the site plan')
             record = records[project]
             sections = prepare_report_sections(record, local)
@@ -139,8 +137,7 @@ def _render(source, plan=None, *, complete_site=False, build_date=None):
     registry = load_registry(source)
     plan = derive_plan(registry) if plan is None else plan
     shared = dictionaries()
-    palettes = read_json(ROOT / 'config/colormaps.json')['palettes']
-    pages, brand, navigation, legal, reports, landing, records, catalog, evidence = prepare(source, plan, complete_site=complete_site, shared=shared, palettes=palettes, registry=registry)
+    pages, brand, navigation, legal, reports, landing, records, catalog, evidence = prepare(source, plan, complete_site=complete_site, shared=shared, registry=registry)
     report_routes = {item['project']: item['route'] for item in plan['pages'] if item['kind'] == 'report'}
     selected_records = [record for ident, record in records.items() if ident in report_routes]
     rendered = {}
@@ -187,14 +184,14 @@ def _render(source, plan=None, *, complete_site=False, build_date=None):
         template = 'legal' if is_legal else 'base' if kind == 'plain' else kind
         html = env.get_template('templates/' + template + '.html').render(
             brand=brand, navigation=navigation, title_key=title_key, sections=sections, open_graph=social, build_year=build_year, **extra,
-            head=head_resources(base, local, messages=messages, asset_root=brand['asset_root'], landing=kind == 'landing' and landing is not None, legal=is_legal),
+            head=head_resources(base, local, messages=messages, asset_root=brand['asset_root'], landing=kind == 'landing' and landing is not None, legal=is_legal, landing_charts=landing_plotly),
             **{key: base + path for key, path in shell_images(brand['asset_root']).items()},
             landing_href=relative_href(route, 'index.html'),
             privacy_href=relative_href(route, legal['privacy']), terms_href=relative_href(route, legal['terms']),
             report_sections=[{'label': s['label'], 'href': '#' + s.get('fragment', s['id'])} for s in sections if s.get('navigable', True)])
         validate_bindings(html, local, messages=messages)
         rendered[route] = html
-    return rendered, reports, {'landing': landing is not None, 'plotly': landing_plotly, 'badges': badge_paths(selected_records,catalog) if landing is not None else [], 'brand_data': brand, 'institutional': landing, 'cv_paths': cv_paths, 'badge_data': catalog, 'open_graph': sorted(og_images)}
+    return rendered, reports, {'landing': landing is not None, 'plotly': landing_plotly, 'brand_data': brand, 'institutional': landing, 'cv_paths': cv_paths, 'badge_data': catalog, 'open_graph': sorted(og_images)}
 
 
 def render(source, plan=None, *, complete_site=False, build_date=None):
@@ -217,14 +214,13 @@ def build(source, plan, output, *, complete_site=False, build_date=None):
             require(destination not in media,
                     f'Duplicate consumer media destination: {destination}')
             media[destination] = source_path
-    badges = landing['badges']
     report_badges = sorted(set().union(*(r['badges'] for r in reports.values())))
     plotly_runtime = landing['plotly'] or any(r['context']['charts'] for r in reports.values())
     resource_inputs = {key: landing[key] for key in ('brand_data', 'institutional', 'cv_paths', 'badge_data')}
     resource_inputs['ui_data'] = DEPENDENCIES
     resource_inputs['open_graph'] = landing['open_graph']
     # landing_data() has already validated institutional media during prepare().
-    paths = _resource_paths(plotly_runtime=plotly_runtime, landing=landing['landing'], badges=badges, report_badges=report_badges, institutional_validated=landing['landing'], **resource_inputs)
+    paths = _resource_paths(plotly_runtime=plotly_runtime, landing=landing['landing'], report_badges=report_badges, institutional_validated=landing['landing'], **resource_inputs)
     site_base = landing['brand_data']['website'] if complete_site else None
     shared_paths = {'shared/' + name for name in paths}
     require(not set(media).intersection(pages),

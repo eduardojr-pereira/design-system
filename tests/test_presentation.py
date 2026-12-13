@@ -20,11 +20,8 @@ EXTRA = '''{% import 'components/web/navigation.html' as n %}{% import 'componen
 def fixture(page, theme='dark', scripts=True, lottie=False):
     env = environment(LOCAL); projects=deepcopy(PROJECTS); msg=env.globals['message']
     projects[0]['description']=msg('content.description')
-    projects[0]['badges'][0].update(en_src=projects[0]['badges'][0]['src']+'#en',pt_br_src=projects[0]['badges'][0]['src']+'#pt-br')
     projects[0]['frames'][0]['alt']=msg('content.alt')
     projects[0]['frames'][0]['caption']=msg('content.caption')
-    projects[0]['frames'][0]['light']='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"%3E%3C/svg%3E#light'
-    projects[0]['frames'][0]['dark']='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"%3E%3C/svg%3E#dark'
     body=env.from_string(EXTRA+INTERACTIVE).render(projects=projects,areas=[{'value':'analytics','label':msg('content.area')},{'value':'python','label':'Python'}])
     load_page(page, body, theme, local=LOCAL, scripts=scripts,lottie=lottie,title='Portfolio test',title_key='content.title',css='section{margin:20px}#contact{height:1100px}')
 
@@ -44,7 +41,8 @@ def switches(page):
     page.evaluate("UI.actions.setSendState(document.querySelector('[data-ui-send]'),'success',{confirmed:true})")
     page.evaluate("window.filterEvents=0; document.addEventListener('ui:filterchange',()=>filterEvents++); UI.i18n.set('pt-BR')")
     assert page.title()=='Teste do portfólio'
-    assert page.locator('.ui-badges img').first.get_attribute('src').endswith('#pt-br')
+    assert page.locator('.ui-feature .ui-caption').get_by_text('Pandas',exact=True).count()==1
+    assert page.locator('.ui-badges img').count()==0
     assert page.locator('html').get_attribute('lang')=='pt-BR'
     assert page.locator('[data-ui-area-chip=analytics] > span:nth-child(2)').inner_text()=='Análise de dados'
     assert page.get_by_role('searchbox').input_value()=='regression'
@@ -63,7 +61,7 @@ def switches(page):
     assert page.locator('[data-ui-count]').inner_text()=='0 projetos'
     page.evaluate("UI.theme.set('light')")
     assert page.locator('html').get_attribute('data-theme')=='light'
-    assert page.locator('[data-ui-frame]').first.get_attribute('src').endswith('#light')
+    assert page.locator('[data-ui-frame]').first.get_attribute('src')==PROJECTS[0]['frames'][0]['src']
     assert page.evaluate("UI.assets.url('animations/lottie_checkbox_v1_orange.json')").endswith('/assets/animations/lottie_checkbox_v1_orange.json')
     assert page.evaluate("UI.i18n.format('shared.catalog.count',{count:1234})")=='1.234 projetos'
     assert page.evaluate("() => {try{UI.assets.url('../config/brand.json');return false}catch{return true}}")
@@ -164,7 +162,7 @@ def asset_recovery(page):
         if counts[kind]==1: route.fulfill(status=503,body='Temporary test failure')
         else: route.fallback()
     page.route('**/vendor/lottie/lottie.min.js',lambda route:fail_once(route,'runtime'))
-    page.route('**/animations/lottie_home_white.json',lambda route:fail_once(route,'source'))
+    page.route('**/animations/lottie_home_graphite.json',lambda route:fail_once(route,'source'))
     mount="UI.assets.mount(document.querySelector('#host'),{id:'checkbox'})"
     with page.expect_console_message(predicate=lambda message: 'UI animation unavailable: checkbox' in message.text):
         page.evaluate(mount)

@@ -17,7 +17,7 @@ def render(full=True):
     env=environment(LOCAL);m=env.globals['message']
     project={key:m('content.'+key) for key in ('title','category','description')}
     if full:
-        project.update(subtitle=m('content.subtitle'),licenses=[dict(src=PIXEL,label=m('content.license'),href='/license.txt')],business_context=m('content.context'),objectives=[m('content.objective')],notebook_href='/notebook/',documentation_href='/documentation/',technologies=[dict(src=PIXEL,label='Python')])
+        project.update(subtitle=m('content.subtitle'),licenses=[dict(src=PIXEL,label=m('content.license'),href='/license.txt')],business_context=m('content.context'),objectives=[m('content.objective')],notebook_href='/notebook/',documentation_href='/documentation/',technologies=[dict(label='Python')])
     slide=dict(title=project['title'],subtitle=project.get('subtitle'),description=project['description'],badges=[],frames=[],metrics=[],href='#overview')
     body=env.from_string(FIXTURE).render(project=project,slide=slide)
     validate_bindings(body,LOCAL)
@@ -35,7 +35,10 @@ def desktop(page,theme):
     assert hero.get_by_role('link',name='Code license').get_attribute('href')=='/license.txt'
     assert hero.get_by_role('link',name='Notebook').get_attribute('href')=='/notebook/'
     assert hero.get_by_role('link',name='Documentation').get_attribute('href')=='/documentation/'
-    assert hero.locator('.ui-project-hero__technologies img').count()==1
+    technologies = hero.locator('.ui-project-hero__technologies')
+    assert technologies.get_by_text('Python', exact=True).count() == 1
+    assert technologies.locator('img').count() == 0
+    assert hero.get_by_role('link',name='Code license').locator('img').count() == 1
     assert hero.locator('.ui-project-hero__context li').count()==1
     assert hero.locator('[role=tablist]').count()==0
     def style(loc): return loc.evaluate('e=>[getComputedStyle(e).fontFamily,getComputedStyle(e).fontSize,getComputedStyle(e).fontWeight,getComputedStyle(e).lineHeight]')

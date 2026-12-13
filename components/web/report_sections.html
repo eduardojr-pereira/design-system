@@ -1,4 +1,4 @@
-{# Responsibility: Compose optional report conclusions, authorized artifact previews and static references.
+{# Responsibility: Compose report sections, conclusions, static references and declared download links.
    Boundaries: Projects supply translated content, resolved URLs and safe bounded preview data. #}
 {% import 'components/web/localization.html' as t %}
 {% import 'components/web/editorial.html' as e %}
@@ -14,33 +14,6 @@
 {%- endmacro %}
 {% macro validation_summary() -%}
 <div class="ui-validation-summary"{{ motion.section(order=2) }}>{{ caller() }}</div>
-{%- endmacro %}
-{% macro artifact_explorer(id,files,level=3) -%}
-{% if files %}
-{% set groups = namespace(types=[],categories=[]) %}
-{% for file in files %}
-{% if file.type is defined and file.type.key not in groups.types|map(attribute='key')|list %}{% set groups.types = groups.types + [file.type] %}{% endif %}
-{% if file.category is defined and file.category.key not in groups.categories|map(attribute='key')|list %}{% set groups.categories = groups.categories + [file.category] %}{% endif %}
-{% endfor %}
-<div class="ui-artifact-explorer" data-ui-artifact-explorer{{ motion.section(order=2) }}>
-<div class="ui-artifact-controls">
-{% if groups.types|length > 1 %}<div class="ui-artifact-types" data-ui-artifact-filter data-ui-filter="artifact-type" role="group" aria-label="{{ t.value(message('shared.artifacts.types')) }}"{{ t.binding(message('shared.artifacts.types'),'aria-label') }} hidden>{% for type in groups.types %}{{ n.filter_button(type,type.key,loop.first,files|selectattr('type','defined')|selectattr('type.key','equalto',type.key)|list|length) }}{% endfor %}</div>{% endif %}
-{{ d.search_control(id,message('shared.artifacts.search'),message('shared.artifacts.close_search'),message('shared.artifacts.placeholder')) }}
-</div>
-{% if groups.categories|length > 1 %}<div class="ui-artifact-categories" data-ui-artifact-filter data-ui-filter="artifact-category" role="group" aria-label="{{ t.value(message('shared.artifacts.categories')) }}"{{ t.binding(message('shared.artifacts.categories'),'aria-label') }} hidden>{{ n.filter_button(message('shared.catalog.all'),'all',true) }}{% for category in groups.categories %}{{ n.filter_button(category,category.key) }}{% endfor %}</div>{% endif %}
-<div class="ui-artifact-layout ui-editorial-grid">
-<div class="ui-artifact-list"><ul>{% for file in files %}<li data-ui-artifact-item data-ui-artifact-type="{{ file.type.key if file.type is defined else '' }}" data-ui-artifact-category="{{ file.category.key if file.category is defined else '' }}" data-search="{{ search_text([file.name,file.path|default(file.name),file.format,file.title|default(none),file.label|default(none),file.type|default(none),file.category|default(none)]) }}"><a class="ui-artifact-link" href="#{{ id }}-file-{{ loop.index }}" data-ui-artifact-select><span class="ui-artifact-list-copy"><span{{ t.binding(file.title|default(file.name)) }}>{{ t.value(file.title|default(file.name)) }}</span><small class="ui-caption">{{ file.name }}</small></span><span class="ui-artifact-format">{{ file.format }}</span></a></li>{% endfor %}</ul><p role="status" data-ui-artifact-empty hidden{{ t.binding(message('shared.artifacts.empty')) }}>{{ t.value(message('shared.artifacts.empty')) }}</p></div>
-<div class="ui-artifact-previews">{% for file in files %}<section id="{{ id }}-file-{{ loop.index }}" class="ui-artifact-preview" data-ui-artifact-preview aria-labelledby="{{ id }}-name-{{ loop.index }}"><div class="ui-artifact-heading"><p class="ui-eyebrow ui-artifact-path">{{ file.path|default(file.name) }}</p>{{ e.content_heading(file.title|default(file.name),level=level,analytical=true,id=id+'-name-'+loop.index|string) }}{% if file.label %}<p class="ui-body-text"{{ t.binding(file.label) }}>{{ t.value(file.label) }}</p>{% endif %}</div>
-{% if file.kind == 'image' %}<img class="ui-artifact-image" src="{{ file.href }}" alt="{{ t.value(file.title|default(file.name)) }}"{{ t.binding(file.title|default(file.name),'alt') }} loading="lazy" decoding="async" data-ui-artifact-image><p data-ui-image-error hidden{{ t.binding(message('shared.artifacts.unavailable')) }}>{{ t.value(message('shared.artifacts.unavailable')) }}</p>
-{% elif file.kind == 'text' %}<pre class="ui-artifact-text" tabindex="0" aria-labelledby="{{ id }}-name-{{ loop.index }}">{{ file.text }}</pre>
-{% elif file.kind == 'csv' %}{{ a.data_table(message('shared.artifacts.preview'),file.columns,file.rows,editorial=false) }}
-{% else %}<p{{ t.binding(message('shared.artifacts.unavailable')) }}>{{ t.value(message('shared.artifacts.unavailable')) }}</p>{% endif %}
-{% if file.truncated %}<p class="ui-artifact-note"{{ t.binding(message('shared.artifacts.truncated')) }}>{{ t.value(message('shared.artifacts.truncated')) }}</p>{% endif %}
-<a class="ui-link ui-underline" href="{{ file.href }}" download aria-labelledby="{{ id }}-download-{{ loop.index }} {{ id }}-name-{{ loop.index }}"><span id="{{ id }}-download-{{ loop.index }}"{{ t.binding(message('shared.artifacts.download')) }}>{{ t.value(message('shared.artifacts.download')) }}</span>{{ n.arrow('download') }}</a>
-</section>{% endfor %}</div></div></div>{% endif %}
-{%- endmacro %}
-{% macro outputs(descriptor,files,level=2,navigable=none) -%}
-{% if files %}{% call section(dict(descriptor,description=descriptor.description or 'shared.artifacts.description'),level,navigable) %}{{ artifact_explorer(descriptor.fragment|default(descriptor.id),files,level+1) }}{% endcall %}{% endif %}
 {%- endmacro %}
 {% macro beyond_results(id,limitations=none,next_steps=none,level=3) -%}
 {% if limitations or next_steps %}
@@ -76,4 +49,12 @@
 {% if sources %}<div class="ui-reference-group">{{ e.content_heading(message('shared.references.data_source'),level=level+1,analytical=true) }}{% for source in sources %}<div class="ui-reference-source">{{ n.diagonal(source.label,source.href,accent=false) }}{% if source.description %}<p class="ui-body-text"{{ t.binding(source.description) }}>{{ t.value(source.description) }}</p>{% endif %}{{ b.badges(source.licenses|default([],true)) }}{% if source.note %}<p class="ui-caption"{{ t.binding(source.note) }}>{{ t.value(source.note) }}</p>{% endif %}{% if source.overview %}{{ e.content_heading(message('shared.references.dataset_overview'),level=level+2) }}{{ a.metrics(source.overview,compact=true,balanced=true) }}{% endif %}</div>{% endfor %}</div>{% endif %}
 {% if topics %}<div class="ui-reference-group ui-reference-group--technical">{{ e.content_heading(message('shared.references.technical'),level=level+1,analytical=true) }}<ul class="ui-reference-topics">{% for topic in topics %}<li>{{ n.diagonal(topic.label,topic.href,accent=false) }}</li>{% endfor %}</ul></div>{% endif %}
 </div>{% if methods %}<div class="ui-reference-methods"{{ motion.section(order=3) }}>{{ b.method_badges(methods) }}</div>{% endif %}{% endcall %}{% endif %}
+{%- endmacro %}
+
+{% macro artifact_links(artifacts, paths) -%}
+{% call a.prose() %}
+<ul>
+{% for file in artifacts if file.path in paths %}<li><a class="ui-link ui-underline" href="{{ file.href }}" download><span{{ t.binding(file.title|default(file.name)) }}>{{ t.value(file.title|default(file.name)) }}</span> ({{ file.format }}) {{ n.arrow('download') }}</a>{% if file.label %}<p{{ t.binding(file.label) }}>{{ t.value(file.label) }}</p>{% endif %}</li>{% endfor %}
+</ul>
+{% endcall %}
 {%- endmacro %}

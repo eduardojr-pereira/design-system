@@ -130,7 +130,7 @@ def open_graph_metadata(brand, route, title, description, image):
     }
 
 
-def head_resources(resource_base, local=None, scripts=True, *, messages=None, asset_root=None, landing=False, legal=False):
+def head_resources(resource_base, local=None, scripts=True, *, messages=None, asset_root=None, landing=False, legal=False, landing_charts=True):
     """Resolve canonical resources at one base; the builder owns that base."""
     base = resource_base.rstrip('/') + '/'
     if asset_root is None:
@@ -143,7 +143,12 @@ def head_resources(resource_base, local=None, scripts=True, *, messages=None, as
         if enabled:
             for kind in conditional:
                 conditional[kind].extend(DEPENDENCIES['conditional'][name][kind])
-    tags.extend(Markup('<link rel="stylesheet" href="{}">').format(escape(base + name)) for name in DEPENDENCIES['styles'] + conditional['styles'])
+    omitted = set()
+    if landing or legal:
+        omitted.add('styles/report_sections.css')
+    if legal or (landing and not landing_charts):
+        omitted.update(('styles/plotly.css', 'scripts/plotly.js'))
+    tags.extend(Markup('<link rel="stylesheet" href="{}">').format(escape(base + name)) for name in DEPENDENCIES['styles'] + conditional['styles'] if name not in omitted)
     if scripts:
-        tags.extend(Markup('<script defer src="{}"></script>').format(escape(base + name)) for name in DEPENDENCIES['defer_scripts'] + conditional['defer_scripts'])
+        tags.extend(Markup('<script defer src="{}"></script>').format(escape(base + name)) for name in DEPENDENCIES['defer_scripts'] + conditional['defer_scripts'] if name not in omitted)
     return Markup('\n').join(tags)

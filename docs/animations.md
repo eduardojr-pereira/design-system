@@ -22,7 +22,7 @@
 
 ### Overview
 
-EP animation integration and adaptations: Eduardo Junior Pereira. The reported source of third-party animations is LottieFiles; Award and Search-to-X retain the verified useAnimations MIT source. Other individual source pages have not been verified. The canonical runtime registry is `config/ui.json`; it declares 12 identities and 32 JSON files.
+EP animation integration and adaptations: Eduardo Junior Pereira. The reported source of third-party animations is LottieFiles; Award and Search-to-X retain the verified useAnimations MIT source. Other individual source pages have not been verified. The canonical runtime registry is `config/ui.json`; it declares 12 identities and 12 JSON files.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -40,7 +40,7 @@ EP animation integration and adaptations: Eduardo Junior Pereira. The reported s
 | `checkbox` | LottieFiles — reported source; EP adaptation/integration | Individual source page and license not verified. |
 | `initials` | LottieFiles — reported source; EP adaptation/integration | Individual source page and license not verified. |
 | `home` | LottieFiles — reported source; EP adaptation/integration | Individual source page and license not verified. |
-| `award` | [useAnimations](https://github.com/useAnimations/react-useanimations/blob/f7af6f53f6f1a97486ad95756b281a34e9f7c670/icons/award.json) — MIT; EP colour adaptation | All three variants differ from upstream only in static RGB values; original motion credited to useAnimations. |
+| `award` | [useAnimations](https://github.com/useAnimations/react-useanimations/blob/f7af6f53f6f1a97486ad95756b281a34e9f7c670/icons/award.json) — MIT; EP colour adaptation | The retained graphite file and former colour variants differ from upstream only in static RGB values; original motion credited to useAnimations. |
 | `projects` | LottieFiles — reported source; EP adaptation/integration | Individual source page and license not verified. |
 | `about` | LottieFiles — reported source; EP adaptation/integration | Individual source page and license not verified. |
 | `gmail` | LottieFiles — reported source; EP adaptation/integration | Individual license not verified; trademark rights separate. |
@@ -48,7 +48,7 @@ EP animation integration and adaptations: Eduardo Junior Pereira. The reported s
 | `linkedin` | LottieFiles — reported source; EP adaptation/integration | Individual license not verified; trademark rights separate. |
 | `discord` | LottieFiles — reported source; EP adaptation/integration | Individual license not verified; trademark rights separate. |
 | `knowledge` | LottieFiles — reported source; EP adaptation/integration | Individual source page and license not verified. |
-| `search_to_x` | [useAnimations](https://github.com/useAnimations/react-useanimations/blob/f7af6f53f6f1a97486ad95756b281a34e9f7c670/icons/searchToX.json) — MIT; EP colour adaptation | All three variants differ from upstream only in static RGB values; original motion credited to useAnimations. |
+| `search_to_x` | [useAnimations](https://github.com/useAnimations/react-useanimations/blob/f7af6f53f6f1a97486ad95756b281a34e9f7c670/icons/searchToX.json) — MIT; EP colour adaptation | The retained graphite file and former colour variants differ from upstream only in static RGB values; original motion credited to useAnimations. |
 
 </details>
 
@@ -60,7 +60,7 @@ EP animation integration and adaptations: Eduardo Junior Pereira. The reported s
 
 ### Licensing and integration
 
-The Lottie-web runtime (MIT) is separate from animation artwork. Do not infer an artwork license from an exporter or player. The six useAnimations variants retain the upstream notice in [global third-party notices](../LICENSE.md#third-party-notices). No JSON asset, timing, scale, geometry or colour is altered by this documentation.
+The Lottie-web runtime (MIT) is separate from animation artwork. Do not infer an artwork license from an exporter or player. Both retained useAnimations animations retain the upstream notice in [global third-party notices](../LICENSE.md#third-party-notices). No JSON asset, timing, scale, geometry or colour is altered by this documentation.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

@@ -12,7 +12,6 @@
     let observer;
     let locale = root.lang;
     const scrolls = new Map();
-    const subscribers = new Set();
     const position = el => el === document ? scrollY : el.scrollTop;
     const scrollRoot = el => el.closest('[data-ui-scroll-root]') || document;
     function track(el) {
@@ -25,7 +24,6 @@
         const record=track(el), y=position(el), delta=y-record.y;
         if (!delta) return;
         Object.assign(record,{y,direction:Math.sign(delta),fast:Math.abs(delta)>innerHeight*.6,time:performance.now()});
-        for (const listener of subscribers) listener(el,delta,y);
     }
     track(document);
     document.addEventListener('scroll',onScroll,{capture:true,passive:true});
@@ -176,9 +174,9 @@
     window.addEventListener('blur',releasePointer);
     window.addEventListener('pagehide',releasePointer);
     document.addEventListener('focusin',e=>revealPath(e.target));
-    document.addEventListener('hashchange',revealHash);
+    window.addEventListener('hashchange',revealHash);
     document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(a){try{revealPath(document.getElementById(decodeURIComponent(a.hash.slice(1))));}catch(_){}}},true);
     reduced.addEventListener('change',e=>{if(e.matches){stop();return;}if(!('IntersectionObserver' in window)||document.readyState==='loading')return;document.querySelectorAll(selector).forEach(el=>show(el));active=true;root.setAttribute('data-ui-motion','active');initialize(true);});
     window.UI ??= {};
-    window.UI.motion=Object.freeze({observeVisibility,subscribeScroll(listener){document.querySelectorAll('[data-ui-scroll-root]').forEach(track);subscribers.add(listener);return()=>subscribers.delete(listener);}});
+    window.UI.motion=Object.freeze({observeVisibility});
 })();
