@@ -17,7 +17,7 @@ def check(source):
         schema = read_json(path)
         Draft202012Validator.check_schema(schema)
         schemas[path.name.removesuffix('.schema.json')] = Draft202012Validator(schema)
-    expected = {'registry','project','site_plan','project_translations','chart'}
+    expected = {'registry','project','site_plan','project_translations'}
     if set(schemas) != expected:
         raise ValueError('Unexpected formal schema inventory')
     checked=[]
@@ -36,17 +36,23 @@ def check(source):
         meta_path=local_file(source,record['source_path']+'/project.json')
         project=meta_path.parent
         meta=verify('project',meta_path)
-        if meta['schema_version']==3:
-            verify('project_translations',local_file(project,'translations.json'))
-            for chart in meta['report']['charts']:
-                verify('chart',local_file(project,chart['path']))
+        verify('project_translations',local_file(project,'translations.json'))
+        for chart in meta['report']['charts']:
+            from plotly.graph_objects import Figure
+            en = local_file(project, chart['path'])
+            pt = local_file(project, (Path(chart['path']).parent / 'pt-BR' / en.name).as_posix())
+            for file in (en, pt):
+                figure = read_json(file)
+                if not isinstance(figure, dict) or set(figure) != {'data', 'layout'}:
+                    raise ValueError('Expected native Plotly figure: ' + str(file))
+                Figure(figure)
+                checked.append(str(file))
     # Negative structural controls. Cross-file semantics remain in domain validators.
     negative_controls = [('registry',{'schema_version':1,'projects':[]}),
                          ('project',{'schema_version':3}),
+                         ('project',{'schema_version':1,'name':{'en':'Legacy','pt-BR':'Legado'},'description':{'en':'Legacy','pt-BR':'Legado'},'topic_ids':[],'technologies':[],'documentation':{'en':'README.md','pt-BR':'README.pt-BR.md'},'notebook':None}),
                          ('site_plan',{'schema_version':1,'legal':{},'pages':[]}),
-                         ('project_translations',{'en':{'content.title':'x'},'pt-BR':{'content.title':'x'}}),
-                         ('chart',{'figure':{},'translations':{},'colors':[],'palette':None}),
-                         ('chart',{'figure':{'data':[]},'translations':{},'colors':[],'palette':None,'config':[]})]
+                         ('project_translations',{'en':{'content.title':'x'},'pt-BR':{'content.title':'x'}})]
     for schema, data in negative_controls:
         if schemas[schema].is_valid(data):
             raise ValueError('Schema accepted malformed control: '+schema)

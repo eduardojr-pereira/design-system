@@ -97,21 +97,17 @@ class ValidationTests(unittest.TestCase):
     def test_config_consumers_reject_duplicate_keys(self):
         from badge_catalog import load_catalog
         import presentation
-        from plotly_presentation import chart_payload
         config=self.root/'config'; config.mkdir()
         (config/'badges.json').write_text('{"entries":[],"entries":[]}',encoding='utf-8')
         (config/'translations.json').write_text('{"en":{},"en":{},"pt-BR":{}}',encoding='utf-8')
-        (config/'colormaps.json').write_text('{"palettes":{},"palettes":{}}',encoding='utf-8')
         with self.assertRaisesRegex(ValueError,'Duplicate JSON key'):
             load_catalog(self.root)
         with patch.object(presentation,'ROOT',self.root):
             with self.assertRaisesRegex(ValueError,'Duplicate JSON key'):
                 presentation.dictionaries()
-        with self.assertRaisesRegex(ValueError,'Duplicate JSON key'):
-            chart_payload('chart',{'data':[],'layout':{}},root=self.root)
 
     def test_direct_ownership(self):
-        expected={'catalog':{'fields','local_file','localized','read_json','require'},'builder':{'fields','local_file','localized','read_json','require'},'resources':{'fields','local_file','read_json','require'},'presentation':{'LOCALES','read_json','localized','require'},'badge_catalog':{'read_json'},'plotly_presentation':{'read_json'},'render_badges':{'require'}}
+        expected={'catalog':{'fields','local_file','localized','read_json','require'},'builder':{'fields','local_file','read_json','require'},'resources':{'fields','local_file','read_json','require'},'presentation':{'LOCALES','read_json','localized','require'},'badge_catalog':{'read_json'},'project_evidence':{'fields','local_file','read_json','require'}}
         for module,names in expected.items():
             tree=ast.parse((ROOT/'tools'/f'{module}.py').read_text(encoding='utf-8'))
             direct={a.name for n in ast.walk(tree) if isinstance(n,ast.ImportFrom) and n.module=='validation' for a in n.names}

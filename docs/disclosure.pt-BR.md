@@ -40,7 +40,7 @@ Consulte [seções de relatório](report_sections.pt-BR.md) para o comportamento
 
 Consumidores indexados podem definir `--ui-disclosure-duration` em seu contêiner para sincronizar a reprodução de Search-to-X com a transição do layout; o padrão permanece `--ui-duration-link`. A seleção obrigatória e a seleção exclusiva nativa opcional usam o mesmo controlador compartilhado.
 
-`search_control(..., editorial=true)` utiliza a primitiva canônica `.ui-field` / `.ui-field__control` em `styles/fields.css`, com o sublinhado compartilhado exclusivo de foco e seleção nativa de texto de alto contraste. Contact utiliza a mesma primitiva com variáveis contextuais de cor e espaçamento; nem a busca, nem a validação ou o envio específicos de Contact pertencem a essa folha de estilos. A apresentação padrão da busca de artefatos permanece inalterada.
+`search_control(..., editorial=true)` utiliza a primitiva canônica `.ui-field` / `.ui-field__control` em `styles/links.css`, com o sublinhado compartilhado exclusivo de foco e seleção nativa de texto de alto contraste. Contact utiliza a mesma primitiva com variáveis contextuais de cor e espaçamento; nem a busca, nem a validação ou o envio específicos de Contact pertencem a essa folha de estilos. A apresentação padrão da busca de artefatos permanece inalterada.
 
 `indexed_item(..., color_token=...)` vincula opcionalmente a arte Search-to-X existente a um token de cor semântica selecionado pelo consumidor; `inactive_color_token` seleciona opcionalmente uma cor distinta para a arte inativa. Aplicam-se os tokens padrão e o comportamento nativo dos expansíveis. A arte usa o player e o estado de preferências compartilhados.
 

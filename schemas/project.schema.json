@@ -1,282 +1,125 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Technical fixture and project metadata",
-  "oneOf": [
-    {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": 1
-        },
-        "name": {
-          "$ref": "#/$defs/localized"
-        },
-        "description": {
-          "$ref": "#/$defs/localized"
-        },
-        "technologies": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "uniqueItems": true
-        },
-        "documentation": {
-          "$ref": "#/$defs/localized"
-        },
-        "notebook": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "topic_ids": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
-          },
-          "uniqueItems": true
-        }
-      },
-      "required": [
-        "schema_version",
-        "name",
-        "description",
-        "topic_ids",
-        "technologies",
-        "documentation",
-        "notebook"
-      ],
-      "additionalProperties": false
+  "title": "Project metadata",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 3
     },
-    {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "const": 3
+    "description": {
+      "$ref": "#/$defs/editorial_reference"
+    },
+    "technologies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "documentation": {
+      "$ref": "#/$defs/localized"
+    },
+    "notebook": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
         },
-        "description": {
-          "$ref": "#/$defs/editorial_reference"
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "translation_namespace": {
+      "allOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
         },
-        "technologies": {
-          "type": "array",
-          "items": {
+        {
+          "not": {
+            "enum": [
+              "page",
+              "section",
+              "project",
+              "landing"
+            ]
+          }
+        }
+      ]
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
             "type": "string",
-            "minLength": 1
+            "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$",
+            "not": {
+              "const": "top"
+            }
           },
-          "uniqueItems": true
-        },
-        "documentation": {
-          "$ref": "#/$defs/localized"
-        },
-        "notebook": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "translation_namespace": {
-          "allOf": [
-            {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
-            },
-            {
-              "not": {
-                "enum": [
-                  "page",
-                  "section",
-                  "project",
-                  "landing"
-                ]
-              }
-            }
-          ]
-        },
-        "sections": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$",
-                "not": {
-                  "const": "top"
-                }
-              },
-              "label": {
+          "label": {
+            "$ref": "#/$defs/editorial_reference"
+          },
+          "title": {
+            "anyOf": [
+              {
                 "$ref": "#/$defs/editorial_reference"
               },
-              "title": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/editorial_reference"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "description": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/editorial_reference"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ]
-              },
-              "navigable": {
-                "type": "boolean",
-                "default": true
+              {
+                "type": "null"
               }
-            },
-            "required": [
-              "id",
-              "label"
-            ],
-            "additionalProperties": false
+            ]
           },
-          "minItems": 1
-        },
-        "report": {
-          "type": "object",
-          "properties": {
-            "files": {
-              "type": "array",
-              "items": {
-                "oneOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "path": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "role": {
-                        "enum": [
-                          "artifact",
-                          "asset",
-                          "script",
-                          "style"
-                        ]
-                      },
-                      "label": {
-                        "anyOf": [
-                          {
-                            "type": "string",
-                            "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      }
-                    },
-                    "required": [
-                      "path",
-                      "role"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "path": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "role": {
-                        "const": "artifact"
-                      },
-                      "label": {
-                        "anyOf": [
-                          {
-                            "type": "string",
-                            "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "title": {
-                        "type": "string",
-                        "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
-                      },
-                      "type": {
-                        "type": "string",
-                        "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
-                      },
-                      "category": {
-                        "type": "string",
-                        "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
-                      }
-                    },
-                    "required": [
-                      "path",
-                      "role",
-                      "title",
-                      "type"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "path": {
-                        "type": "string",
-                        "pattern": "^outputs/.*\\.(csv|json)$"
-                      },
-                      "role": {
-                        "const": "evidence"
-                      },
-                      "label": {
-                        "type": "null"
-                      }
-                    },
-                    "required": ["path", "role"],
-                    "additionalProperties": false
-                  }
-                ]
+          "description": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/editorial_reference"
+              },
+              {
+                "type": "null"
               }
-            },
-            "chart_fallback": {
-              "type": "string",
-              "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
-            },
-            "charts": {
-              "type": "array",
-              "items": {
+            ]
+          },
+          "navigable": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "report": {
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
                 "type": "object",
                 "properties": {
-                  "id": {
-                    "type": "string",
-                    "minLength": 1
-                  },
                   "path": {
                     "type": "string",
                     "minLength": 1
                   },
-                  "label": {
-                    "type": "string",
-                    "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+                  "role": {
+                    "enum": [
+                      "artifact",
+                      "asset",
+                      "script",
+                      "style"
+                    ]
                   },
-                  "fallback": {
+                  "label": {
                     "anyOf": [
                       {
                         "type": "string",
@@ -289,151 +132,263 @@
                   }
                 },
                 "required": [
-                  "id",
                   "path",
-                  "label"
+                  "role"
                 ],
                 "additionalProperties": false
-              }
-            },
-            "badges": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
               },
-              "uniqueItems": true
-            },
-            "metrics": {
-              "type": "object",
-              "propertyNames": {
-                "type": "string",
-                "pattern": "^content\\.[a-z0-9]+(?:_[a-z0-9]+)*(?:\\.[a-z][a-z0-9]*(?:_[a-z0-9]+)*)+$"
-              },
-              "additionalProperties": {
-                "$ref": "#/$defs/metric"
-              }
-            },
-            "license_exceptions": {
-              "type": "object",
-              "properties": {
-                "mit": {
-                  "type": "string",
-                  "pattern": "\\S"
-                },
-                "cc_by_nc_4_0": {
-                  "type": "string",
-                  "pattern": "\\S"
-                }
-              },
-              "required": [],
-              "additionalProperties": false
-            }
-          },
-          "required": [
-            "files",
-            "charts",
-            "badges"
-          ],
-          "if": {
-            "not": {"required": ["chart_fallback"]}
-          },
-          "then": {
-            "properties": {
-              "charts": {"items": {"required": ["fallback"]}}
-            }
-          },
-          "additionalProperties": false
-        },
-        "showcase": {
-          "type": "object",
-          "properties": {
-            "frames": {
-              "type": "array",
-              "items": {
+              {
                 "type": "object",
                 "properties": {
-                  "chart": {
+                  "path": {
                     "type": "string",
                     "minLength": 1
                   },
-                  "caption": {
-                    "type": "string",
-                    "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
-                  }
-                },
-                "required": [
-                  "chart",
-                  "caption"
-                ],
-                "additionalProperties": false
-              },
-              "minItems": 1
-            },
-            "metrics": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
+                  "role": {
+                    "const": "artifact"
+                  },
                   "label": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "title": {
                     "type": "string",
                     "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
                   },
-                  "metric": {
+                  "type": {
                     "type": "string",
-                    "pattern": "^content\\.[a-z0-9]+(?:_[a-z0-9]+)*(?:\\.[a-z][a-z0-9]*(?:_[a-z0-9]+)*)+$"
+                    "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+                  },
+                  "category": {
+                    "type": "string",
+                    "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
                   }
                 },
                 "required": [
-                  "label",
-                  "metric"
+                  "path",
+                  "role",
+                  "title",
+                  "type"
                 ],
                 "additionalProperties": false
               },
-              "minItems": 1
-            }
-          },
-          "required": [
-            "frames",
-            "metrics"
-          ],
-          "additionalProperties": false
+              {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^outputs/.*\\.(csv|json)$"
+                  },
+                  "role": {
+                    "const": "evidence"
+                  },
+                  "label": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "path",
+                  "role"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
         },
-        "topic_ids": {
+        "chart_fallback": {
+          "type": "string",
+          "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+        },
+        "charts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+              },
+              "fallback": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "path",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "badges": {
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+            "minLength": 1
           },
           "uniqueItems": true
         },
-        "title": {
-          "$ref": "#/$defs/editorial_reference"
+        "metrics": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^content\\.[a-z0-9]+(?:_[a-z0-9]+)*(?:\\.[a-z][a-z0-9]*(?:_[a-z0-9]+)*)+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/metric"
+          }
         },
-        "subtitle": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/editorial_reference"
+        "license_exceptions": {
+          "type": "object",
+          "properties": {
+            "mit": {
+              "type": "string",
+              "pattern": "\\S"
             },
-            {
-              "type": "null"
+            "cc_by_nc_4_0": {
+              "type": "string",
+              "pattern": "\\S"
             }
-          ]
+          },
+          "required": [],
+          "additionalProperties": false
         }
       },
       "required": [
-        "schema_version",
-        "description",
-        "topic_ids",
-        "technologies",
-        "translation_namespace",
-        "sections",
-        "report",
-        "title"
+        "files",
+        "charts",
+        "badges"
+      ],
+      "if": {
+        "not": {
+          "required": [
+            "chart_fallback"
+          ]
+        }
+      },
+      "then": {
+        "properties": {
+          "charts": {
+            "items": {
+              "required": [
+                "fallback"
+              ]
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "showcase": {
+      "type": "object",
+      "properties": {
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "chart": {
+                "type": "string",
+                "minLength": 1
+              },
+              "caption": {
+                "type": "string",
+                "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+              }
+            },
+            "required": [
+              "chart",
+              "caption"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
+              },
+              "metric": {
+                "type": "string",
+                "pattern": "^content\\.[a-z0-9]+(?:_[a-z0-9]+)*(?:\\.[a-z][a-z0-9]*(?:_[a-z0-9]+)*)+$"
+              }
+            },
+            "required": [
+              "label",
+              "metric"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "frames",
+        "metrics"
       ],
       "additionalProperties": false
+    },
+    "topic_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "title": {
+      "$ref": "#/$defs/editorial_reference"
+    },
+    "subtitle": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/editorial_reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
+  },
+  "required": [
+    "schema_version",
+    "description",
+    "topic_ids",
+    "technologies",
+    "translation_namespace",
+    "sections",
+    "report",
+    "title"
   ],
+  "additionalProperties": false,
   "$defs": {
     "localized": {
       "type": "object",

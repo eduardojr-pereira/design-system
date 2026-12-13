@@ -57,8 +57,3 @@
     .ui-legal__intro .ui-project-title { font-size: clamp(1.5rem, 4vw, 2rem); }
     .ui-legal__intro .ui-section-heading__description { display: none; }
 }
-
-/* Expand the internal reading viewport when its external header hides. */
-:root[data-ui-legal] .ui-header[data-ui-enhanced] { --ui-header-transform-duration:0ms; }
-:root[data-ui-legal] .ui-header[data-ui-header-hidden]:not(:focus-within):not(:has(details[open])) { margin-block-end:calc(-1 * var(--ui-sticky-offset)); }
-@media(prefers-reduced-motion:reduce) { :root[data-ui-legal] .ui-header[data-ui-header-hidden] { margin-block-end:0; transform:none; } }

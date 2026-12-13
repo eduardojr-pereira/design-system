@@ -38,8 +38,5 @@
     .ui-header__toggle:has([data-ui-lottie-ready]) .ui-header__menu-fallback { visibility:visible; }
 }
 
-/* Directional header; normal sticky geometry stays allocated. */
-.ui-header[data-ui-enhanced] { transition:transform var(--ui-header-transform-duration,var(--ui-duration-header-motion)) var(--ui-ease-editorial),var(--ui-transition-theme); }
-.ui-header[data-ui-header-hidden]:not(:focus-within):not(:has(details[open])) { transform:translateY(-100%); }
-.ui-header:focus-within,.ui-header:has(details[open]) { transform:none; --ui-header-transform-duration:0ms; }
-@media(prefers-reduced-motion:reduce) { .ui-header[data-ui-header-hidden] { transform:none; } }
+/* Keep theme transitions without translating the sticky header. */
+.ui-header[data-ui-enhanced] { transition:var(--ui-transition-theme); }

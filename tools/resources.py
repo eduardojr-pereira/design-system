@@ -90,12 +90,12 @@ def open_graph_paths(root, brand, selected):
     return result
 
 
-def resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=(), report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None, open_graph=()):
+def resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None, open_graph=()):
     """Select resources with independent validation for public callers."""
-    return _resource_paths(root, plotly_runtime=plotly_runtime, landing=landing, badges=badges, report_badges=report_badges, brand_data=brand_data, institutional=institutional, cv_paths=cv_paths, badge_data=badge_data, ui_data=ui_data, open_graph=open_graph)
+    return _resource_paths(root, plotly_runtime=plotly_runtime, landing=landing, report_badges=report_badges, brand_data=brand_data, institutional=institutional, cv_paths=cv_paths, badge_data=badge_data, ui_data=ui_data, open_graph=open_graph)
 
 
-def _resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=(), report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None, open_graph=(), institutional_validated=False):
+def _resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None, open_graph=(), institutional_validated=False):
     """Internal selection; only the Builder may reuse validated landing media."""
     require(not institutional_validated or (landing and institutional is not None),
             "Validated institutional media requires prepared landing content")
@@ -117,7 +117,7 @@ def _resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=()
     lottie = ui['lottie']
     runtime = [lottie['runtime'], ui['plotly']['locale']]
     for spec in lottie['animations'].values():
-        runtime.extend([spec['file']] if 'file' in spec else spec['variants'].values())
+        runtime.append(spec['file'])
     paths.extend(shell_images(asset).values())
     paths.extend(open_graph_paths(root, brand, open_graph))
     for name in runtime:
@@ -144,14 +144,8 @@ def _resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=()
         paths.extend(sorted(data['media'].values()) if institutional_validated
                      else institutional_media_paths(root, data))
         paths.extend((institutional_cv_paths(root, data) if cv_paths is None else cv_paths).values())
-        permitted = {e[k] for e in (load_catalog(root) if badge_data is None else badge_data)['entries'] if e['category'] == 'technologies' for k in ('path','monochrome_path')}
-        if not set(badges).issubset(permitted):
-            raise ValueError('Unexpected landing badge')
-        paths.extend(badges)
-    elif badges:
-        raise ValueError('Landing badge selection requires landing content')
     if report_badges:
-        permitted = {e[k] for e in (load_catalog(root) if badge_data is None else badge_data)['entries'] for k in ('path','monochrome_path')}
+        permitted = {e['path'] for e in (load_catalog(root) if badge_data is None else badge_data)['entries'] if e['category'] == 'licenses'}
         if not set(report_badges).issubset(permitted):
             raise ValueError('Unexpected report badge')
         paths.extend(report_badges)
@@ -160,13 +154,6 @@ def _resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, badges=()
         local_file(root, name)
     return result
 
-
-def copy_resources(output, root=ROOT, paths=None, *, plotly_runtime=False, landing=False, badges=(), report_badges=(), brand_data=None, institutional=None, cv_paths=None, badge_data=None, ui_data=None, open_graph=()):
-    allowed = resource_paths(root, plotly_runtime=plotly_runtime, landing=landing, badges=badges, report_badges=report_badges, brand_data=brand_data, institutional=institutional, cv_paths=cv_paths, badge_data=badge_data, ui_data=ui_data, open_graph=open_graph)
-    paths = allowed if paths is None else list(paths)
-    if len(paths) != len(set(paths)) or not set(paths).issubset(allowed):
-        raise ValueError("Unexpected or duplicate canonical resource")
-    return _copy_selected_resources(output, root, paths)
 
 
 def _copy_selected_resources(output, root, paths):

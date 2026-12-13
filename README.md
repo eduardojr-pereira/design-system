@@ -48,7 +48,7 @@ See the [identity and typography tokens](./styles/foundations.css).
 <details>
 <summary><strong>Animation Library</strong></summary>
 
-The library contains 12 identities and 32 JSON files registered in [config/ui.json](./config/ui.json). The table distinguishes applications and artwork available in the library.
+The library contains 12 identities and 12 JSON files registered in [config/ui.json](./config/ui.json). The table distinguishes applications and artwork available in the library.
 
 | Animation | Application |
 |---|---|
@@ -65,37 +65,14 @@ The library contains 12 identities and 32 JSON files registered in [config/ui.js
 | [Checkbox](./assets/animations/lottie_checkbox_v1_orange.json) | Checkbox control artwork |
 | [Initials](./assets/animations/lottie_initials.json) | Institutional initials artwork |
 
-**Colour variants:** ten identities have Graphite, White and Copper versions; Checkbox and Initials have one file each. Links for variant-based animations point to the graphite version; all versions are in [assets/animations/](./assets/animations/). Authorship and provenance: [technical documentation](./docs/animations.md).
+**Colour variants:** one JSON per identity; ten use runtime graphite, white and copper recolouring. Checkbox and Initials retain their original files. Authorship and provenance: [technical documentation](./docs/animations.md).
 
 </details>
 
 <details>
 <summary><strong>Badge Library</strong></summary>
 
-110 SVGs: 55 definitions (44 technologies, 5 licences and 6 statuses), each with a colour and monochrome variant. Reports use Topic text links and informational Method tags. Generator: [`render_badges.py`](./tools/render_badges.py). [Documentation](./docs/badges.md).
-
-</details>
-
-<a id="ep-analytical-colour-system"></a>
-
-<details>
-<summary><strong>Colour System</strong></summary>
-
-Choose the class according to data semantics, then the appropriate representation and contrast.
-
-| Name | Class | Palette |
-|---|---|---|
-| EP Muted Pastel | Categorical<br><sub>Primary</sub> | Light<br><img src="./assets/colormaps/palette_ep_muted_pastel_light.svg" width="200" alt="EP Muted Pastel (light)" /><br>Dark<br><img src="./assets/colormaps/palette_ep_muted_pastel_dark.svg" width="200" alt="EP Muted Pastel (dark)" /> |
-| EP LipariS Adapted | Categorical<br><sub>Secondary</sub> | Light<br><img src="./assets/colormaps/palette_ep_lipari_adapted_light.svg" width="200" alt="EP LipariS Adapted (light)" /><br>Dark<br><img src="./assets/colormaps/palette_ep_lipari_adapted_dark.svg" width="200" alt="EP LipariS Adapted (dark)" /> |
-| Nuuk | Sequential<br><sub>Primary</sub> | <img src="./assets/colormaps/palette_nuuk_shared.svg" width="200" alt="Nuuk (shared)" /> |
-| Lipari | Sequential<br><sub>Secondary</sub> | <img src="./assets/colormaps/palette_lipari_shared.svg" width="200" alt="Lipari (shared)" /> |
-| Vik | Diverging<br><sub>Primary</sub> | <img src="./assets/colormaps/palette_vik_shared.svg" width="200" alt="Vik (shared)" /> |
-| Delphi | Diverging<br><sub>Secondary</sub> | <img src="./assets/colormaps/palette_delphi_shared.svg" width="200" alt="Delphi (shared)" /> |
-| Ston | Diverging<br><sub>Specialized</sub> | <img src="./assets/colormaps/palette_ston_shared.svg" width="200" alt="Ston (shared)" /> |
-| Fes | Multi-sequential<br><sub>Primary</sub> | <img src="./assets/colormaps/palette_fes_shared.svg" width="200" alt="Fes (shared)" /> |
-| VikO | Cyclic<br><sub>Primary</sub> | <img src="./assets/colormaps/palette_viko_shared.svg" width="200" alt="VikO (shared)" /> |
-
-**Source and use:** the palette previews represent [config/colormaps.json](./config/colormaps.json). Both categorical palettes adapt to the theme; the seven continuous scales retain their original values. Use markers, line styles, patterns or labels as complementary encoding; contrast alone does not guarantee accessibility. Continuous scales are Scientific Colour Maps 9.0.0 by Fabio Crameri; EP LipariS Adapted is a custom, unofficial adaptation. See [methodology](./docs/colormaps.md) · [MIT](./LICENSE.md#scientific-colour-maps).
+Four static licence SVGs. Technologies and evidenced statuses use text. Reports use Topic text links and informational Method tags. Static SVG assets; no generator. [Documentation](./docs/badges.md).
 
 </details>
 
@@ -133,9 +110,9 @@ The documents describe the architecture, responsibilities and current contracts.
 | [Editorial](./docs/editorial.md) | [`editorial.html`](./components/web/editorial.html) · [`editorial.css`](./styles/editorial.css) | Typography, hierarchy and project introduction. |
 | [Buttons & Actions](./docs/buttons.md) | [`buttons.html`](./components/web/buttons.html) · [`buttons.css`](./styles/buttons.css) · [`buttons.js`](./scripts/buttons.js) | Action controls and localized notices. |
 | [Cards & Interactive](./docs/interactive.md) | [`interactive.html`](./components/web/interactive.html) · [`interactive.css`](./styles/interactive.css) · [`interactive.js`](./scripts/interactive.js) | Cards, filters and catalogue interaction. |
-| [Disclosure & Search](./docs/disclosure.md) | [`disclosure.html`](./components/web/disclosure.html) · [`disclosure.css`](./styles/disclosure.css) · [`fields.css`](./styles/fields.css) · [`disclosure.js`](./scripts/disclosure.js) | Reusable disclosure and search controls. |
+| [Disclosure & Search](./docs/disclosure.md) | [`disclosure.html`](./components/web/disclosure.html) · [`disclosure.css`](./styles/disclosure.css) · [`links.css`](./styles/links.css) · [`disclosure.js`](./scripts/disclosure.js) | Reusable disclosure and search controls. |
 | [Navigation](./docs/navigation.md) | [`navigation.html`](./components/web/navigation.html) · [`links.css`](./styles/links.css) · [`navigation.js`](./scripts/navigation.js) | Links, menus and navigation states. |
-| [Header & Footer](./docs/shell.md) | [`header.html`](./components/web/header.html) · [`footer.html`](./components/web/footer.html) · [`social.html`](./components/web/social.html) · [`header.css`](./styles/header.css) · [`footer.css`](./styles/footer.css) · [`social.css`](./styles/social.css) · [`header.js`](./scripts/header.js) · [`components/markdown/`](./components/markdown/) | Shared shell, social navigation and Markdown footers. |
+| [Header & Footer](./docs/shell.md) | [`header.html`](./components/web/header.html) · [`footer.html`](./components/web/footer.html) · [`header.css`](./styles/header.css) · [`footer.css`](./styles/footer.css) · [`navigation.js`](./scripts/navigation.js) · [`components/markdown/`](./components/markdown/) | Shared shell, social navigation and Markdown footers. |
 
 </details>
 
@@ -144,11 +121,10 @@ The documents describe the architecture, responsibilities and current contracts.
 
 | Component | Source | Responsibility |
 |---|---|---|
-| [Presentation](./docs/presentation.md) | [`presentation.py`](./tools/presentation.py) · [`ui.json`](./config/ui.json) · [`localization.html`](./components/web/localization.html) · [`assets.html`](./components/web/assets.html) · [`theme.js`](./scripts/theme.js) · [`i18n.js`](./scripts/i18n.js) · [`assets.js`](./scripts/assets.js) | Shared theme, locale and resource services. |
+| [Presentation](./docs/presentation.md) | [`presentation.py`](./tools/presentation.py) · [`ui.json`](./config/ui.json) · [`localization.html`](./components/web/localization.html) · [`theme.js`](./scripts/theme.js) · [`i18n.js`](./scripts/i18n.js) · [`assets.js`](./scripts/assets.js) | Shared theme, locale and resource services. |
 | [Motion](./docs/motion.md) | [`motion.html`](./components/web/motion.html) · [`motion.css`](./styles/motion.css) · [`scroll_trigger.js`](./scripts/scroll_trigger.js) | Transitions, entry animations and reduced motion. |
 | [Animated Icons](./docs/animations.md) | [`animated_icons.html`](./components/web/animated_icons.html) · [`animated_icons.css`](./styles/animated_icons.css) · [`animated_icons.js`](./scripts/animated_icons.js) · [`assets/animations/`](./assets/animations/) | Animated artwork and interactive states. |
-| [Badges](./docs/badges.md) | [`badges.html`](./components/web/badges.html) · [`badges.css`](./styles/badges.css) · [`render_badges.py`](./tools/render_badges.py) · [`badges.json`](./config/badges.json) | Technology, licence and status identification. |
-| [Colour System](./docs/colormaps.md) | [`colormaps.json`](./config/colormaps.json) | Canonical analytical palettes and classification. |
+| [Badges](./docs/badges.md) | [`badges.html`](./components/web/badges.html) · [`badges.css`](./styles/badges.css) · [`badges.json`](./config/badges.json) | Textual technology metadata and graphical licence identification. |
 
 <a id="themes-and-internationalization"></a>
 
@@ -168,9 +144,9 @@ The documents describe the architecture, responsibilities and current contracts.
 | Component | Source | Responsibility |
 |---|---|---|
 | [Analytical](./docs/analytical.md) | [`analytical.html`](./components/web/analytical.html) · [`analytical.css`](./styles/analytical.css) | Metrics, evidence compositions and tables. |
-| [Plotly](./docs/plotly.md) | [`plotly.html`](./components/web/plotly.html) · [`plotly.css`](./styles/plotly.css) · [`plotly.js`](./scripts/plotly.js) · [`plotly_presentation.py`](./tools/plotly_presentation.py) | Chart presentation and localization. |
+| [Plotly](./docs/plotly.md) | [`plotly.html`](./components/web/plotly.html) · [`plotly.css`](./styles/plotly.css) · [`plotly.js`](./scripts/plotly.js) | Chart presentation and localization. |
 | [Report Content](./docs/report_content.md) | [`report_content.py`](./tools/report_content.py) · [`report.html`](./templates/report.html) · [`hero_projects.html`](./components/web/hero_projects.html) | Project-owned content and authorized evidence. |
-| [Report Sections](./docs/report_sections.md) | [`report_sections.html`](./components/web/report_sections.html) · [`report_sections.css`](./styles/report_sections.css) · [`artifact_explorer.js`](./scripts/artifact_explorer.js) · [`artifact_preview.py`](./tools/artifact_preview.py) | Conclusions, outputs and references. |
+| [Report Sections](./docs/report_sections.md) | [`report_sections.html`](./components/web/report_sections.html) · [`report_sections.css`](./styles/report_sections.css) | Conclusions, outputs and references. |
 
 </details>
 
@@ -207,173 +183,30 @@ design-system/
 ├── requirements.txt
 ├── requirements_test.txt
 ├── .github/
+│   ├── dependabot.yml
 │   └── workflows/
 │       └── ci.yml
 ├── assets/
 │   ├── media_provenance.json
 │   ├── animations/
-│   │   ├── lottie_about_copper.json
 │   │   ├── lottie_about_graphite.json
-│   │   ├── lottie_about_white.json
-│   │   ├── lottie_award_copper.json
 │   │   ├── lottie_award_graphite.json
-│   │   ├── lottie_award_white.json
 │   │   ├── lottie_checkbox_v1_orange.json
-│   │   ├── lottie_discord_copper.json
 │   │   ├── lottie_discord_graphite.json
-│   │   ├── lottie_discord_white.json
-│   │   ├── lottie_github_copper.json
 │   │   ├── lottie_github_graphite.json
-│   │   ├── lottie_github_white.json
-│   │   ├── lottie_gmail_copper.json
 │   │   ├── lottie_gmail_graphite.json
-│   │   ├── lottie_gmail_white.json
-│   │   ├── lottie_home_copper.json
 │   │   ├── lottie_home_graphite.json
-│   │   ├── lottie_home_white.json
 │   │   ├── lottie_initials.json
-│   │   ├── lottie_knowledge_copper.json
 │   │   ├── lottie_knowledge_graphite.json
-│   │   ├── lottie_knowledge_white.json
-│   │   ├── lottie_linkedin_copper.json
 │   │   ├── lottie_linkedin_graphite.json
-│   │   ├── lottie_linkedin_white.json
-│   │   ├── lottie_projects_copper.json
 │   │   ├── lottie_projects_graphite.json
-│   │   ├── lottie_projects_white.json
-│   │   ├── lottie_search_to_x_copper.json
-│   │   ├── lottie_search_to_x_graphite.json
-│   │   └── lottie_search_to_x_white.json
+│   │   └── lottie_search_to_x_graphite.json
 │   ├── badges/
-│   │   ├── licenses/
-│   │   │   ├── cc0_1_0_data.svg
-│   │   │   ├── cc_by_4_0_data.svg
-│   │   │   ├── cc_by_nc_4_0.svg
-│   │   │   ├── cc_by_sa_4_0_data.svg
-│   │   │   └── mit.svg
-│   │   ├── monochrome/
-│   │   │   ├── licenses/
-│   │   │   │   ├── cc0_1_0_data.svg
-│   │   │   │   ├── cc_by_4_0_data.svg
-│   │   │   │   ├── cc_by_nc_4_0.svg
-│   │   │   │   ├── cc_by_sa_4_0_data.svg
-│   │   │   │   └── mit.svg
-│   │   │   ├── status/
-│   │   │   │   ├── partial_en.svg
-│   │   │   │   ├── partial_pt_br.svg
-│   │   │   │   ├── passed_en.svg
-│   │   │   │   ├── passed_pt_br.svg
-│   │   │   │   ├── pending_en.svg
-│   │   │   │   └── pending_pt_br.svg
-│   │   │   └── technologies/
-│   │   │       ├── altair.svg
-│   │   │       ├── anaconda.svg
-│   │   │       ├── apache_cassandra.svg
-│   │   │       ├── apache_hadoop.svg
-│   │   │       ├── apache_spark.svg
-│   │   │       ├── beautifulsoup.svg
-│   │   │       ├── bokeh.svg
-│   │   │       ├── css.svg
-│   │   │       ├── dlib.svg
-│   │   │       ├── docker_compose.svg
-│   │   │       ├── github.svg
-│   │   │       ├── html5.svg
-│   │   │       ├── ipykernel.svg
-│   │   │       ├── ipython.svg
-│   │   │       ├── ipywidgets.svg
-│   │   │       ├── javascript.svg
-│   │   │       ├── joblib.svg
-│   │   │       ├── jupyterlab.svg
-│   │   │       ├── keras.svg
-│   │   │       ├── markdown.svg
-│   │   │       ├── matplotlib.svg
-│   │   │       ├── mongodb.svg
-│   │   │       ├── nbformat.svg
-│   │   │       ├── nltk.svg
-│   │   │       ├── numpy.svg
-│   │   │       ├── onnx_runtime.svg
-│   │   │       ├── opencv.svg
-│   │   │       ├── openpyxl.svg
-│   │   │       ├── pandas.svg
-│   │   │       ├── plotly.svg
-│   │   │       ├── polars.svg
-│   │   │       ├── postgresql.svg
-│   │   │       ├── pyspark.svg
-│   │   │       ├── python.svg
-│   │   │       ├── pytorch.svg
-│   │   │       ├── scikit_image.svg
-│   │   │       ├── scikit_learn.svg
-│   │   │       ├── scipy.svg
-│   │   │       ├── seaborn.svg
-│   │   │       ├── spacy.svg
-│   │   │       ├── sqlite.svg
-│   │   │       ├── statsmodels.svg
-│   │   │       ├── surprise.svg
-│   │   │       └── tensorflow.svg
-│   │   ├── status/
-│   │   │   ├── partial_en.svg
-│   │   │   ├── partial_pt_br.svg
-│   │   │   ├── passed_en.svg
-│   │   │   ├── passed_pt_br.svg
-│   │   │   ├── pending_en.svg
-│   │   │   └── pending_pt_br.svg
-│   │   └── technologies/
-│   │       ├── altair.svg
-│   │       ├── anaconda.svg
-│   │       ├── apache_cassandra.svg
-│   │       ├── apache_hadoop.svg
-│   │       ├── apache_spark.svg
-│   │       ├── beautifulsoup.svg
-│   │       ├── bokeh.svg
-│   │       ├── css.svg
-│   │       ├── dlib.svg
-│   │       ├── docker_compose.svg
-│   │       ├── github.svg
-│   │       ├── html5.svg
-│   │       ├── ipykernel.svg
-│   │       ├── ipython.svg
-│   │       ├── ipywidgets.svg
-│   │       ├── javascript.svg
-│   │       ├── joblib.svg
-│   │       ├── jupyterlab.svg
-│   │       ├── keras.svg
-│   │       ├── markdown.svg
-│   │       ├── matplotlib.svg
-│   │       ├── mongodb.svg
-│   │       ├── nbformat.svg
-│   │       ├── nltk.svg
-│   │       ├── numpy.svg
-│   │       ├── onnx_runtime.svg
-│   │       ├── opencv.svg
-│   │       ├── openpyxl.svg
-│   │       ├── pandas.svg
-│   │       ├── plotly.svg
-│   │       ├── polars.svg
-│   │       ├── postgresql.svg
-│   │       ├── pyspark.svg
-│   │       ├── python.svg
-│   │       ├── pytorch.svg
-│   │       ├── scikit_image.svg
-│   │       ├── scikit_learn.svg
-│   │       ├── scipy.svg
-│   │       ├── seaborn.svg
-│   │       ├── spacy.svg
-│   │       ├── sqlite.svg
-│   │       ├── statsmodels.svg
-│   │       ├── surprise.svg
-│   │       └── tensorflow.svg
-│   ├── colormaps/
-│   │   ├── palette_delphi_shared.svg
-│   │   ├── palette_ep_lipari_adapted_dark.svg
-│   │   ├── palette_ep_lipari_adapted_light.svg
-│   │   ├── palette_ep_muted_pastel_dark.svg
-│   │   ├── palette_ep_muted_pastel_light.svg
-│   │   ├── palette_fes_shared.svg
-│   │   ├── palette_lipari_shared.svg
-│   │   ├── palette_nuuk_shared.svg
-│   │   ├── palette_ston_shared.svg
-│   │   ├── palette_vik_shared.svg
-│   │   └── palette_viko_shared.svg
+│   │   └── licenses/
+│   │       ├── cc_by_4_0_data.svg
+│   │       ├── cc_by_nc_4_0.svg
+│   │       ├── cc_by_sa_4_0_data.svg
+│   │       └── mit.svg
 │   ├── cv/
 │   │   ├── eduardo_pereira_cv_en.pdf
 │   │   └── eduardo_pereira_cv_pt_br.pdf
@@ -442,12 +275,10 @@ design-system/
 │       ├── motion.html
 │       ├── navigation.html
 │       ├── plotly.html
-│       ├── report_sections.html
-│       └── social.html
+│       └── report_sections.html
 ├── config/
 │   ├── badges.json
 │   ├── brand.json
-│   ├── colormaps.json
 │   ├── institutional.json
 │   ├── navigation.json
 │   ├── translations.json
@@ -465,9 +296,6 @@ design-system/
 │   ├── buttons.pt-BR.md
 │   ├── catalog.md
 │   ├── catalog.pt-BR.md
-│   ├── colormaps.md
-│   ├── colormaps.pt-BR.md
-│   ├── colormaps_preview.svg
 │   ├── contact.md
 │   ├── contact.pt-BR.md
 │   ├── disclosure.md
@@ -497,19 +325,16 @@ design-system/
 │   ├── validation.md
 │   └── validation.pt-BR.md
 ├── schemas/
-│   ├── chart.schema.json
 │   ├── project.schema.json
 │   ├── project_translations.schema.json
 │   ├── registry.schema.json
 │   └── site_plan.schema.json
 ├── scripts/
 │   ├── animated_icons.js
-│   ├── artifact_explorer.js
 │   ├── assets.js
 │   ├── buttons.js
 │   ├── contact.js
 │   ├── disclosure.js
-│   ├── header.js
 │   ├── i18n.js
 │   ├── interactive.js
 │   ├── landing.js
@@ -520,8 +345,8 @@ design-system/
 ├── services/
 │   └── contact/
 │       ├── apps_script/
-│       │   ├── appsscript.json
-│       │   └── Code.gs
+│       │   ├── Code.gs
+│       │   └── appsscript.json
 │       └── cloudflare/
 │           ├── worker.js
 │           └── wrangler.jsonc
@@ -532,7 +357,6 @@ design-system/
 │   ├── buttons.css
 │   ├── disclosure.css
 │   ├── editorial.css
-│   ├── fields.css
 │   ├── footer.css
 │   ├── foundations.css
 │   ├── header.css
@@ -543,8 +367,7 @@ design-system/
 │   ├── links.css
 │   ├── motion.css
 │   ├── plotly.css
-│   ├── report_sections.css
-│   └── social.css
+│   └── report_sections.css
 ├── templates/
 │   ├── base.html
 │   ├── landing.html
@@ -577,17 +400,14 @@ design-system/
 │   ├── test_shell.py
 │   └── test_validation.py
 └── tools/
-    ├── artifact_preview.py
     ├── badge_catalog.py
     ├── builder.py
     ├── catalog.py
     ├── check_schemas.py
     ├── institutional.py
     ├── landing.py
-    ├── plotly_presentation.py
     ├── presentation.py
     ├── project_evidence.py
-    ├── render_badges.py
     ├── report_content.py
     ├── resources.py
     ├── routing.py
@@ -616,7 +436,7 @@ design-system/
 ### Usage and Integration
 
 - **LinkedIn Profile:** [assets/linkedin_profile/](./assets/linkedin_profile/) contains the profile banner (`banner_linkedin_1584x396.png`), profile photo (`perfil_gray.png`) and featured-item thumbnails (`thumb_ds_portfolio.png`, `thumb_github.png`, `thumb_knowledge_base.png`). These files serve LinkedIn, an external consumer independent of the builder.
-- **Open Graph:** [assets/open_graph/](./assets/open_graph/) centralizes original EP social-sharing artwork produced with ChatGPT assistance. The mandatory image format is optimized JPEG at 1200 × 630 px (1.91:1), preferably below 300 KB, named `og_<identifier>.jpg`. The existing `config/brand.json` associates project registry paths with their covers; unassigned projects use the institutional fallback. Project titles and descriptions come from `project.json`. Complete-site builds validate dimensions, provenance hashes and absolute sharing URLs. Sharing metadata is rendered in English. Provenance is recorded in [media_provenance.json](./assets/media_provenance.json).
+- **Open Graph:** [assets/open_graph/](./assets/open_graph/) centralizes original EP social-sharing artwork with provenance documented in the manifest. The mandatory image format is optimized JPEG at 1200 × 630 px (1.91:1), preferably below 300 KB, named `og_<identifier>.jpg`. The existing `config/brand.json` associates project registry paths with their covers; unassigned projects use the institutional fallback. Project titles and descriptions come from `project.json`. Complete-site builds validate dimensions, provenance hashes and absolute sharing URLs. Sharing metadata is rendered in English. Provenance is recorded in [media_provenance.json](./assets/media_provenance.json).
 - **Versioning:** use immutable Git references or checkouts for builds and snapshots. Documentation references to continuously maintained shared resources may follow `main`. [brand.json](./config/brand.json) defines `asset_root` relative to the consumed version.
 - **Components:** Jinja macros in [components/web/](./components/web/) use HTML autoescaping; [Markdown footers](./components/markdown/) are independent of web composition.
 - **Presentation:** [`presentation.py`](./tools/presentation.py) prepares the Jinja environment, messages and resources in the order declared in [config/ui.json](./config/ui.json).
@@ -641,8 +461,8 @@ Run the following procedures from the Design System root. Use Python 3.14.4 and 
 Create a virtual environment outside the repository and activate it.
 
 ```bash
-python3 -m venv "$HOME/Downloads/ep-brand-test-env"
-source "$HOME/Downloads/ep-brand-test-env/bin/activate"
+python3 -m venv "$HOME/Downloads/design-system-test-env"
+source "$HOME/Downloads/design-system-test-env/bin/activate"
 ```
 
 **2. Install pinned dependencies**

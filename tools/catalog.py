@@ -142,47 +142,41 @@ def load_projects(source, badge_data=None, *, registry=None):
         meta_file = local_file(root, path + '/project.json')
         data = read_json(meta_file)
         base_fields = {'schema_version','description','topic_ids','technologies','notebook'}
-        require(isinstance(data, dict) and type(data.get('schema_version')) is int and data['schema_version'] in (1, 3), f'Unsupported project schema: {path}')
-        if data['schema_version'] == 3:
-            fields(data, (base_fields - {'notebook'}) | {'title', 'sections', 'report', 'translation_namespace'}, path,
-                   optional={'showcase', 'documentation', 'subtitle', 'notebook'})
-            data.setdefault('documentation', {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'})
-            data.setdefault('subtitle', None)
-            data.setdefault('notebook', None)
-        else:
-            fields(data, base_fields | {'name', 'documentation'}, path)
+        require(isinstance(data, dict) and type(data.get('schema_version')) is int and data['schema_version'] == 3, f'Unsupported project schema: {path}')
+        fields(data, (base_fields - {'notebook'}) | {'title', 'sections', 'report', 'translation_namespace'}, path,
+               optional={'showcase', 'documentation', 'subtitle', 'notebook'})
+        data.setdefault('documentation', {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'})
+        data.setdefault('subtitle', None)
+        data.setdefault('notebook', None)
         if 'showcase' in data:
             fields(data['showcase'], {'frames', 'metrics'}, 'project showcase')
-        if data['schema_version'] == 3:
-            namespace = data['translation_namespace']
-            require(isinstance(namespace, str) and SLUG.fullmatch(namespace) and namespace not in {'page', 'section', 'project', 'landing'} and namespace not in namespaces, 'Invalid, reserved or duplicate project translation namespace')
-            namespaces.add(namespace)
-            translations = read_json(local_file(meta_file.parent, 'translations.json'))
-            resolve = resolve_editorial(data, translations)
-            data['translations'] = translations
-            require(isinstance(data['sections'], list) and data['sections'], 'Report sections required')
-            section_ids = set()
-            for index, section in enumerate(data['sections']):
-                require(isinstance(section, dict), 'Invalid project section')
-                fields(section, {'id', 'label'}, 'project section',
-                       optional={'title', 'description', 'navigable'})
-                ident = section['id']
-                require(isinstance(ident, str) and re.fullmatch(r'[a-z][a-z0-9]*(?:_[a-z0-9]+)*', ident) and ident != 'top' and ident not in section_ids, 'Invalid/duplicate project section ID')
-                section_ids.add(ident)
-                section['navigable'] = section.get('navigable', True)
-                require(type(section['navigable']) is bool, 'Invalid section navigation selection')
-                section['label'] = resolve(section['label'])
-                if 'title' not in section:
-                    section['title'] = dict(section['label'])
-                elif section['title'] is None:
-                    require(index == 0, 'Only the first section may derive its title from the project name')
-                    section['title'] = data['name']
-                else:
-                    section['title'] = resolve(section['title'])
-                description = section.get('description')
-                section['description'] = resolve(description) if description is not None else None
-        for key in ('name', 'description'):
-            localized(data[key], path + '/' + key)
+        namespace = data['translation_namespace']
+        require(isinstance(namespace, str) and SLUG.fullmatch(namespace) and namespace not in {'page', 'section', 'project', 'landing'} and namespace not in namespaces, 'Invalid, reserved or duplicate project translation namespace')
+        namespaces.add(namespace)
+        translations = read_json(local_file(meta_file.parent, 'translations.json'))
+        resolve = resolve_editorial(data, translations)
+        data['translations'] = translations
+        require(isinstance(data['sections'], list) and data['sections'], 'Report sections required')
+        section_ids = set()
+        for index, section in enumerate(data['sections']):
+            require(isinstance(section, dict), 'Invalid project section')
+            fields(section, {'id', 'label'}, 'project section',
+                   optional={'title', 'description', 'navigable'})
+            ident = section['id']
+            require(isinstance(ident, str) and re.fullmatch(r'[a-z][a-z0-9]*(?:_[a-z0-9]+)*', ident) and ident != 'top' and ident not in section_ids, 'Invalid/duplicate project section ID')
+            section_ids.add(ident)
+            section['navigable'] = section.get('navigable', True)
+            require(type(section['navigable']) is bool, 'Invalid section navigation selection')
+            section['label'] = resolve(section['label'])
+            if 'title' not in section:
+                section['title'] = dict(section['label'])
+            elif section['title'] is None:
+                require(index == 0, 'Only the first section may derive its title from the project name')
+                section['title'] = data['name']
+            else:
+                section['title'] = resolve(section['title'])
+            description = section.get('description')
+            section['description'] = resolve(description) if description is not None else None
         topic_ids = data['topic_ids']
         require(isinstance(topic_ids, list) and all(isinstance(ident, str) and ident in topics for ident in topic_ids),
                 f'Unknown or invalid topic reference: {path}')
@@ -200,7 +194,7 @@ def load_projects(source, badge_data=None, *, registry=None):
             require(isinstance(data['notebook'], str) and data['notebook'].endswith('.ipynb'), f'Invalid notebook: {path}')
             local_file(meta_file.parent, data['notebook'])
         if entry['featured_order'] is not None:
-            require(data['schema_version'] == 3 and 'showcase' in data,
+            require('showcase' in data,
                     'Featured project requires v3 showcase metadata')
             for field in ('frames', 'metrics'):
                 require(isinstance(data['showcase'][field], list) and data['showcase'][field],

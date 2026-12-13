@@ -5,7 +5,7 @@ from pathlib import Path
 from validation import fields, require
 from routing import relative_href
 from badge_catalog import active_entry
-from presentation import inert_json, dictionaries, static_message, register_message
+from presentation import inert_json, dictionaries, register_message
 from institutional import institutional_data, institutional_media_paths
 from markupsafe import Markup
 
@@ -22,10 +22,6 @@ def landing_data(plan):
     return data
 
 
-def badge_paths(records, catalog):
-    return sorted({active_entry(ident,catalog)['path'] for project in records for ident in project['technologies']})
-
-
 def landing_context(data, base, local, brand, report_routes, records, catalog, evidence, *, collections, domains, shared_messages=None):
     if data is None:
         return {}
@@ -34,8 +30,6 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
         key='content.landing.'+key
         register_message(local, key, value, collision='Duplicate landing translation')
         return {'key':key,'text':value['en']}
-    def shared(key):
-        return {'key':key,'text':static_message(shared_copy,key)}
     copy={key:ref(key,value) for key,value in data['copy'].items()}
     # Keep the institutional signature authoritative; the Hero selects its
     # first two disciplines and the first rotating specialty from it.
@@ -66,7 +60,7 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
         badges=[]
         for ident in record['technologies']:
             entry=active_entry(ident,catalog); label=entry['label']
-            badges.append({'src':base+entry['path'],'label':label})
+            badges.append({'label':label})
         report=relative_href('index.html', report_routes[project_id])
         links=[{'label':explore,'href':report,'primary':True}]
         p={'title':title,'subtitle':subtitle,'description':desc,'search_title':search_title,'collection':kind,'collection_label':collection_labels[kind],'areas':[domain['id'] for domain in record['domains']],'domains':domain_refs,'topics':topic_refs,'badges':badges,'links':links,'href':report}

@@ -1,839 +1,232 @@
 {
-  "status": "typographic_local_validation_pending",
-  "style": {
-    "height": 20,
-    "font_size": 11,
-    "font_family": "Verdana,DejaVu Sans,sans-serif",
-    "shape": "flat-square",
-    "monochrome": {
-      "light": {
-        "background": "#ffffff",
-        "foreground": "#5b554e"
-      },
-      "dark": {
-        "background": "#242424",
-        "foreground": "#c5beb5"
-      },
-      "outline": "#898989"
-    }
-  },
   "entries": [
     {
       "id": "altair",
       "category": "technologies",
-      "path": "assets/badges/technologies/altair.svg",
-      "label": "Altair",
-      "background": "#3875a8",
-      "foreground": "#ffffff",
-      "contrast": 4.91,
-      "width": 45,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/altair.svg"
+      "label": "Altair"
     },
     {
       "id": "apache_cassandra",
       "category": "technologies",
-      "path": "assets/badges/technologies/apache_cassandra.svg",
-      "label": "Apache Cassandra",
-      "background": "#176b7d",
-      "foreground": "#ffffff",
-      "contrast": 6.11,
-      "width": 127,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/apache_cassandra.svg"
+      "label": "Apache Cassandra"
     },
     {
       "id": "apache_hadoop",
       "category": "technologies",
-      "path": "assets/badges/technologies/apache_hadoop.svg",
-      "label": "Apache Hadoop",
-      "background": "#e8c847",
-      "foreground": "#000000",
-      "contrast": 12.78,
-      "width": 110,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/apache_hadoop.svg"
+      "label": "Apache Hadoop"
     },
     {
       "id": "apache_spark",
       "category": "technologies",
-      "path": "assets/badges/technologies/apache_spark.svg",
-      "label": "Apache Spark",
-      "background": "#b94c16",
-      "foreground": "#ffffff",
-      "contrast": 5.11,
-      "width": 98,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/apache_spark.svg"
+      "label": "Apache Spark"
     },
     {
       "id": "bokeh",
       "category": "technologies",
-      "path": "assets/badges/technologies/bokeh.svg",
-      "label": "Bokeh",
-      "background": "#2659a2",
-      "foreground": "#ffffff",
-      "contrast": 6.92,
-      "width": 51,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/bokeh.svg"
+      "label": "Bokeh"
     },
     {
       "id": "dlib",
       "category": "technologies",
-      "path": "assets/badges/technologies/dlib.svg",
-      "label": "dlib",
-      "background": "#314b64",
-      "foreground": "#ffffff",
-      "contrast": 9.05,
-      "width": 35,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/dlib.svg"
+      "label": "dlib"
     },
     {
       "id": "docker_compose",
       "category": "technologies",
-      "path": "assets/badges/technologies/docker_compose.svg",
-      "label": "Docker Compose",
-      "background": "#17699c",
-      "foreground": "#ffffff",
-      "contrast": 5.94,
-      "width": 117,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/docker_compose.svg"
+      "label": "Docker Compose"
     },
     {
       "id": "ipykernel",
       "category": "technologies",
-      "path": "assets/badges/technologies/ipykernel.svg",
-      "label": "ipykernel",
-      "background": "#343434",
-      "foreground": "#ffffff",
-      "contrast": 12.45,
-      "width": 69,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/ipykernel.svg"
+      "label": "ipykernel"
     },
     {
       "id": "ipython",
       "category": "technologies",
-      "path": "assets/badges/technologies/ipython.svg",
-      "label": "IPython",
-      "background": "#276c95",
-      "foreground": "#ffffff",
-      "contrast": 5.73,
-      "width": 59,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/ipython.svg"
+      "label": "IPython"
     },
     {
       "id": "ipywidgets",
       "category": "technologies",
-      "path": "assets/badges/technologies/ipywidgets.svg",
-      "label": "ipywidgets",
-      "background": "#343434",
-      "foreground": "#ffffff",
-      "contrast": 12.45,
-      "width": 79,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/ipywidgets.svg"
+      "label": "ipywidgets"
     },
     {
       "id": "joblib",
       "category": "technologies",
-      "path": "assets/badges/technologies/joblib.svg",
-      "label": "joblib",
-      "background": "#565E6B",
-      "foreground": "#FFFFFF",
-      "contrast": 6.54,
-      "width": 46,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/joblib.svg"
+      "label": "joblib"
     },
     {
       "id": "jupyterlab",
       "category": "technologies",
-      "path": "assets/badges/technologies/jupyterlab.svg",
-      "label": "JupyterLab",
-      "background": "#b44c13",
-      "foreground": "#ffffff",
-      "contrast": 5.27,
-      "width": 79,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/jupyterlab.svg"
+      "label": "JupyterLab"
     },
     {
       "id": "keras",
       "category": "technologies",
-      "path": "assets/badges/technologies/keras.svg",
-      "label": "Keras",
-      "background": "#b21f27",
-      "foreground": "#ffffff",
-      "contrast": 6.73,
-      "width": 47,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/keras.svg"
+      "label": "Keras"
     },
     {
       "id": "markdown",
       "category": "technologies",
-      "path": "assets/badges/technologies/markdown.svg",
-      "label": "Markdown",
-      "background": "#333333",
-      "foreground": "#ffffff",
-      "contrast": 12.63,
-      "width": 76,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/markdown.svg"
+      "label": "Markdown"
     },
     {
       "id": "matplotlib",
       "category": "technologies",
-      "path": "assets/badges/technologies/matplotlib.svg",
-      "label": "Matplotlib",
-      "background": "#236680",
-      "foreground": "#ffffff",
-      "contrast": 6.4,
-      "width": 74,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/matplotlib.svg"
+      "label": "Matplotlib"
     },
     {
       "id": "mongodb",
       "category": "technologies",
-      "path": "assets/badges/technologies/mongodb.svg",
-      "label": "MongoDB",
-      "background": "#236d42",
-      "foreground": "#ffffff",
-      "contrast": 6.29,
-      "width": 72,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/mongodb.svg"
+      "label": "MongoDB"
     },
     {
       "id": "nbformat",
       "category": "technologies",
-      "path": "assets/badges/technologies/nbformat.svg",
-      "label": "nbformat",
-      "background": "#343434",
-      "foreground": "#ffffff",
-      "contrast": 12.45,
-      "width": 69,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/nbformat.svg"
+      "label": "nbformat"
     },
     {
       "id": "nltk",
       "category": "technologies",
-      "path": "assets/badges/technologies/nltk.svg",
-      "label": "NLTK",
-      "background": "#9D603B",
-      "foreground": "#ffffff",
-      "contrast": 5.04,
-      "width": 42,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/nltk.svg"
+      "label": "NLTK"
     },
     {
       "id": "numpy",
       "category": "technologies",
-      "path": "assets/badges/technologies/numpy.svg",
-      "label": "NumPy",
-      "background": "#295778",
-      "foreground": "#ffffff",
-      "contrast": 7.7,
-      "width": 56,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/numpy.svg"
+      "label": "NumPy"
     },
     {
       "id": "onnx_runtime",
       "category": "technologies",
-      "path": "assets/badges/technologies/onnx_runtime.svg",
-      "label": "ONNX Runtime",
-      "background": "#176b75",
-      "foreground": "#ffffff",
-      "contrast": 6.18,
-      "width": 104,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/onnx_runtime.svg"
+      "label": "ONNX Runtime"
     },
     {
       "id": "opencv",
       "category": "technologies",
-      "path": "assets/badges/technologies/opencv.svg",
-      "label": "OpenCV",
-      "background": "#4855a4",
-      "foreground": "#ffffff",
-      "contrast": 6.75,
-      "width": 62,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/opencv.svg"
+      "label": "OpenCV"
     },
     {
       "id": "openpyxl",
       "category": "technologies",
-      "path": "assets/badges/technologies/openpyxl.svg",
-      "label": "openpyxl",
-      "background": "#ffffff",
-      "foreground": "#242424",
-      "contrast": 15.52,
-      "width": 69,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/openpyxl.svg"
+      "label": "openpyxl"
     },
     {
       "id": "pandas",
       "category": "technologies",
-      "path": "assets/badges/technologies/pandas.svg",
-      "label": "pandas",
-      "background": "#24144c",
-      "foreground": "#ffffff",
-      "contrast": 16.41,
-      "width": 57,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/pandas.svg"
+      "label": "pandas"
     },
     {
       "id": "plotly",
       "category": "technologies",
-      "path": "assets/badges/technologies/plotly.svg",
-      "label": "Plotly",
-      "background": "#383d99",
-      "foreground": "#ffffff",
-      "contrast": 9.15,
-      "width": 46,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/plotly.svg"
+      "label": "Plotly"
     },
     {
       "id": "polars",
       "category": "technologies",
-      "path": "assets/badges/technologies/polars.svg",
-      "label": "Polars",
-      "background": "#365bc4",
-      "foreground": "#ffffff",
-      "contrast": 6.09,
-      "width": 49,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/polars.svg"
+      "label": "Polars"
     },
     {
       "id": "postgresql",
       "category": "technologies",
-      "path": "assets/badges/technologies/postgresql.svg",
-      "label": "PostgreSQL",
-      "background": "#336791",
-      "foreground": "#ffffff",
-      "contrast": 6.02,
-      "width": 83,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/postgresql.svg"
+      "label": "PostgreSQL"
     },
     {
       "id": "pyspark",
       "category": "technologies",
-      "path": "assets/badges/technologies/pyspark.svg",
-      "label": "PySpark",
-      "background": "#b94c16",
-      "foreground": "#ffffff",
-      "contrast": 5.11,
-      "width": 63,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/pyspark.svg"
+      "label": "PySpark"
     },
     {
       "id": "python",
       "category": "technologies",
-      "path": "assets/badges/technologies/python.svg",
-      "label": "Python",
-      "background": "#3776ab",
-      "foreground": "#ffffff",
-      "contrast": 4.84,
-      "width": 55,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/python.svg"
+      "label": "Python"
     },
     {
       "id": "scikit_image",
       "category": "technologies",
-      "path": "assets/badges/technologies/scikit_image.svg",
-      "label": "scikit-image",
-      "background": "#596e9b",
-      "foreground": "#ffffff",
-      "contrast": 5.09,
-      "width": 87,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/scikit_image.svg"
+      "label": "scikit-image"
     },
     {
       "id": "scikit_learn",
       "category": "technologies",
-      "path": "assets/badges/technologies/scikit_learn.svg",
-      "label": "scikit-learn",
-      "background": "#ffffff",
-      "foreground": "#242424",
-      "contrast": 15.52,
-      "width": 80,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/scikit_learn.svg"
+      "label": "scikit-learn"
     },
     {
       "id": "scipy",
       "category": "technologies",
-      "path": "assets/badges/technologies/scipy.svg",
-      "label": "SciPy",
-      "background": "#375c9e",
-      "foreground": "#ffffff",
-      "contrast": 6.59,
-      "width": 45,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/scipy.svg"
+      "label": "SciPy"
     },
     {
       "id": "seaborn",
       "category": "technologies",
-      "path": "assets/badges/technologies/seaborn.svg",
-      "label": "seaborn",
-      "background": "#3a6e79",
-      "foreground": "#ffffff",
-      "contrast": 5.7,
-      "width": 62,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/seaborn.svg"
+      "label": "seaborn"
     },
     {
       "id": "spacy",
       "category": "technologies",
-      "path": "assets/badges/technologies/spacy.svg",
-      "label": "spaCy",
-      "background": "#ffffff",
-      "foreground": "#242424",
-      "contrast": 15.52,
-      "width": 50,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/spacy.svg"
+      "label": "spaCy"
     },
     {
       "id": "sqlite",
       "category": "technologies",
-      "path": "assets/badges/technologies/sqlite.svg",
-      "label": "SQLite",
-      "background": "#145d82",
-      "foreground": "#ffffff",
-      "contrast": 7.2,
-      "width": 53,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/sqlite.svg"
+      "label": "SQLite"
     },
     {
       "id": "statsmodels",
       "category": "technologies",
-      "path": "assets/badges/technologies/statsmodels.svg",
-      "label": "statsmodels",
-      "background": "#385775",
-      "foreground": "#ffffff",
-      "contrast": 7.53,
-      "width": 87,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/statsmodels.svg"
+      "label": "statsmodels"
     },
     {
       "id": "surprise",
       "category": "technologies",
-      "path": "assets/badges/technologies/surprise.svg",
-      "label": "Surprise",
-      "background": "#9D603B",
-      "foreground": "#ffffff",
-      "contrast": 5.04,
-      "width": 64,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/surprise.svg"
+      "label": "Surprise"
     },
     {
       "id": "tensorflow",
       "category": "technologies",
-      "path": "assets/badges/technologies/tensorflow.svg",
-      "label": "TensorFlow",
-      "background": "#b9510c",
-      "foreground": "#ffffff",
-      "contrast": 4.95,
-      "width": 80,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/tensorflow.svg"
+      "label": "TensorFlow"
     },
     {
       "id": "html5",
       "category": "technologies",
-      "path": "assets/badges/technologies/html5.svg",
-      "label": "HTML5",
-      "background": "#b74921",
-      "foreground": "#ffffff",
-      "contrast": 5.27,
-      "width": 55,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/html5.svg"
+      "label": "HTML5"
     },
     {
       "id": "javascript",
       "category": "technologies",
-      "path": "assets/badges/technologies/javascript.svg",
-      "label": "JavaScript",
-      "background": "#f7df1e",
-      "foreground": "#000000",
-      "contrast": 15.53,
-      "width": 74,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/javascript.svg"
+      "label": "JavaScript"
     },
     {
       "id": "mit",
       "category": "licenses",
-      "path": "assets/badges/licenses/mit.svg",
       "label": "MIT",
-      "background": "#505B7A",
-      "foreground": "#FFFFFF",
-      "contrast": 6.73,
-      "width": 122,
-      "mode": "license_split",
-      "note": "Approved split license: mineral blue (EP LipariS Adapted index 4); inverse monochrome prefix by theme.",
-      "rights_review": "not_applicable",
-      "prefix": "Code License",
-      "prefix_width": 88,
-      "theme_prefix": {
-        "light": {
-          "background": "#000000",
-          "foreground": "#FFFFFF"
-        },
-        "dark": {
-          "background": "#FFFFFF",
-          "foreground": "#000000"
-        }
-      },
-      "theme_colors": {
-        "light": {
-          "background": "#505B7A",
-          "foreground": "#FFFFFF"
-        },
-        "dark": {
-          "background": "#9EA7C4",
-          "foreground": "#242424"
-        }
-      },
-      "theme_palette": {
-        "id": "ep-lipari-adapted",
-        "index": 4
-      },
-      "dark_contrast": 6.49,
-      "monochrome_path": "assets/badges/monochrome/licenses/mit.svg"
+      "note": "Approved monochrome split license: 232 × 24 px, equal panels, white/black, identical in both themes.",
+      "rights_review": "not_applicable"
     },
     {
       "id": "cc_by_nc_4_0",
       "category": "licenses",
-      "path": "assets/badges/licenses/cc_by_nc_4_0.svg",
       "label": "CC BY-NC 4.0",
-      "background": "#505B7A",
-      "foreground": "#FFFFFF",
-      "contrast": 6.73,
-      "width": 190,
-      "mode": "license_split",
-      "note": "Approved split license: mineral blue (EP LipariS Adapted index 4); inverse monochrome prefix by theme.",
-      "rights_review": "not_applicable",
-      "prefix": "Content License",
-      "prefix_width": 103,
-      "theme_prefix": {
-        "light": {
-          "background": "#000000",
-          "foreground": "#FFFFFF"
-        },
-        "dark": {
-          "background": "#FFFFFF",
-          "foreground": "#000000"
-        }
-      },
-      "theme_colors": {
-        "light": {
-          "background": "#505B7A",
-          "foreground": "#FFFFFF"
-        },
-        "dark": {
-          "background": "#9EA7C4",
-          "foreground": "#242424"
-        }
-      },
-      "theme_palette": {
-        "id": "ep-lipari-adapted",
-        "index": 4
-      },
-      "dark_contrast": 6.49,
-      "monochrome_path": "assets/badges/monochrome/licenses/cc_by_nc_4_0.svg"
+      "note": "Approved monochrome split license: 232 × 24 px, equal panels, white/black, identical in both themes.",
+      "rights_review": "not_applicable"
     },
     {
       "id": "cc_by_4_0_data",
       "category": "licenses",
-      "path": "assets/badges/licenses/cc_by_4_0_data.svg",
       "label": "CC BY 4.0",
-      "background": "#505B7A",
-      "foreground": "#FFFFFF",
-      "contrast": 6.73,
-      "width": 151,
-      "mode": "license_split",
-      "note": "Data license, approved split license style; CC BY 4.0 applies to the dataset only.",
-      "rights_review": "not_applicable",
-      "prefix": "Data License",
-      "prefix_width": 82,
-      "theme_prefix": {
-        "light": {
-          "background": "#000000",
-          "foreground": "#FFFFFF"
-        },
-        "dark": {
-          "background": "#FFFFFF",
-          "foreground": "#000000"
-        }
-      },
-      "theme_colors": {
-        "light": {
-          "background": "#505B7A",
-          "foreground": "#FFFFFF"
-        },
-        "dark": {
-          "background": "#9EA7C4",
-          "foreground": "#242424"
-        }
-      },
-      "theme_palette": {
-        "id": "ep-lipari-adapted",
-        "index": 4
-      },
-      "dark_contrast": 6.49,
-      "monochrome_path": "assets/badges/monochrome/licenses/cc_by_4_0_data.svg"
+      "note": "Data license, approved monochrome split style (232 × 24 px); CC BY 4.0 applies to the dataset only.",
+      "rights_review": "not_applicable"
     },
     {
       "id": "cc_by_sa_4_0_data",
       "category": "licenses",
-      "path": "assets/badges/licenses/cc_by_sa_4_0_data.svg",
       "label": "CC BY-SA 4.0",
-      "background": "#505B7A",
-      "foreground": "#FFFFFF",
-      "contrast": 6.73,
-      "width": 178,
-      "mode": "license_split",
       "note": "Data license for wordfreq adaptations; original third-party rights and notices remain applicable.",
-      "rights_review": "not_applicable",
-      "prefix": "Data License",
-      "prefix_width": 82,
-      "theme_prefix": {
-        "light": {
-          "background": "#000000",
-          "foreground": "#FFFFFF"
-        },
-        "dark": {
-          "background": "#FFFFFF",
-          "foreground": "#000000"
-        }
-      },
-      "theme_colors": {
-        "light": {
-          "background": "#505B7A",
-          "foreground": "#FFFFFF"
-        },
-        "dark": {
-          "background": "#9EA7C4",
-          "foreground": "#242424"
-        }
-      },
-      "theme_palette": {
-        "id": "ep-lipari-adapted",
-        "index": 4
-      },
-      "dark_contrast": 6.49,
-      "monochrome_path": "assets/badges/monochrome/licenses/cc_by_sa_4_0_data.svg"
-    },
-    {
-      "id": "cc0_1_0_data",
-      "category": "licenses",
-      "path": "assets/badges/licenses/cc0_1_0_data.svg",
-      "label": "CC0 1.0",
-      "background": "#505B7A",
-      "foreground": "#FFFFFF",
-      "contrast": 6.73,
-      "width": 145,
-      "mode": "license_split",
-      "note": "Data only: CC0 1.0 Universal public domain dedication, where supported by verified provenance.",
-      "rights_review": "not_applicable",
-      "prefix": "Data License",
-      "prefix_width": 82,
-      "theme_prefix": {
-        "light": {
-          "background": "#000000",
-          "foreground": "#FFFFFF"
-        },
-        "dark": {
-          "background": "#FFFFFF",
-          "foreground": "#000000"
-        }
-      },
-      "theme_colors": {
-        "light": {
-          "background": "#505B7A",
-          "foreground": "#FFFFFF"
-        },
-        "dark": {
-          "background": "#9EA7C4",
-          "foreground": "#242424"
-        }
-      },
-      "theme_palette": {
-        "id": "ep-lipari-adapted",
-        "index": 4
-      },
-      "dark_contrast": 6.49,
-      "monochrome_path": "assets/badges/monochrome/licenses/cc0_1_0_data.svg"
-    },
-    {
-      "id": "partial_en",
-      "category": "status",
-      "path": "assets/badges/status/partial_en.svg",
-      "label": "Partial",
-      "background": "#E8D58A",
-      "foreground": "#242424",
-      "contrast": 10.58,
-      "width": 45,
-      "mode": "text",
-      "note": "Approved semantic status yellow (#E8D58A); explicit exception to analytical colormaps. Localized path preserved.",
-      "rights_review": "not_applicable",
-      "monochrome_path": "assets/badges/monochrome/status/partial_en.svg"
-    },
-    {
-      "id": "partial_pt_br",
-      "category": "status",
-      "path": "assets/badges/status/partial_pt_br.svg",
-      "label": "Parcial",
-      "background": "#E8D58A",
-      "foreground": "#242424",
-      "contrast": 10.58,
-      "width": 47,
-      "mode": "text",
-      "note": "Approved semantic status yellow (#E8D58A); explicit exception to analytical colormaps. Localized path preserved.",
-      "rights_review": "not_applicable",
-      "monochrome_path": "assets/badges/monochrome/status/partial_pt_br.svg"
-    },
-    {
-      "id": "passed_en",
-      "category": "status",
-      "path": "assets/badges/status/passed_en.svg",
-      "label": "Passed",
-      "background": "#26733c",
-      "foreground": "#ffffff",
-      "contrast": 5.83,
-      "width": 49,
-      "mode": "text",
-      "note": "Caminho localizado preservado para não quebrar os READMEs.",
-      "rights_review": "not_applicable",
-      "monochrome_path": "assets/badges/monochrome/status/passed_en.svg"
-    },
-    {
-      "id": "passed_pt_br",
-      "category": "status",
-      "path": "assets/badges/status/passed_pt_br.svg",
-      "label": "Aprovado",
-      "background": "#26733c",
-      "foreground": "#ffffff",
-      "contrast": 5.83,
-      "width": 63,
-      "mode": "text",
-      "note": "Caminho localizado preservado para não quebrar os READMEs.",
-      "rights_review": "not_applicable",
-      "monochrome_path": "assets/badges/monochrome/status/passed_pt_br.svg"
-    },
-    {
-      "id": "pending_en",
-      "category": "status",
-      "path": "assets/badges/status/pending_en.svg",
-      "label": "Pending",
-      "background": "#D86E5E",
-      "foreground": "#242424",
-      "contrast": 4.67,
-      "width": 54,
-      "mode": "text",
-      "note": "Caminho localizado preservado para não quebrar os READMEs.",
-      "rights_review": "not_applicable",
-      "monochrome_path": "assets/badges/monochrome/status/pending_en.svg"
-    },
-    {
-      "id": "pending_pt_br",
-      "category": "status",
-      "path": "assets/badges/status/pending_pt_br.svg",
-      "label": "Pendente",
-      "background": "#D86E5E",
-      "foreground": "#242424",
-      "contrast": 4.67,
-      "width": 62,
-      "mode": "text",
-      "note": "Caminho localizado preservado para não quebrar os READMEs.",
-      "rights_review": "not_applicable",
-      "monochrome_path": "assets/badges/monochrome/status/pending_pt_br.svg"
+      "rights_review": "not_applicable"
     },
     {
       "id": "css",
       "category": "technologies",
-      "path": "assets/badges/technologies/css.svg",
-      "label": "CSS",
-      "background": "#006EB8",
-      "foreground": "#ffffff",
-      "contrast": 5.35,
-      "width": 37,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/css.svg"
-    },
-    {
-      "id": "anaconda",
-      "category": "technologies",
-      "path": "assets/badges/technologies/anaconda.svg",
-      "label": "Anaconda",
-      "background": "#176D3B",
-      "foreground": "#ffffff",
-      "contrast": 6.39,
-      "width": 74,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/anaconda.svg"
-    },
-    {
-      "id": "beautifulsoup",
-      "category": "technologies",
-      "path": "assets/badges/technologies/beautifulsoup.svg",
-      "label": "BeautifulSoup",
-      "background": "#ffffff",
-      "foreground": "#242424",
-      "contrast": 15.52,
-      "width": 99,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/beautifulsoup.svg"
-    },
-    {
-      "id": "pytorch",
-      "category": "technologies",
-      "path": "assets/badges/technologies/pytorch.svg",
-      "label": "PyTorch",
-      "background": "#ffffff",
-      "foreground": "#242424",
-      "contrast": 15.52,
-      "width": 60,
-      "mode": "text",
-      "monochrome_path": "assets/badges/monochrome/technologies/pytorch.svg"
-    },
-    {
-      "id": "github",
-      "category": "technologies",
-      "path": "assets/badges/technologies/github.svg",
-      "label": "GitHub",
-      "background": "#242424",
-      "foreground": "#ffffff",
-      "mode": "text",
-      "width": 55,
-      "contrast": 15.52,
-      "monochrome_path": "assets/badges/monochrome/technologies/github.svg"
+      "label": "CSS"
     }
   ],
   "composition_authorship": {

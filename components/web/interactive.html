@@ -4,19 +4,17 @@
 {% import 'components/web/localization.html' as t %}
 {% import 'components/web/motion.html' as motion %}
 {% from 'components/web/navigation.html' import external_attributes %}
-{% import 'components/web/assets.html' as assets %}
 {% import 'components/web/navigation.html' as n %}
 {% import 'components/web/buttons.html' as b %}
 {% import 'components/web/editorial.html' as e %}
 {% import 'components/web/analytical.html' as a %}
 {% import 'components/web/plotly.html' as plotly %}
 {% import 'components/web/disclosure.html' as d %}
-{% from 'components/web/badges.html' import badges %}
 {% macro project_card(project, section_motion=false, order=0, editorial=false) -%}
 <article class="ui-project-card ui-surface{% if editorial %} ui-project-card--editorial{% endif %}" data-ui-project{% if section_motion %}{{ motion.section(order=order) }}{% endif %} data-collection="{{ project.collection }}" data-areas="{{ project.areas|join(' ') }}" data-search="{{ search_text([project.title, project.subtitle|default(''), project.search_title|default(''), project.description, project.collection_label, project.search|default('')] + (project.topics|default([],true)|list) + (project.domains|default([],true)|list) + (project.badges|default([],true)|map(attribute='label')|list) + (project.links|default([],true)|map(attribute='label')|list)) }}">
 <div class="ui-project-card__head">{{ e.eyebrow(project.collection_label) }}</div>
 <div class="ui-project-card__copy"><h3{{ t.binding(project.title) }}>{{ t.value(project.title) }}</h3><p class="ui-project-card__subtitle"{{ t.binding(project.subtitle|default(project.description,true)) }}>{{ t.value(project.subtitle|default(project.description,true)) }}</p></div>
-{% if not editorial %}{{ badges(project.badges) }}{% endif %}
+{% if not editorial %}{% if project.badges %}<p class="ui-caption">{% for technology in project.badges %}<span{{ t.binding(technology.label) }}>{{ t.value(technology.label) }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}{% endif %}
 <div class="ui-project-card__links">{% for item in project.links if item.primary %}<span class="ui-project-card__primary">{{ n.diagonal(item.label,item.href) }}</span>{% endfor %}</div>
 </article>
 {%- endmacro %}
@@ -38,7 +36,7 @@
 {%- endmacro %}
 {% macro evidence(frames, section_motion=false) -%}
 {% if frames %}<figure class="ui-evidence{% if frames|selectattr('chart','defined')|list|length == frames|length %} ui-evidence--chart{% endif %}" data-ui-evidence{% if section_motion %}{{ motion.section(order=2) }}{% endif %}>
-<div class="ui-evidence__window">{% for frame in frames %}{% if frame.chart is defined %}<div class="ui-evidence__chart" data-ui-frame{% if not loop.first %} hidden{% endif %}>{{ plotly.prepared_chart(frame.chart,compact=true) }}</div>{% else %}<img data-ui-frame src="{{ frame.src }}" alt="{{ t.value(frame.alt) }}"{{ t.binding(frame.alt,"alt") }}{{ assets.image_variants(frame) }}{% if not loop.first %} hidden{% endif %} decoding="async">{% endif %}{% endfor %}</div>
+<div class="ui-evidence__window">{% for frame in frames %}{% if frame.chart is defined %}<div class="ui-evidence__chart" data-ui-frame{% if not loop.first %} hidden{% endif %}>{{ plotly.prepared_chart(frame.chart,compact=true) }}</div>{% else %}<img data-ui-frame src="{{ frame.src }}" alt="{{ t.value(frame.alt) }}"{{ t.binding(frame.alt,"alt") }}{% if not loop.first %} hidden{% endif %} decoding="async">{% endif %}{% endfor %}</div>
 <figcaption class="ui-evidence__caption"><span class="ui-evidence__description">{% for frame in frames %}<span data-ui-caption{% if not loop.first %} hidden{% endif %}{{ t.binding(frame.caption) }}>{{ t.value(frame.caption) }}</span>{% endfor %}</span>{% if frames|length > 1 %}<span class="ui-evidence__controls"><span class="ui-evidence__dots" role="group" aria-label="{{ t.value(message("shared.project.results")) }}"{{ t.binding(message("shared.project.results"),"aria-label") }}>{% for frame in frames %}<button type="button" data-ui-frame-index="{{ loop.index0 }}" aria-label="{{ t.value(frame.caption) }}"{{ t.binding(frame.caption,"aria-label") }} aria-current="{{ 'true' if loop.first else 'false' }}"></button>{% endfor %}</span><button class="ui-link ui-evidence__toggle" type="button" data-ui-evidence-toggle aria-label="{{ t.value(message("shared.project.pause")) }}"{{ t.binding(message("shared.project.pause"),"aria-label") }}>Ⅱ</button></span>{% endif %}</figcaption>
 </figure>{% endif %}
 {%- endmacro %}
@@ -50,7 +48,7 @@
 {% if title %}{{ e.section_heading(title,description,heading_id,section_motion=section_motion) }}{% endif %}
 {{ project_navigation(projects|length) }}
 <div class="ui-selected__track" data-ui-carousel-track tabindex="0" role="region" aria-label="{{ t.value(message("shared.action.selected")) }}"{{ t.binding(message("shared.action.selected"),"aria-label") }}>{% for project in projects %}<article class="ui-feature" data-ui-slide>
-<div class="ui-feature__copy ui-project-flow"{% if section_motion %}{{ motion.section(order=1) }}{% endif %}>{{ e.project_title(project.title) }}{{ e.project_subtitle(project.subtitle) }}{{ e.project_description(project.description) }}{{ badges(project.badges) }}<div class="ui-feature__link ui-project-intro-links">{{ b.radial_link(message("shared.project.view"),project.href) }}</div></div>
+<div class="ui-feature__copy ui-project-flow"{% if section_motion %}{{ motion.section(order=1) }}{% endif %}>{{ e.project_title(project.title) }}{{ e.project_subtitle(project.subtitle) }}{% if project.badges %}<p class="ui-caption">{% for technology in project.badges %}<span{{ t.binding(technology.label) }}>{{ t.value(technology.label) }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}{{ e.project_description(project.description) }}<div class="ui-feature__link ui-project-intro-links">{{ b.radial_link(message("shared.project.view"),project.href) }}</div></div>
 <div class="ui-feature__evidence">{{ evidence(project.frames,section_motion) }}{{ a.metrics(project.metrics,true,section_motion) }}</div>
 </article>{% endfor %}</div>
 </div>{% elif title %}{{ e.section_heading(title,description,heading_id,section_motion=section_motion) }}{% endif %}

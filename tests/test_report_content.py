@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from builder import build
-from test_builder import fixture, inventory, bilingual, write_json, report_fixture, registry_entry, technical_metadata
+from test_builder import fixture, inventory, bilingual, write_json, report_fixture, registry_entry
 from validation import read_json
 
 TEMPLATE = '''{# Responsibility: Compose fixture content.
@@ -21,10 +21,10 @@ Boundaries: No shell or preferences. #}
 {% macro content(sections, report) %}
 {% call r.section(sections['overview'],1) %}
 <p{{ t.binding(report.description) }}>{{ t.value(report.description) }}</p>
-{{ b.badges(report.technologies) }}
+{% for technology in report.technologies %}<code>{{ technology.label }}</code>{% endfor %}
 {{ n.text_link(message('shared.project.documentation'),report.links.documentation.en,false,report.links.documentation['pt-BR']) }}
 {% for chart in report.charts.values() %}{{ p.prepared_chart(chart) }}{% endfor %}
-{% if report.artifacts %}{{ r.artifact_explorer('fixture-artifacts',report.artifacts) }}{% endif %}
+{% for file in report.artifacts %}<a href="{{ file.href }}" download>{{ file.name }}</a>{% endfor %}
 {% if 'content/app.js' in report.files %}<div data-fixture-app data-words="{{ report.files['content/words.json'] }}"><button type="button" id="play"{{ t.binding(message('content.play')) }}>{{ t.value(message('content.play')) }}</button><output id="result"></output></div>{% endif %}
 {% endcall %}
 {% endmacro %}'''
@@ -48,8 +48,10 @@ def upgrade(source, ident, profile='plain'):
         (project/'outputs/table.csv').write_text('x,y\n1,2\n2,3\n')
         (project/'outputs/private.csv').write_text('private,fixture')
         meta['report']['files'].append({'path': 'outputs/table.csv', 'role': 'artifact', 'label': None})
-        write_json(project/'content/charts/line.json', {'figure': {'data': [{'type':'scatter','x':[1,2],'y':[2,3]}], 'layout': {'title':{'text':'Observations'}}}, 'translations': {'layout': {'title.text':prefix+'chart'}}, 'colors': [], 'palette': 'ep-muted-pastel'})
-        meta['report']['charts'].append({'id':'line-chart','path':'content/charts/line.json','label':prefix+'chart','fallback':prefix+'fallback'})
+        for lang, name in [('en','Observations'),('pt-BR','Observações')]:
+            path = project/'outputs/figures'/('pt-BR/line.json' if lang == 'pt-BR' else 'line.json')
+            write_json(path, {'data':[{'type':'scatter','x':[1,2],'y':[2,3]}], 'layout':{'title':{'text':name},'paper_bgcolor':'rgba(0,0,0,0)','plot_bgcolor':'rgba(0,0,0,0)'}})
+        meta['report']['charts'].append({'id':'line-chart','path':'outputs/figures/line.json','label':prefix+'chart','fallback':prefix+'fallback'})
     elif profile == 'app':
         (project/'content/app.js').write_text(APP, encoding='utf-8')
         (project/'content/app.css').write_text('/* Responsibility: Fixture app.\nBoundaries: No global styles. */\n[data-fixture-app] {display: grid;}')
@@ -112,8 +114,6 @@ class ReportContentTests(unittest.TestCase):
             project.mkdir(parents=True)
             for name in ('README.md','README.pt-BR.md'):
                 (project/name).write_text('fixture')
-            original = technical_metadata()
-            write_json(project/'project.json', original)
             upgrade(self.source, ident, profile)
             registry['projects'].append(registry_entry(ident))
             self.plan['pages'].append({'route':ident+'/reports/index.html','kind':'report','project':registry_entry(ident)['id'],'title':None,'sections':[]})
@@ -125,7 +125,8 @@ class ReportContentTests(unittest.TestCase):
         app = paths['selected_projects/interactive_example/reports/index.html'].decode()
         plain = paths['independent_experiments/third_example/reports/index.html'].decode()
         self.assertIn('data-ui-plotly-spec', analytic)
-        self.assertIn('data-ui-artifact-explorer', analytic)
+        self.assertNotIn('data-ui-artifact-explorer', analytic)
+        self.assertIn('download>table.csv</a>', analytic)
         self.assertIn('data-ui-href-pt-br="https://github.com/eduardojr-pereira/data-science-portfolio/blob/main/learning_labs/demo/README.pt-BR.md"', analytic)
         self.assertIn('data-words="../content/words.json"', app)
         self.assertIn('src="../content/app.js"', app)
@@ -133,7 +134,7 @@ class ReportContentTests(unittest.TestCase):
         self.assertNotIn('plotly.min.js', app+plain)
         self.assertNotIn('content/app.js', analytic+plain)
         self.assertEqual(sum(p.endswith('plotly.min.js') for p in paths),1)
-        self.assertEqual(sum(p.endswith('/python.svg') for p in paths),1)
+        self.assertEqual(sum(p.endswith('/python.svg') for p in paths),0)
         for path in (self.ident+'/outputs/table.csv','selected_projects/interactive_example/content/words.json'):
             self.assertEqual(paths[path],original[path])
         for name in ('private.csv','unpublished.csv','project.json','translations.json','project_content.html','line.json'):
@@ -170,8 +171,6 @@ class ReportContentTests(unittest.TestCase):
             project.mkdir(parents=True)
             for name in ('README.md','README.pt-BR.md'):
                 (project/name).write_text('fixture')
-            meta=technical_metadata()
-            write_json(project/'project.json',meta)
             upgrade(self.source,ident,'analytical')
             registry['projects'].append(registry_entry(ident))
             self.plan['pages'].append({'route':ident+'/reports/index.html','kind':'report','project':registry_entry(ident)['id'],'title':None,'sections':[]})
@@ -204,6 +203,8 @@ class ReportContentTests(unittest.TestCase):
         for namespace in ('demo','second_example','third_example'):
             self.assertIn('content.'+namespace+'.chart',html)
         self.assertEqual(html.count('data-ui-plotly-compact'),3)
+        orbit = html.split('class="ui-landing-hero__orbit"', 1)[1].split('</div>', 1)[0]
+        self.assertIn('href="#selected-works"', orbit)
         for ident in ('demo','second_example','third_example'):
             self.assertIn('content.landing.project.'+ident+'.title', html)
         self.assertNotIn('content.landing.project.0.title', html)
@@ -253,7 +254,8 @@ class ReportContentTests(unittest.TestCase):
         section = html.split('id="selected-works"', 1)[1].split('</section>', 1)[0]
         self.assertIn('Coming soon', section)
         self.assertIn('id="landing-selected-title"', section)
-        self.assertIn('href="#selected-works"', html)
+        orbit = html.split('class="ui-landing-hero__orbit"', 1)[1].split('</div>', 1)[0]
+        self.assertIn('href="#all-projects"', orbit)
         self.assertIn('Em breve', html)
 
     def test_plain_report_needs_no_runtime(self):
@@ -563,19 +565,11 @@ class ReportContentTests(unittest.TestCase):
         artifacts = reports['reports/demo/index.html']['context']['artifacts']
         self.assertEqual(artifacts[0]['type']['key'], 'shared.artifacts.tables')
         self.assertNotIn('category', artifacts[0])
-        env = environment(pages['reports/demo/index.html'][1])
-        template = env.from_string("{% import 'components/web/report_sections.html' as r %}{{ r.artifact_explorer('fixture', files) }}")
-        second = dict(artifacts[0], type=env.globals['message']('shared.artifacts.figures'))
-        html = template.render(files=[artifacts[0], second])
-        self.assertIn('data-ui-filter="artifact-type"', html)
-        self.assertNotIn('data-ui-filter="artifact-category"', html)
         item['category'] = 'content.demo.chart'
         self.save()
         _, _, _, _, reports, *_ = prepare(self.source, self.plan)
         artifact = reports['reports/demo/index.html']['context']['artifacts'][0]
         self.assertEqual(artifact['category']['key'], 'content.demo.chart')
-        html = template.render(files=[artifact, dict(second, category=env.globals['message']('content.demo.fallback'))])
-        self.assertIn('data-ui-filter="artifact-category"', html)
 
     def test_reject_invalid_optional_artifact_category(self):
         from builder import prepare
@@ -729,15 +723,15 @@ class ReportContentTests(unittest.TestCase):
         self.reject('Missing/unsafe')
 
     def test_chart_spec_cannot_be_published(self):
-        self.meta['report']['files'].append({'path':'content/charts/line.json','role':'asset','label':None})
-        self.reject('build-only inputs')
+        self.meta['report']['files'].append({'path':'outputs/figures/line.json','role':'artifact','label':None})
+        self.reject('build-only')
 
     def test_license_links_use_consolidated_bilingual_documents(self):
         self.meta['report']['badges']=[]
         self.save()
         self.assertTrue((self.source/'LICENSE-CODE.txt').is_file())
         self.assertFalse((self.source/'LICENSE-CONTENT.md').exists())
-        (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{{ b.badges(report.technologies) }}','{{ b.badges(report.licenses) }}'),encoding='utf-8')
+        (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{% for technology in report.technologies %}<code>{{ technology.label }}</code>{% endfor %}','{{ b.badges(report.licenses) }}'),encoding='utf-8')
         build(self.source,self.plan,self.output)
         html=(self.output/'reports/demo/index.html').read_text(encoding='utf-8')
         base = 'https://github.com/eduardojr-pereira/design-system/blob/main/'
@@ -750,7 +744,7 @@ class ReportContentTests(unittest.TestCase):
     def test_license_exception_is_explicit(self):
         self.meta['report']['license_exceptions']={'cc_by_nc_4_0':'Fixture has no covered editorial material'}
         self.save()
-        (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{{ b.badges(report.technologies) }}','{{ b.badges(report.licenses) }}'),encoding='utf-8')
+        (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{% for technology in report.technologies %}<code>{{ technology.label }}</code>{% endfor %}','{{ b.badges(report.licenses) }}'),encoding='utf-8')
         build(self.source,self.plan,self.output)
         html=(self.output/'reports/demo/index.html').read_text(encoding='utf-8')
         self.assertIn('/blob/main/LICENSE.md#mit',html)
@@ -793,7 +787,11 @@ class ReportContentTests(unittest.TestCase):
 
     def test_unknown_badge(self):
         self.meta['report']['badges']=['java']
-        self.reject('Not an active graphical badge')
+        self.reject('Unknown catalog entry')
+
+    def test_technology_cannot_be_graphical_badge(self):
+        self.meta['report']['badges']=['python']
+        self.reject('Report graphical badges must be licenses')
 
     def test_undeclared_link(self):
         (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{% endcall %}','<a href="missing.csv">Missing</a>{% endcall %}'))

@@ -6,19 +6,18 @@ import re
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-from plotly_presentation import chart_payload
-from presentation import dictionaries, static_message, register_message
+from markupsafe import Markup
+from presentation import dictionaries, static_message, register_message, inert_json
 from routing import path_name
 from validation import fields, local_file, read_json, require
 
 
 class ProjectEvidence:
     """One build-local input cache shared by the report and selected-project consumers."""
-    def __init__(self, source, record, *, shared=None, palettes=None):
+    def __init__(self, source, record, *, shared=None):
         self.root = Path(source) / record['source_path']
         self.translations = record['translations']
         self.shared = dictionaries() if shared is None else shared
-        self.palettes = palettes
         self.prefix = 'content.' + record['translation_namespace'] + '.'
         meta = record['report']
         fields(meta, {'files', 'charts', 'badges'}, 'report metadata',
@@ -53,7 +52,7 @@ class ProjectEvidence:
             require('fallback' in item or 'chart_fallback' in meta, 'Missing chart fallback declaration')
             ident, path = item['id'], path_name(item['path'])
             require(isinstance(ident, str) and ident not in self.charts, 'Invalid or duplicate report chart ID')
-            require(path.startswith('content/charts/') and path.endswith('.json'), 'Invalid chart specification path')
+            require(path.startswith('outputs/figures/') and path.endswith('.json') and '/pt-BR/' not in path, 'Invalid chart specification path')
             self.charts[ident] = {**item, 'fallback': item.get('fallback', default_fallback)}
 
     def merge(self, local):
@@ -75,22 +74,27 @@ class ProjectEvidence:
         item = self.charts[ident]
         path = item['path']
         if path not in self.specs:
-            spec = read_json(local_file(self.root, path))
-            require(isinstance(spec, dict), 'Invalid chart specification')
-            fields(spec, {'figure', 'translations', 'colors', 'palette'}, 'chart specification', optional={'config'})
-            self.specs[path] = spec
+            source = Path(path)
+            variants = {
+                'en': read_json(local_file(self.root, path)),
+                'pt-BR': read_json(local_file(self.root, (source.parent / 'pt-BR' / source.name).as_posix())),
+            }
+            for figure in variants.values():
+                require(isinstance(figure, dict) and set(figure) == {'data', 'layout'}
+                        and isinstance(figure['data'], list) and isinstance(figure['layout'], dict),
+                        'Expected native Plotly figure')
+                require(figure['layout'].get('paper_bgcolor') == figure['layout'].get('plot_bgcolor') == 'rgba(0,0,0,0)',
+                        'Expected transparent native figure')
+            self.specs[path] = variants
         messages = dictionaries(local, shared=self.shared) if messages is None else messages
         def message(key):
             return self.project_message(messages, key)
-        # The combined landing dictionary may include other featured projects.
-        # Never resolve a chart's declarations against those foreign messages.
-        messages = {lang: {key: value for key, value in entries.items()
-                           if key.startswith(self.prefix) or key.startswith('shared.')}
-                    for lang, entries in messages.items()}
         mount = mount or ident
+        payload = Markup('<script type="application/json" data-ui-plotly-spec>' +
+                         inert_json({'id': mount, **self.specs[path]}) + '</script>')
         return {'id': mount, 'label': message(item['label']),
                 'fallback': message(item['fallback']) if item['fallback'] is not None else None,
-                'payload': chart_payload(mount, local=local, messages=messages, palettes=self.palettes, **self.specs[path])}
+                'payload': payload}
 
     def operand(self, selector):
         require(isinstance(selector, dict), 'Invalid metric selector')

@@ -39,6 +39,17 @@ def pointer_activation(browser):
         page.close()
         print('PASS: native pointer activation during locale replay, cleanup and keyboard focus',width,'touch' if touch else 'mouse',flush=True)
 
+def hash_navigation(browser):
+    page = new_page(browser, viewport={'width': 1000, 'height': 700})
+    body = '<div style="height:1600px"></div><section id="anchor"><div style="height:2200px"></div><div id="offscreen" data-motion="fade" data-scroll-trigger="once">Offscreen target descendant</div></section><div style="height:1600px"></div>'
+    load_page(page, body, css='body{margin:0}')
+    assert page.locator('#offscreen').get_attribute('data-ui-motion-state') is None
+    page.evaluate("location.hash='anchor'")
+    page.wait_for_function("document.querySelector('#offscreen').dataset.uiMotionState==='visible'")
+    assert page.locator('#offscreen').evaluate('e=>e.getBoundingClientRect().top>innerHeight')
+    page.close()
+    print('PASS: programmatic hash reveals offscreen descendant', flush=True)
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
 
@@ -107,4 +118,5 @@ if __name__ == '__main__':
         page=new_page(browser, java_script_enabled=False);load(page);assert page.locator('#hero').evaluate('(e)=>getComputedStyle(e).opacity')=='1';assert page.locator('#once').evaluate('(e)=>getComputedStyle(e).opacity')=='1';print('PASS: without JavaScript')
         page=new_page(browser);page.add_init_script('delete window.IntersectionObserver');load(page);assert page.evaluate('window.initialOpacity')=='1';assert page.locator('#once').evaluate('(e)=>getComputedStyle(e).opacity')=='1';print('PASS: without IntersectionObserver')
         pointer_activation(browser)
+        hash_navigation(browser)
         close_browser(browser)

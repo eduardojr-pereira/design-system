@@ -9,7 +9,7 @@ from urllib.parse import unquote, urlparse
 
 from playwright.sync_api import sync_playwright
 from support import launch_browser, ORIGIN, header_geometry
-from test_builder import fixture, write_json, registry_entry, technical_metadata
+from test_builder import fixture, write_json, registry_entry
 from test_report_content import upgrade
 from builder import build
 from catalog import load_projects, load_registry
@@ -29,8 +29,6 @@ def main():
         app.mkdir(parents=True)
         for name in ('README.md','README.pt-BR.md'):
             (app/name).write_text('fixture')
-        original = technical_metadata()
-        write_json(app/'project.json',original)
         app_meta = upgrade(source,app_ident,'app')
         app_meta['sections'][0]['navigable'] = False
         write_json(app/'project.json',app_meta)
@@ -69,7 +67,7 @@ def main():
                     assert page.locator('#line-chart').evaluate("n=>n.closest('[data-ui-plotly-container]').dataset.scrollTrigger==='repeat'&&!n.hasAttribute('data-motion')")
                     page.wait_for_function("document.documentElement.dataset.theme === 'light'")
                     assert page.locator('#line-chart').evaluate('(n)=>Array.from(n.data[0].y)')==[2,3]
-                    assert page.locator('[data-ui-artifact-explorer]').count()==1
+                    assert page.locator('[data-ui-artifact-explorer]').count()==0
                     assert page.locator('a[download]').count()==1
                     assert page.locator('a[download]').evaluate('a=>fetch(a.href).then(r=>r.text())')=='x,y\n1,2\n2,3\n'
                     page.goto(origin+'/'+app_ident+'/reports/index.html',wait_until='load')
@@ -95,10 +93,25 @@ def main():
 
 
 import json
-TRACE_STATE_CHECK = "() => {\n const issues=[], panels=[];\n const originals=JSON.parse(JSON.stringify(originalSpecs));\n const current=[...document.querySelectorAll('script[data-ui-plotly-spec]')].map(e=>e.textContent);\n if(JSON.stringify(current)!==JSON.stringify(originals)) issues.push({kind:'specification_changed'});\n const specs=new Map(originals.map(s=>{const v=JSON.parse(s);return [v.id,v]}));\n for(const entry of chartState){\n   const {node,data}=entry;\n   const baseline=JSON.parse(data), spec=specs.get(node.id);\n   if(!node.isConnected||!node.hasAttribute('data-ui-plotly-ready')||!spec||!Array.isArray(node.data)||node.data.length!==baseline.length||spec.data.length!==baseline.length){issues.push({id:node.id,kind:'mount_or_trace_count'});continue;}\n   const profile=spec.layout?.meta?.uiPanels;\n   const selectMode=profile?.mode==='select';\n   let narrow=false, selected=null, picker=null, changed=0, visibleCount=0;\n   if(selectMode){\n     narrow=node.clientWidth<640;\n     picker=node.parentElement.previousElementSibling;\n     const select=picker?.matches('.ui-plotly-panel-picker')?picker.querySelector('select'):null;\n     selected=select?Number(select.value):-1;\n     if(!select||!Number.isInteger(selected)||selected<0||selected>=profile.count||select.options.length!==profile.count||picker.hidden!==!narrow)issues.push({id:node.id,kind:'picker_contract',selected,narrow});\n     if(!Object.hasOwn(entry,'panelSelection'))entry.panelSelection=profile.initial;\n     if(selected!==entry.panelSelection)issues.push({id:node.id,kind:'selection_changed_during_preferences_or_resize',expected:entry.panelSelection,selected});\n   }\n   node.data.forEach((t,i)=>{\n     const now=[t.x,t.y,t.z,t.error_x?.array,t.error_y?.array,t.visible];\n     const prev=baseline[i];\n     const fields=['x','y','z','error_x.array','error_y.array'];\n     fields.forEach((key,j)=>{if(JSON.stringify(now[j]??null)!==JSON.stringify(prev[j]))issues.push({id:node.id,trace:i,kind:'scientific_data_changed',field:key});});\n     if(JSON.stringify(t.visible??null)!==JSON.stringify(prev[5]))changed++;\n     if(!selectMode){\n       if(JSON.stringify(t.visible??null)!==JSON.stringify(prev[5]))issues.push({id:node.id,trace:i,kind:'legacy_visibility_changed'});\n       return;\n     }\n     const original=spec.data[i], axis=selected===0?'x':'x'+(selected+1);\n     const expected=narrow?original.xaxis===axis:(original.visible??true);\n     const expectedLegend=narrow?original.xaxis===axis:(original.showlegend??true);\n     if(t.xaxis!==original.xaxis)issues.push({id:node.id,trace:i,kind:'axis_assignment_changed'});\n     if(t.visible!==expected||t.showlegend!==expectedLegend)issues.push({id:node.id,trace:i,kind:'panel_visibility_mismatch',expected,actual:t.visible,expectedLegend,actualLegend:t.showlegend});\n     if(t.visible===true)visibleCount++;\n   });\n   if(selectMode)panels.push({id:node.id,width:node.clientWidth,narrow,selected,visibleCount,traceCount:node.data.length,visibilityDifferencesFromStartup:changed});\n }\n return {issues,panels,charts:chartState.length};\n}"
+TRACE_STATE_CHECK = """() => {
+ const issues=[];
+ const current=[...document.querySelectorAll('script[data-ui-plotly-spec]')].map(e=>e.textContent);
+ if(JSON.stringify(current)!==JSON.stringify(originalSpecs)) issues.push({kind:'specification_changed'});
+ const specs=new Map(originalSpecs.map(s=>{const v=JSON.parse(s);return [v.id,v]}));
+ for(const {node,data} of chartState){
+   const baseline=JSON.parse(data), spec=specs.get(node.id);
+   if(!node.isConnected||!node.hasAttribute('data-ui-plotly-ready')||!spec||!Array.isArray(node.data)||node.data.length!==baseline.length||spec.en.data.length!==baseline.length||spec['pt-BR'].data.length!==baseline.length){issues.push({id:node.id,kind:'mount_or_trace_count'});continue;}
+   node.data.forEach((t,i)=>{
+     const now=[t.x,t.y,t.z,t.error_x?.array,t.error_y?.array,t.visible,t.xaxis,t.yaxis,t.showlegend];
+     const fields=['x','y','z','error_x.array','error_y.array','visible','xaxis','yaxis','showlegend'];
+     fields.forEach((key,j)=>{if(JSON.stringify(now[j]??null)!==JSON.stringify(baseline[i][j]))issues.push({id:node.id,trace:i,kind:'trace_state_changed',field:key});});
+   });
+ }
+ return {issues,charts:chartState.length};
+}"""
 
 def assert_chart_state(page):
-    """Preserve scientific arrays and validate the explicit responsive visibility contract."""
+    """Preserve scientific arrays, axes, visibility and legends across native preference changes."""
     result = page.evaluate(TRACE_STATE_CHECK)
     print('TRACE CONTRACT:', json.dumps(result, ensure_ascii=False), flush=True)
     assert not result['issues'], result
@@ -180,14 +193,12 @@ def validate_existing_site(site, report_route, selected_count=None, *,
             assert page.evaluate("""()=>document.documentElement.hasAttribute('data-ui-smooth-scroll') && Array.from(document.querySelectorAll('[data-ui-plotly-editorial]')).every(g=>g.closest('[data-ui-plotly-container]').dataset.scrollTrigger==='repeat' && !g.hasAttribute('data-motion'))""")
             assert page.evaluate("""()=>[...document.querySelectorAll('.ui-report-section [data-motion]')].every(e=>!e.parentElement.closest('[data-motion]'))""")
             assert page.evaluate("""()=>[...document.querySelectorAll('.ui-report-section [data-motion]')].every(e=>getComputedStyle(e).opacity==='1')""")
-            page.evaluate("""()=>{window.chartState=Array.from(document.querySelectorAll('[data-ui-plotly-editorial]')).map(g=>({node:g,data:JSON.stringify(g.data.map(t=>[t.x,t.y,t.z,t.error_x?.array,t.error_y?.array,t.visible]))}));window.originalSpecs=Array.from(document.querySelectorAll('script[data-ui-plotly-spec]')).map(e=>e.textContent);}""")
+            page.evaluate("""()=>{window.chartState=Array.from(document.querySelectorAll('[data-ui-plotly-editorial]')).map(g=>({node:g,data:JSON.stringify(g.data.map(t=>[t.x,t.y,t.z,t.error_x?.array,t.error_y?.array,t.visible,t.xaxis,t.yaxis,t.showlegend]))}));window.originalSpecs=Array.from(document.querySelectorAll('script[data-ui-plotly-spec]')).map(e=>e.textContent);}""")
             widths = [320,390,650,1280]
             header_heights = {}
-            def header_height(compact=None):
+            def header_height():
                 page.evaluate("async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
                 header=page.locator('[data-ui-header]')
-                if compact is not None:
-                    assert (header.get_attribute('data-ui-compact') is not None)==compact
                 boxes=header_geometry(header)
                 assert boxes['aligned'] and boxes['contained'] and boxes['fullLabel'] and not boxes['overflow'],boxes
                 return boxes['height']
@@ -201,7 +212,7 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                         geometry=page.evaluate("""()=>[...document.querySelectorAll('[data-ui-plotly-editorial]')].map(g=>({id:g.id,width:g.clientWidth,overflow:g.parentElement.scrollWidth-g.parentElement.clientWidth,plot:g._fullLayout._size.w,height:g._fullLayout._size.h}))""")
                         assert all(x['overflow']<=1 and x['plot']>=100 and x['height']>=100 for x in geometry),(theme,locale,width,geometry)
                         assert_chart_state(page)
-                        header_heights[(theme,locale,width)] = header_height(True)
+                        header_heights[(theme,locale,width)] = header_height()
                         assert page.evaluate("""()=>[...document.querySelectorAll('[data-ui-plotly-editorial]')].every(g=>{const box=g.getBoundingClientRect();return [...g.querySelectorAll('.cbbg,.rangeselector,.updatemenu-header-group')].every(e=>{const r=e.getBoundingClientRect();return r.width===0||(r.left>=box.left-2&&r.right<=box.right+2&&r.top>=box.top-2&&r.bottom<=box.bottom+2);});})"""), (theme,locale,width,'Native control/scale clipped')
                         print(f'PASS: {count} real report charts, {width}px, {locale}, {theme}',flush=True)
             if count:
@@ -218,7 +229,8 @@ def validate_existing_site(site, report_route, selected_count=None, *,
             expected=set(page.locator('[data-ui-plotly-compact]').evaluate_all('nodes=>nodes.map(n=>n.id)'))
             selected_section = page.locator('#selected-works')
             assert selected_section.count() == 1
-            assert page.locator('.ui-landing-hero__orbit a[href="#selected-works"]').count() == 1
+            destination = '#selected-works' if selected_section.locator('[data-ui-slide]').count() else '#all-projects'
+            assert page.locator(f'.ui-landing-hero__orbit a[href="{destination}"]').count() == 1
             if selected_count is not None:
                 assert selected_section.locator('[data-ui-slide]').count() == selected_count
             if selected_count == 0:
@@ -234,20 +246,30 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                         if selected_count == 0:
                             empty_label = 'Coming soon' if locale == 'en' else 'Em breve'
                             assert selected_section.locator('.ui-section-heading__description').inner_text().strip() == empty_label
-                        height=header_height(True)
+                        height=header_height()
                         assert abs(height-header_heights[(theme,locale,width)])<=1,(theme,locale,width,'Universal header heights differ')
                         seen=set()
-                        for evidence in page.locator('[data-ui-evidence]').all():
-                            if not evidence.is_visible(): continue
-                            for dot in evidence.locator('[data-ui-frame-index]').all():
-                                dot.click()
-                                page.evaluate('UI.plotly.refresh()')
-                                graph=evidence.locator('[data-ui-frame]:not([hidden]) [data-ui-plotly-compact]')
-                                if graph.count():
-                                    ident=graph.get_attribute('id')
-                                    page.wait_for_function('id=>document.getElementById(id).hasAttribute("data-ui-plotly-ready")',arg=ident,timeout=30000)
-                                    assert graph.evaluate('g=>g.clientWidth>0&&g.parentElement.scrollWidth<=g.parentElement.clientWidth+1')
-                                    seen.add(ident)
+                        carousel=selected_section.locator('[data-ui-carousel]')
+                        slides=carousel.locator('[data-ui-slide]')
+                        if slides.count():
+                            track=carousel.locator('[data-ui-carousel-track]')
+                            track.press('Home')
+                            for index in range(slides.count()):
+                                slide=slides.nth(index)
+                                page.wait_for_function('i=>{const s=[...document.querySelectorAll("#selected-works [data-ui-slide]")];return s[i].hasAttribute("data-ui-current") && !s[i].inert && s.every((e,j)=>j===i||e.inert)}',arg=index)
+                                for evidence in slide.locator('[data-ui-evidence]').all():
+                                    if not evidence.is_visible(): continue
+                                    for dot in evidence.locator('[data-ui-frame-index]').all() or [None]:
+                                        if dot is not None: dot.click()
+                                        page.evaluate('UI.plotly.refresh()')
+                                        graph=evidence.locator('[data-ui-frame]:not([hidden]) [data-ui-plotly-compact]')
+                                        if graph.count():
+                                            ident=graph.get_attribute('id')
+                                            page.wait_for_function('id=>document.getElementById(id).hasAttribute("data-ui-plotly-ready")',arg=ident,timeout=30000)
+                                            assert graph.evaluate('g=>g.clientWidth>0&&g.parentElement.scrollWidth<=g.parentElement.clientWidth+1')
+                                            seen.add(ident)
+                                if index+1<slides.count():
+                                    carousel.locator('[data-ui-carousel-action="next"]').click()
                         assert seen==expected,(theme,locale,width,seen,expected)
                         print(f'PASS: {len(seen)} compact Landing charts and shared header at {width}px, {locale}, {theme}',flush=True)
             for legal_route in legal_routes:
@@ -257,7 +279,7 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                         page.evaluate('([t,l])=>{UI.theme.set(t);UI.i18n.set(l)}',[theme,locale])
                         for width in [320,390,650,768,1023,1280]:
                             page.set_viewport_size({'width':width,'height':844})
-                            header_height(True)
+                            header_height()
                             assert page.locator('.ui-header__compact').is_visible()
                             page.locator('[data-ui-header-menu] summary').click()
                             assert page.locator('.ui-header__github a').count()==3

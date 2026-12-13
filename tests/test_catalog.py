@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from catalog import load_projects, load_registry
-from test_builder import registry_collections
+from test_builder import registry_collections, report_fixture
 
 
 class CatalogTests(unittest.TestCase):
@@ -23,11 +23,8 @@ class CatalogTests(unittest.TestCase):
         for name in ('README.md', 'README.pt-BR.md', 'analysis.ipynb'):
             (self.project / name).write_text('fixture', encoding='utf-8')
         self.registry = {'schema_version': 3, 'legal': {'privacy': 'legal/privacy.html', 'terms': 'legal/terms.html'}, 'collections': registry_collections(), 'topics': [{'id':'analytics','label':{'en':'Analytics','pt-BR':'Análise'}}], 'domains': [{'id':'analytics','label':{'en':'Analytics','pt-BR':'Análise'}}, {'id':'forecasting','label':{'en':'Forecasting','pt-BR':'Previsão'}}], 'projects': [{'id': 'example', 'source_path': self.path, 'collection_id': 'selected', 'published': True, 'featured_order': None, 'route': self.path + '/reports/index.html', 'primary_domain_id': None, 'secondary_domain_ids': []}]}
-        self.metadata = {'schema_version': 1, 'name': {'en':'Title','pt-BR':'Título'},
-            'description': {'en':'Description','pt-BR':'Descrição'},
-            'topic_ids': ['analytics'],
-            'technologies':['python'], 'documentation':{'en':'README.md','pt-BR':'README.pt-BR.md'},
-            'notebook':'analysis.ipynb'}
+        self.metadata = report_fixture(self.root, self.path)
+        self.metadata.update(topic_ids=['analytics'], notebook='analysis.ipynb')
 
     def write(self):
         (self.root / 'config/registry.json').write_text(json.dumps(self.registry), encoding='utf-8')
@@ -48,7 +45,7 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(validator.is_valid(self.registry))
         record = load_projects(self.root)[0]
         self.assertEqual(record['landing_card'], card)
-        self.assertEqual(record['name'], self.metadata['name'])
+        self.assertEqual(record['name'], {'en': 'Fixture report', 'pt-BR': 'Relatório de teste'})
         for invalid in (None, {}, {'title':card['title']}, {**card,'extra':True}, {**card,'subtitle':{'en':'','pt-BR':'Uma frase'}}):
             entry['landing_card'] = invalid
             self.assertFalse(validator.is_valid(self.registry))
@@ -150,13 +147,6 @@ class CatalogTests(unittest.TestCase):
         (self.project / 'README.pt-BR.md').symlink_to(self.project / 'README.md')
         self.reject()
 
-    def test_documentation_remains_required_for_v1(self):
-        from jsonschema import Draft202012Validator
-        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
-        del self.metadata['documentation']
-        self.assertFalse(validator.is_valid(self.metadata))
-        self.reject()
-
     def test_optional_project_fields_preserve_records_and_links(self):
         from jsonschema import Draft202012Validator
         from routing import project_source_links
@@ -219,10 +209,13 @@ class CatalogTests(unittest.TestCase):
                 self.reject()
                 self.metadata[field] = value
 
-    def test_notebook_remains_required_for_v1(self):
+    def test_legacy_project_schema_rejected(self):
         from jsonschema import Draft202012Validator
         validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
-        del self.metadata['notebook']
+        self.metadata = {'schema_version': 1, 'name': {'en':'Title','pt-BR':'Título'},
+            'description': {'en':'Description','pt-BR':'Descrição'}, 'topic_ids': ['analytics'],
+            'technologies': ['python'], 'documentation': {'en':'README.md','pt-BR':'README.pt-BR.md'},
+            'notebook': 'analysis.ipynb'}
         self.assertFalse(validator.is_valid(self.metadata))
         self.reject()
 
@@ -234,8 +227,33 @@ class CatalogTests(unittest.TestCase):
         self.registry['projects'][0]['source_path'] = '../outside'
         self.reject()
 
+    def test_editorial_empty_strings_rejected_at_resolution(self):
+        path = self.project / 'translations.json'
+        original = json.loads(path.read_text())
+        for field in ('title', 'description', 'subtitle'):
+            for locale in ('en', 'pt-BR'):
+                for invalid in ('', '   '):
+                    with self.subTest(field=field, locale=locale, invalid=invalid):
+                        translations = json.loads(json.dumps(original))
+                        if field == 'subtitle':
+                            self.metadata[field] = 'content.example.metadata.subtitle'
+                            for lang in ('en', 'pt-BR'):
+                                translations[lang][self.metadata[field]] = 'Subtitle'
+                        else:
+                            self.metadata['subtitle'] = None
+                        translations[locale][self.metadata[field]] = invalid
+                        path.write_text(json.dumps(translations), encoding='utf-8')
+                        self.reject()
+        self.metadata['subtitle'] = None
+        path.write_text(json.dumps(original), encoding='utf-8')
+        self.write()
+        self.assertEqual(load_projects(self.root)[0]['name']['en'], 'Fixture report')
+
     def test_missing_locale(self):
-        del self.metadata['description']['pt-BR']
+        path = self.project / 'translations.json'
+        translations = json.loads(path.read_text())
+        del translations['pt-BR'][self.metadata['description']]
+        path.write_text(json.dumps(translations), encoding='utf-8')
         self.reject()
 
     def test_bad_technology(self):
@@ -427,7 +445,7 @@ class CatalogTests(unittest.TestCase):
                 self.reject()
 
     def test_unknown_field(self):
-        self.metadata['report'] = 'unapproved.html'
+        self.metadata['unknown_field'] = 'unapproved.html'
         self.reject()
 
 

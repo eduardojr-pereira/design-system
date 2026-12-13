@@ -19,131 +19,38 @@
 
 ---
 
-`tools/plotly_presentation.py`, `components/web/plotly.html`, `scripts/plotly.js` and `styles/plotly.css` form the optional chart adapter. The report owns its actual figure and content translations. The adapter consumes `UI.theme.current()` and `UI.i18n.current()` and listens to the existing committed state events. It never owns a preference, reads browser language, or changes analytical values.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
+The notebook owns each native Plotly figure and its analytical outputs. The report loads the English JSON and the translated PT-BR JSON through declared chart paths. No intermediate chart schema or notebook adapter is required.
 
 <a id="integration-contract"></a>
-
 ### Integration contract
 
-The canonical builder supports one optional, shared Plotly.js runtime per page with graphs. Reports select it through declared charts and `p.prepared_chart(spec)` (see [report contract](report_content.md)). Ordinary builds without a declared chart consumer do not copy the runtime. The adapter does not fetch a CDN or introduce another runtime. Use the shared editorial headings and analytical figure/surface primitives outside the mount. Give each chart a unique ID. The adapter defaults to `responsive: true` and `displaylogo: false`; declare `config` only for additional or overriding settings. The browser runtime always enforces responsiveness and its own locale/compact-mode settings. Keep the project palette explicit. Example:
-
-<details>
-<summary><strong>Python and Jinja integration example</strong></summary>
-
-```python
-import json
-from plotly_presentation import chart_payload
-
-spec = chart_payload(
-    'demand', json.loads(fig.to_json()), local=translations,
-    translations={
-        'layout': {
-            'title.text': 'content.chart.title',
-            'xaxis.title.text': 'content.chart.axis',
-            'xaxis.ticktext': ['content.work', 'content.holiday'],
-            'updatemenus[0].buttons[0].label': 'content.chart.show',
-        },
-        'traces': [{'index': 0, 'fields': {
-            'name': 'content.chart.series',
-            'text': ['content.work', 'content.holiday'],
-            'hovertemplate': 'content.chart.hover',
-        }}],
-    },
-    palette='ep-muted-pastel',
-    colors=[{'trace': 0, 'path': 'marker.color',
-             'palette': 'ep-muted-pastel', 'index': 0}],
-)
-```
-
-```jinja
-{% import 'components/web/plotly.html' as p %}
-{{ p.chart('demand', message('content.chart.accessible_label'), message('content.chart.fallback')) }}
-{{ spec }}
-```
-
-</details>
-
-`chart_payload` returns safely encoded inert JSON. Supply JSON-compatible figure data and layout, not an arbitrary Plotly HTML export. Animated frames need separate project integration. The runtime discovers mounts after the initial language commit, on global preference/resize events, when a late runtime first becomes available, or through an explicit `await UI.plotly.refresh()` after a dynamic mount/runtime load. Evidence changes schedule only registered graphs in the emitting evidence root; new dynamic mounts still require explicit discovery. Keep specs immutable for the lifetime of each mount. Initial rendering uses the already-resolved global language/theme; the fallback remains visible until a successful mount. Fixed input width is removed for responsive containers; authored height is retained.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
+Use Plotly Python in the notebook, show each relevant figure and export the native JSON with transparent `paper_bgcolor` and `plot_bgcolor`. Declare the English path in `project.json`; the corresponding PT-BR file is in the `pt-BR/` subdirectory. The existing `ProjectEvidence.chart()` consumer validates these files and encodes them as inert JSON. The report uses `p.prepared_chart(spec)` (see [report contract](report_content.md)). The builder selects the shared local runtime only when declared charts require it. No CDN is required.
 
 <a id="translation-and-data-identity"></a>
-
 ### Translation and data identity
 
-Use the same locale-first `content.*` dictionaries and message keys as the rest of the report. All supplied bindings must exist in both languages. `chart_payload` accepts only presentation fields, not data, ranges, filters or visibility. See `LAYOUT_TEXT` and `TRACE_TEXT` for supported fields. Axis titles, tick labels, annotations, legend titles/names, trace hover/text templates, dropdown labels, range-selector buttons and slider labels use explicit bindings. Supply every translatable field; omitted fields are invariant and will not be guessed. Plotly tokens `%{x}`, `%{text}`, `%{y:.2f}` remain untouched by the shared message formatter. Use stable category values with `tickvals`/translated `ticktext` and per-point presentation `text` with `%{text}` in hover; do not replace underlying category IDs. Pie/sunburst legends that derive labels directly from data, dynamic menu arguments carrying localized values, and animated figures need explicit project-level integration rather than rewriting data identities. Scalar fields require scalar message keys; ticktext requires an array. Array lengths are checked against declared tickvals or unambiguous flat point coordinates when available. Other dimensions require consumer validation. The project owns meaningful wording and translation coverage. Reuse one message key across ticks, point text, series names or hover bindings when they express the same concept and presentation format. Keep distinct meanings and independently authored copy separate, even when their current text matches. Never infer shared meaning from text equality alone. Stable model names may also reuse project-owned, chart-independent semantic keys across charts; context-specific titles, metric labels and hover formats remain independent.
+Shared UI messages belong to `config/translations.json` in the Design System (including the chart fallback). Project-specific scientific labels remain in each project’s existing `translations.json`, where their context and provenance are maintained. Do not create another dictionary or centralize unrelated labels merely because their strings match. The two native figures are the runtime inputs; the catalogs are the translation sources.
 
-For native Plotly modebar and date/number formatting, the adapter loads the official Brazilian locale once through the canonical JSON asset cache and registers once per runtime. No per-chart locale payload. Source: JSON transcription of `plotly/plotly.js` v3.3.1, `lib/locales/pt-br.js`, upstream blob `9a85104b0627a11f7f984b2d2ecdec502c2e957d`; [MIT notice](../LICENSE.md#mit), original upstream license blob `13ffac3c942fd6f6e8af7d4e58860bb306db3e2f`. English is Plotly's built-in locale. Upstream locale coverage is limited to its dictionary; project-specific labels use the central dictionary. No second translation preference is introduced.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
+Use the existing locale-first message catalogs to produce only the missing language variant. Translate display text, keeping analytical values, category IDs, trace order, customdata, colors and interaction parameters unchanged. Preserve Plotly hover tokens. The browser uses the two native figures and applies localized text differences through Plotly APIs. No separate theme variant is needed.
 
 <a id="styling-and-updates"></a>
-
 ### Styling and updates
 
-Institutional tokens set typography, paper/plot surfaces, grid, axes, legend, hover, controls and borders. Analytical palettes are distinct. Optional categorical `palette` sets the colorway from `config/colormaps.json`; explicit `colors` bindings resolve categorical indices or lists of indices, or continuous `colorscale` references. Preserve authored colors unless an explicit binding is supplied; do not recolor semantic categories indiscriminately. A continuous scale remains the same across themes. `colors` supports marker/line/fill paths and marker/trace colorscales. Project data semantics, redundant encoding and palette choice are authored in the report.
+The runtime follows the existing language and theme preferences. After `Plotly.newPlot()`, it uses `Plotly.react()`, `Plotly.relayout()` and `Plotly.restyle()` for locale and contrast changes. Figures remain transparent; authored scientific colors are preserved. The section heading supplies the visible chart title. Responsive sizing uses native resize, and each graph serializes its updates. Validate the preservation of selection, range, menu and trace visibility in the browser before release.
 
-After initial `newPlot`, theme and text changes use `Plotly.relayout` and `Plotly.restyle` on the existing graph. Native config locale changes use `Plotly.react` with the live data/layout, not the original specification. No newPlot, purge, replacement of data arrays, or explicit resets of zoom/menu/visibility/selection occur on theme/locale changes. Editorial geometry is measured after any awaited native locale update; the recorded width is the applied width, and further changes during the update are reconciled. Work is serialized per graph and coalesced to the latest global preferences; a failure invalidates the recorded presentation state for that graph, does not block others, and can retry on a later refresh even when the user reverts to the last successful preference. The tested scope is Cartesian charts and their controls; verify every real project figure and uncommon chart type before publication.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
+For editorial mounts with demonstrated narrow-width issues, the adapter composes the native layout from the current locale before rendering at the measured width. It rearranges margins, legends and visible heatmap colorbars at mount widths up to 480 px; the sensitivity figure retains its four panels in vertical order on narrow mounts. A clean native reconstruction restores the authored wide layout and carries explicit Cartesian ranges, trace visibility, selected points and drag mode. Narrow categorical axis labels may wrap at existing word boundaries; the original localized text and scientific arrays are unchanged. Compact and unaffected mounts use the standard update path. Validate transitions and interaction state before release.
 
 <a id="validation"></a>
-
 ### Validation
 
-Run `python tests/test_plotly.py` in the existing environment with Plotly, Jinja2, Playwright and a Chromium-compatible browser. The suite loads the actual installed Plotly.js bundle after DOM ready; it covers native modebar translation, localized hover, theme palette, category identities, repeated switches, selection/zoom/menu/visibility, failure isolation, responsive width and no-JS fallback. Run `test_presentation.py` because the shared formatter excludes native `%{...}` syntax. Bike Sharing and Credit Risk Modeling declare 16 and 14 saved chart specifications, respectively. Revalidate chart translations, responsiveness and public delivery for release; component tests alone do not establish those results.
-
-The shared optional runtime is `assets/vendor/plotly/plotly.min.js` (4.1.1, exact bytes from Plotly.py 7.1.0). `resource_paths(..., plotly_runtime=True)` selects it; `copy_resources` requires the same selection. Consumers must explicitly include its resolved URL. Builds without charts do not need the runtime. Declared report charts select it. The existing vendor MIT license matches the tagged upstream license. The adapter normalizes the pinned runtime’s modebar logo link and removes its unreferenced repeated decorative group ID after plots and redraws, without changing vendor code or branding.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
+Run `python -B tools/check_schemas.py --source <portfolio>` for native Plotly figure validation, `python -B tests/test_report_content.py` for consumer controls, and `python -B tests/test_plotly.py` with the configured browser for actual interaction regression. The shared optional runtime is `assets/vendor/plotly/plotly.min.js` (4.1.1, bytes from Plotly.py 7.1.0); see [MIT notice](../LICENSE.md#mit).
 
 <a id="editorial-chart-composition"></a>
-
 ### Editorial chart composition
 
-Prepared report charts render their localized label as the
-canonical external Analytical Subheading. The adapter suppresses
-the duplicate internal Plotly title for this variant.
+Use the existing section heading and chart mount. Keep the static fallback accessible, avoid duplicate chart titles and validate narrow viewports, dense labels and native controls. No extra cards or theme-specific figure copies.
 
-The optional editorial argument of chart() enables the same
-presentation in other compositions.
-
-Editorial charts consume the section background and canonical
-Inter typography. Scientific palettes and all trace data remain
-unchanged.
-
-Initial geometry reserves separate space for the native modebar,
-legend and range/update controls. The adapter does not remove
-native controls or rewrite their arguments.
-
-Axes use automatic margins. Simple categorical horizontal bars adapt label wrapping, margins and height to the actual container width without changing category values or error bars. All editorial charts use the actual container width; narrow layouts reduce margins, stack native range selectors and update menus, and rotate heatmap axis labels as needed. A single native colorbar keeps a stable horizontal orientation below the plot at every width to avoid Plotly 4.1.1 redraw artifacts on orientation changes. Geometry updates do not change ranges, trace values, visibility or menu selection. The viewport retains overflow containment as a fallback, not an imposed minimum width.
-
-Geometry is established at mount time and adapted on width changes. Existing theme and locale
-updates retain the live Plotly state and do not reset ranges,
-visibility or selections.
-
-Exact control clearance, legend wrapping, localized labels and
-responsive behavior require final integrated visual validation.
-
-Editorial headings are centered above their chart viewport. Top geometry is compact and reserves separate rows for legends and controls; native menu hover/active fill is mapped to theme accent and on-accent text in the canonical stylesheet (pinned vendor runtime). Compact landing charts keep their own geometry.
-
-Native menu state colors: the vendor active fill is mapped to the accent only outside hover. Hover uses surface/text tokens as a pair; the header arrow always uses the theme text token. Test the actual pointer transitions in both themes, including the active option.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
+For native Plotly modebar and date/number formatting, the adapter loads the official Brazilian locale once through the canonical JSON asset cache and registers once per runtime. No per-chart locale payload. Source: JSON transcription of `plotly/plotly.js` v3.3.1, `lib/locales/pt-br.js`, upstream blob `9a85104b0627a11f7f984b2d2ecdec502c2e957d`; [MIT notice](../LICENSE.md#mit), original upstream license blob `13ffac3c942fd6f6e8af7d4e58860bb306db3e2f`. English is Plotly's built-in locale. Upstream locale coverage is limited to its dictionary; project-specific labels use the central dictionary. No second translation preference is introduced.
 
 <a id="contact"></a>
 

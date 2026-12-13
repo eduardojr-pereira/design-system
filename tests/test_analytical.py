@@ -10,11 +10,10 @@ PIXEL='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" 
 FIXTURE='''{% import 'components/web/analytical.html' as a %}
 {% import 'components/web/interactive.html' as i %}
 <main id="analysis-fixture">
-{% call a.grid(3) %}{% call a.surface() %}One{% endcall %}{% call a.surface() %}Two{% endcall %}{% call a.surface() %}Three{% endcall %}{% endcall %}
-{% call a.grid(2) %}{% call a.surface() %}Four{% endcall %}{% call a.surface() %}Five{% endcall %}{% endcall %}
+{% call a.grid(3) %}<div class="ui-surface">One</div><div class="ui-surface">Two</div><div class="ui-surface">Three</div>{% endcall %}
+{% call a.grid(2) %}<div class="ui-surface">Four</div><div class="ui-surface">Five</div>{% endcall %}
 {{ a.metrics(metrics) }}{{ a.metrics(metrics,true) }}{{ a.metrics([]) }}
-{{ a.divider() }}{% call a.prose() %}<p>Free content</p>{% endcall %}
-{% call a.callout(message('content.note')) %}<p>Interpretation</p>{% endcall %}
+{% call a.prose() %}<p>Free content</p>{% endcall %}
 {{ a.data_table(message('content.caption'),columns,rows) }}
 {{ a.image_figure(image,message('content.figure')) }}
 {% call a.figure() %}<div id="application">Unconstrained consumer content</div>{% endcall %}
@@ -73,7 +72,6 @@ if __name__=='__main__':
                 assert p.locator('.ui-table caption').inner_text()=='Tabela de exemplo'
                 assert p.locator('.ui-table-scroll').get_attribute('aria-label')=='Tabela de exemplo'
                 assert p.locator('.ui-figure img').get_attribute('alt')=='Figura de exemplo'
-                assert p.locator('.ui-callout h2').text_content()=='Nota sintética'
                 print(f'PASS: {theme} shared card/metric geometry, semantic table, figure and translated values',flush=True);p.close()
             p=new_page(browser,viewport={'width':900,'height':800},reduced_motion='reduce');load_page(p,html,local=LOCAL,css='main{margin:20px;min-width:0}')
             assert rows(p,'.ui-grid--three')==[2,1] and rows(p,'.ui-grid--two')==[2]
@@ -87,6 +85,6 @@ if __name__=='__main__':
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
             print('PASS: responsive grids, contained wide-table overflow and compact Selected metrics',flush=True);p.close()
             p=new_page(browser,viewport={'width':360,'height':740},java_script_enabled=False);load_page(p,html,local=LOCAL,scripts=False)
-            assert p.locator('.ui-table caption').is_visible() and p.locator('.ui-callout').is_visible() and p.locator('.ui-metric').first.is_visible()
+            assert p.locator('.ui-table caption').is_visible() and p.locator('.ui-metric').first.is_visible()
             print('PASS: native analytical content without JavaScript',flush=True);p.close()
         finally: close_browser(browser)

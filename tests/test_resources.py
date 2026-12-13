@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from resources import resource_paths, copy_resources, shell_images
+from resources import resource_paths, _copy_selected_resources, shell_images
 from presentation import ROOT, DEPENDENCIES
 
 
@@ -23,13 +23,16 @@ class ResourceTests(unittest.TestCase):
         self.assertFalse(any(p.startswith(('tools/', 'tests/', 'components/', 'config/')) for p in paths))
         self.assertFalse(any('/originals/' in p for p in paths))
 
-    def test_monochrome_badges_are_explicit_resources(self):
-        mono = 'assets/badges/monochrome/technologies/python.svg'
-        self.assertNotIn(mono, resource_paths())
-        self.assertIn(mono, resource_paths(report_badges=[mono]))
-        self.assertIn(mono, resource_paths(landing=True, badges=[mono]))
-        with self.assertRaises(ValueError):
-            resource_paths(landing=True, badges=['assets/badges/monochrome/licenses/mit.svg'])
+    def test_badges_are_explicit_resources(self):
+        badge = 'assets/badges/technologies/python.svg'
+        self.assertNotIn(badge, resource_paths())
+        license_badge = 'assets/badges/licenses/mit.svg'
+        self.assertNotIn(license_badge, resource_paths())
+        self.assertIn(license_badge, resource_paths(report_badges=[license_badge]))
+        self.assertNotIn(badge, resource_paths(landing=True))
+        for retired in (badge, 'assets/badges/status/passed_en.svg', 'assets/badges/monochrome/technologies/python.svg'):
+            with self.subTest(retired=retired), self.assertRaises(ValueError):
+                resource_paths(report_badges=[retired])
 
     def test_institutional_media_provenance(self):
         from hashlib import sha256
@@ -60,13 +63,13 @@ class ResourceTests(unittest.TestCase):
         with TemporaryDirectory(prefix='ui-resource-test-', dir=Path.home() / 'Downloads') as folder:
             out = Path(folder)
             paths = resource_paths()
-            published = copy_resources(out, paths=paths)
+            published = _copy_selected_resources(out, ROOT, paths)
             actual = {p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file()}
             self.assertEqual(actual, published)
             for name in paths:
                 self.assertEqual((ROOT / name).read_bytes(), (out / 'shared' / name).read_bytes())
             with self.assertRaises(FileExistsError):
-                copy_resources(out, paths=paths)
+                _copy_selected_resources(out, ROOT, paths)
 
     def test_symlink_destinations_rejected_before_any_copy(self):
         with TemporaryDirectory(prefix='ui-resource-test-', dir=Path.home() / 'Downloads') as folder:
@@ -91,7 +94,7 @@ class ResourceTests(unittest.TestCase):
                                 (shared / 'styles').mkdir()
                                 (shared / 'styles/foundations.css').symlink_to(outside / 'missing.css')
                     with self.assertRaises(ValueError):
-                        copy_resources(out, paths=['LICENSE.md', 'styles/foundations.css'])
+                        _copy_selected_resources(out, ROOT, ['LICENSE.md', 'styles/foundations.css'])
                     self.assertFalse(list(outside.iterdir()))
                     self.assertFalse((out / 'shared/LICENSE.md').exists())
 
@@ -102,11 +105,12 @@ class ResourceTests(unittest.TestCase):
         self.assertEqual(set(images), {'logo_src', 'favicon_src', 'webclip_src'})
         self.assertTrue(set(images.values()).issubset(resource_paths()))
 
-    def test_standalone_copy_rejects_existing_unselected_file(self):
+    def test_selection_excludes_configuration_and_copy_rejects_duplicates(self):
+        self.assertNotIn('config/brand.json', resource_paths())
         with TemporaryDirectory(prefix='ui-resource-test-', dir=Path.home() / 'Downloads') as folder:
             out = Path(folder)
-            with self.assertRaisesRegex(ValueError, 'Unexpected or duplicate'):
-                copy_resources(out, paths=['config/brand.json'])
+            with self.assertRaisesRegex(ValueError, 'Duplicate canonical resource'):
+                _copy_selected_resources(out, ROOT, ['LICENSE.md', 'LICENSE.md'])
             self.assertFalse(list(out.iterdir()))
 
     def test_standalone_selection_validates_supplied_institutional_media(self):
@@ -121,7 +125,7 @@ class ResourceTests(unittest.TestCase):
             out = Path(folder)
             for path in ('../README.md', 'does-not-exist.js'):
                 with self.subTest(path=path), self.assertRaises(ValueError):
-                    copy_resources(out, paths=[path])
+                    _copy_selected_resources(out, ROOT, [path])
             self.assertFalse(list(out.rglob('*')))
 
 

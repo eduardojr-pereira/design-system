@@ -4,7 +4,6 @@
     "styles/layout.css",
     "styles/motion.css",
     "styles/links.css",
-    "styles/fields.css",
     "styles/buttons.css",
     "styles/editorial.css",
     "styles/badges.css",
@@ -12,7 +11,6 @@
     "styles/interactive.css",
     "styles/header.css",
     "styles/animated_icons.css",
-    "styles/social.css",
     "styles/footer.css",
     "styles/disclosure.css",
     "styles/report_sections.css",
@@ -29,9 +27,7 @@
     "scripts/buttons.js",
     "scripts/disclosure.js",
     "scripts/interactive.js",
-    "scripts/header.js",
     "scripts/animated_icons.js",
-    "scripts/artifact_explorer.js",
     "scripts/plotly.js"
   ],
   "lottie": {
@@ -51,74 +47,44 @@
         "file": "animations/lottie_initials.json"
       },
       "home": {
-        "variants": {
-          "graphite": "animations/lottie_home_graphite.json",
-          "white": "animations/lottie_home_white.json",
-          "copper": "animations/lottie_home_copper.json"
-        }
+        "file": "animations/lottie_home_graphite.json",
+        "themed": true
       },
       "award": {
-        "variants": {
-          "graphite": "animations/lottie_award_graphite.json",
-          "white": "animations/lottie_award_white.json",
-          "copper": "animations/lottie_award_copper.json"
-        }
+        "file": "animations/lottie_award_graphite.json",
+        "themed": true
       },
       "projects": {
-        "variants": {
-          "graphite": "animations/lottie_projects_graphite.json",
-          "white": "animations/lottie_projects_white.json",
-          "copper": "animations/lottie_projects_copper.json"
-        }
+        "file": "animations/lottie_projects_graphite.json",
+        "themed": true
       },
       "about": {
-        "variants": {
-          "graphite": "animations/lottie_about_graphite.json",
-          "white": "animations/lottie_about_white.json",
-          "copper": "animations/lottie_about_copper.json"
-        }
+        "file": "animations/lottie_about_graphite.json",
+        "themed": true
       },
       "gmail": {
-        "variants": {
-          "graphite": "animations/lottie_gmail_graphite.json",
-          "white": "animations/lottie_gmail_white.json",
-          "copper": "animations/lottie_gmail_copper.json"
-        }
+        "file": "animations/lottie_gmail_graphite.json",
+        "themed": true
       },
       "github": {
-        "variants": {
-          "graphite": "animations/lottie_github_graphite.json",
-          "white": "animations/lottie_github_white.json",
-          "copper": "animations/lottie_github_copper.json"
-        }
+        "file": "animations/lottie_github_graphite.json",
+        "themed": true
       },
       "linkedin": {
-        "variants": {
-          "graphite": "animations/lottie_linkedin_graphite.json",
-          "white": "animations/lottie_linkedin_white.json",
-          "copper": "animations/lottie_linkedin_copper.json"
-        }
+        "file": "animations/lottie_linkedin_graphite.json",
+        "themed": true
       },
       "discord": {
-        "variants": {
-          "graphite": "animations/lottie_discord_graphite.json",
-          "white": "animations/lottie_discord_white.json",
-          "copper": "animations/lottie_discord_copper.json"
-        }
+        "file": "animations/lottie_discord_graphite.json",
+        "themed": true
       },
       "knowledge": {
-        "variants": {
-          "graphite": "animations/lottie_knowledge_graphite.json",
-          "white": "animations/lottie_knowledge_white.json",
-          "copper": "animations/lottie_knowledge_copper.json"
-        }
+        "file": "animations/lottie_knowledge_graphite.json",
+        "themed": true
       },
       "search_to_x": {
-        "variants": {
-          "graphite": "animations/lottie_search_to_x_graphite.json",
-          "white": "animations/lottie_search_to_x_white.json",
-          "copper": "animations/lottie_search_to_x_copper.json"
-        }
+        "file": "animations/lottie_search_to_x_graphite.json",
+        "themed": true
       }
     }
   },

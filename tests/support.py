@@ -166,11 +166,12 @@ def validate_contract():
     for name in ('navigation','buttons','interactive'):
         source = (ROOT / 'components/web' / (name + '.html')).read_text()
         assert not re.search(r'data-(?:singular|plural|play|pause)=',source),name
-    assert all((ROOT/'assets'/path).is_file() for spec in DEPENDENCIES['lottie']['animations'].values() for path in ([spec['file']] if 'file' in spec else spec['variants'].values()))
-    # Header and Footer are consumers, not preference or animation loaders.
-    for name in ('header','animated_icons'):
+    assert all((ROOT/'assets'/spec['file']).is_file() for spec in DEPENDENCIES['lottie']['animations'].values())
+    # Header behavior belongs to navigation; these consumers do not load animations or own preferences.
+    for name in ('navigation','animated_icons'):
         source = (ROOT/'scripts'/f'{name}.js').read_text()
         assert not re.search(r'\b(?:fetch|loadAnimation|document\.documentElement\.lang)\b',source),name
+    for name in ('header','animated_icons'):
         css = (ROOT/'styles'/f'{name}.css').read_text()
         assert '@keyframes' not in css and not re.search(r'--ui-color-[\w-]+\s*:',css),name
     brand = json.loads((ROOT/'config/brand.json').read_text())
@@ -203,17 +204,12 @@ def validate_contract():
     assert json.loads((ROOT/'assets'/DEPENDENCIES['plotly']['locale']).read_text())['name']=='pt-BR'
     for path in (ROOT/'components/web').rglob('*.html'):
         text=path.read_text()
-        if path.name!='assets.html': assert not re.search(r'data-(?:light|dark|en|pt-br)-src=',text),path.name
-        if path.name!='report_sections.html': assert 'data-ui-artifact-query' not in text,path.name
+        assert not re.search(r'data-(?:light|dark|en|pt-br)-src=',text),path.name
+        assert 'data-ui-artifact-query' not in text,path.name
     for folder,ext in [('scripts','js'),('components/web','html'),('styles','css')]:
         path=ROOT/folder/f'disclosure.{ext}'
         assert not re.search(r'shared\.artifacts\.|data-ui-artifact-|ui-file-search',path.read_text()),path.name
     css=(ROOT/'styles/report_sections.css').read_text()
-    contextual = re.search(r'\.ui-artifact-controls \.ui-search-control\s*\{([^}]+)\}', css)
-    if contextual:
-        properties = {entry.split(':', 1)[0].strip() for entry in contextual[1].split(';') if entry.strip()}
-        assert properties <= {'flex', 'min-width', 'justify-content', 'margin'}, 'Artifact search may only own contextual layout'
-        css = css[:contextual.start()] + css[contextual.end():]
     # Report-specific disclosure composition is allowed; reusable state and search remain canonical.
     report_selectors = {
         '.ui-conclusion-columns .ui-indexed-item > summary',
@@ -233,7 +229,6 @@ def validate_contract():
     assert found == report_selectors, 'Missing report disclosure composition'
     disclosure_css = (ROOT/'styles/disclosure.css').read_text()
     assert not re.search(r'\.ui-(?:conclusion-columns|report-section)', disclosure_css)
-    assert 'localeModule' not in (ROOT/'tools/plotly_presentation.py').read_text()
     assert 'localeModule' not in (ROOT/'scripts/plotly.js').read_text()
     assert DEPENDENCIES['defer_scripts'].index('scripts/assets.js') < DEPENDENCIES['defer_scripts'].index('scripts/plotly.js')
     print('PASS: canonical dependencies, responsibility headers, neutral names and token ownership', flush=True)

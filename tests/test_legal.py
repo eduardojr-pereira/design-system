@@ -59,6 +59,13 @@ class LegalTests(unittest.TestCase):
                         self.assertTrue(local['pt-BR'][key])
                 self.assertIn('mailto:'+brand['email'], links)
                 self.assertIn('../shared/styles/legal.css', links)
+                for resource in ('styles/report_sections.css',
+                                 'styles/plotly.css', 'scripts/plotly.js'):
+                    self.assertNotIn(resource, str(head))
+                    self.assertNotIn(resource, str(head_resources('../shared/', local, landing=True, landing_charts=False)))
+                    self.assertIn(resource, str(head_resources('../shared/', local)))
+                for resource in ('styles/plotly.css', 'scripts/plotly.js'):
+                    self.assertIn(resource, str(head_resources('../shared/', local, landing=True, landing_charts=True)))
                 self.assertNotIn('styles/legal.css', str(head_resources('../shared/', local)))
                 self.assertIn('privacy.html', links)
                 self.assertIn('terms.html', links)

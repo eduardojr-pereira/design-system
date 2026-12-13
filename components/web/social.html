@@ -1,8 +1,0 @@
-{# Responsibility: Compose shared icon-only social links with accessible localized names.
-   Boundaries: Parent controls placement; canonical artwork service owns playback and preference management. #}
-{% import 'components/web/localization.html' as t %}
-{% from 'components/web/navigation.html' import external_attributes %}
-{% import 'components/web/animated_icons.html' as art %}
-{% macro follow_connect(brand,navigation) -%}
-<div class="ui-social"><nav class="ui-social__links" aria-label="{{ t.value(message('shared.footer.follow')) }}"{{ t.binding(message('shared.footer.follow'),'aria-label') }}>{% for item in navigation.social %}{% set label = message('shared.footer.email') if item.brand_key == 'email' else item.label %}<a class="ui-social__link" href="{{ 'mailto:' if item.brand_key == 'email' else '' }}{{ brand[item.brand_key] }}"{{ external_attributes(brand[item.brand_key]) if item.brand_key != 'email' else '' }} aria-label="{{ t.value(label) }}"{{ t.binding(label,'aria-label') }} title="{{ t.value(label) }}"{{ t.binding(label,'title') }}>{{ art.icon(item.animation,item.fallback,'social') }}</a>{% endfor %}</nav></div>
-{%- endmacro %}

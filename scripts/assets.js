@@ -1,5 +1,5 @@
 /*
- * Responsibility: Resolve canonical asset URLs, cache JSON sources and the animation player, mount/dispose Lottie instances and apply themed asset variants.
+ * Responsibility: Resolve canonical asset URLs, cache JSON sources and the animation player, mount/dispose Lottie instances.
  * Boundaries: No selection or locale state.
  */
 (() => {
@@ -35,10 +35,11 @@
         }).catch(error => { sources.delete(path); throw error; }));
         return sources.get(path);
     }
-    function recolor(value, rgba) {
+    function recolor(value, rgba, graphiteOnly = false) {
         if (!value || typeof value !== 'object') return;
-        if ((value.ty === 'st' || value.ty === 'fl') && value.c?.a === 0) value.c.k = rgba;
-        Object.values(value).forEach(child => recolor(child, rgba));
+        if ((value.ty === 'st' || value.ty === 'fl') && value.c?.a === 0 &&
+            (!graphiteOnly || value.c.k.every((channel,i) => Math.abs(channel - (i === 3 ? 1 : 36/255)) < 1e-9))) value.c.k = rgba;
+        Object.values(value).forEach(child => recolor(child, rgba, graphiteOnly));
     }
     function dispose(host, entry) {
         entry.generation++;
@@ -55,7 +56,7 @@
             const item = settings.animations[id];
             if (!item) throw new Error(`Unknown animation: ${id}`);
             const chosen = variant === 'theme' ? (UI.theme.current() === 'light' ? 'graphite' : 'white') : variant;
-            const path = item.file || item.variants?.[chosen];
+            const path = item.file;
             const [api, original] = await Promise.all([player(), source(path)]);
             if (mounts.get(host) !== entry || generation !== entry.generation || !host.isConnected) return;
             const data = JSON.parse(JSON.stringify(original));
@@ -63,6 +64,9 @@
                 const raw = getComputedStyle(document.documentElement).getPropertyValue(colorToken).trim();
                 if (!/^#[0-9a-f]{6}$/i.test(raw)) throw new Error('Invalid animation color token');
                 recolor(data, [1,3,5].map(i => parseInt(raw.slice(i,i+2),16)/255).concat(1));
+            } else if (item.themed && chosen !== 'graphite') {
+                const rgb = chosen === 'white' ? [255,255,255] : chosen === 'copper' ? [201,141,98] : null;
+                if (rgb) recolor(data, rgb.map(channel => channel/255).concat(1), true);
             }
             const animation = api.loadAnimation({container: host, renderer:'svg', loop:false, autoplay:false, rendererSettings:{runExpressions:false}, animationData:data});
             entry.player = animation;
@@ -93,26 +97,13 @@
     function unmount(host) { const entry = mounts.get(host); if (entry) { dispose(host,entry); mounts.delete(host); } }
     function get(host) { return host.hasAttribute('data-ui-lottie-ready') ? mounts.get(host)?.player : null; }
     function isPending(host) { return mounts.get(host)?.pending === true; }
-    function images() {
-        const light = UI.theme.current() === 'light';
-        const portuguese = UI.i18n.current() === 'pt-BR';
-        document.querySelectorAll('[data-light-src], [data-dark-src], [data-en-src], [data-pt-br-src]').forEach(image => {
-            const localized = portuguese ? image.getAttribute('data-pt-br-src') : image.getAttribute('data-en-src');
-            const next = localized || (light ? image.dataset.lightSrc : image.dataset.darkSrc);
-            if (next && image.getAttribute('src') !== next) image.src = next;
-        });
-    }
     document.addEventListener('ui:themechange', () => {
-        if (UI.i18n.isReady()) images();
         for (const [host, entry] of mounts) {
             if (!host.isConnected) unmount(host);
             else if (entry.options.colorToken || entry.options.variant === 'theme') refresh(host,entry);
         }
     });
-    document.addEventListener('ui:languagechange', images);
     // Consumers explicitly unmount removed components; cleanup detached hosts on DOM removal.
     new MutationObserver(() => { for (const host of mounts.keys()) if (!host.isConnected) unmount(host); }).observe(document.documentElement,{childList:true,subtree:true});
-    // The committed startup language event also applies the current theme to images.
-    if (UI.i18n.isReady()) images();
     window.UI.assets = Object.freeze({url,json:source,mount,unmount,get,isPending});
 })();

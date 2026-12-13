@@ -8,7 +8,6 @@ from support import ENV, load_page, launch_browser, new_page, close_browser
 FIXTURE = '''{% import 'components/web/navigation.html' as n %}
 <nav data-ui-scroll-nav style="position:sticky;top:0;z-index:3;display:flex;gap:20px;background:var(--ui-color-bg)">{{ n.nav_link('Home','#home',true) }}{{ n.nav_link('Projects','#projects') }}{{ n.nav_link('Contact','#contact') }}</nav>
 <div id="diagonal">{{ n.diagonal('View Project','#projects') }}</div>
-<div id="editorial">{% call n.editorial('Home','Return to the beginning','#home') %}<span>Icon</span>{% endcall %}</div>
 <div id="filters" data-ui-filter="collection" style="display:flex;gap:20px">{{ n.filter_button('All','all',true) }}{{ n.filter_button('Selected','selected') }}</div>
 <div id="github">{% call n.disclosure('GitHub') %}{{ n.menu_link('Portfolio','#projects') }}{{ n.menu_link('Knowledge Base','#contact') }}{% endcall %}</div>
 <div id="areas">{% call n.disclosure(message('shared.catalog.areas'),'area') %}{{ n.area_option(message('shared.catalog.areas'),'all',true) }}{{ n.area_option('Data Analytics','analytics') }}{% endcall %}</div>
@@ -18,7 +17,7 @@ FIXTURE = '''{% import 'components/web/navigation.html' as n %}
 
 
 def load(page, theme='dark', lottie=False):
-    load_page(page, ENV.from_string(FIXTURE).render(), theme, lottie=lottie, css=':root{--ui-sticky-offset:40px}section{height:850px}#diagonal,#editorial,#filters,#github,#areas,#back,#top{padding:12px 20px}#editorial{max-width:340px}')
+    load_page(page, ENV.from_string(FIXTURE).render(), theme, lottie=lottie, css=':root{--ui-sticky-offset:40px}section{height:850px}#diagonal,#filters,#github,#areas,#back,#top{padding:12px 20px}')
 
 
 def translate(locator):
@@ -75,17 +74,11 @@ def test(page, theme):
         assert idle[3]!=active[3] and idle[4]==active[4],(idle,active)
         page.locator('#back').hover(position={'x':500,'y':5}); page.wait_for_timeout(650)
         final=rule(link); assert abs(final[0])<.01 and final[1]==final[2] and final[3]==idle[3],final
-    page.locator('#editorial a').hover(); page.wait_for_timeout(600)
-    assert translate(page.locator('.ui-editorial-link__content')) == [8, 0]
-    title = page.locator('.ui-editorial-link__title').bounding_box()
-    desc = page.locator('.ui-editorial-link__description').bounding_box()
-    assert desc['y'] >= title['y'] + title['height']
-    assert abs(desc['x'] - title['x']) < .1
     page.evaluate("document.getElementById('projects').scrollIntoView()")
     page.wait_for_function("document.querySelector('nav a[href=\"#projects\"]').getAttribute('aria-current')==='location'")
     page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
     page.wait_for_function("document.querySelector('nav a[href=\"#contact\"]').getAttribute('aria-current')==='location'")
-    print(f'PASS: {theme} links, arrow, underline, stable nav, filters, dropdowns, return links, editorial layout, scroll state')
+    print(f'PASS: {theme} links, arrow, underline, stable nav, filters, dropdowns, return links, scroll state')
 
 
 def test_footer_dominance(page):
@@ -156,6 +149,23 @@ def test_check_adapter(page):
     print('PASS: real Lottie SVG, cached source/player, segments, delayed closing and theme reload with selection preserved')
 
 
+def test_localized_link_destinations(page):
+    load_page(page, '<a id="localized" href="/safe" data-ui-href-en="/english" data-ui-href-pt-br="https://example.org/portuguese">Localized</a>')
+    link = page.locator('#localized')
+    page.evaluate("UI.i18n.set('en')")
+    assert link.evaluate('e => e.href') == page.evaluate("new URL('/english', document.baseURI).href")
+    assert link.get_attribute('target') is None
+    page.evaluate("UI.i18n.set('pt-BR')")
+    assert link.evaluate('e => e.href') == 'https://example.org/portuguese'
+    assert link.get_attribute('target') == '_blank' and link.get_attribute('rel') == 'noopener noreferrer'
+    for unsafe in ('javascript:alert(1)', 'data:text/html,unsafe', '//example.org/unsafe', 'https://user:pass@example.org/'):
+        page.evaluate("value => { const a=document.querySelector('#localized'); a.setAttribute('data-ui-href-pt-br', value); document.dispatchEvent(new Event('ui:languagechange')); }", unsafe)
+        assert link.evaluate('e => e.href') == 'https://example.org/portuguese'
+    page.evaluate("UI.i18n.set('en')")
+    assert link.get_attribute('target') is None and link.get_attribute('rel') is None
+    print('PASS: localized links accept validated destinations and reject unsafe URL changes')
+
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
 
@@ -165,6 +175,7 @@ if __name__ == '__main__':
         page.set_default_timeout(5000)
 
         test(page, 'dark'); page.close()
+        page = new_page(browser); test_localized_link_destinations(page); page.close()
         page = new_page(browser, viewport={'width':1000,'height':700})
         test(page, 'light'); page.close()
         page = new_page(browser, viewport={'width':1000,'height':700})

@@ -2,7 +2,7 @@
  * Responsibility: Compose the landing-only hero, section rhythm, About rails, CTA stage and contact layout.
  * Boundaries: Shared colors, typography, interactive primitives, disclosure state, preference and motion tokens remain canonical.
  */
-.ui-landing-hero { padding-inline:var(--ui-page-gutter); min-width:0; min-height:calc(100svh - var(--ui-sticky-offset,70px)); display:flex; flex-direction:column; gap:clamp(16px,3vh,32px); padding-block:clamp(18px,3.5vh,42px) clamp(18px,3vh,32px); overflow:clip; }
+.ui-landing-hero { padding-inline:var(--ui-page-gutter); min-width:0; min-height:calc(100svh - var(--ui-sticky-offset,70px)); display:flex; flex-direction:column; gap:clamp(16px,3vh,32px); padding-block:clamp(18px,3.5vh,42px) clamp(18px,3vh,32px); overflow:clip; background:radial-gradient(ellipse at 95% 0%,#303B4B 0%,var(--ui-color-bg) 64%); }
 .ui-landing-hero__main { container-type:inline-size; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; column-gap:clamp(16px,2vw,40px); align-content:center; flex:1; min-width:0; }
 .ui-landing-hero__headline { container-type:inline-size; min-width:0; display:flex; flex-direction:column; gap:clamp(10px,2.6vh,32px); overflow:clip; padding-block:.08em; }
 .ui-landing-hero__fixed { display:flex; flex-direction:column; gap:inherit; min-width:0; margin:0; font-family:var(--ui-font-heading); font-weight:var(--ui-weight-medium); line-height:1.02; letter-spacing:-.07em; }
@@ -71,7 +71,7 @@
 .ui-landing-about__background-clip { position:absolute; inset:0; overflow:hidden; z-index:-1; pointer-events:none; mask-image:linear-gradient(100deg,transparent 4%,rgba(0,0,0,.5) 42%,black 100%); }
 .ui-landing-about__background { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:var(--ui-about-art-opacity); filter:saturate(.45) sepia(.16); }
 .ui-landing-about__credentials { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ui-space-4); }
-.ui-landing-about__credential { position:relative; isolation:isolate; min-width:0; display:flex; flex-direction:column; gap:var(--ui-space-2); overflow-wrap:anywhere; }
+.ui-landing-about__credential { position:relative; isolation:isolate; min-width:0; display:flex; flex-direction:column; gap:var(--ui-space-2); overflow-wrap:anywhere; padding-block:var(--ui-space-3); min-height:8rem; align-items:center; justify-content:center; text-align:center; }
 .ui-landing-about__credential h4 { font-size:clamp(15px,1.5vw,22px); line-height:1.2; font-weight:var(--ui-weight-medium); margin:0; }
 .ui-landing-about__credential p { font-size:var(--ui-text-sm); }
 .ui-landing-about__credential p strong { color:var(--ui-color-accent); font-weight:var(--ui-weight-medium); white-space:nowrap; }
@@ -133,9 +133,8 @@
 .ui-landing-contact__form h2 { font-size:clamp(38px,min(6vw,10vh),96px); font-weight:var(--ui-weight-regular); letter-spacing:-.062em; line-height:.95; margin:0 0 clamp(10px,2vh,24px); }
 .ui-landing-contact__intro { font-size:clamp(15px,1.3vw,19px); line-height:1.6; max-width:42ch; color:var(--ui-contact-muted,var(--ui-color-muted)); margin:0 0 clamp(12px,2.7vh,30px); }
 .ui-landing-contact__form fieldset { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(4px,.8vh,9px) 24px; border:0; padding:0; margin:0; min-width:0; }
-.ui-landing-contact__field { display:grid; align-content:start; grid-template-rows:auto auto auto; gap:3px; min-width:0; }
+.ui-landing-contact__field { display:grid; align-content:start; grid-template-rows:auto auto auto; gap:3px; min-width:0; --ui-field-ink:var(--ui-contact-ink,var(--ui-color-text)); --ui-field-muted:var(--ui-contact-muted,var(--ui-color-muted)); --ui-field-line:var(--ui-contact-line,var(--ui-color-muted)); --ui-field-accent:var(--ui-contact-accent,var(--ui-color-accent)); --ui-field-danger:var(--ui-contact-danger,var(--ui-color-danger)); --ui-field-padding:clamp(4px,1vh,9px) 0 clamp(6px,1.15vh,12px); }
 .ui-landing-contact__field:nth-child(n+3),.ui-landing-contact__send { grid-column:1/-1; }
-.ui-landing-contact__field { --ui-field-ink:var(--ui-contact-ink,var(--ui-color-text)); --ui-field-muted:var(--ui-contact-muted,var(--ui-color-muted)); --ui-field-line:var(--ui-contact-line,var(--ui-color-muted)); --ui-field-accent:var(--ui-contact-accent,var(--ui-color-accent)); --ui-field-danger:var(--ui-contact-danger,var(--ui-color-danger)); --ui-field-padding:clamp(4px,1vh,9px) 0 clamp(6px,1.15vh,12px); }
 .ui-landing-contact__field :is(input,textarea) { scroll-margin-block-start:calc(var(--ui-sticky-offset,70px) + 16px); scroll-margin-block-end:16px; }
 .ui-landing-contact__field textarea { height:clamp(76px,13svh,120px); min-height:76px; resize:vertical; }
 .ui-landing-contact__field:focus-within, .ui-landing-contact__send:focus-within { opacity:1!important; transform:none!important; }
@@ -177,7 +176,6 @@
   .ui-landing-about__panels .ui-indexed-item[open]::details-content { block-size:auto; }
   .ui-landing-about__copy { padding:12px 0 24px; }
   .ui-landing-about__credentials { grid-template-columns:1fr; }
-  .ui-landing-about__credential { min-height:100px; }
   .ui-landing-about__copy h3,.ui-landing-about__copy small { margin-top:0; }
 }
 @media(max-width:850px) {
@@ -234,7 +232,6 @@
 /* Center the institutional watermarks independently of text length; keep
    the bilingual live text readable and the existing About measurement intact. */
 :root[data-theme="dark"] .ui-landing-about__crest { opacity:.16; }
-.ui-landing-about__credential { padding-block:var(--ui-space-3); min-height:8rem; align-items:center; justify-content:center; text-align:center; }
 .ui-landing-about__crest:is(.ui-landing-about__crest--light,.ui-landing-about__crest--dark) { clip-path:inset(0 0 17.2% 0); translate:-50% -42%; }
 
 .ui-landing-about__panels .ui-landing-about__background-clip { clip-path:inset(0 100% 0 0); transition:clip-path var(--ui-disclosure-duration) var(--ui-ease-editorial); }
@@ -246,8 +243,6 @@
 .ui-landing-about__panels .ui-indexed-item[open]:has(:focus-visible) .ui-landing-about__copy > :not(.ui-landing-about__background-clip) { opacity:1; transform:none; transition:none; }
 @media(prefers-reduced-motion:reduce) { .ui-landing-about__panels *,.ui-landing-about__panels *::details-content { transition:none!important; } }
 
-/* Landing editorial atmosphere; keep report and legal surfaces unchanged. */
-.ui-landing-hero { background:radial-gradient(ellipse at 95% 0%,#303B4B 0%,var(--ui-color-bg) 64%); }
 /* Approved Light study: intensity 90%, extent 95%; SVG radius translated to elliptical CSS percentages. */
 :root[data-theme="light"] .ui-landing-hero { background:radial-gradient(ellipse 156.75% 156.75% at 100% 0%,#93A0B7 0%,rgb(147 160 183 / .5) 55%,transparent 100%),var(--ui-color-bg); }
 .ui-landing-section .ui-section-heading__title::before,#landing-contact-title::before { content:""; display:block; width:clamp(24px,3vw,36px); height:2px; background:var(--ui-color-accent); margin-block-end:var(--ui-space-2); }

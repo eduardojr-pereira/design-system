@@ -86,22 +86,6 @@
 .ui-icon-link__art { width:var(--ui-icon-link-size,20px); flex:none; }
 .ui-icon-link > span:last-child { min-width:0; overflow-wrap:anywhere; }
 .ui-link[data-ui-notice]:disabled { opacity:.55; cursor:default; }
-/* Editorial row: title and description move as one aligned block. */
-.ui-editorial-link {
-    display: grid;
-    grid-template-columns: var(--ui-editorial-icon-size, 24px) minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: var(--ui-editorial-gap, 12px);
-    --ui-link-padding: 0;
-    --ui-link-rule-offset: -1px;
-    border-bottom: 1px solid var(--ui-color-border);
-}
-.ui-editorial-link__art { grid-column: 1; width: 100%; aspect-ratio: 1; }
-.ui-editorial-link__content { grid-column: 2; display: grid; gap: var(--ui-editorial-copy-gap, 4px); min-width: 0; }
-.ui-editorial-link__title { display: block; font-weight: var(--ui-weight-bold); }
-.ui-editorial-link__description { display: block; color: var(--ui-color-muted); font-size: var(--ui-text-xs); }
-.ui-editorial-link > .ui-link__arrow { grid-column: 3; color: var(--ui-color-accent); }
-.ui-editorial-link::after { background: var(--ui-color-accent); }
 /* Return links: clipped label replacement, underline outside the clipping wrapper. */
 .ui-return { font-weight: var(--ui-weight-bold); --ui-link-rule-size: 2px; }
 .ui-return__clip { display: inline-grid; overflow: hidden; }
@@ -180,24 +164,20 @@
 /* Canonical disclosure chevron, shared by the independent Header menus. */
 .ui-dropdown__chevron { transition:transform var(--ui-duration-color) var(--ui-ease-smooth); }
 .ui-dropdown[open] > summary .ui-dropdown__chevron { transform:rotate(180deg); }
-/* Nested disclosure: one panel, promoted to the native top layer when space permits. */
-.ui-dropdown__back-label { display:none; }
-.ui-dropdown__panel .ui-dropdown > .ui-dropdown__panel { position:static; width:100%; min-width:0; max-width:none; box-shadow:none; }
-.ui-dropdown[data-ui-submenu="flyout"] > .ui-dropdown__panel[popover] {
-    position:fixed; inset:auto; margin:0; width:max-content;
-    min-width:min(232px,calc(100vw - 32px)); max-width:min(320px,calc(100vw - 32px));
-    max-height:min(420px,calc(100dvh - 24px)); overflow:auto; box-shadow:0 8px 25px #0002;
-}
-.ui-dropdown[data-ui-submenu="flyout"][open] > .ui-dropdown__panel:popover-open { animation:ui-submenu-in var(--ui-duration-color) var(--ui-ease-smooth) both; }
-@keyframes ui-submenu-in { from { opacity:0; translate:var(--ui-submenu-shift,0) 0; } to { opacity:1; translate:0 0; } }
-.ui-dropdown__panel .ui-dropdown > summary { justify-content:space-between; }
-.ui-dropdown__panel .ui-dropdown > summary .ui-dropdown__chevron { transform:rotate(90deg); }
-.ui-dropdown[data-ui-submenu="flyout"][data-ui-submenu-side="right"] > summary .ui-dropdown__chevron { transform:rotate(-90deg); }
-.ui-dropdown[data-ui-submenu="stack"] > summary .ui-dropdown__chevron { order:-2; transform:rotate(90deg); }
-.ui-dropdown[data-ui-submenu="stack"] > summary .ui-dropdown__back-label { display:inline; order:-1; }
-.ui-dropdown__panel .ui-dropdown[data-ui-submenu="stack"] > summary { justify-content:flex-start; }
-.ui-dropdown__panel [data-ui-submenu-hidden] { display:none!important; }
-.ui-dropdown[data-ui-submenu="stack"] > .ui-dropdown__panel { border:0; padding:0; }
-@media(prefers-reduced-motion:reduce) { .ui-dropdown[data-ui-submenu="flyout"][open] > .ui-dropdown__panel:popover-open { animation:none; } }
-
 .ui-filter-count { color:var(--ui-color-caption); font-size:var(--ui-text-xs); font-variant-numeric:tabular-nums; margin-inline-start:var(--ui-space-2); }
+
+/*
+ * Responsibility: Define canonical text field appearance, focus and invalid states.
+ * Boundaries: No form layout, validation, submission, search or preference logic.
+ */
+.ui-field { min-width:0; }
+.ui-field label { font-size:12px; letter-spacing:.025em; transition:color var(--ui-duration-color); }
+.ui-field__control { position:relative; color:var(--ui-field-accent,var(--ui-color-accent)); --ui-link-rule-offset:0px; --ui-link-rule-size:2px; }
+.ui-field__control :is(input,textarea) { display:block; color:var(--ui-field-ink,var(--ui-color-text)); caret-color:var(--ui-field-accent,var(--ui-color-accent)); border:0; border-bottom:1px solid var(--ui-field-line,var(--ui-color-muted)); border-radius:0; background:transparent; padding:var(--ui-field-padding,var(--ui-space-2) 0); width:100%; min-width:0; font-size:16px; line-height:1.45; transition:border-color var(--ui-duration-color); }
+.ui-field__control :is(input,textarea):focus { outline:none; }
+.ui-field__control :is(input,textarea)::selection { background:var(--ui-field-selection-bg,var(--ui-color-ink)); color:var(--ui-field-selection-ink,var(--ui-color-on-ink)); }
+.ui-field__control :is(input,textarea)::placeholder { color:var(--ui-field-muted,var(--ui-color-muted)); opacity:.85; }
+.ui-field:focus-within label { color:var(--ui-field-accent,var(--ui-color-accent)); }
+.ui-field:has([aria-invalid="true"]) .ui-field__control,.ui-field:has([aria-invalid="true"]) label { color:var(--ui-field-danger,var(--ui-color-danger)); }
+.ui-field [aria-invalid="true"] { border-color:var(--ui-field-danger,var(--ui-color-danger)); }
+@media(forced-colors:active) { .ui-field__control :is(input,textarea):focus { outline:2px solid Highlight; outline-offset:2px; } }
