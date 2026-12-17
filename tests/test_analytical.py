@@ -81,7 +81,13 @@ if __name__=='__main__':
             compact=p.locator('.ui-metrics--compact').first
             expected=[2] if compact.evaluate('e=>e.clientWidth')>=320 else [1,1]
             assert rows(p,'.ui-metrics--compact .ui-metrics__items')==expected
-            assert p.locator('.ui-table-scroll').evaluate('e=>e.scrollWidth>e.clientWidth')
+            table=p.locator('.ui-table-scroll')
+            assert table.evaluate('e=>e.scrollWidth>e.clientWidth')
+            table.focus(); assert table.evaluate('e=>document.activeElement===e')
+            before=p.evaluate('scrollX'); initial=table.evaluate('e=>e.scrollLeft')
+            p.keyboard.press('ArrowRight')
+            p.wait_for_function('initial=>document.querySelector(".ui-table-scroll").scrollLeft>initial',arg=initial)
+            assert p.evaluate('scrollX')==before
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
             print('PASS: responsive grids, contained wide-table overflow and compact Selected metrics',flush=True);p.close()
             p=new_page(browser,viewport={'width':360,'height':740},java_script_enabled=False);load_page(p,html,local=LOCAL,scripts=False)

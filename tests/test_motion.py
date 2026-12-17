@@ -1,7 +1,7 @@
 """Responsibility: Verify motion first paint, directional triggers, visibility and fallbacks.
 Boundaries: No production animation implementation or integrated visual acceptance.
 """
-from support import load_page, launch_browser, new_page, close_browser
+from support import ENV, load_page, launch_browser, new_page, close_browser
 from playwright.sync_api import sync_playwright
 fixture='''<section id="hero" data-motion="reveal-left" data-scroll-trigger="load" style="--ui-motion-distance:100vw;--ui-motion-opacity:.15;--ui-motion-duration:1650ms;--ui-motion-delay:50ms">Hero</section><script>window.initialOpacity=getComputedStyle(document.querySelector('#hero')).opacity;</script><div class="spacer"></div><section id="once" data-motion="reveal-up" data-scroll-trigger="once">Once</section><div class="spacer"></div><section id="repeat" data-ui-plotly-container data-motion="reveal-up" data-scroll-trigger="repeat"><div id="graph">Repeat</div></section><div class="spacer"></div><section id="focus" data-motion="fade" data-scroll-trigger="once"><button>Focus</button></section><div class="spacer"></div>'''
 def load(page):
@@ -38,6 +38,53 @@ def pointer_activation(browser):
         page.keyboard.press('Enter');assert menu.evaluate('e=>e.open')
         page.close()
         print('PASS: native pointer activation during locale replay, cleanup and keyboard focus',width,'touch' if touch else 'mouse',flush=True)
+
+def disclosure_contract(browser):
+    body=ENV.from_string("""{% import 'components/web/disclosure.html' as d %}
+    <section>{% call d.indexed_item(1,'First',true,'a') %}<p>One</p>{% endcall %}</section>
+    <section>{% call d.indexed_item(2,'Second',false,'b') %}<p>Two</p>{% endcall %}</section>
+    <div data-ui-disclosure-required>{% call d.indexed_item(1,'Choice',true,'special',required_selection=true) %}<p>Choice body</p>{% endcall %}</div>""").render()
+    for touch,scripts in ((False,True),(True,True),(False,False)):
+        page=new_page(browser,viewport={'width':390 if touch else 950,'height':800},has_touch=touch,reduced_motion='reduce',java_script_enabled=scripts)
+        try:
+            load_page(page,body,scripts=scripts)
+            content=page.locator('details[name="ui-content-disclosure"]'); special=page.locator('details[name="special"]')
+            assert content.count()==2 and page.locator('details[name="ui-content-disclosure"][open]').count()==0
+            for i,expected in ((0,1),(1,1),(1,0)):
+                summary=content.nth(i).locator('summary')
+                if touch: summary.tap()
+                else: summary.focus();page.keyboard.press('Enter')
+                assert page.locator('details[name="ui-content-disclosure"][open]').count()==expected
+                assert special.evaluate('e=>e.open')
+            assert page.locator('details[name="ui-content-disclosure"][open]').count()==0
+            if scripts:
+                special.locator('summary').click();assert special.evaluate('e=>e.open')
+        finally: page.close()
+    print('PASS: native content exclusivity across groups, close active, specialized selection independent, keyboard/touch/no JS',flush=True)
+
+
+def animated_icon_contract(browser):
+    body=ENV.from_string("{% import 'components/web/animated_icons.html' as a %}<a id='animated' href='#end'>{{ a.icon('home') }}</a><p id='end'>End</p>").render()
+    page=new_page(browser,viewport={'width':950,'height':800})
+    try:
+        load_page(page,body,'dark',lottie=True,css='#animated{display:block;width:44px;margin:40px}')
+        link=page.locator('#animated');host=link.locator('[data-ui-icon-hover]')
+        host.locator('svg').wait_for(state='attached')
+        page.wait_for_function("document.querySelector('[data-ui-icon-hover]').hasAttribute('data-ui-lottie-ready')")
+        page.evaluate("""()=>{const h=document.querySelector('[data-ui-icon-hover]'),p=UI.assets.get(h),play=p.goToAndPlay;window.originalPlayer=p;window.starts=0;p.goToAndPlay=function(...args){starts++;return play.apply(this,args)}}""")
+        page.keyboard.press('Tab');assert link.evaluate('e=>e.matches(":focus-visible")')
+        assert page.evaluate('starts')==1
+        link.hover();assert page.evaluate('starts')==1
+        page.mouse.move(0,0);assert page.evaluate('starts')==1
+        # The existing theme event replaces copper players; the new player resumes the active state.
+        page.evaluate("UI.theme.set('light')")
+        page.wait_for_function("()=>{const p=UI.assets.get(document.querySelector('[data-ui-icon-hover]'));return p&&p!==originalPlayer&&!p.isPaused}")
+        assert page.evaluate("""()=>{const p=UI.assets.get(document.querySelector('[data-ui-icon-hover]')),raw=getComputedStyle(document.documentElement).getPropertyValue('--ui-color-accent').trim(),rgb=[1,3,5].map(i=>parseInt(raw.slice(i,i+2),16)/255);let found=false;function walk(v){if(!v||typeof v!=='object')return;if(['st','fl'].includes(v.ty)&&v.c?.a===0&&rgb.every((x,i)=>Math.abs(x-v.c.k[i])<1e-9))found=true;Object.values(v).forEach(walk)}walk(p.animationData);return found}""")
+        page.emulate_media(reduced_motion='reduce')
+        page.wait_for_function("UI.assets.get(document.querySelector('[data-ui-icon-hover]')).isPaused")
+    finally: page.close()
+    print('PASS: overlapping hover/focus does not restart; copper token on replacement and reduced motion',flush=True)
+
 
 def hash_navigation(browser):
     page = new_page(browser, viewport={'width': 1000, 'height': 700})
@@ -119,4 +166,6 @@ if __name__ == '__main__':
         page=new_page(browser);page.add_init_script('delete window.IntersectionObserver');load(page);assert page.evaluate('window.initialOpacity')=='1';assert page.locator('#once').evaluate('(e)=>getComputedStyle(e).opacity')=='1';print('PASS: without IntersectionObserver')
         pointer_activation(browser)
         hash_navigation(browser)
+        disclosure_contract(browser)
+        animated_icon_contract(browser)
         close_browser(browser)

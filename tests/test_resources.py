@@ -11,6 +11,20 @@ from presentation import ROOT, DEPENDENCIES
 
 
 class ResourceTests(unittest.TestCase):
+    def test_dependency_category_mismatch(self):
+        from copy import deepcopy
+        cases = [(None, 'styles', 'scripts/theme.js'), (None, 'head_scripts', 'styles/foundations.css'),
+                 (None, 'defer_scripts', 'styles/foundations.css')]
+        cases += [(name, category, wrong) for name in ('landing', 'legal')
+                  for category, wrong in (('styles', 'scripts/theme.js'), ('defer_scripts', 'styles/foundations.css'))]
+        for conditional, category, wrong in cases:
+            ui = deepcopy(DEPENDENCIES)
+            group = ui if conditional is None else ui['conditional'][conditional]
+            # A nonexisting wrong-category name ensures the category guard, not duplicate detection, fails first.
+            group[category] = [wrong.replace('.', '_wrong.')]
+            with self.subTest(conditional=conditional, category=category), self.assertRaisesRegex(ValueError, 'Unexpected dependency'):
+                resource_paths(ui_data=ui, landing=conditional is not None)
+
     def test_manifest_and_notices(self):
         paths = resource_paths()
         self.assertEqual(paths, sorted(set(paths)))
@@ -58,6 +72,61 @@ class ResourceTests(unittest.TestCase):
             if name.startswith('assets/images/'):
                 self.assertTrue(name.endswith('.webp'))
         self.assertFalse(any(p.startswith('assets/linkedin_profile/') for p in resource_paths(landing=True)))
+
+    def test_media_rejects_missing_entries_and_changed_bytes(self):
+        import json
+        from shutil import copyfile
+        from institutional import institutional_data, institutional_media_paths
+        from resources import open_graph_paths
+        from validation import read_json
+
+        data = institutional_data(ROOT)
+        brand = read_json(ROOT / 'config/brand.json')
+        og = brand['open_graph']['landing_image']
+        manifest = 'assets/media_provenance.json'
+        cases = (
+            (data['media']['portrait'], data['media'].values(),
+             lambda root: institutional_media_paths(root, data)),
+            (og, [og], lambda root: open_graph_paths(root, brand, [og])),
+        )
+        for name, files, validate in cases:
+            with self.subTest(name=name), TemporaryDirectory() as folder:
+                root = Path(folder)
+                for path in files:
+                    (root / path).parent.mkdir(parents=True, exist_ok=True)
+                    copyfile(ROOT / path, root / path)
+                entries = read_json(ROOT / manifest)
+                del entries['assets'][name]
+                (root / manifest).write_text(json.dumps(entries), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'provenance mismatch'):
+                    validate(root)
+                copyfile(ROOT / manifest, root / manifest)
+                raw = (root / name).read_bytes()
+                # Keep the JPEG frame header and end marker intact.
+                (root / name).write_bytes(raw[:-3] + bytes([raw[-3] ^ 1]) + raw[-2:])
+                with self.assertRaisesRegex(ValueError, 'provenance mismatch'):
+                    validate(root)
+
+    def test_og_geometry_and_empty_selection(self):
+        import json
+        from hashlib import sha256
+        from resources import open_graph_paths
+        from validation import read_json
+
+        brand = read_json(ROOT / 'config/brand.json')
+        name = brand['open_graph']['landing_image']
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.assertEqual(open_graph_paths(root, brand, []), [])
+            # Minimal frame header for the dimension reader, width 1199 and height 630.
+            raw = bytes.fromhex('ffd8 ffc0 000b 08 0276 04af 01 011100 ffd9')
+            (root / name).parent.mkdir(parents=True)
+            (root / name).write_bytes(raw)
+            entry = {'sha256': sha256(raw).hexdigest()}
+            (root / 'assets/media_provenance.json').write_text(
+                json.dumps({'assets': {name: entry}}), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, '1200 x 630'):
+                open_graph_paths(root, brand, [name])
 
     def test_single_copy_and_byte_integrity(self):
         with TemporaryDirectory(prefix='ui-resource-test-', dir=Path.home() / 'Downloads') as folder:

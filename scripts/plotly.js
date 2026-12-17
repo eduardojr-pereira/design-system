@@ -147,6 +147,7 @@
             applyFields(layout,contrast(layout,data));
             if(state.ready)runtime.purge(node);
             state.ready=false;
+            node.removeAttribute('data-ui-plotly-ready');
             await runtime.newPlot(node,data,layout,{...config(locale,false),responsive:false});
             state.ready=true;
         }
@@ -190,7 +191,22 @@
     function schedule(node,state) {
         state.dirty=true;
         if(!state.pending) state.pending=(async()=>{
-            while(state.dirty && node.isConnected) {state.dirty=false;try{await apply(node,state);}catch(error){state.invalid=true;report(node,error);}}
+            while(state.dirty && node.isConnected) {
+                state.dirty=false;
+                try { await apply(node,state); }
+                catch(error) {
+                    state.invalid=true;
+                    if (!state.ready || !node._fullLayout || !node.querySelector('.plot-container')) {
+                        state.ready=false;
+                        node.removeAttribute('data-ui-plotly-ready');
+                        const fallback=node.closest('[data-ui-plotly-container]')?.querySelector('[data-ui-plotly-fallback]');
+                        if(fallback)fallback.hidden=false;
+                        try { window.Plotly.purge(node); } catch(cleanupError) { report(node,cleanupError); }
+                        state.width=node.clientWidth;state.height=node.clientHeight;
+                    }
+                    report(node,error);
+                }
+            }
         })().finally(()=>{state.pending=null;if(state.dirty)schedule(node,state);});
         return state.pending;
     }

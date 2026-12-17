@@ -364,7 +364,7 @@ async function verifyTurnstile(token, secret) {
     return { error: true };
   }
 
-  if (response.status >= 300 && response.status < 400) {
+  if (!response.ok) {
     return { error: true };
   }
 
@@ -416,7 +416,7 @@ async function verifyTurnstile(token, secret) {
     return { error: true };
   }
 
-  if (!response.ok || result.success !== true) {
+  if (result.success !== true) {
     return { error: true };
   }
 

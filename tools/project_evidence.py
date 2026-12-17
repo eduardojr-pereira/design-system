@@ -120,7 +120,10 @@ class ProjectEvidence:
             require(isinstance(match, dict) and match and all(isinstance(k,str) and isinstance(v,str) for k,v in match.items()) and isinstance(column,str), 'Invalid CSV selector')
             if path not in self.outputs:
                 with file.open(encoding='utf-8', newline='') as stream:
-                    self.outputs[path] = list(csv.DictReader(stream))
+                    reader = csv.DictReader(stream)
+                    headers = reader.fieldnames
+                    require(headers and all(header.strip() for header in headers) and len(headers) == len(set(headers)), 'Invalid CSV metric headers')
+                    self.outputs[path] = list(reader)
             rows = [row for row in self.outputs[path] if all(row.get(k) == v for k,v in match.items())]
             require(len(rows) == 1 and column in rows[0] and rows[0][column] is not None, 'Metric selector must match one CSV value')
             value, divisor = rows[0][column], 1

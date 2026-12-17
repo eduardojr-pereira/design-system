@@ -8,7 +8,7 @@
 {% import 'components/web/buttons.html' as b %}
 {% import 'components/web/disclosure.html' as d %}
 {% set c=landing['copy'] %}
-<section class="ui-landing-hero" id="home" data-ui-section aria-labelledby="landing-hero-title">
+<section class="ui-section ui-landing-hero" id="home" data-ui-section aria-labelledby="landing-hero-title">
   <div class="ui-landing-hero__main">
     <div class="ui-landing-hero__headline">
       <h1 id="landing-hero-title" class="ui-landing-hero__fixed">
@@ -28,20 +28,20 @@
     <p{{ motion.section('reveal-right',order=4,trigger='load') }}>{% for key in ['hero.description','hero.description2'] %}<span{{ t.binding(c[key]) }}>{{ t.value(c[key]) }}</span>{{ ' ' if not loop.last else '' }}{% endfor %}</p>
   </div>
 </section>
-<section class="ui-landing-section ui-landing-selected ui-container ui-container--wide" id="selected-works" data-ui-section aria-labelledby="landing-selected-title">
+<section class="ui-section ui-landing-section ui-landing-selected ui-container ui-container--wide" id="selected-works" data-ui-section aria-labelledby="landing-selected-title">
   {{ i.selected_projects(landing.selected,true,message('shared.action.selected'),c['selected.description'] if landing.selected else c['selected.empty'],'landing-selected-title') }}
 </section>
-<section class="ui-landing-section ui-landing-catalog ui-container ui-container--wide" id="all-projects" data-ui-section aria-labelledby="landing-catalog-title">
+<section class="ui-section ui-landing-section ui-landing-catalog ui-container ui-container--wide" id="all-projects" data-ui-section aria-labelledby="landing-catalog-title">
   {{ e.section_heading(message('shared.nav.all_projects'),c['catalog.description'],'landing-catalog-title',section_motion=true,align='end') }}
   {{ i.catalog('landing-catalog',landing.projects,landing.areas,landing.collections,true,editorial=true) }}
 </section>
 {{ i.marquee(brand.email,'#contact',true,c['marquee.ring']) }}
-<section class="ui-landing-section ui-landing-about ui-container ui-container--wide" id="about" data-ui-section aria-labelledby="landing-about-title">
+<section class="ui-section ui-landing-section ui-landing-about ui-container ui-container--wide" id="about" data-ui-section aria-labelledby="landing-about-title">
   {{ e.section_heading(message('shared.nav.about'),c['about.description'],'landing-about-title',section_motion=true) }}
   <div class="ui-landing-about__composition">
     <div class="ui-landing-about__portrait"{{ motion.section('reveal-left') }}><img src="{{ landing.media.portrait }}" alt="{{ t.value(c['about.alt']) }}"{{ t.binding(c['about.alt'],'alt') }} loading="lazy" decoding="async" width="1089" height="1445"></div>
-    <div class="ui-landing-about__panels" data-ui-disclosure-required="(min-width:761px)"{{ motion.section(order=2) }}>
-      {% for panel in landing.about %}{% call d.indexed_item(loop.index,panel.label,loop.first,'landing-about',color_token='--ui-color-accent',inactive_color_token='--ui-color-text') %}
+    <div class="ui-landing-about__panels"{{ motion.section(order=2) }}>
+      {% for panel in landing.about %}{% call d.indexed_item(loop.index,panel.label,false,'landing-about',color_token='--ui-color-accent',inactive_color_token='--ui-color-text') %}
       <div class="ui-landing-about__copy">
         {% if panel.background %}<div class="ui-landing-about__background-clip" aria-hidden="true"><img class="ui-landing-about__background" src="{{ panel.background }}" alt="" loading="lazy" decoding="async"></div>{% endif %}
         <div class="ui-landing-about__identifier"{{ t.binding(panel.eyebrow) }}>{{ t.value(panel.eyebrow) }}</div>
@@ -49,7 +49,6 @@
         <div class="ui-landing-about__paragraphs">{% for paragraph in panel.body %}<p{{ t.binding(paragraph) }}>{{ t.value(paragraph) }}</p>{% endfor %}</div>
         {% if panel.credentials %}<div class="ui-landing-about__credentials">
           {% for credential in panel.credentials %}<div class="ui-landing-about__credential">
-            {% if credential.crest_light==credential.crest_dark %}<img class="ui-landing-about__crest ui-landing-about__crest--mono" src="{{ credential.crest_light }}" alt="" aria-hidden="true" loading="lazy" decoding="async">{% else %}<img class="ui-landing-about__crest ui-landing-about__crest--light" src="{{ credential.crest_light }}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="ui-landing-about__crest ui-landing-about__crest--dark" src="{{ credential.crest_dark }}" alt="" aria-hidden="true" loading="lazy" decoding="async">{% endif %}
             {{ e.eyebrow(credential.eyebrow) }}<h4{{ t.binding(credential.degree) }}>{{ t.value(credential.degree) }}</h4><p{{ t.binding(credential.institution) }}>{{ t.value(credential.institution) }}</p><p><span{{ t.binding(c['about.completed']) }}>{{ t.value(c['about.completed']) }}</span> <strong>{{ credential.year }}</strong></p>
           </div>{% endfor %}
         </div>{% endif %}
@@ -76,7 +75,7 @@
   </div>
   <script type="application/json" id="landing-cta-outlines">{{ landing.outlines }}</script>
 </section>
-<section class="ui-landing-contact" id="contact" data-ui-section aria-labelledby="landing-contact-title" data-landing-contact>
+<section class="ui-section ui-landing-contact" id="contact" data-ui-section aria-labelledby="landing-contact-title" data-landing-contact>
   <div class="ui-landing-contact__plates" aria-hidden="true"><img src="{{ landing.media.contact_base }}" alt="" decoding="async" loading="lazy" class="ui-landing-contact__base"><img src="{{ landing.media.contact_lit }}" alt="" decoding="async" loading="lazy" class="ui-landing-contact__lit"><div class="ui-landing-contact__scrim"></div></div>
   <svg class="ui-landing-contact__beam" aria-hidden="true" data-landing-beam preserveAspectRatio="none"><defs><linearGradient gradientUnits="userSpaceOnUse" id="landing-beam-gradient"><stop offset="0" stop-color="#fff0c7" stop-opacity=".98"/><stop offset=".16" stop-color="#ffc27b" stop-opacity=".86"/><stop offset=".58" stop-color="#e9a06a" stop-opacity=".42"/><stop offset="1" stop-color="#c98d62" stop-opacity="0"/></linearGradient><filter id="landing-beam-blur" x="-20%" y="-100%" width="150%" height="300%"><feGaussianBlur stdDeviation="7"/></filter><filter id="landing-beam-core-blur" x="-20%" y="-100%" width="150%" height="300%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><path data-landing-cone fill="url(#landing-beam-gradient)" filter="url(#landing-beam-blur)"/><path data-landing-core fill="url(#landing-beam-gradient)" filter="url(#landing-beam-core-blur)" opacity=".78"/></svg>
   <div class="ui-landing-contact__grid">

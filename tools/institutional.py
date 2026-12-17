@@ -2,6 +2,7 @@
 Boundaries: No project evidence, catalog discovery, template rendering, runtime state or publication.
 """
 import re
+from hashlib import sha256
 from pathlib import PurePosixPath
 from datetime import date
 from urllib.parse import urlsplit
@@ -28,9 +29,10 @@ def institutional_data(root):
                 localized(link['label'], 'legal reference label')
                 if 'url' in link:
                     url = link['url']
-                    require(isinstance(url, str) and url == url.strip() and not any(ord(c) < 32 for c in url), 'Invalid legal reference URL')
+                    require(isinstance(url, str) and not any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in url) and '\\' not in url, 'Invalid legal reference URL')
                     target = urlsplit(url)
-                    require(target.scheme == 'https' and target.hostname and not target.username and not target.password, 'Unsafe legal reference URL')
+                    require(target.scheme == 'https' and target.hostname and target.username is None and target.password is None
+                            and not target.netloc.endswith(':') and (target.port is None or 0 < target.port <= 65535), 'Unsafe legal reference URL')
                 else:
                     anchor = link['license_anchor']
                     require(isinstance(anchor, str) and anchor.isascii() and anchor.replace('-', '').isalnum(), 'Invalid license anchor')
@@ -49,15 +51,27 @@ def institutional_data(root):
     return data
 
 
+def media_entries(root):
+    return read_json(local_file(root, 'assets/media_provenance.json'))['assets']
+
+
+def verify_media(entries, name, raw, label):
+    entry = entries.get(name)
+    require(isinstance(entry, dict) and entry.get('sha256') == sha256(raw).hexdigest(),
+            f'{label} provenance mismatch')
+
+
 def institutional_media_paths(root, data):
     media = data['media']
     fields(media, {'portrait', 'video', 'poster', 'contact_base', 'contact_lit', 'about_journey', 'about_approach', 'about_knowledge', 'ufv_crest', 'puc_crest_light', 'puc_crest_dark'}, 'institutional media')
+    entries = media_entries(root)
     for key, path in media.items():
         require(isinstance(path, str), 'Invalid institutional media path')
         category = 'assets/videos/' if key == 'video' else 'assets/logos/academic/' if 'crest' in key else 'assets/images/'
         suffixes = {'.mp4'} if key == 'video' else {'.png', '.jpg', '.webp'}
         require(path.startswith(category) and len(PurePosixPath(path).parts) == len(PurePosixPath(category).parts) + 1 and PurePosixPath(path).suffix in suffixes, 'Unsafe institutional media')
-        local_file(root, path)
+        raw = local_file(root, path).read_bytes()
+        verify_media(entries, path, raw, 'Institutional media')
     require(len(set(media.values())) == len(media), 'Duplicate institutional media')
     return sorted(media.values())
 

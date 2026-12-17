@@ -24,7 +24,7 @@ class CatalogTests(unittest.TestCase):
             (self.project / name).write_text('fixture', encoding='utf-8')
         self.registry = {'schema_version': 3, 'legal': {'privacy': 'legal/privacy.html', 'terms': 'legal/terms.html'}, 'collections': registry_collections(), 'topics': [{'id':'analytics','label':{'en':'Analytics','pt-BR':'Análise'}}], 'domains': [{'id':'analytics','label':{'en':'Analytics','pt-BR':'Análise'}}, {'id':'forecasting','label':{'en':'Forecasting','pt-BR':'Previsão'}}], 'projects': [{'id': 'example', 'source_path': self.path, 'collection_id': 'selected', 'published': True, 'featured_order': None, 'route': self.path + '/reports/index.html', 'primary_domain_id': None, 'secondary_domain_ids': []}]}
         self.metadata = report_fixture(self.root, self.path)
-        self.metadata.update(topic_ids=['analytics'], notebook='analysis.ipynb')
+        self.metadata.update(topic_ids=['analytics'], notebooks=['analysis.ipynb'])
 
     def write(self):
         (self.root / 'config/registry.json').write_text(json.dumps(self.registry), encoding='utf-8')
@@ -156,8 +156,8 @@ class CatalogTests(unittest.TestCase):
         validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
         original = load_projects(self.root)[0]
         self.assertIsNone(original['subtitle'])
-        self.assertIsNone(original['notebook'])
-        for field in ('subtitle', 'notebook'):
+        self.assertEqual(original['notebooks'], [])
+        for field in ('subtitle', 'notebooks'):
             del self.metadata[field]
         self.write()
         self.assertTrue(validator.is_valid(self.metadata))
@@ -171,13 +171,13 @@ class CatalogTests(unittest.TestCase):
         for lang, value in (('en', 'Subtitle'), ('pt-BR', 'Subtítulo')):
             translations[lang][key] = value
         translations_path.write_text(json.dumps(translations), encoding='utf-8')
-        self.metadata.update(subtitle=key, notebook='analysis.ipynb')
+        self.metadata.update(subtitle=key, notebooks=['analysis.ipynb'])
         self.write()
         self.assertTrue(validator.is_valid(self.metadata))
         record = load_projects(self.root)[0]
         self.assertEqual(record['name']['en'], original['name']['en'] + ' — Subtitle')
         self.assertEqual(record['name']['pt-BR'], original['name']['pt-BR'] + ' — Subtítulo')
-        self.assertTrue(project_source_links('https://example.com/repo', record)['notebook'].endswith('/analysis.ipynb'))
+        self.assertTrue(project_source_links('https://example.com/repo', record)['notebooks'][0]['href'].endswith('/analysis.ipynb'))
 
     def test_optional_project_fields_preserve_strict_controls(self):
         from jsonschema import Draft202012Validator
@@ -188,26 +188,54 @@ class CatalogTests(unittest.TestCase):
         for field, value, structural in (
             ('subtitle', False, True), ('subtitle', '', True),
             ('subtitle', 'content.example.metadata.missing', False),
-            ('notebook', False, True), ('notebook', '', True),
-            ('notebook', 'missing.ipynb', False), ('notebook', '../outside.ipynb', False),
-            ('notebook', 'README.md', False),
+            ('notebooks', False, True), ('notebooks', None, True), ('notebooks', '', True),
+            ('notebooks', 'analysis.ipynb', True), ('notebooks', [None], True),
+            ('notebooks', ['analysis.ipynb', 'analysis.ipynb'], True),
+            ('notebooks', ['missing.ipynb'], False), ('notebooks', ['../outside.ipynb'], True),
+            ('notebooks', ['README.md'], True), ('notebooks', ['/analysis.ipynb'], True),
+            ('notebooks', ['a//b.ipynb'], True), ('notebooks', ['a/./b.ipynb'], True),
+            ('notebooks', ['a\\b.ipynb'], True), ('notebooks', ['a?b.ipynb'], True),
         ):
             with self.subTest(field=field, value=value):
                 self.metadata[field] = value
                 if structural:
                     self.assertFalse(validator.is_valid(self.metadata))
                 self.reject()
-                self.metadata[field] = None
+                self.metadata[field] = [] if field == 'notebooks' else None
         (self.project / 'link.ipynb').symlink_to(self.project / 'analysis.ipynb')
-        self.metadata['notebook'] = 'link.ipynb'
+        self.metadata['notebooks'] = ['link.ipynb']
         self.reject()
-        self.metadata['notebook'] = None
+        self.metadata['notebooks'] = []
         for field in ('title', 'description', 'topic_ids', 'technologies', 'report', 'sections', 'translation_namespace'):
             with self.subTest(required=field):
                 value = self.metadata.pop(field)
                 self.assertFalse(validator.is_valid(self.metadata))
                 self.reject()
                 self.metadata[field] = value
+
+    def test_plural_notebooks_preserve_order_and_reject_singular(self):
+        from jsonschema import Draft202012Validator
+        from routing import project_source_links
+        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
+        nested = self.project / 'nested'
+        nested.mkdir()
+        (nested / 'second.ipynb').write_text('fixture', encoding='utf-8')
+        self.metadata['notebooks'] = ['nested/second.ipynb', 'analysis.ipynb']
+        self.write()
+        validator.validate(self.metadata)
+        record = load_projects(self.root)[0]
+        self.assertEqual(record['notebooks'], self.metadata['notebooks'])
+        links = project_source_links('https://example.com/repo', record)['notebooks']
+        self.assertEqual([link['label'] for link in links], self.metadata['notebooks'])
+        self.assertTrue(links[0]['href'].endswith('/nested/second.ipynb'))
+        self.assertTrue(links[1]['href'].endswith('/analysis.ipynb'))
+        self.metadata['notebook'] = 'analysis.ipynb'
+        self.assertFalse(validator.is_valid(self.metadata))
+        self.reject()
+        del self.metadata['notebook']
+        self.metadata['schema_version'] = 3
+        self.assertFalse(validator.is_valid(self.metadata))
+        self.reject()
 
     def test_legacy_project_schema_rejected(self):
         from jsonschema import Draft202012Validator
@@ -261,7 +289,7 @@ class CatalogTests(unittest.TestCase):
         self.reject()
 
     def test_missing_artifact(self):
-        self.metadata['notebook'] = 'missing.ipynb'
+        self.metadata['notebooks'] = ['missing.ipynb']
         self.reject()
 
     def test_escape_artifact(self):

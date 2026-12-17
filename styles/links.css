@@ -174,7 +174,7 @@
 .ui-field label { font-size:12px; letter-spacing:.025em; transition:color var(--ui-duration-color); }
 .ui-field__control { position:relative; color:var(--ui-field-accent,var(--ui-color-accent)); --ui-link-rule-offset:0px; --ui-link-rule-size:2px; }
 .ui-field__control :is(input,textarea) { display:block; color:var(--ui-field-ink,var(--ui-color-text)); caret-color:var(--ui-field-accent,var(--ui-color-accent)); border:0; border-bottom:1px solid var(--ui-field-line,var(--ui-color-muted)); border-radius:0; background:transparent; padding:var(--ui-field-padding,var(--ui-space-2) 0); width:100%; min-width:0; font-size:16px; line-height:1.45; transition:border-color var(--ui-duration-color); }
-.ui-field__control :is(input,textarea):focus { outline:none; }
+.ui-field__control :is(input,textarea):focus:not(:focus-visible) { outline:none; }
 .ui-field__control :is(input,textarea)::selection { background:var(--ui-field-selection-bg,var(--ui-color-ink)); color:var(--ui-field-selection-ink,var(--ui-color-on-ink)); }
 .ui-field__control :is(input,textarea)::placeholder { color:var(--ui-field-muted,var(--ui-color-muted)); opacity:.85; }
 .ui-field:focus-within label { color:var(--ui-field-accent,var(--ui-color-accent)); }

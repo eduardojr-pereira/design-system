@@ -55,6 +55,7 @@ def prepare(source, plan=None, *, complete_site=False, shared=None, registry=Non
     require(isinstance(plan['pages'], list) and plan['pages'], 'No declared pages')
     pages, report_projects, reports = {}, set(), {}
     nav = {item['id']: item['label'] for item in navigation['sections']}
+    require(len(nav) == len(navigation['sections']), 'Duplicate navigation ID')
     for item in plan['pages']:
         fields(item, {'route', 'kind', 'project', 'title', 'sections'}, 'page')
         route = page_path(item['route'])

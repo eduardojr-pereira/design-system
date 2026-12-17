@@ -73,10 +73,10 @@ def report_fixture(source, ident):
     prefix = 'content.' + namespace + '.metadata.'
     title = bilingual('Fixture report', 'Relatório de teste')
     description = bilingual('Test <text>', 'Teste <texto>')
-    meta = {'schema_version': 3, 'translation_namespace': namespace,
+    meta = {'schema_version': 4, 'translation_namespace': namespace,
             'title': prefix+'title', 'subtitle': None, 'description': prefix+'description',
             'topic_ids': [], 'technologies': ['python'],
-            'documentation': {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'}, 'notebook': None}
+            'documentation': {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'}, 'notebooks': []}
     filename = 'LICENSE-CODE.txt'
     if not (source/filename).exists():
         (source/filename).write_text('synthetic fixture', encoding='utf-8')
@@ -98,6 +98,42 @@ def inventory(root):
 
 
 class BuilderTests(unittest.TestCase):
+    def test_duplicate_navigation_ids(self):
+        from builder import prepare
+        from unittest.mock import patch
+        navigation = read_json(ROOT / 'config/navigation.json')
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp)
+            plan = fixture(source)
+            prepare(source, plan)
+            navigation['sections'].append(navigation['sections'][0])
+            def read(path):
+                return navigation if path.name == 'navigation.json' else read_json(path)
+            with patch('builder.read_json', side_effect=read), self.assertRaisesRegex(ValueError, 'Duplicate navigation ID'):
+                prepare(source, plan)
+
+    def test_landing_signature_and_outline_contract(self):
+        from landing import landing_context
+        data = read_json(ROOT / 'config/institutional.json')
+        shared = dictionaries()
+        def render_landing(candidate, messages):
+            return landing_context(candidate, 'shared/', {'en': {}, 'pt-BR': {}}, {}, {}, [], {}, {},
+                                   collections=[], domains=[], shared_messages=messages)['landing']
+        self.assertEqual(render_landing(data, shared)['copy']['hero.one']['text'], shared['en']['shared.brand.tagline'].split(' · ')[0].lower())
+        for invalid in ('Economics · Data Science', 'Economics ·  · Business Intelligence', None):
+            messages = copy.deepcopy(shared)
+            messages['en']['shared.brand.tagline'] = invalid
+            with self.subTest(signature=invalid), self.assertRaisesRegex(ValueError, '[Ss]ignature'):
+                render_landing(data, messages)
+        for extra in (False, True):
+            candidate = copy.deepcopy(data)
+            if extra:
+                candidate['outlines']['EXTRA'] = next(iter(candidate['outlines'].values()))
+            else:
+                candidate['outlines'].pop(next(iter(candidate['outlines'])))
+            with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, 'CTA outline labels'):
+                render_landing(candidate, shared)
+
     def test_page_title_rejected_at_message_registration(self):
         from builder import prepare
         with TemporaryDirectory() as tmp:

@@ -3,7 +3,7 @@
 {% import 'components/web/localization.html' as t %}
 {% from 'components/web/navigation.html' import external_attributes %}
 {% import 'components/web/navigation.html' as n %}
-{% macro header(brand, navigation, sections, home_href, logo_src, back_href=none) -%}
+{% macro header(brand, navigation, sections, home_href, logo_src, back_href=none, legal=false) -%}
 <div id="top" aria-hidden="true"></div>
 <header class="ui-header" data-ui-header>
 <div class="ui-header__entry" data-motion="fade" data-scroll-trigger="load">
@@ -18,15 +18,26 @@
 <summary class="ui-link ui-header__toggle" aria-label="{{ t.value(message('shared.header.menu')) }}"{{ t.binding(message('shared.header.menu'),'aria-label') }}>
 <svg class="ui-header__menu-fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="ui-header__menu-bars" d="M4 6h16M4 12h16M4 18h16"/><path class="ui-header__menu-close" d="m5 5 14 14M19 5 5 19"/></svg><span class="ui-header__menu-player" data-ui-header-player aria-hidden="true"></span>
 </summary><div class="ui-dropdown__panel">
-{% if sections %}<div class="ui-header__links">{% for item in sections %}{{ n.nav_link(message(item.label),item.href,loop.first,menu_arrow=true) }}{% endfor %}</div><hr class="ui-dropdown__divider">{% endif %}
-{% if back_href %}<div class="ui-header__back">{{ n.menu_link(message('shared.nav.back'),back_href) }}</div><hr class="ui-dropdown__divider">{% endif %}
+{% if sections %}<div class="ui-header__links">{% if legal %}<span class="ui-header__group-label"{{ t.binding(message('shared.legal.contents')) }}>{{ t.value(message('shared.legal.contents')) }}</span>{% endif %}{% for item in sections %}{{ n.nav_link(message(item.label),item.href,loop.first,menu_arrow=true,number=('%02d'|format(loop.index)) if legal else none) }}{% endfor %}</div><hr class="ui-dropdown__divider">{% endif %}
 <div class="ui-header__github"><span class="ui-header__group-label">GitHub</span>{% for item in navigation.github %}{{ n.menu_link(message(item.label),brand[item.brand_key]) }}{% endfor %}</div>
+{% if back_href %}
+<div class="ui-header__back">
+<hr class="ui-dropdown__divider">
+{% set back_label = message('shared.nav.back') %}
+<a class="ui-link ui-link--diagonal ui-dropdown__item ui-return ui-return--horizontal" href="{{ back_href }}"{{ external_attributes(back_href) }}>
+<span class="ui-link__move ui-return__clip">
+<span class="ui-return__current" data-ui-label{{ t.binding(back_label) }}>{{ t.value(back_label) }}</span>
+<span class="ui-return__next" data-ui-label aria-hidden="true"{{ t.binding(back_label) }}>{{ t.value(back_label) }}</span>
+</span>
+</a>
+</div>
+{% endif %}
 </div></details></div></nav></div>
 </header>
 {%- endmacro %}
 {% macro landing_header(brand,navigation,logo_src) -%}
 {% set sections = [] %}{% for item in navigation.sections %}{% set _ = sections.append({'label':item.label,'href':'#'+item.id}) %}{% endfor %}{{ header(brand,navigation,sections,n.landing_href(navigation,'home'),logo_src) }}
 {%- endmacro %}
-{% macro report_header(brand,navigation,sections,landing_url,logo_src) -%}
-{% set base = brand.website if landing_url is none else landing_url %}{{ header(brand,navigation,sections,n.landing_href(navigation,'home',base),logo_src,n.landing_href(navigation,'portfolio',base)) }}
+{% macro report_header(brand,navigation,sections,landing_url,logo_src,legal=false) -%}
+{% set base = brand.website if landing_url is none else landing_url %}{{ header(brand,navigation,sections,n.landing_href(navigation,'home',base),logo_src,n.landing_href(navigation,'portfolio',base),legal) }}
 {%- endmacro %}

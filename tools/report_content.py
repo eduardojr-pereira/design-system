@@ -70,7 +70,7 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
         require(path not in seen and Path(path).suffix.lower() in _FILE_TYPES[role], 'Duplicate or unsupported report file')
         seen.add(path)
         require(path.startswith('outputs/') if role in ('artifact', 'evidence') else path.startswith('content/'), 'Report file outside its authorized directory')
-        require(not path.startswith(('content/charts/', 'outputs/figures/')) or not path.endswith('.json'), 'Native chart inputs are build-only')
+        require(not path.startswith(('content/charts/', 'outputs/figures/')) or not path.lower().endswith('.json'), 'Native chart inputs are build-only')
         source_file = local_file(root, path)
         label = item.get('label')
         require(label is None or role == 'artifact', 'Only artifacts have file labels')

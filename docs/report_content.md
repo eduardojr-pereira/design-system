@@ -4,7 +4,7 @@
 
 <div align="center">
 
-# Generic report consumer contract (schema v3)
+# Generic report consumer contract (schema v4)
 
 *Project-owned report content, metadata and authorized evidence resources.*
 
@@ -36,14 +36,14 @@
 
 ### Metadata and site plan
 
-Schema v3 uses `title`, `subtitle` (optional; omission or null), and `description` as static references into the project namespace in `translations.json`. The full name is derived in memory; `sections` contains label, title, and description references. `topic_ids`, technologies and evidence declarations remain explicit in `project.json`. The optional `notebook` may be omitted or null when absent; a declared path must resolve to an existing notebook. Documentation paths default to the bilingual README convention; declare both paths only for an explicit override (see [catalog](catalog.md)). Partial example (synthetic data):
+Schema v4 uses `title`, `subtitle` (optional; omission or null), and `description` as static references into the project namespace in `translations.json`. The full name is derived in memory; `sections` contains label, title, and description references. `topic_ids`, technologies and evidence declarations remain explicit in `project.json`. Optional `notebooks` is an ordered array of unique project-relative notebook paths; omission normalizes to `[]`, null is invalid. Every path must resolve to an existing notebook. Only native GitHub links are generated; notebook contents never enter the build. Documentation paths default to the bilingual README convention; declare both paths only for an explicit override (see [catalog](catalog.md)). Partial example (synthetic data):
 
 <details>
 <summary><strong>Metadata example</strong></summary>
 
 ```json
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "translation_namespace": "example",
   "title": "content.example.metadata.title",
   "description": "content.example.metadata.description",
@@ -66,7 +66,7 @@ Schema v3 uses `title`, `subtitle` (optional; omission or null), and `descriptio
 
 </details>
 
-`sections` is nonempty and ordered. Optional boolean `navigable` defaults to `true`; `false` excludes only the local menu destination, not the report section. The `content(sections, report)` macro receives an ordered mapping by ID; use `sections["id"]` or iterate over `sections.values()`. Composition follows declared order, and `data-ui-section` markers represent only the navigable subset. Authored semantic IDs and generated `content.section.<id>.` keys use strict snake_case. The prepared descriptor contains the internal `id` and public `fragment`, derived by replacing underscores with hyphens; use `section.fragment` for links. The fragment is not a second authored field. Invalid and duplicate IDs and destination collisions are rejected; Explicit fragment links use the prepared public fragment. A null `title` is permitted only on the first section and derives its value from the project `name`; its navigation label stays explicit. `label` is navigation copy; omitting `title` reuses the localized label as the heading. Declare an explicit reference for a distinct heading; explicit null remains reserved for the first section. `description` is an optional static project-owned translation reference; omission and explicit null are equivalent. `id` is unique, lowercase and portable; `top` is reserved. `report.files`, `report.charts` and `report.badges` are explicit lists (empty is valid). `report.metrics` is an optional map of generated numeric translation keys to the numeric selector contract below. It must not collide with static or generated message keys. Technologies are inherited from the existing metadata, not repeated in `report.badges`; additional graphical badges must be active canonical IDs. A badge declaration is not license or trademark clearance. A derived plan report entry uses `project` equal to the immutable registered project ID, `title: null`, and `sections: []`; the latter prevents a second section source. The registry owns the public route, not report copy; source locations are independent. The `--complete-site` gate rejects v1 text-only report fixtures. V1 metadata remains supported only for synthetic technical previews; complete sites require v3. The authorial registry uses schema v3; the internal plan is derived in memory.
+`sections` is nonempty and ordered. Optional boolean `navigable` defaults to `true`; `false` excludes only the local menu destination, not the report section. The `content(sections, report)` macro receives an ordered mapping by ID; use `sections["id"]` or iterate over `sections.values()`. Composition follows declared order, and `data-ui-section` markers represent only the navigable subset. Authored semantic IDs and generated `content.section.<id>.` keys use strict snake_case. The prepared descriptor contains the internal `id` and public `fragment`, derived by replacing underscores with hyphens; use `section.fragment` for links. The fragment is not a second authored field. Invalid and duplicate IDs and destination collisions are rejected; Explicit fragment links use the prepared public fragment. A null `title` is permitted only on the first section and derives its value from the project `name`; its navigation label stays explicit. `label` is navigation copy; omitting `title` reuses the localized label as the heading. Declare an explicit reference for a distinct heading; explicit null remains reserved for the first section. `description` is an optional static project-owned translation reference; omission and explicit null are equivalent. `id` is unique, lowercase and portable; `top` is reserved. `report.files`, `report.charts` and `report.badges` are explicit lists (empty is valid). `report.metrics` is an optional map of generated numeric translation keys to the numeric selector contract below. It must not collide with static or generated message keys. Technologies are inherited from the existing metadata, not repeated in `report.badges`; additional graphical badges must be active canonical IDs. A badge declaration is not license or trademark clearance. A derived plan report entry uses `project` equal to the immutable registered project ID, `title: null`, and `sections: []`; the latter prevents a second section source. The registry owns the public route, not report copy; source locations are independent. The `--complete-site` gate rejects v1 text-only report fixtures. V1 metadata remains supported only for synthetic technical previews; complete sites require v4. The authorial registry uses schema v3; the internal plan is derived in memory.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -100,7 +100,7 @@ The file is `content/project_content.html`, relative to the project. Its top-lev
 
 </details>
 
-The context supplies `report.title`, `report.description` (shared message-reference format), `report.technologies` (ordered technology labels), `report.badges` (map by ID), `report.links` (repository source, optional notebook, bilingual documentation destinations from the same resolver as the Landing), `report.files` (map of publishable project-relative paths to report-relative URLs), `report.artifacts` (prepared download metadata), and `report.charts` (map by declared chart ID). Section heading/label/description values in `sections` are translation keys; call `message(...)` to obtain a reference. `translations.json` uses the existing locale-first `{"en": {"content.example.key": "..."}, "pt-BR": {"content.example.key": "..."}}` format, including existing argument/plural rules. Generated section and page keys may not be overridden. Shared messages remain in EP. Use stable data identifiers and localized display copy separately.
+The context supplies `report.title`, `report.description` (shared message-reference format), `report.technologies` (ordered technology labels), `report.badges` (map by ID), `report.links` (repository source, ordered notebook link descriptors (`href`, `label`), bilingual documentation destinations from the same resolver as the Landing), `report.files` (map of publishable project-relative paths to report-relative URLs), `report.artifacts` (prepared download metadata), and `report.charts` (map by declared chart ID). Section heading/label/description values in `sections` are translation keys; call `message(...)` to obtain a reference. `translations.json` uses the existing locale-first `{"en": {"content.example.key": "..."}, "pt-BR": {"content.example.key": "..."}}` format, including existing argument/plural rules. Generated section and page keys may not be overridden. Shared messages remain in EP. Use stable data identifiers and localized display copy separately.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -137,7 +137,7 @@ Run `python -B tests/test_report_content.py` and `python -B tests/test_report_co
 
 ### Selected-project evidence contract
 
-**Responsibility — `project.json` `showcase`:** select evidence from the project's existing declared chart IDs and output artifacts, in display order. **Boundaries:** no chart data, copied metric values, institutional text, runtime code or additional registry. The registry non-null `featured_order` determines feature order; published records with a non-null `featured_order` are eligible for the Selected Projects section regardless of collection. A featured record must have the v3 contract and nonempty `frames` and `metrics`; non-featured projects need no showcase.
+**Responsibility — `project.json` `showcase`:** select evidence from the project's existing declared chart IDs and output artifacts, in display order. **Boundaries:** no chart data, copied metric values, institutional text, runtime code or additional registry. The registry non-null `featured_order` determines feature order; published records with a non-null `featured_order` are eligible for the Selected Projects section regardless of collection. A featured record must have the v4 contract and nonempty `frames` and `metrics`; non-featured projects need no showcase.
 
 Each frame has `chart` (a unique ID from `report.charts`) and `caption` (a project translation key). `tools/project_evidence.py` shares the same validated chart inputs between consumers, generating only the inert page payload with a unique mount ID. The compact presentation is static, uses the existing theme/locale and slideshow, and does not mutate the saved figure. Full interactivity belongs to the report.
 
@@ -149,7 +149,7 @@ Report refinement: Hero technologies and external source links live within the b
 
 Validation summaries pair prose with integrated metric bands on desktop, with a single external separator and stacked content below the existing desktop breakpoint. Evidence gutters separate chart and prose without additional vertical rules; Artifact Explorer aligns its panels at the top.
 
-General original-code and original-content license badges are inherited under the general policy (MIT and CC BY-NC 4.0), with destinations in EP `LICENSE.md` and `LICENSE.pt-BR.md`. `report.licenses` is the prepared ordered list of inherited badges; `report.license_exceptions` optionally maps either general badge ID to a nonempty reason for exclusion. Excluded badges cannot also be explicitly declared. Third-party data, media and trademarks are not licensed by inheritance; their declarations and rights remain independent. Project-owned translation and numeric metric keys use `content.<translation_namespace>.*`; the namespace is declared in v3 metadata and unique in the registry.
+General original-code and original-content license badges are inherited under the general policy (MIT and CC BY-NC 4.0), with destinations in EP `LICENSE.md` and `LICENSE.pt-BR.md`. `report.licenses` is the prepared ordered list of inherited badges; `report.license_exceptions` optionally maps either general badge ID to a nonempty reason for exclusion. Excluded badges cannot also be explicitly declared. Third-party data, media and trademarks are not licensed by inheritance; their declarations and rights remain independent. Project-owned translation and numeric metric keys use `content.<translation_namespace>.*`; the namespace is declared in v4 metadata and unique in the registry.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

@@ -20,6 +20,11 @@ service-account*.json
 secrets.json
 *.pem
 *.key
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+.clasprc.json
 
 # Editors, operating systems and temporary files
 .DS_Store

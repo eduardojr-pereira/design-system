@@ -63,8 +63,11 @@ def project_source_links(repository, record):
     repo = repository.rstrip('/')
     project = quote(record['source_path'], safe='/')
     base = repo + '/blob/main/' + project + '/'
+    notebooks = record['notebooks']
     return {'source': repo + '/tree/main/' + project,
-            'notebook': base + quote(record['notebook']) if record['notebook'] else None,
+            'notebooks': [{'href': base + quote(name, safe='/'),
+                           'label': 'Notebook' if len(notebooks) == 1 else name}
+                          for name in notebooks],
             'documentation': {lang: base + quote(name) for lang, name in record['documentation'].items()}}
 
 
@@ -83,6 +86,7 @@ _UNSUPPORTED_URL_ATTRIBUTES = frozenset({
 _URL_ATTRIBUTES = frozenset({
     'href', 'src', 'poster', 'cite', 'xlink:href',
     'data-ui-href-en', 'data-ui-href-pt-br',
+    'data-en-url', 'data-pt-url',
 })
 _UNSUPPORTED_TAGS = frozenset({'base', 'iframe', 'frame', 'object', 'embed', 'applet'})
 

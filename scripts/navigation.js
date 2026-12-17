@@ -79,10 +79,41 @@
         header.setAttribute('data-ui-enhanced','');
         controls.querySelector('[data-ui-language-control]').addEventListener('click', () => UI.i18n.set(UI.i18n.current() === 'en' ? 'pt-BR' : 'en'));
         controls.querySelector('[data-ui-theme-control]').addEventListener('click', () => UI.theme.set(UI.theme.current() === 'dark' ? 'light' : 'dark'));
-        const measure = () => document.documentElement.style.setProperty('--ui-sticky-offset',`${header.offsetHeight}px`);
-        window.addEventListener('resize',measure,{passive:true});
-        document.fonts?.ready.then(measure);
-        if ('ResizeObserver' in window) new ResizeObserver(measure).observe(header);
+        const panel = details.querySelector('.ui-dropdown__panel');
+        let returnScroll = null, frame = 0;
+        function measure() {
+            frame = 0;
+            const wasFlow = details.dataset.uiMenuMode === 'flow';
+            // Measure the closed shell with the panel out of flow.
+            details.dataset.uiMenuMode = 'normal';
+            const offset = header.offsetHeight;
+            const root = document.documentElement;
+            const value = `${offset}px`;
+            if (root.style.getPropertyValue('--ui-sticky-offset') !== value) root.style.setProperty('--ui-sticky-offset',value);
+            if (!details.open) return;
+            const available = Math.max(0, innerHeight - offset);
+            if (panel.offsetHeight > available && innerWidth >= 540 && panel.querySelector('.ui-header__links')) {
+                details.dataset.uiMenuMode = 'columns';
+            }
+            if (panel.offsetHeight > available) {
+                details.dataset.uiMenuMode = 'flow';
+                if (!wasFlow) {
+                    returnScroll = scrollY;
+                    header.scrollIntoView({block:'start',behavior:'instant'});
+                }
+            } else if (wasFlow && returnScroll !== null) {
+                window.scrollTo({top:returnScroll,behavior:'instant'});
+                returnScroll = null;
+            }
+        }
+        const scheduleMeasure = () => { if (!frame) frame = requestAnimationFrame(measure); };
+        window.addEventListener('resize',scheduleMeasure,{passive:true});
+        document.addEventListener('ui:languagechange',scheduleMeasure);
+        document.fonts?.ready.then(scheduleMeasure);
+        if ('ResizeObserver' in window) {
+            const geometry = new ResizeObserver(scheduleMeasure);
+            for (const el of header.querySelectorAll('.ui-header__logo,.ui-header__controls,.ui-header__back')) geometry.observe(el);
+        }
         measure();
         // The native disclosure owns state. Animation is an optional enhancement,
         // available only when a provenance-approved animation is in the asset manifest.
@@ -100,7 +131,7 @@
             }
             target = end;
             player.setDirection(end>player.currentFrame?1:-1);
-            player.setSpeed(6);
+            player.setSpeed(1);
             player.play();
         }
         function configureAnimation() {
@@ -116,7 +147,18 @@
                 synchronizeAnimation(false);
             }});
         }
-        details.addEventListener('toggle',()=>synchronizeAnimation(true));
+        details.addEventListener('click',event=>{
+            if (event.target.closest('a[href^="#"]') && !event.button && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) returnScroll = null;
+        });
+        details.addEventListener('toggle',()=>{
+            if (!details.open && returnScroll !== null) {
+                const position = returnScroll;
+                returnScroll = null;
+                measure();
+                window.scrollTo({top:position,behavior:'instant'});
+            } else measure();
+            synchronizeAnimation(true);
+        });
         reduced.addEventListener('change',configureAnimation);
         configureAnimation();
     }
@@ -192,7 +234,8 @@
                 catch { return []; }
                 return section ? [{ link, section }] : [];
             });
-            return { root, items, scrollRoot: root.closest('[data-ui-scroll-root]') };
+            const targets = new Set(items.map(({section}) => section.closest('[data-ui-scroll-root]')));
+            return { root, items, scrollRoot: targets.size === 1 ? [...targets][0] : null };
         }).filter(group => group.items.length);
         if (!groups.length) return;
         let frame = 0, locked = null, timer = 0;
@@ -222,7 +265,7 @@
                     entry.link.setAttribute('aria-current', 'location');
                     entry.link.removeAttribute('data-ui-departed');
                 } else {
-                    if (entry.link.hasAttribute('aria-current') && entry.link.matches(':hover')) {
+                    if (!group.root.closest('[data-ui-header]') && entry.link.hasAttribute('aria-current') && entry.link.matches(':hover')) {
                         entry.link.setAttribute('data-ui-departed', '');
                     }
                     entry.link.removeAttribute('aria-current');
@@ -258,7 +301,7 @@
                     const dominant = group.items.find(entry => visibleHeight(rectangle(entry.section), top) > (innerHeight - top) / 2);
                     activate(group, dominant || null); continue;
                 }
-                const offset = parseFloat(getComputedStyle(group.items[0].section).scrollMarginTop) || 0;
+                const offset = Math.max(group.root.closest('[data-ui-header]') ? top : 0, parseFloat(getComputedStyle(group.items[0].section).scrollMarginTop) || 0);
                 const sorted = orderedItems(group.items, rectangle);
                 const entry = bottom && document.documentElement.scrollHeight > innerHeight ? sorted.at(-1) :
                     sorted.filter(entry => entry.top <= offset + 2).at(-1) || sorted[0];

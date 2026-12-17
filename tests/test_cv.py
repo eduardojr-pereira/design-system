@@ -10,6 +10,28 @@ from presentation import environment
 
 
 class CVTests(unittest.TestCase):
+    def test_file_contract_in_both_release_states(self):
+        data = institutional_data(ROOT)
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            paths = [root / name for name in data['cv']['files'].values()]
+            for path in paths:
+                path.parent.mkdir(parents=True, exist_ok=True)
+            valid = b'%PDF-1.4\nfixture\n%%EOF\n'
+            for ready in (False, True):
+                data['cv']['ready'] = ready
+                for path in paths:
+                    path.write_bytes(valid)
+                self.assertEqual(institutional_cv_paths(root, data), data['cv']['files'] if ready else {})
+                for invalid in (None, b'invalid\n%%EOF', b'%PDF-1.4\nmissing EOF'):
+                    if invalid is None:
+                        paths[0].unlink()
+                    else:
+                        paths[0].write_bytes(invalid)
+                    with self.subTest(ready=ready, invalid=invalid), self.assertRaises(ValueError):
+                        institutional_cv_paths(root, data)
+                    paths[0].write_bytes(valid)
+
     def test_pending_and_release(self):
         data = institutional_data(ROOT)
         with TemporaryDirectory() as folder:

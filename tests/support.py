@@ -26,7 +26,10 @@ def launch_browser(playwright):
 
 def new_page(browser, *, locale="en-US", **options):
     """Explicit fixture locale; startup tests may request a different browser language."""
+    options.setdefault('service_workers', 'block')
     page = browser.new_page(locale=locale, **options)
+    # Fixture-specific routes registered later take precedence over this default.
+    page.route('**/*', lambda route: route.abort('blockedbyclient'))
     errors = _BROWSER_ERRORS.setdefault(browser, [])
     page.on('pageerror', lambda error: errors.append(str(error)))
     return page

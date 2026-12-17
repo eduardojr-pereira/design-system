@@ -269,3 +269,25 @@ Os nomes e logotipos tecnológicos e sociais são usados para identificação de
 - Scientific Colour Maps 9.0.0, Fabio Crameri: [aviso MIT](#scientific-colour-maps), [DOI](https://doi.org/10.5281/zenodo.24343380). Preservar créditos e licença ao distribuir paletas derivadas.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+
+### Animação robótica do menu hambúrguer
+
+- Ativo: `assets/animations/lottie_hamburger_universal.json`.
+- Animação original: [Robot Arms HMB Button](https://lottiefiles.com/free-animation/robot-arms-hmb-button-iXflzQwu0X), de Ilya Gusinski (Ilya G.), datada de 20 de agosto de 2019 no [portfólio do autor](https://www.mograph.life/work/hamburger-menu-animations); [JSON original](https://media.mograph.life/mk2-cache/file/738).
+- Adaptação: EP Design System, paleta harmonizada (01). Somente os valores de cor RGB foram alterados; a geometria, as camadas e a timeline originais foram preservadas. A autoria da animação original permanece atribuída ao criador.
+- Licença: esta animação e sua versão derivada são expressamente distribuídas sob a [Lottie Simple License (FL 9.13.21)](https://lottiefiles.com/page/license), cujos termos originais seguem abaixo. Nenhuma condição ou restrição adicional da identidade visual EP, MIT ou CC BY-NC se aplica a esta animação de terceiros ou à sua versão derivada. Os termos separados aplicáveis aos demais materiais permanecem inalterados.
+
+#### Lottie Simple License — termos originais em inglês
+
+Lottie Simple License (FL 9.13.21)
+
+Copyright © 2021 Design Barn Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the public animation files available for download at the LottieFiles site (“Files”) to download, reproduce, modify, publish, distribute, publicly display, and publicly digitally perform such Files, including for commercial purposes, provided that any display, publication, performance, or distribution of Files must contain (and be subject to) the same terms and conditions of this license.
+
+Modifications to Files are deemed derivative works and must also be expressly distributed under the same terms and conditions of this license. You may not purport to impose any additional or different terms or conditions on, or apply any technical measures that restrict exercise of, the rights granted under this license. This license does not include the right to collect or compile Files from LottieFiles to replicate or develop a similar or competing service.
+
+Use of Files without attributing the creator(s) of the Files is permitted under this license, though attribution is strongly encouraged. If attributions are included, such attributions should be visible to the end user.
+
+FILES ARE PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. EXCEPT TO THE EXTENT REQUIRED BY APPLICABLE LAW, IN NO EVENT WILL THE CREATOR(S) OF FILES OR DESIGN BARN, INC. BE LIABLE ON ANY LEGAL THEORY FOR ANY SPECIAL, INCIDENTAL, CONSEQUENTIAL, PUNITIVE, OR EXEMPLARY DAMAGES ARISING OUT OF THIS LICENSE OR THE USE OF SUCH FILES.

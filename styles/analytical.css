@@ -233,11 +233,11 @@
 }
 
 @media (min-width: 64rem) {
-    .ui-grid--evidence > :first-child {
+    .ui-grid--evidence > :first-child:not(:only-child) {
         --ui-span-desktop: 8;
     }
 
-    .ui-grid--evidence > :last-child {
+    .ui-grid--evidence > :last-child:not(:only-child) {
         --ui-span-desktop: 4;
         align-self: stretch;
         display: flex;
@@ -263,6 +263,6 @@
 }
 
 @media (min-width:64rem) {
-    .ui-grid--evidence-reverse > :first-child { grid-column:5 / span 8; grid-row:1; }
-    .ui-grid--evidence-reverse > :last-child { grid-column:1 / span 4; grid-row:1; }
+    .ui-grid--evidence-reverse > :first-child:not(:only-child) { grid-column:5 / span 8; grid-row:1; }
+    .ui-grid--evidence-reverse > :last-child:not(:only-child) { grid-column:1 / span 4; grid-row:1; }
 }

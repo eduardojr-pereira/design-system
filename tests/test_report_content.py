@@ -91,10 +91,10 @@ class ReportContentTests(unittest.TestCase):
         message = env.globals['message']('content.fixture.text')
         report = dict(collection_label=message, licenses=[], intro_title=message,
                       intro_subtitle=None, description=message, technologies=[],
-                      links={'notebook': '/notebook', 'documentation': {'en': '/en', 'pt-BR': '/pt'}})
+                      links={'notebooks': [{'href': '/notebook', 'label': 'Notebook'}], 'documentation': {'en': '/en', 'pt-BR': '/pt'}})
         hero = dict(category=message, licenses=[], title=message, subtitle=None,
                     description=message, business_context=message, objectives=[message],
-                    notebook_href='/notebook', documentation_href='/en', documentation_href_pt='/pt', technologies=[])
+                    notebooks=[{'href': '/notebook', 'label': 'Notebook'}], documentation_href='/en', documentation_href_pt='/pt', technologies=[])
         module = env.get_template('components/web/hero_projects.html').module
         for navigable in (True, False):
             section = {'fragment': 'fixture-intro', 'navigable': navigable}
@@ -235,7 +235,7 @@ class ReportContentTests(unittest.TestCase):
         registry = read_json(self.source/'config/registry.json')
         registry['projects'][0]['featured_order'] = 1
         write_json(self.source/'config/registry.json', registry)
-        self.reject('Featured project requires v3 showcase metadata')
+        self.reject('Featured project requires v4 showcase metadata')
 
     def test_derived_plan_excludes_unpublished_projects(self):
         registry = read_json(self.source/'config/registry.json')
@@ -466,6 +466,30 @@ class ReportContentTests(unittest.TestCase):
                 evidence.metric_value(invalid)
         build(self.source,self.plan,self.output)
         self.assertIn(key, (self.output/'reports/demo/index.html').read_text(encoding='utf-8'))
+
+    def test_chart_json_artifact_case_guard(self):
+        from builder import prepare
+        for suffix in ('json', 'JSON'):
+            path = f'outputs/figures/private.{suffix}'
+            self.meta['report']['files'] = [{'path': path, 'role': 'artifact', 'label': None}]
+            self.save()
+            with self.subTest(suffix=suffix), self.assertRaisesRegex(ValueError, 'Native chart inputs are build-only'):
+                prepare(self.source, self.plan)
+
+    def test_csv_metric_header_guard(self):
+        from builder import prepare
+        key = 'content.demo.metric.fixture_value'
+        self.meta['report']['metrics'] = {key: {'format':'number','decimals':0,'operation':'value',
+            'operands':[{'file':'outputs/table.csv','match':{'x':'1'},'column':'y'}]}}
+        self.save()
+        path = self.project/'outputs/table.csv'
+        for header in ('x,y,y', 'x,y,', 'x,y,   '):
+            path.write_text(header + '\n1,2,3\n', encoding='utf-8')
+            with self.subTest(header=header), self.assertRaisesRegex(ValueError, 'Invalid CSV metric headers'):
+                prepare(self.source, self.plan)
+        path.write_text('x,y\n1,2\n', encoding='utf-8')
+        pages, *_ = prepare(self.source, self.plan)
+        self.assertEqual(pages['reports/demo/index.html'][1]['en'][key], '2')
 
     def test_internal_evidence_resolves_metrics_without_publication(self):
         from builder import prepare

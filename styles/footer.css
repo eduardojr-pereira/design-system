@@ -24,7 +24,7 @@
 .ui-footer__navigation [data-ui-icon-animation="about"] { --ui-icon-optical-scale:1.8; }
 .ui-footer__navigation [data-ui-icon-animation="gmail"] { --ui-icon-optical-scale:.8; }
 .ui-footer__resource { display:flex; align-items:center; gap:7px; min-height:44px; max-width:100%; font-size:.86rem; }
-.ui-footer__resource .ui-link { display:inline; --ui-link-gap:4px; --ui-link-arrow-size:14px; overflow-wrap:anywhere; }
+.ui-footer__resource .ui-link { display:inline-flex; min-height:44px; --ui-link-gap:4px; --ui-link-arrow-size:14px; overflow-wrap:anywhere; }
 .ui-footer__resource .ui-link__arrow { display:inline-block; vertical-align:middle; }
 .ui-footer__number { flex:none; color:var(--ui-color-accent); font-size:var(--ui-text-xs); font-weight:var(--ui-weight-semibold); font-variant-numeric:tabular-nums; }
 .ui-footer__bottom { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:16px; margin-top:32px; border-top:1px solid var(--ui-color-border); color:var(--ui-color-muted); font:var(--ui-weight-regular) .78rem/1.5 var(--ui-font-body); }

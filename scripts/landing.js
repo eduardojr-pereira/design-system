@@ -206,3 +206,82 @@
     document.querySelectorAll('[data-landing-cta]').forEach(cta);
     document.querySelectorAll('[data-landing-contact]').forEach(contact);
 })();
+
+/* Small, interruptible, wheel-only alignment of primary Landing sections. */
+(() => {
+    'use strict';
+    const header = document.querySelector('[data-ui-header]');
+    const targets = ['selected-works', 'all-projects', 'about', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
+    if (!header || targets.length !== 4) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const fine = matchMedia('(hover:hover) and (pointer:fine)');
+    const MAX = 32, DURATION = 180, QUIET = 150;
+    let armed = false, direction = 0, timer = 0, frame = 0, lastWheel = 0, moved = false;
+    const excluded = 'input, textarea, select, button, [contenteditable], .js-plotly-plot, [data-ui-scroll-root], [data-ui-header], [role="dialog"], video';
+    function cancel() {
+        armed = false; moved = false; clearTimeout(timer); timer = 0;
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+    }
+    function blocked(target, delta) {
+        if (!(target instanceof Element)) return true;
+        if (target.closest(excluded)) return true;
+        if (document.activeElement?.matches('input,textarea,select,[contenteditable]')) return true;
+        for (let el = target; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+            const style = getComputedStyle(el);
+            if (/auto|scroll/.test(style.overflowY) && el.scrollHeight - el.clientHeight > 1) {
+                // Never adjust while the nested scroller can consume the gesture.
+                if (delta > 0 ? el.scrollTop < el.scrollHeight - el.clientHeight - 1 : el.scrollTop > 1) return true;
+            }
+        }
+        return false;
+    }
+    function finish() {
+        clearTimeout(timer); timer = 0;
+        if (!armed || frame) return;
+        if (!moved) { cancel(); return; }
+        const remaining = QUIET - (performance.now() - lastWheel);
+        if (remaining > 0) { timer = setTimeout(finish, remaining); return; }
+        armed = false; moved = false;
+        if (reduced.matches || !fine.matches || document.hidden) return;
+        const offset = Math.max(0, header.getBoundingClientRect().bottom);
+        if (offset >= innerHeight) return;
+        const cta = document.getElementById('cta')?.getBoundingClientRect();
+        // Do not intervene during the cinematic sequence. Permit only the final
+        // 32px of its trailing edge when approaching Contact from above.
+        if (cta && cta.top <= offset && cta.bottom > offset + MAX) return;
+        const candidates = targets.map(el => ({el, delta:el.getBoundingClientRect().top - offset}))
+            .filter(({delta}) => Math.abs(delta) > 1 && Math.abs(delta) <= MAX && Math.sign(delta) === direction)
+            .sort((a,b) => Math.abs(a.delta) - Math.abs(b.delta));
+        const candidate = candidates[0];
+        if (!candidate) return;
+        const from = scrollY, max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+        const to = Math.max(0, Math.min(max, from + candidate.delta));
+        if (Math.abs(to - from) <= 1) return;
+        const start = performance.now();
+        function step(now) {
+            if (reduced.matches || document.hidden) { cancel(); return; }
+            const t = Math.min(1, Math.max(0, (now - start) / DURATION));
+            window.scrollTo({top:from + (to-from)*(1-Math.pow(1-t,3)), behavior:'instant'});
+            frame = t < 1 ? requestAnimationFrame(step) : 0;
+        }
+        frame = requestAnimationFrame(step);
+    }
+    window.addEventListener('wheel', event => {
+        cancel();
+        if (reduced.matches || !fine.matches || !event.isTrusted || event.ctrlKey || event.shiftKey || event.metaKey || !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY) || blocked(event.target,event.deltaY)) return;
+        direction = Math.sign(event.deltaY); lastWheel = performance.now(); armed = true;
+        timer = setTimeout(finish, QUIET);
+    }, {passive:true});
+    window.addEventListener('scroll', () => {
+        if (!armed || frame) return;
+        moved = true; clearTimeout(timer); timer = setTimeout(finish, QUIET);
+    }, {passive:true});
+    window.addEventListener('scrollend', finish, {passive:true});
+    for (const event of ['pointerdown','touchstart','keydown','resize','hashchange','pagehide','blur']) window.addEventListener(event,cancel,{passive:true});
+    document.addEventListener('visibilitychange',cancel);
+    document.addEventListener('ui:languagechange',cancel);
+    document.addEventListener('ui:themechange',cancel);
+    reduced.addEventListener('change',cancel);
+    fine.addEventListener('change',cancel);
+})();

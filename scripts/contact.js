@@ -95,10 +95,13 @@
                     body: JSON.stringify({...data, token}), credentials: 'omit',
                     cache: 'no-store', redirect: 'error', signal: controller.signal
                 });
+                if (response.status === 429) {
+                    failure = 'rateLimited';
+                    throw new Error('Not accepted');
+                }
                 const result = await response.json();
                 if (response.status !== 200 || result?.ok !== true || result.code !== 'MESSAGE_ACCEPTED') {
-                    if (response.status === 429) failure = 'rateLimited';
-                    else if (response.status === 403 && result?.code === 'VERIFICATION_FAILED') failure = 'verificationFailed';
+                    if (response.status === 403 && result?.code === 'VERIFICATION_FAILED') failure = 'verificationFailed';
                     throw new Error('Not accepted');
                 }
                 form.reset(); attempted = false;

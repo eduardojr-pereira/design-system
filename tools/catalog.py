@@ -141,13 +141,14 @@ def load_projects(source, badge_data=None, *, registry=None):
         path = entry['source_path']
         meta_file = local_file(root, path + '/project.json')
         data = read_json(meta_file)
-        base_fields = {'schema_version','description','topic_ids','technologies','notebook'}
-        require(isinstance(data, dict) and type(data.get('schema_version')) is int and data['schema_version'] == 3, f'Unsupported project schema: {path}')
-        fields(data, (base_fields - {'notebook'}) | {'title', 'sections', 'report', 'translation_namespace'}, path,
-               optional={'showcase', 'documentation', 'subtitle', 'notebook'})
+        required_fields = {'schema_version', 'description', 'topic_ids', 'technologies',
+                           'title', 'sections', 'report', 'translation_namespace'}
+        optional_fields = {'showcase', 'documentation', 'subtitle', 'notebooks'}
+        require(isinstance(data, dict) and type(data.get('schema_version')) is int and data['schema_version'] == 4, f'Unsupported project schema: {path}')
+        fields(data, required_fields, path, optional=optional_fields)
         data.setdefault('documentation', {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'})
         data.setdefault('subtitle', None)
-        data.setdefault('notebook', None)
+        data.setdefault('notebooks', [])
         if 'showcase' in data:
             fields(data['showcase'], {'frames', 'metrics'}, 'project showcase')
         namespace = data['translation_namespace']
@@ -190,12 +191,16 @@ def load_projects(source, badge_data=None, *, registry=None):
         for target in data['documentation'].values():
             require(target.endswith('.md'), f'Invalid documentation extension: {target}')
             local_file(meta_file.parent, target)
-        if data['notebook'] is not None:
-            require(isinstance(data['notebook'], str) and data['notebook'].endswith('.ipynb'), f'Invalid notebook: {path}')
-            local_file(meta_file.parent, data['notebook'])
+        notebooks = data['notebooks']
+        require(isinstance(notebooks, list) and all(isinstance(name, str) for name in notebooks),
+                f'Invalid notebooks: {path}')
+        require(len(notebooks) == len(set(notebooks)), f'Duplicate notebook: {path}')
+        for name in notebooks:
+            require(re.fullmatch(r'^(?!/)(?!.*(?:^|/)\.{1,2}(?:/|$))(?!.*//)(?!.*[:\\?#\x00-\x20])[^/]+(?:/[^/]+)*\.ipynb$', name) is not None, f'Invalid notebook: {name}')
+            local_file(meta_file.parent, name)
         if entry['featured_order'] is not None:
             require('showcase' in data,
-                    'Featured project requires v3 showcase metadata')
+                    'Featured project requires v4 showcase metadata')
             for field in ('frames', 'metrics'):
                 require(isinstance(data['showcase'][field], list) and data['showcase'][field],
                         f'Featured project requires nonempty {field}')

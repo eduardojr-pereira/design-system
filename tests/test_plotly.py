@@ -77,6 +77,7 @@ def check_locale(page, locale, theme):
     assert info['locale']==locale and info['separators']==(',.' if pt else '.,'),info
     assert info['bg']=='rgba(0,0,0,0)',info
     assert info['color']=='#427C83',info
+    assert page.evaluate('''theme=>{const css=getComputedStyle(document.documentElement),g=document.getElementById('demand');const token=n=>css.getPropertyValue('--ui-color-'+n).trim().toLowerCase();const eq=(a,b)=>String(a).toLowerCase()===b;return UI.theme.current()===theme && eq(g.layout.font.color,token('text')) && ['xaxis','yaxis'].every(k=>eq(g.layout[k].gridcolor,token('border'))&&eq(g.layout[k].tickfont.color,token('muted')))}''',theme)
     assert ('Ampliar zoom' if pt else 'Zoom in') in info['modebar'],info
     assert ('Fev 2024' if pt else 'Feb 2024') in page.locator('#second .xtick').all_text_contents()
 
@@ -129,6 +130,26 @@ def editorial_horizontal_browser(browser):
         page.wait_for_function("""()=>{let g=document.getElementById('horizontal');return Math.abs(g._fullLayout.width-g.clientWidth)<=1;}""")
         assert page.evaluate("""()=>{let g=document.getElementById('horizontal'),v=g.parentElement;return v.scrollWidth<=v.clientWidth+1 && g._fullLayout._size.w>0 && JSON.stringify([g.data[0].x,g.data[0].y,g.data[0].error_x.array,g.layout.xaxis.range])===original;}""")
     page.close();print('PASS: editorial horizontal bars fit narrow and wide containers; labels, data, errors and zoom preserved',flush=True)
+
+
+def fallback_browser(browser):
+    env=environment(LOCAL)
+    body=env.from_string("{% import 'components/web/plotly.html' as p %}{{ p.chart('plot-benchmark',message('content.alt'),message('content.fallback'),editorial=true) }}{{ p.chart('unaffected',message('content.alt'),message('content.fallback')) }}").render()+str(payload('plot-benchmark'))+str(payload('unaffected'))
+    page=new_page(browser,viewport={'width':950,'height':800},reduced_motion='reduce')
+    try:
+        load_page(page,body,local=LOCAL)
+        page.add_script_tag(content=get_plotlyjs());page.evaluate('UI.plotly.refresh()')
+        page.wait_for_function("document.querySelectorAll('[data-ui-plotly-ready]').length===2")
+        graph=page.locator('#plot-benchmark'); fallback=graph.locator('xpath=../..').locator('[data-ui-plotly-fallback]')
+        page.evaluate('''()=>{window.nativeNewPlot=Plotly.newPlot;Plotly.newPlot=(g,...args)=>g.id==='plot-benchmark'?Promise.reject(new Error('fixture rejection after purge')):nativeNewPlot(g,...args);window.unaffected=document.getElementById('unaffected')._fullLayout;}''')
+        page.evaluate("UI.theme.set(UI.theme.current()==='dark'?'light':'dark');UI.plotly.refresh()")
+        fallback.wait_for(state='visible');assert graph.get_attribute('data-ui-plotly-ready') is None
+        assert page.locator('#unaffected[data-ui-plotly-ready]').count()==1
+        page.evaluate('Plotly.newPlot=nativeNewPlot;UI.plotly.refresh()')
+        graph.locator('xpath=.').wait_for();page.wait_for_function("document.getElementById('plot-benchmark').hasAttribute('data-ui-plotly-ready')")
+        assert fallback.is_hidden()
+        print('PASS: rejected newPlot after purge restores fallback; isolated recovery',flush=True)
+    finally: page.close()
 
 
 def evidence_scope_browser(browser, *, expect_global=False):
@@ -191,5 +212,5 @@ if __name__=='__main__':
     validate_payload()
     with sync_playwright() as pw:
         browser=launch_browser(pw)
-        try: main_browser(browser); editorial_horizontal_browser(browser); evidence_scope_browser(browser); delayed_geometry_browser(browser)
+        try: main_browser(browser); editorial_horizontal_browser(browser); fallback_browser(browser); evidence_scope_browser(browser); delayed_geometry_browser(browser)
         finally: close_browser(browser)

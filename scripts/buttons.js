@@ -14,7 +14,7 @@
     };
     const clamp = value => Math.max(-12, Math.min(12, value));
     function pause(node) {
-        node.toggleAttribute('data-ui-orbit-paused', document.hidden || !orbits.get(node));
+        node.toggleAttribute('data-ui-orbit-paused', document.hidden || !document.hasFocus() || !orbits.get(node));
     }
     function init() {
         document.querySelectorAll('button[data-ui-notice]').forEach(button => {
@@ -33,7 +33,7 @@
             pause(node);
             observer?.observe(node);
             node.addEventListener('pointermove', event => {
-                if (event.pointerType !== 'mouse' || !fine.matches || reduce.matches) return;
+                if (event.pointerType !== 'mouse' || !fine.matches || reduce.matches || document.hidden || !document.hasFocus()) return;
                 const r = node.getBoundingClientRect();
                 node.style.setProperty('--ui-magnet-x', `${clamp((event.clientX - r.left - r.width / 2) * .3)}px`);
                 node.style.setProperty('--ui-magnet-y', `${clamp((event.clientY - r.top - r.height / 2) * .3)}px`);
@@ -41,7 +41,11 @@
             ['pointerleave', 'pointercancel', 'blur'].forEach(name => node.addEventListener(name, () => reset(node)));
         });
         [fine, reduce].forEach(query => query.addEventListener('change', () => orbits.forEach((_, node) => reset(node))));
-        document.addEventListener('visibilitychange', () => orbits.forEach((_, node) => { pause(node); if (document.hidden) reset(node); }));
+        const syncWindow = () => orbits.forEach((_, node) => { pause(node); if (document.hidden || !document.hasFocus()) reset(node); });
+        document.addEventListener('visibilitychange', syncWindow);
+        window.addEventListener('blur', syncWindow);
+        window.addEventListener('focus', syncWindow);
+        window.addEventListener('pageshow', syncWindow);
     }
     function setSendState(node, state, options = {}) {
         if (!['idle', 'pending', 'success', 'error'].includes(state)) throw new RangeError('Invalid send state');
