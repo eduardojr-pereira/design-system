@@ -127,14 +127,31 @@ def compact_geometry(browser):
                     key=(locale,width)
                     if report:
                         assert abs(boxes['logo']-logos[key])<=.1,boxes
+                        assert abs(boxes['height']-heights[key])<=1,boxes
+                        menu = header.locator('[data-ui-header-menu]')
+                        summary = menu.locator('summary')
+                        panel = menu.locator(':scope > .ui-dropdown__panel')
+                        group = panel.locator(':scope > .ui-header__github + .ui-header__back:last-child')
                         back = header.locator('.ui-header__back a')
-                        assert back.is_visible() and header.locator('[data-ui-header-menu] .ui-header__back').count()==0
-                        if width <= 650:
-                            assert back.bounding_box()['y'] >= header.locator('.ui-header__logo').bounding_box()['y'] + header.locator('.ui-header__logo').bounding_box()['height']
-                            assert boxes['height'] > heights[key], boxes
-                        else:
-                            assert abs(boxes['height']-heights[key])<=1,boxes
-                    else: heights[key]=boxes['height']; logos[key]=boxes['logo']
+                        assert header.locator('.ui-header__back').count()==1 and group.count()==1
+                        assert back.count()==1 and group.locator(':scope > a.ui-return--horizontal').count()==1
+                        assert group.locator(':scope > hr.ui-dropdown__divider + a').count()==1
+                        assert back.get_attribute('href')=='/portfolio/index.html#all-projects'
+                        assert menu.get_attribute('open') is None and not back.is_visible()
+                        summary.press('Enter')
+                        assert menu.get_attribute('open') is not None and back.is_visible()
+                        assert group.locator(':scope > hr.ui-dropdown__divider').is_visible()
+                        assert panel.locator('.ui-header__github a').count()==3
+                        opened = header_geometry(header)
+                        assert opened['fullLabel'] and not opened['overflow'], opened
+                        summary.press('Escape')
+                        assert menu.get_attribute('open') is None and not back.is_visible()
+                        assert summary.evaluate('e=>e===document.activeElement')
+                        closed = header_geometry(header)
+                        assert abs(closed['height']-heights[key])<=1,closed
+                    else:
+                        assert header.locator('.ui-header__back').count()==0
+                        heights[key]=boxes['height']; logos[key]=boxes['logo']
             page.close()
     print('PASS: shared logo, persistent controls and responsive back-link geometry at 320–1440px, both locales and themes',flush=True)
 
