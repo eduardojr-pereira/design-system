@@ -30,6 +30,8 @@ with sync_playwright() as pw:
             for theme in ('dark','light'):
                 page.evaluate("([l,t])=>{UI.i18n.set(l);UI.theme.set(t);const form=document.querySelector('[data-landing-form]');form.dataset.contactReady='false';for(const f of form.querySelectorAll('[data-contact-field]')){f.value=f.type==='email'?'test@example.com':'Synthetic';f.dispatchEvent(new Event('input'));}}",[lang,theme])
                 page.evaluate("document.querySelector('[data-landing-form]').requestSubmit()")
+                assert page.locator('#landing-email').get_attribute('aria-invalid')=='false'
+                assert not page.locator('#landing-email-error').inner_text().strip()
                 valid=page.evaluate(geometry)
                 page.evaluate("()=>{const f=document.querySelector('#landing-email');f.value='test';f.dispatchEvent(new Event('input'));document.querySelector('[data-landing-form]').requestSubmit();}")
                 invalid=page.evaluate(geometry)

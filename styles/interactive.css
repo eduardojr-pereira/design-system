@@ -63,7 +63,7 @@
 @media(max-height:780px), (max-width:850px) { .ui-selected__navigation { --ui-carousel-size:36px; } }
 /* Single real anchor, decorative monochrome lens and synchronized lanes. */
 @property --ui-lens-radius { syntax:'<length>'; inherits:true; initial-value:0px; }
-.ui-marquee { position:relative; overflow:clip; isolation:isolate; background:#46566B; color:#F4F0E9; --ui-marquee-size:clamp(44px,8.6vw,146px); --ui-marquee-gap:clamp(40px,6vw,108px); --ui-marquee-padding:clamp(56px,min(14vh,10vw),112px) 0; }
+.ui-marquee { position:relative; overflow:clip; isolation:isolate; background:#46566B; color:#F4F0E9; --ui-marquee-size:clamp(44px,8.6vw,146px); --ui-marquee-gap:clamp(40px,6vw,108px); --ui-marquee-padding:var(--ui-section-padding) 0; }
 .ui-marquee__link { display:block; position:relative; overflow:hidden; color:inherit; text-decoration:none; cursor:pointer; }
 .ui-marquee__link:focus-visible { outline:2px solid #F4F0E9; outline-offset:-4px; }
 .ui-marquee__lanes { padding:var(--ui-marquee-padding); }

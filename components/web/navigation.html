@@ -15,8 +15,8 @@
 {% macro text_link(label, href, muted=true, href_pt=none) -%}
 <a class="ui-link ui-underline{% if muted %} ui-link--muted{% endif %}" href="{{ href }}"{{ external_attributes(href) }}{% if href_pt %}{{ t.href_binding(href, href_pt) }}{% endif %}{{ t.binding(label) }}>{{ t.value(label) }}</a>
 {%- endmacro %}
-{% macro nav_link(label, href, current=false, muted=true, menu_arrow=false) -%}
-<a href="{{ href }}"{{ external_attributes(href) }} class="ui-link ui-underline ui-nav-link{% if muted %} ui-link--muted{% endif %}"{% if current %} aria-current="location"{% endif %}>{% if menu_arrow %}<span class="ui-link__move">{{ weight(label) }}</span>{{ arrow("section") }}{% else %}{{ weight(label) }}{% endif %}</a>
+{% macro nav_link(label, href, current=false, muted=true, menu_arrow=false, number=none) -%}
+<a href="{{ href }}"{{ external_attributes(href) }} class="ui-link {% if menu_arrow %}ui-link--diagonal ui-dropdown__item{% else %}ui-underline ui-nav-link{% endif %}{% if muted %} ui-link--muted{% endif %}"{% if current %} aria-current="location"{% endif %}>{% if number is not none %}<span class="ui-header__section-number" aria-hidden="true">{{ number }}</span>{% endif %}{% if menu_arrow %}<span class="ui-link__move">{{ weight(label) }}</span>{{ arrow("section") }}{% else %}{{ weight(label) }}{% endif %}</a>
 {%- endmacro %}
 {% macro filter_button(label, value, selected=false, count=none) -%}
 <button type="button" class="ui-link ui-underline ui-nav-link" data-ui-filter-value="{{ value }}" aria-pressed="{{ 'true' if selected else 'false' }}">{{ weight(label) }}{% if count is not none %}<span class="ui-filter-count">{{ count }}</span>{% endif %}</button>

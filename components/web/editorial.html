@@ -14,7 +14,7 @@
 <span class="ui-eyebrow"{{ t.binding(label) }}>{{ t.value(label) }}</span>
 {%- endmacro %}
 {% macro project_title(title, level=2, id=none) -%}
-{% set tag = 'h1' if level == 1 else 'h2' %}<{{ tag }} class="ui-project-title"{% if id %} id="{{ id }}"{% endif %}{{ t.binding(title) }}>{{ t.value(title) }}</{{ tag }}>
+{% set tag = 'h' ~ level if level in [1, 2, 3, 4, 5, 6] else 'h2' %}<{{ tag }} class="ui-project-title"{% if id %} id="{{ id }}"{% endif %}{{ t.binding(title) }}>{{ t.value(title) }}</{{ tag }}>
 {%- endmacro %}
 {% macro project_subtitle(subtitle) -%}
 {% if subtitle %}<p class="ui-project-subtitle"{{ t.binding(subtitle) }}>{{ t.value(subtitle) }}</p>{% endif %}

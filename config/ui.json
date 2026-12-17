@@ -82,6 +82,10 @@
         "file": "animations/lottie_knowledge_graphite.json",
         "themed": true
       },
+      "hamburger": {
+        "file": "animations/lottie_hamburger_universal.json",
+        "themed": false
+      },
       "search_to_x": {
         "file": "animations/lottie_search_to_x_graphite.json",
         "themed": true

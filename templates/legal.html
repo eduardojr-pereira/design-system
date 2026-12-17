@@ -4,7 +4,7 @@
 {% import 'components/web/header.html' as h %}
 {% import 'components/web/footer.html' as f %}
 {% import 'components/web/navigation.html' as n %}
-{% block header %}{{ h.report_header(brand,navigation,[],landing_href,logo_src) }}{% endblock %}
+{% block header %}{% set links = [] %}{% for section in sections %}{% set _ = links.append({'label':section.label,'href':'#'+section.id}) %}{% endfor %}{{ h.report_header(brand,navigation,links,landing_href,logo_src,legal=true) }}{% endblock %}
 {% block html_attributes %} data-ui-legal{% endblock %}
 {% block content %}
 <div class="ui-container ui-container--wide ui-legal">
@@ -15,14 +15,7 @@
     <p class="ui-legal__date"><span{{ t.binding(message('shared.legal.updated')) }}>{{ t.value(message('shared.legal.updated')) }}</span> · <time datetime="{{ legal_page.updated }}">{{ legal_page.updated }}</time></p>
   </header>
 </div>
-<div class="ui-legal__scroll" data-ui-scroll-root tabindex="0" aria-label="{{ t.value(message(title_key)) }}"{{ t.binding(message(title_key),'aria-label') }}>
-  <div class="ui-container ui-container--wide ui-legal__layout">
-    <nav class="ui-legal__contents" data-ui-scroll-nav data-ui-responsive-disclosure="(max-width: 760px)" aria-label="{{ t.value(message('shared.legal.contents')) }}"{{ t.binding(message('shared.legal.contents'),'aria-label') }}>
-      <h2 class="ui-minor-heading ui-legal__contents-title"{{ t.binding(message('shared.legal.contents')) }}>{{ t.value(message('shared.legal.contents')) }}</h2>
-      {% call n.disclosure(message('shared.legal.contents'),chevron=true) %}
-      <ol>{% for section in sections %}<li><span class="ui-legal__number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>{{ n.text_link(message(section.label),'#'+section.id) }}</li>{% endfor %}</ol>
-      {% endcall %}
-    </nav>
+<div class="ui-container ui-container--wide ui-legal__layout">
     <article class="ui-container--reading ui-legal__article" aria-label="{{ t.value(message(title_key)) }}"{{ t.binding(message(title_key),'aria-label') }}>
       {% for section in sections %}
       <section class="ui-legal__section" id="{{ section.id }}" data-ui-section>
@@ -34,7 +27,6 @@
       </section>
       {% endfor %}
     </article>
-  </div>
-  {{ f.footer(brand,navigation,landing_href,logo_src,privacy_href,terms_href,year=build_year,report=true) }}
 </div>
 {% endblock %}
+{% block footer %}{{ f.footer(brand,navigation,landing_href,logo_src,privacy_href,terms_href,year=build_year,report=true) }}{% endblock %}

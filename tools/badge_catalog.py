@@ -26,7 +26,7 @@ def load_catalog(root=ROOT):
 
 def technology_ids(ids, catalog=None):
     """Deduplicate stable IDs, preserving declared order."""
-    entries = {e['id']: e for e in (catalog or load_catalog())['entries']}
+    entries = {e['id']: e for e in (load_catalog() if catalog is None else catalog)['entries']}
     unique = list(dict.fromkeys(ids))
     for ident in unique:
         if ident not in entries or entries[ident]['category'] != 'technologies':
@@ -34,7 +34,7 @@ def technology_ids(ids, catalog=None):
     return unique
 
 def active_entry(ident, catalog=None):
-    entries = {e['id']: e for e in (catalog or load_catalog())['entries']}
+    entries = {e['id']: e for e in (load_catalog() if catalog is None else catalog)['entries']}
     if ident not in entries:
         raise ValueError(f'Unknown catalog entry: {ident}')
     return entries[ident]

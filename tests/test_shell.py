@@ -127,10 +127,16 @@ def compact_geometry(browser):
                     key=(locale,width)
                     if report:
                         assert abs(boxes['logo']-logos[key])<=.1,boxes
-                        assert abs(boxes['height']-heights[key])<=1,boxes
+                        back = header.locator('.ui-header__back a')
+                        assert back.is_visible() and header.locator('[data-ui-header-menu] .ui-header__back').count()==0
+                        if width <= 650:
+                            assert back.bounding_box()['y'] >= header.locator('.ui-header__logo').bounding_box()['y'] + header.locator('.ui-header__logo').bounding_box()['height']
+                            assert boxes['height'] > heights[key], boxes
+                        else:
+                            assert abs(boxes['height']-heights[key])<=1,boxes
                     else: heights[key]=boxes['height']; logos[key]=boxes['logo']
             page.close()
-    print('PASS: shared logo and single-row geometry at 320–1440px, both locales and themes',flush=True)
+    print('PASS: shared logo, persistent controls and responsive back-link geometry at 320–1440px, both locales and themes',flush=True)
 
 def animations(page):
     header,footer=fixture(page,lottie=True)

@@ -4,7 +4,7 @@
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": 3
+      "const": 4
     },
     "description": {
       "$ref": "#/$defs/editorial_reference"
@@ -20,16 +20,14 @@
     "documentation": {
       "$ref": "#/$defs/localized"
     },
-    "notebook": {
-      "anyOf": [
-        {
-          "type": "string",
-          "minLength": 1
-        },
-        {
-          "type": "null"
-        }
-      ]
+    "notebooks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[:\\\\?#\\x00-\\x20])[^/]+(?:/[^/]+)*\\.ipynb$"
+      }
     },
     "translation_namespace": {
       "allOf": [

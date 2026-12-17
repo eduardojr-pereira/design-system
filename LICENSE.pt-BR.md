@@ -269,3 +269,11 @@ Os nomes e logotipos tecnológicos e sociais são usados para identificação de
 - Scientific Colour Maps 9.0.0, Fabio Crameri: [aviso MIT](#scientific-colour-maps), [DOI](https://doi.org/10.5281/zenodo.24343380). Preservar créditos e licença ao distribuir paletas derivadas.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
+
+
+### Animação robótica do menu hambúrguer
+
+- Ativo: `assets/animations/lottie_hamburger_universal.json`.
+- Origem: LottieFiles (origem com licença livre informada pelo responsável pelo portfólio; página específica e autoria ainda não identificadas de forma independente).
+- Adaptação: EP Design System, paleta original harmonizada (01); geometria e timeline originais preservadas.
+- Referência de licença: [Lottie Simple License](https://lottiefiles.com/page/license). A licença original rege a versão derivada; a confirmação na página original permanece condição para publicação.

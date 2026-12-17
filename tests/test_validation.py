@@ -19,6 +19,15 @@ class ValidationTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
 
+    def test_json_float_overflow(self):
+        path = self.root / 'number.json'
+        for value in ('1e999', '-1e999'):
+            path.write_text(value, encoding='utf-8')
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'Non-finite JSON number'):
+                read_json(path)
+        path.write_text('[1e308,-1e308,1.25,42]', encoding='utf-8')
+        self.assertEqual(read_json(path), [1e308, -1e308, 1.25, 42])
+
     def test_require(self):
         require(True, 'unused')
         with self.assertRaisesRegex(ValueError, 'expected'):

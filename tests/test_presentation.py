@@ -110,6 +110,24 @@ def validate():
     try: dictionaries({'en':{'content.a':'X'},'pt-BR':{}})
     except ValueError: pass
     else: raise AssertionError('Missing locale key accepted')
+    from presentation import validate_dictionary
+    for invalid in ('   ', {'one': ' ', 'other': 'Items'}):
+        candidate = {lang: {'content.bad': invalid} for lang in ('en', 'pt-BR')}
+        try: validate_dictionary(candidate, 'content.')
+        except ValueError: pass
+        else: raise AssertionError('Blank translation accepted')
+    search = environment(LOCAL).globals['search_text']
+    assert search([{'key': 'content.area'}]) == 'Data Analytics Análise de dados'
+    for invalid in ('shared.catalog.count', 'content.missing'):
+        try: search([{'key': invalid}])
+        except ValueError: pass
+        else: raise AssertionError('Invalid static search binding accepted')
+    messages = {lang: {'content.plural': {'one': 'One', 'other': 'Many'}, 'content.param': '{n} items'} for lang in ('en', 'pt-BR')}
+    search = environment(messages=messages).globals['search_text']
+    for invalid in ('content.plural', 'content.param'):
+        try: search([{'key': invalid}])
+        except ValueError: pass
+        else: raise AssertionError('Dynamic search binding accepted')
     head=str(head_resources('../',LOCAL))
     assert head.index('ui-config')<head.index('scripts/theme.js')<head.index('styles/foundations.css')
     assert '../assets/' in head
@@ -190,6 +208,15 @@ if __name__=='__main__':
     with sync_playwright() as pw:
         browser=launch_browser(pw)
         page=new_page(browser, viewport={'width':1280,'height':900},locale='en-US')
+        # A late local fixture overrides the fail-closed route; an unmatched external request is aborted.
+        from support import ORIGIN
+        page.route(ORIGIN + '/network-fixture', lambda route: route.fulfill(status=200, content_type='text/html', body='local'))
+        assert page.goto(ORIGIN + '/network-fixture').text() == 'local'
+        blocked = "https://example.invalid/blocked"
+        with page.expect_event('requestfailed', predicate=lambda request: request.url == blocked) as failed:
+            assert page.evaluate("url => fetch(url).then(()=>false,()=>true)", blocked)
+        assert failed.value.failure in ('net::ERR_BLOCKED_BY_CLIENT', 'net::ERR_BLOCKED_BY_CLIENT.Inspector'), failed.value.failure
+        page.unroute(ORIGIN + '/network-fixture')
         switches(page);page.close()
         startup(browser)
         page=new_page(browser,viewport={'width':1280,'height':900});atomic_and_search(page);page.close()

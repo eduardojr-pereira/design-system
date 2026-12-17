@@ -154,9 +154,17 @@ function doPost(e) {
 
       const savedDay = props.getProperty('contact_quota_day');
 
-      const count = savedDay === day
-        ? Number(props.getProperty('contact_quota_count'))
-        : 0;
+      let count = 0;
+
+      if (savedDay === day) {
+        const savedCount = props.getProperty('contact_quota_count');
+
+        if (typeof savedCount !== 'string' || !/^(0|[1-9][0-9]*)$/.test(savedCount)) {
+          return fail_('SERVICE_UNAVAILABLE');
+        }
+
+        count = Number(savedCount);
+      }
 
       if (!Number.isSafeInteger(count) || count < 0) {
         return fail_('SERVICE_UNAVAILABLE');

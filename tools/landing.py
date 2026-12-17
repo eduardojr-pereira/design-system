@@ -2,7 +2,7 @@
 Boundaries: No preference state, analytical execution, URL discovery, generic build orchestration or deployment.
 """
 from pathlib import Path
-from validation import fields, require
+from validation import fields, localized, require
 from routing import relative_href
 from badge_catalog import active_entry
 from presentation import inert_json, dictionaries, register_message
@@ -34,8 +34,12 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
     # Keep the institutional signature authoritative; the Hero selects its
     # first two disciplines and the first rotating specialty from it.
     shared_copy=dictionaries() if shared_messages is None else shared_messages
+    signature = {lang: shared_copy[lang].get('shared.brand.tagline') for lang in local}
+    localized(signature, 'institutional signature')
+    segments = {lang: value.split(' · ') for lang, value in signature.items()}
+    require(all(len(parts) >= 3 and all(part.strip() for part in parts[:3]) for parts in segments.values()), 'Invalid institutional signature segments')
     for i,key in enumerate(('one','two','specialty.0')):
-        values={lang:shared_copy[lang]['shared.brand.tagline'].split(' · ')[i].lower() for lang in local}
+        values={lang:segments[lang][i].lower() for lang in local}
         copy['hero.'+key]=ref('signature.'+key,values)
     hero_specialties=[copy['hero.specialty.'+str(i)] for i in range(5)]
     collection_labels = {item['id']: ref('collection.' + item['id'] + '.label', item['label']) for item in collections}
@@ -121,6 +125,8 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
         panels.append(item)
     # Vector paths are inert geometric data; not code. Serialize using shared safe helper.
     outlines=data['outlines']
+    labels = {value for key in ('cta.line1', 'cta.line2') for value in data['copy'][key].values()}
+    require(isinstance(outlines, dict) and set(outlines) == labels, 'CTA outline labels must match localized copy')
     for label,shape in outlines.items():
         fields(shape,{'d','width','focus'},'CTA outline')
         require(isinstance(shape['d'],str) and all(isinstance(shape[k],(int,float)) and shape[k]>0 for k in ('width','focus')),'Invalid CTA geometry')

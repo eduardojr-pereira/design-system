@@ -2,6 +2,7 @@
 Boundaries: No project or badge schemas, repository root discovery, routing, rendering, publication or UI state.
 """
 import json
+import math
 from pathlib import PurePosixPath
 
 LOCALES = ('en', 'pt-BR')
@@ -21,8 +22,12 @@ def read_json(path):
         return result
     def bad_constant(value):
         raise ValueError(f'Invalid JSON constant: {value}')
+    def finite_float(value):
+        number = float(value)
+        require(math.isfinite(number), f'Non-finite JSON number: {value}')
+        return number
     return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique,
-                      parse_constant=bad_constant)
+                      parse_constant=bad_constant, parse_float=finite_float)
 
 
 def fields(value, expected, label, *, optional=()):

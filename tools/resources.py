@@ -5,10 +5,10 @@ from pathlib import Path
 import posixpath
 import re
 from validation import local_file, read_json, fields, require
-from hashlib import sha256
 from routing import path_name
 from badge_catalog import load_catalog
-from institutional import institutional_data, institutional_media_paths, institutional_cv_paths
+from institutional import (institutional_data, institutional_media_paths,
+                           institutional_cv_paths, media_entries, verify_media)
 
 ROOT = Path(__file__).resolve().parents[1]
 PLOTLY_RUNTIME = "assets/vendor/plotly/plotly.min.js"
@@ -72,9 +72,7 @@ def open_graph_paths(root, brand, selected):
         config['landing_image'], config['default_image'],
         *config['project_images'].values()
     }
-    entries = read_json(
-        local_file(root, 'assets/media_provenance.json')
-    )['assets']
+    entries = media_entries(root)
     result = sorted(set(selected))
     for name in result:
         require(name in allowed and re.fullmatch(
@@ -84,9 +82,7 @@ def open_graph_paths(root, brand, selected):
         raw = local_file(root, name).read_bytes()
         require(jpeg_dimensions(raw) == (1200, 630),
                 'Open Graph images must be 1200 x 630')
-        require(name in entries and
-                entries[name]['sha256'] == sha256(raw).hexdigest(),
-                'Open Graph provenance mismatch')
+        verify_media(entries, name, raw, 'Open Graph')
     return result
 
 
@@ -106,13 +102,14 @@ def _resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, report_ba
     # Institutional builds include both declared legal destinations.
     conditional = [ui['conditional'][name] for name in ('landing', 'legal')] if landing else []
     styles = ui['styles'] + [name for spec in conditional for name in spec['styles']]
-    paths = styles + ui['head_scripts'] + ui['defer_scripts'] + [name for spec in conditional for name in spec['defer_scripts']]
+    scripts = ui['head_scripts'] + ui['defer_scripts'] + [name for spec in conditional for name in spec['defer_scripts']]
+    paths = styles + scripts
     if len(paths) != len(set(paths)):
         raise ValueError('Duplicate canonical dependencies')
-    for name in paths:
-        path_name(name)
-        if not (name.startswith('styles/') and name.endswith('.css') or name.startswith('scripts/') and name.endswith('.js')):
-            raise ValueError(f'Unexpected dependency: {name}')
+    for names, prefix, suffix in ((styles, 'styles/', '.css'), (scripts, 'scripts/', '.js')):
+        for name in names:
+            path_name(name)
+            require(name.startswith(prefix) and name.endswith(suffix), f'Unexpected dependency: {name}')
     # Runtime paths declared by the canonical manifest, plus the shell's identity images.
     lottie = ui['lottie']
     runtime = [lottie['runtime'], ui['plotly']['locale']]

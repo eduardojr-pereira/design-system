@@ -284,9 +284,18 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                             page.locator('[data-ui-header-menu] summary').click()
                             assert page.locator('.ui-header__github a').count()==3
                             assert page.locator('.ui-header__back a').is_visible()
-                            assert page.locator('.ui-header__links a').count()==0
+                            section_ids = page.locator('.ui-legal__section[data-ui-section]').evaluate_all(
+                                'sections => sections.map(section => section.id)')
+                            document_ids = page.locator('[id]').evaluate_all('nodes => nodes.map(node => node.id)')
+                            assert section_ids and len(set(section_ids)) == len(section_ids), (legal_route, section_ids)
+                            assert all(ident and not any(c.isspace() or c == '#' for c in ident)
+                                       and document_ids.count(ident) == 1 for ident in section_ids), (legal_route, section_ids)
+                            expected_hrefs = ['#' + ident for ident in section_ids]
+                            actual_hrefs = page.locator('.ui-header__links a').evaluate_all(
+                                'links => links.map(link => link.getAttribute("href"))')
+                            assert actual_hrefs == expected_hrefs, (legal_route, theme, locale, width, expected_hrefs, actual_hrefs)
                             page.locator('[data-ui-header-menu] summary').press('Escape')
-                print(f'PASS: {legal_route} compact header, no local Sections',flush=True)
+                print(f'PASS: {legal_route} compact header, {len(section_ids)} ordered legal sections',flush=True)
             assert not errors,errors
             page.close()
             return header_heights

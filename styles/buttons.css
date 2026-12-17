@@ -50,6 +50,7 @@
 .ui-action:not(:disabled):is(:hover:where(:root[data-ui-hover] *), :focus-visible) { color: var(--ui-color-on-ink); border-color: var(--ui-color-ink); }
 .ui-action:not(:disabled):is(:hover:where(:root[data-ui-hover] *), :focus-visible) .ui-action__fill { transform: translate(-50%, -50%) scale(1); }
 .ui-action:disabled { opacity: .28; cursor: default; }
+.ui-send[data-state="pending"] .ui-action--send:disabled { opacity:1; cursor:progress; }
 .ui-action--pill .ui-action__body { padding: var(--ui-action-padding, 12px 22px); }
 .ui-action--pill { --ui-link-arrow-size: 24px; }
 .ui-action--carousel { width: var(--ui-carousel-size, 45px); aspect-ratio: 1; border-color: var(--ui-color-border); }

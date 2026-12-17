@@ -53,6 +53,12 @@ def desktop(page, theme):
     assert matrix(orbit.locator('.ui-action__fill'))[:2] == [1,1]
     assert orbit.locator('.ui-action__ring').evaluate('e=>getComputedStyle(e).animationDuration') == '20s'
     assert orbit.locator('.ui-action__moving').evaluate('e=>getComputedStyle(e).animationDuration') == '3.37s'
+    page.evaluate("window.savedHasFocus=document.hasFocus;document.hasFocus=()=>false;window.dispatchEvent(new Event('blur'))")
+    assert orbit.get_attribute('data-ui-orbit-paused') is not None
+    assert orbit.locator('.ui-action__ring').evaluate('e=>getComputedStyle(e).animationPlayState')=='paused'
+    assert orbit.evaluate('e=>!e.style.getPropertyValue("--ui-magnet-x")&&!e.style.getPropertyValue("--ui-magnet-y")')
+    page.evaluate("document.hasFocus=window.savedHasFocus;window.dispatchEvent(new Event('focus'))")
+    page.wait_for_function("!document.querySelector('[data-ui-orbit]').hasAttribute('data-ui-orbit-paused')")
     page.mouse.move(0,0); page.wait_for_timeout(900)
     assert all(abs(v) < .05 for v in matrix(orbit.locator('.ui-action__body'))[2:])
     assert matrix(orbit.locator('.ui-action__fill'))[:2] == [0,0]
@@ -84,6 +90,7 @@ def send(page):
     page.evaluate("UI.actions.setSendState(document.querySelector('[data-ui-send]'),'pending')")
     assert button.is_disabled()
     assert button.get_attribute('aria-busy') == 'true'
+    assert button.evaluate('e=>getComputedStyle(e).opacity==="1"&&getComputedStyle(e).cursor==="progress"')
     page.evaluate("UI.actions.setSendState(document.querySelector('[data-ui-send]'),'error')")
     assert not button.is_disabled()
     assert root.get_by_role('status').text_content() == 'Unable to send. Try again.'

@@ -89,7 +89,7 @@
         item.addEventListener('toggle',()=>update(true));
         // A required-selection consumer uses native exclusive details, but
         // activating the already selected summary must not empty the group.
-        if (item.name && item.parentElement?.hasAttribute('data-ui-disclosure-required')) {
+        if (item.name && item.name !== 'ui-content-disclosure' && item.parentElement?.hasAttribute('data-ui-disclosure-required')) {
             item.querySelector(':scope > summary').addEventListener('click',event=>{
                 const condition=item.parentElement.dataset.uiDisclosureRequired;
                 if (item.open && (!condition || matchMedia(condition).matches)) event.preventDefault();
@@ -101,7 +101,7 @@
         document.querySelectorAll('[data-ui-disclosure-required]').forEach(group=>{
             const condition=group.dataset.uiDisclosureRequired;
             if(!condition)return;
-            const media=matchMedia(condition), items=[...group.querySelectorAll(':scope > details')];
+            const media=matchMedia(condition), items=[...group.querySelectorAll(':scope > details:not([name="ui-content-disclosure"])')];
             if(!media.matches)items.forEach(item=>item.open=false);
             const ensure=()=>{if(media.matches&&!items.some(item=>item.open)&&items.length)items[0].open=true;};
             media.addEventListener('change',ensure);ensure();

@@ -15,11 +15,15 @@
         const hoverVariant = ['editorial','social'].includes(tone) ? 'copper' : restVariant;
         const last = player => { player.loop = false; player.goToAndStop(Math.max(0,Math.ceil(player.totalFrames)-1),true); };
         let mounted = false, pointer = false, focus = false;
+        let previousPlayer = null, previousPlaying = false;
         function sync() {
             const active = (pointer || focus) && !document.hidden && document.hasFocus();
             art.toggleAttribute('data-ui-playing',active);
             const player = UI.assets.get(hover);
-            if (player) { if (active && !reduced.matches && !document.hidden) { player.loop = tone !== 'editorial'; player.goToAndPlay(0,true); } else last(player); }
+            const playing = active && !reduced.matches;
+            if (player === previousPlayer && playing === previousPlaying) return;
+            previousPlayer = player; previousPlaying = playing;
+            if (player) { if (playing) { player.loop = tone !== 'editorial'; player.goToAndPlay(0,true); } else last(player); }
         }
         function mount(retry = false) {
             if (mounted && !retry) return;

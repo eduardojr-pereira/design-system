@@ -18,7 +18,7 @@
 {{ e.project_description(project.description) }}
 {% if project.technologies %}<div class="ui-project-hero__technologies">{{ e.minor_heading(message('shared.project.technologies')) }}<p class="ui-caption">{% for technology in project.technologies %}<span{{ t.binding(technology.label) }}>{{ t.value(technology.label) }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p></div>{% endif %}
 
-{% if project.notebook_href or project.documentation_href %}<div class="ui-project-hero__links ui-project-intro-links">{% if project.notebook_href %}{{ n.diagonal(message('shared.project.notebook'),project.notebook_href,false,true) }}{% endif %}{% if project.documentation_href %}{{ n.diagonal(message('shared.project.documentation'),project.documentation_href,false,true,href_pt=project.documentation_href_pt|default(none)) }}{% endif %}</div>{% endif %}
+{% if project.notebooks|default([]) or project.documentation_href %}<div class="ui-project-hero__links ui-project-intro-links">{% for notebook in project.notebooks|default([]) %}{{ n.diagonal(notebook.label,notebook.href,false,true) }}{% endfor %}{% if project.documentation_href %}{{ n.diagonal(message('shared.project.documentation'),project.documentation_href,false,true,href_pt=project.documentation_href_pt|default(none)) }}{% endif %}</div>{% endif %}
 </div>
 {% if project.business_context or project.objectives %}<div class="ui-project-hero__context"{{ motion.section(order=3,trigger='once') }}>
 {% if project.business_context %}<div class="ui-project-hero__group">{{ e.minor_heading(message('shared.project.business_context')) }}{{ e.project_description(project.business_context) }}</div>{% endif %}
@@ -33,7 +33,7 @@
 {{ hero_projects({'category': report.collection_label, 'licenses': report.licenses,
     'title': report.intro_title, 'subtitle': report.intro_subtitle, 'description': report.description,
     'business_context': business_context, 'objectives': objectives,
-    'notebook_href': report.links.notebook, 'documentation_href': report.links.documentation.en,
+    'notebooks': report.links.notebooks, 'documentation_href': report.links.documentation.en,
     'documentation_href_pt': report.links.documentation['pt-BR'], 'technologies': report.technologies},
     section.fragment, section.navigable) }}
 {%- endmacro %}

@@ -286,5 +286,5 @@
     "domains"
   ],
   "additionalProperties": false,
-  "description": "Responsibility: Declare project identity, source location, collection, build inclusion, feature order and public routes. Boundaries: No editorial copy, scientific evidence, runtime or deployment authorization."
+  "description": "Responsibility: Declare project identity, source location, collection, build inclusion, feature order, public routes and optional bilingual landing_card copy. Boundaries: No report narrative, scientific evidence, runtime or deployment authorization."
 }

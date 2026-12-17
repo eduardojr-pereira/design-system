@@ -68,7 +68,8 @@
     --ui-space-16: 4rem;
     --ui-space-24: 6rem;
 
-    --ui-section-padding: clamp(12px,2vh,26px);
+    --ui-section-padding: var(--ui-space-4);
+    --ui-header-min-height: 64px;
     --ui-section-gap: var(--ui-space-4);
     --ui-section-title-scale: 1;
     --ui-line-body: 1.65;
@@ -115,7 +116,7 @@
     --ui-color-focus: #E3AB82;
     --ui-color-on-accent: #242424;
     --ui-color-success: #8BD5AB;
-    --ui-color-danger: #D86E5E;
+    --ui-color-danger: #ED8C7E;
     --ui-color-link-hover: #FFFFFF;
     --ui-color-ink: #fff;
     --ui-color-on-ink: #000;
@@ -134,7 +135,7 @@
     --ui-color-focus: #9D603B;
     --ui-color-on-accent: #FFFFFF;
     --ui-color-success: #256B48;
-    --ui-color-danger: #D86E5E;
+    --ui-color-danger: #B3483C;
     --ui-color-link-hover: #242424;
     --ui-color-ink: #000;
     --ui-color-on-ink: #fff;
@@ -177,11 +178,9 @@ button, input, select, textarea {
 /* Keep the initial translated document from flashing the fallback locale. */
 :root[data-ui-localizing] body { visibility: hidden; }
 
-/* Shared short-viewport section rhythm, preserving the landing baseline. */
+/* Compact typography only; section spacing is invariant. */
 @media(min-width:851px) and (max-height:780px) {
     :root {
-        --ui-section-padding: var(--ui-space-1) var(--ui-space-3);
-        --ui-section-gap: var(--ui-space-3);
         --ui-section-title-scale: .95;
     }
 }

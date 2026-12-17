@@ -5,10 +5,30 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from routing import page_path, relative_href, resource_base, validate_links, validate_page_routes
+from routing import project_source_links, page_path, relative_href, resource_base, validate_links, validate_page_routes
 
 
 class RoutingTests(unittest.TestCase):
+    def test_plural_project_links(self):
+        record = {'source_path': 'projects/wine', 'notebooks': [],
+                  'documentation': {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'}}
+        base = 'https://github.com/example/portfolio/blob/main/projects/wine/'
+        self.assertEqual(project_source_links('https://github.com/example/portfolio', record)['notebooks'], [])
+        record['notebooks'] = ['analysis.ipynb']
+        self.assertEqual(project_source_links('https://github.com/example/portfolio', record)['notebooks'],
+                         [{'href': base + 'analysis.ipynb', 'label': 'Notebook'}])
+        record['notebooks'] = ['nested/first.ipynb', 'second.ipynb']
+        links = project_source_links('https://github.com/example/portfolio', record)
+        self.assertEqual(links['notebooks'], [{'href': base + name, 'label': name} for name in record['notebooks']])
+        self.assertEqual(links['documentation'], {lang: base + name for lang, name in record['documentation'].items()})
+
+    def test_localized_vocabulary_urls(self):
+        for attr in ('data-en-url', 'data-pt-url'):
+            validate_links({'index.html': f'<div {attr}="words.json"></div>'}, {'words.json'})
+            for url in ('missing.json', 'https://example.invalid/words.json'):
+                with self.subTest(attr=attr, url=url), self.assertRaises(ValueError):
+                    validate_links({'index.html': f'<div {attr}="{url}"></div>'}, {'words.json'})
+
     def test_nested_routes(self):
         self.assertEqual(relative_href('reports/bike/index.html', 'index.html'), '../../index.html')
         self.assertEqual(resource_base('reports/bike/index.html'), '../../shared/')

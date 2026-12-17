@@ -60,13 +60,13 @@
             const [api, original] = await Promise.all([player(), source(path)]);
             if (mounts.get(host) !== entry || generation !== entry.generation || !host.isConnected) return;
             const data = JSON.parse(JSON.stringify(original));
-            if (colorToken) {
-                const raw = getComputedStyle(document.documentElement).getPropertyValue(colorToken).trim();
+            const token = colorToken || (item.themed && chosen === 'copper' ? '--ui-color-accent' : null);
+            if (token) {
+                const raw = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
                 if (!/^#[0-9a-f]{6}$/i.test(raw)) throw new Error('Invalid animation color token');
-                recolor(data, [1,3,5].map(i => parseInt(raw.slice(i,i+2),16)/255).concat(1));
-            } else if (item.themed && chosen !== 'graphite') {
-                const rgb = chosen === 'white' ? [255,255,255] : chosen === 'copper' ? [201,141,98] : null;
-                if (rgb) recolor(data, rgb.map(channel => channel/255).concat(1), true);
+                recolor(data, [1,3,5].map(i => parseInt(raw.slice(i,i+2),16)/255).concat(1), !colorToken);
+            } else if (item.themed && chosen === 'white') {
+                recolor(data, [1,1,1,1], true);
             }
             const animation = api.loadAnimation({container: host, renderer:'svg', loop:false, autoplay:false, rendererSettings:{runExpressions:false}, animationData:data});
             entry.player = animation;
@@ -100,7 +100,7 @@
     document.addEventListener('ui:themechange', () => {
         for (const [host, entry] of mounts) {
             if (!host.isConnected) unmount(host);
-            else if (entry.options.colorToken || entry.options.variant === 'theme') refresh(host,entry);
+            else if (entry.options.colorToken || ['theme','copper'].includes(entry.options.variant)) refresh(host,entry);
         }
     });
     // Consumers explicitly unmount removed components; cleanup detached hosts on DOM removal.

@@ -46,7 +46,14 @@ class LegalTests(unittest.TestCase):
                 self.assertEqual(html.count('<h1 '), 1)
                 self.assertEqual(html.count('class="ui-legal__section"'), 9)
                 self.assertEqual(html.count('data-motion="mask-line" data-scroll-trigger="repeat"'), len(sections))
-                self.assertNotIn('data-motion', html.split('class="ui-legal__contents')[1].split('</nav>')[0])
+                self.assertNotIn('data-ui-scroll-root', html)
+                self.assertNotIn('ui-legal__contents', html)
+                menu = html.split('class="ui-header__links"', 1)[1].split('</nav>', 1)[0]
+                self.assertEqual(menu.count('class="ui-header__section-number"'), len(sections))
+                for section in sections:
+                    self.assertIn('href="#'+section['id']+'"', menu)
+                self.assertNotIn('data-motion', menu)
+                self.assertLess(html.index('class="ui-header__back"'), html.index('data-ui-header-menu'))
                 self.assertIn('data-ui-header', html)
                 self.assertIn('data-ui-footer', html)
                 self.assertIn('© 2026 ' + brand['name'], html)
@@ -81,6 +88,7 @@ class LegalTests(unittest.TestCase):
             (root/'config').mkdir()
             for name in ('LICENSE.md', 'LICENSE.pt-BR.md'):
                 copyfile(ROOT/name, root/name)
+            copyfile(ROOT/'config/brand.json', root/'config/brand.json')
             target = root/'config/institutional.json'
             for mode in ('date', 'section', 'url', 'anchor'):
                 with self.subTest(mode=mode):
@@ -97,3 +105,22 @@ class LegalTests(unittest.TestCase):
                     target.write_text(json.dumps(candidate), encoding='utf-8')
                     with self.assertRaises(ValueError):
                         institutional_data(root)
+
+    def test_legal_https_syntax(self):
+        data = institutional_data(ROOT)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'config').mkdir()
+            for name in ('LICENSE.md', 'LICENSE.pt-BR.md', 'config/brand.json'):
+                copyfile(ROOT/name, root/name)
+            link = data['legal']['privacy']['references']['hosting'][0]
+            target = root/'config/institutional.json'
+            link['url'] = 'https://example.invalid/a%20b?x=1#section'
+            target.write_text(json.dumps(data), encoding='utf-8')
+            self.assertEqual(institutional_data(root)['legal'], data['legal'])
+            for url in ('https://bad host/path', 'https://example.invalid/\x7f', 'https://example.invalid/\\path',
+                        'https://example.invalid:bad', 'https://example.invalid:65536', 'https://@example.invalid', 'https://user:pass@example.invalid'):
+                link['url'] = url
+                target.write_text(json.dumps(data), encoding='utf-8')
+                with self.subTest(url=url), self.assertRaises(ValueError):
+                    institutional_data(root)

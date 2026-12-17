@@ -37,7 +37,7 @@ def validate_dictionary(source, prefix):
         if not isinstance(key, str) or not key.startswith(prefix) or not re.fullmatch(r'[a-zA-Z0-9_.-]+', key):
             raise ValueError(f'Invalid translation key: {key}')
         def fields(value):
-            if isinstance(value, str):
+            if isinstance(value, str) and value.strip():
                 return set(MESSAGE_ARGS.findall(value))
             if isinstance(value, dict) and set(value) == {'one', 'other'} and all(isinstance(v,str) for v in value.values()):
                 if fields(value['one']) != fields(value['other']):
@@ -80,7 +80,9 @@ def environment(local=None, *, messages=None):
         parts = []
         for ref in refs:
             if isinstance(ref, dict):
-                parts.extend(data[locale][ref['key']] for locale in LOCALES)
+                key = ref.get('key')
+                static_message(data, key)
+                parts.extend(data[locale][key] for locale in LOCALES)
             elif ref is not None:
                 parts.append(str(ref))
         return ' '.join(dict.fromkeys(parts))

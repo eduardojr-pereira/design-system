@@ -27,7 +27,15 @@ def search_focus(page):
     page.mouse.move(0,0)
     field.focus()
     page.wait_for_function('''e=>Math.abs(new DOMMatrix(getComputedStyle(e,'::after').transform).a-1)<.001''',arg=control.element_handle())
-    assert field.evaluate('e=>getComputedStyle(e).outlineStyle')=='none'
+    # Text fields may match :focus-visible even after pointer input.
+    focus = field.evaluate("""e=>{const s=getComputedStyle(e);return {visible:e.matches(':focus-visible'),style:s.outlineStyle,width:parseFloat(s.outlineWidth)}}""")
+    if focus['visible']:
+        assert focus['style'] not in ('none','hidden') and focus['width'] >= 2, focus
+    else:
+        assert focus['style'] == 'none', focus
+    field.press('Tab')
+    page.keyboard.press('Shift+Tab')
+    assert field.evaluate("""e=>{const s=getComputedStyle(e);return e===document.activeElement && e.matches(':focus-visible') && !['none','hidden'].includes(s.outlineStyle) && parseFloat(s.outlineWidth)>=2}""")
     assert field.evaluate('e=>getComputedStyle(e).fontSize')=='16px'
     field.fill('forca')
     assert page.locator('[data-ui-project]:visible').count()==1
@@ -56,12 +64,14 @@ def marquee_spacing(page):
     marquee = page.locator('[data-ui-marquee]')
     assert marquee.evaluate("e=>{const s=getComputedStyle(e);return s.borderBlockStartWidth==='0px'&&s.borderBlockEndWidth==='0px'}")
     lanes = marquee.locator('.ui-marquee__lanes').first
-    assert lanes.evaluate("e=>{const s=getComputedStyle(e);return parseFloat(s.paddingBlockStart)>=56&&s.paddingBlockStart===s.paddingBlockEnd}")
+    # F02: the marquee uses the common section rhythm, not its former private minimum.
+    assert lanes.evaluate("""e=>{const probe=document.createElement('div');probe.style.cssText='position:absolute;visibility:hidden;padding-block:var(--ui-section-padding)';e.append(probe);const expected=parseFloat(getComputedStyle(probe).paddingBlockStart);probe.remove();const s=getComputedStyle(e);return expected>0&&Math.abs(parseFloat(s.paddingBlockStart)-expected)<=.1&&Math.abs(parseFloat(s.paddingBlockEnd)-expected)<=.1}""")
     assert lanes.locator('.ui-marquee__unit').first.evaluate("e=>parseFloat(getComputedStyle(e).columnGap)>=40")
 
 
 def desktop(page, theme):
     load(page,theme)
+    assert page.locator('#selected .ui-project-title').evaluate_all('els=>els.length>0&&els.every(e=>e.tagName==="H2")')
     search_focus(page)
     cards=page.locator('[data-ui-project]:visible');assert cards.count()==2
     page.get_by_role('button',name='Learning Labs').click();assert cards.count()==1 and 'Hangman' in cards.first.inner_text()

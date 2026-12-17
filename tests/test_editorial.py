@@ -11,13 +11,13 @@ LOCAL = {
 }
 PIXEL='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 20"%3E%3Crect width="80" height="20" fill="gray"/%3E%3C/svg%3E'
 FIXTURE='''{% import 'components/web/editorial.html' as e %}{% import 'components/web/hero_projects.html' as h %}{% import 'components/web/interactive.html' as i %}
-<main>{{ h.hero_projects(project, 'overview') }}<section class="fixture-section" id="results" data-ui-section>{{ e.section_heading(message('content.section'), message('content.section_intro'), 'results-heading') }}{{ i.selected_projects([slide]) }}</section><section class="fixture-section">{{ e.section_heading(message('content.section'), id='no-intro') }}</section></main>'''
+<main>{{ h.hero_projects(project, 'overview') }}<section class="fixture-section" id="results" data-ui-section>{{ e.section_heading(message('content.section'), message('content.section_intro'), 'results-heading') }}{{ i.selected_projects([slide],title=message('content.section')) }}</section><section class="fixture-section">{{ e.section_heading(message('content.section'), id='no-intro') }}</section></main>'''
 
 def render(full=True):
     env=environment(LOCAL);m=env.globals['message']
     project={key:m('content.'+key) for key in ('title','category','description')}
     if full:
-        project.update(subtitle=m('content.subtitle'),licenses=[dict(src=PIXEL,label=m('content.license'),href='/license.txt')],business_context=m('content.context'),objectives=[m('content.objective')],notebook_href='/notebook/',documentation_href='/documentation/',technologies=[dict(label='Python')])
+        project.update(subtitle=m('content.subtitle'),licenses=[dict(src=PIXEL,label=m('content.license'),href='/license.txt')],business_context=m('content.context'),objectives=[m('content.objective')],notebooks=[{'href':'/notebook/','label':'Notebook'}],documentation_href='https://github.com/eduardojr-pereira/data-science-portfolio/blob/main/projects/bike_sharing/README.md',documentation_href_pt='https://github.com/eduardojr-pereira/data-science-portfolio/blob/main/projects/bike_sharing/README.pt-BR.md',technologies=[dict(label='Python')])
     slide=dict(title=project['title'],subtitle=project.get('subtitle'),description=project['description'],badges=[],frames=[],metrics=[],href='#overview')
     body=env.from_string(FIXTURE).render(project=project,slide=slide)
     validate_bindings(body,LOCAL)
@@ -25,16 +25,23 @@ def render(full=True):
 
 def fixture(page, theme='dark', full=True, scripts=True):
     load_page(page,render(full),theme,local=LOCAL,scripts=scripts,css='.fixture-section{padding:24px var(--ui-page-gutter);min-height:450px}')
-    return page.locator('.ui-project-hero'),page.locator('#results .ui-section-heading')
+    return page.locator('.ui-project-hero'),page.locator('#results > .ui-section-heading')
 
 def desktop(page,theme):
     hero,head=fixture(page,theme)
+    page.evaluate("UI.i18n.set('en')")
+    doc = hero.get_by_role('link',name='Documentation')
+    print('Documentation fixture EN:', doc.evaluate('e=>({href:e.getAttribute("href"),en:e.dataset.uiHrefEn,pt:e.dataset.uiHrefPtBr})'), flush=True)
+    assert page.locator('h1').count()==1
+    assert page.locator('.ui-selected .ui-project-title').evaluate('e=>e.tagName')=='H3'
     assert hero.get_by_role('heading',level=1).count()==1
     assert head.get_by_role('heading',level=2).count()==1
     assert page.locator('#no-intro + p').count()==0
     assert hero.get_by_role('link',name='Code license').get_attribute('href')=='/license.txt'
     assert hero.get_by_role('link',name='Notebook').get_attribute('href')=='/notebook/'
-    assert hero.get_by_role('link',name='Documentation').get_attribute('href')=='/documentation/'
+    assert hero.get_by_role('link',name='Documentation').get_attribute('href')=='https://github.com/eduardojr-pereira/data-science-portfolio/blob/main/projects/bike_sharing/README.md'
+    assert hero.get_by_role('link',name='Documentation').get_attribute('data-ui-href-en')=='https://github.com/eduardojr-pereira/data-science-portfolio/blob/main/projects/bike_sharing/README.md'
+    assert hero.get_by_role('link',name='Documentation').get_attribute('data-ui-href-pt-br')=='https://github.com/eduardojr-pereira/data-science-portfolio/blob/main/projects/bike_sharing/README.pt-BR.md'
     technologies = hero.locator('.ui-project-hero__technologies')
     assert technologies.get_by_text('Python', exact=True).count() == 1
     assert technologies.locator('img').count() == 0
@@ -52,7 +59,12 @@ def desktop(page,theme):
     page.evaluate("UI.i18n.set('pt-BR')")
     assert hero.get_by_role('heading',name='Análise de demanda').count()==1
     assert hero.get_by_role('link',name='Licença do código').get_attribute('href')=='/license.txt'
-    assert hero.get_by_role('link',name='Documentação').get_attribute('href')=='/documentation/'
+    print('Documentation fixture PT:', hero.get_by_role('link',name='Documentação').get_attribute('href'), flush=True)
+    assert hero.get_by_role('link',name='Documentação').get_attribute('href')=='https://github.com/eduardojr-pereira/data-science-portfolio/blob/main/projects/bike_sharing/README.pt-BR.md'
+    assert hero.get_by_role('link',name='Notebook').get_attribute('href')=='/notebook/'
+    page.evaluate("UI.i18n.set('en')")
+    assert hero.get_by_role('link',name='Documentation').get_attribute('href')=='https://github.com/eduardojr-pereira/data-science-portfolio/blob/main/projects/bike_sharing/README.md'
+    page.evaluate("UI.i18n.set('pt-BR')")
     assert head.get_by_role('heading',name='Resultados').count()==1
     assert hero.get_by_text('Avaliar um modelo de referência.',exact=True).count()==1
     page.evaluate("theme=>UI.theme.set(theme)", "light" if theme=="dark" else "dark")

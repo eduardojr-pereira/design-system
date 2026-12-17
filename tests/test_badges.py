@@ -55,6 +55,17 @@ def static_svg_checks():
     print('PASS: four monochrome licenses, catalog paths, geometry, labels and contrast',flush=True)
 
 def catalog_checks():
+    from unittest.mock import patch
+    with patch('badge_catalog.load_catalog', side_effect=AssertionError('Unexpected default reload')):
+        assert technology_ids([], {'entries': []}) == []
+        for lookup in (lambda: technology_ids(['python'], {'entries': []}), lambda: active_entry('python', {'entries': []})):
+            try: lookup()
+            except ValueError: pass
+            else: raise AssertionError('Empty catalog resolved a technology')
+        for lookup in (lambda: technology_ids([], {}), lambda: active_entry('python', {})):
+            try: lookup()
+            except KeyError: pass
+            else: raise AssertionError('Malformed empty catalog accepted')
     entries=CAT['entries']; counts=Counter(e['category'] for e in entries)
     assert counts['technologies']==40 and counts['licenses']==4 and counts.get('status',0)==0,counts
     assert set(counts)=={'technologies','licenses'}
@@ -103,7 +114,10 @@ def browser_checks():
             typography_checks(browser)
             page=new_page(browser,viewport={'width':360,'height':740});load_page(page,markup,'dark',local=LOCAL)
             tag=page.locator('.ui-method-badge');assert tag.inner_text()=='Time-series CV'
-            assert page.locator('.ui-badge-link').get_attribute('href')=='/license/'
+            badge=page.locator('.ui-badge-link')
+            assert badge.get_attribute('href')=='/license/'
+            badge.focus()
+            assert badge.evaluate('e=>{const s=getComputedStyle(e);return s.outlineWidth==="2px"&&s.outlineStyle==="solid"&&s.outlineOffset==="4px"}')
             assert page.locator('.ui-badges img').count()==2
             assert page.locator('.ui-badges img[src*="/badges/licenses/"]').count()==2
             page.wait_for_function("[...document.querySelectorAll('.ui-badges img')].every(e=>e.complete && e.naturalWidth>0)")

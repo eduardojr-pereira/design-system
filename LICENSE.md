@@ -279,3 +279,11 @@ Technology and social names and logos identify technologies and contact channels
 - Scientific Colour Maps 9.0.0, Fabio Crameri, [MIT notice](#scientific-colour-maps), [DOI](https://doi.org/10.5281/zenodo.24343380). Preserve credit and licence when distributing derived palettes.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
+
+
+### Robotic hamburger menu animation
+
+- Asset: `assets/animations/lottie_hamburger_universal.json`.
+- Source: LottieFiles (free-license origin reported by the portfolio owner; exact original listing and author not independently identified).
+- Adaptation: EP Design System, original harmonized palette (01); original geometry and timeline retained.
+- License reference: [Lottie Simple License](https://lottiefiles.com/page/license). The original license governs the derivative; confirmation against the original listing remains a release prerequisite.

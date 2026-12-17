@@ -42,6 +42,9 @@
     }
 }
 
+/* Primary sections use intrinsic height and a common vertical rhythm. */
+.ui-section { min-width: 0; padding-block: var(--ui-section-padding); }
+
 .ui-container {
     width: 100%;
     min-width: 0;
