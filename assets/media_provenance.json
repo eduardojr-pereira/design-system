@@ -18,27 +18,6 @@
         "faststart": true
       }
     },
-    "assets/logos/academic/ufv_crest.png": {
-      "sha256": "caf8bdb2dbef0523490a8223c6e925bac9e66df72e69f80fd710164b3361adec",
-      "source_file": "ep-brasoes-academicos(1).zip:ufv/brasao-ufv.png",
-      "rights_review": "pending",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_oficial_da_Universidade_Federal_de_Vi%C3%A7osa.gif",
-      "source_note": "Institutional crest for academic credential identification; subject to institutional terms. Recorded source retained."
-    },
-    "assets/logos/academic/puc_crest_black.png": {
-      "sha256": "adc0ae51795ecd86ae95a5b0d11903922122f7405c7294d37866c6127110171b",
-      "source_file": "ep-brasoes-academicos(1).zip:puc-minas/brasao-pucminas-2025_PRETO.png",
-      "rights_review": "pending",
-      "source_url": "https://www.pucminas.br/Documentos/manual-de-marca-pucminas-2025.pdf",
-      "source_note": "Institutional crest for academic credential identification; subject to institutional terms. Recorded source retained."
-    },
-    "assets/logos/academic/puc_crest_white.png": {
-      "sha256": "9fa2aae88fd4eab6ae90da005b0c04df47b497ab99caa22792aa2dead7a85b66",
-      "source_file": "ep-brasoes-academicos(1).zip:puc-minas/brasao-pucminas-2025_BRANCO.png",
-      "rights_review": "pending",
-      "source_url": "https://www.pucminas.br/Documentos/manual-de-marca-pucminas-2025.pdf",
-      "source_note": "Institutional crest for academic credential identification; subject to institutional terms. Recorded source retained."
-    },
     "assets/images/about_approach.webp": {
       "sha256": "ba56dd5a6dd4c1edc98ea131a1715b91f19523071d695cee398655ff52b10a4b",
       "source_file": "EduardoPereira-BingAI-alone-6(2).jpg",

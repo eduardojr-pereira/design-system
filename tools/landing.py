@@ -116,11 +116,10 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
             require('background' not in panel and isinstance(panel['credentials'],list) and len(panel['credentials'])==2,'Invalid academic credentials')
             item['credentials']=[]
             for j,credential in enumerate(panel['credentials']):
-                fields(credential,{'eyebrow','degree','institution','year','crest_light','crest_dark'},'Academic credential')
+                fields(credential,{'eyebrow','degree','institution','year'},'Academic credential')
                 require(type(credential['year']) is int and 1900<=credential['year']<=2100,'Invalid credential year')
-                require(credential['crest_light'] in {'ufv_crest','puc_crest_light'} and credential['crest_dark'] in {'ufv_crest','puc_crest_dark'},'Invalid credential crest')
                 values={k:ref(f'{prefix}.credential.{j}.{k}',credential[k]) for k in ('eyebrow','degree','institution')}
-                values.update(year=credential['year'],crest_light=media[credential['crest_light']],crest_dark=media[credential['crest_dark']])
+                values['year']=credential['year']
                 item['credentials'].append(values)
         panels.append(item)
     # Vector paths are inert geometric data; not code. Serialize using shared safe helper.

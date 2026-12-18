@@ -215,9 +215,7 @@
             "en": "Federal University of Viçosa",
             "pt-BR": "Universidade Federal de Viçosa"
           },
-          "year": 2014,
-          "crest_light": "ufv_crest",
-          "crest_dark": "ufv_crest"
+          "year": 2014
         },
         {
           "eyebrow": {
@@ -232,9 +230,7 @@
             "en": "PUC Minas",
             "pt-BR": "PUC Minas"
           },
-          "year": 2022,
-          "crest_light": "puc_crest_light",
-          "crest_dark": "puc_crest_dark"
+          "year": 2022
         }
       ]
     },
@@ -350,10 +346,7 @@
     "contact_lit": "assets/images/contact_lit.webp",
     "about_journey": "assets/images/about_journey.webp",
     "about_approach": "assets/images/about_approach.webp",
-    "about_knowledge": "assets/images/about_knowledge.webp",
-    "ufv_crest": "assets/logos/academic/ufv_crest.png",
-    "puc_crest_light": "assets/logos/academic/puc_crest_black.png",
-    "puc_crest_dark": "assets/logos/academic/puc_crest_white.png"
+    "about_knowledge": "assets/images/about_knowledge.webp"
   },
   "outlines": {
     "LET'S GET": {

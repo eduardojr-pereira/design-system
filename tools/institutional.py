@@ -63,11 +63,11 @@ def verify_media(entries, name, raw, label):
 
 def institutional_media_paths(root, data):
     media = data['media']
-    fields(media, {'portrait', 'video', 'poster', 'contact_base', 'contact_lit', 'about_journey', 'about_approach', 'about_knowledge', 'ufv_crest', 'puc_crest_light', 'puc_crest_dark'}, 'institutional media')
+    fields(media, {'portrait', 'video', 'poster', 'contact_base', 'contact_lit', 'about_journey', 'about_approach', 'about_knowledge'}, 'institutional media')
     entries = media_entries(root)
     for key, path in media.items():
         require(isinstance(path, str), 'Invalid institutional media path')
-        category = 'assets/videos/' if key == 'video' else 'assets/logos/academic/' if 'crest' in key else 'assets/images/'
+        category = 'assets/videos/' if key == 'video' else 'assets/images/'
         suffixes = {'.mp4'} if key == 'video' else {'.png', '.jpg', '.webp'}
         require(path.startswith(category) and len(PurePosixPath(path).parts) == len(PurePosixPath(category).parts) + 1 and PurePosixPath(path).suffix in suffixes, 'Unsafe institutional media')
         raw = local_file(root, path).read_bytes()

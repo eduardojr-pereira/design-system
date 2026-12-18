@@ -235,7 +235,7 @@ Identidade visual autoral EP, composições de badges, arte de animação origin
 ### Imagens e mídias
 
 - Retrato, duas imagens do farol do Contact e três imagens editoriais do About: produção própria do projeto, incluindo produção assistida por IA. A classificação de origem não implica exclusividade autoral sobre material de terceiros.
-- Brasão UFV: [fonte registrada](https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_oficial_da_Universidade_Federal_de_Vi%C3%A7osa.gif). Brasões PUC Minas: [manual de marca 2025](https://www.pucminas.br/Documentos/manual-de-marca-pucminas-2025.pdf). Uso identificativo da formação acadêmica, sujeito às condições institucionais; sem reivindicação de direitos sobre os brasões.
+- Brasão UFV: [fonte registrada](https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_oficial_da_Universidade_Federal_de_Vi%C3%A7osa.gif). Brasões PUC Minas: [manual de marca 2025](https://www.pucminas.br/Documentos/manual-de-marca-pucminas-2025.pdf). Uso histórico para identificar a formação acadêmica, sujeito às condições institucionais; sem reivindicação de direitos sobre os brasões.
 - Vídeo e poster do CTA: origem e direitos de uso/redistribuição não comprovados. Recursos preservados; este aviso não concede autorização de publicação.
 - Gráficos Bike Sharing: produção analítica própria baseada no [Bike Sharing Dataset — Hadi Fanaee-T, UCI](https://doi.org/10.24432/C5W894), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -243,7 +243,7 @@ Identidade visual autoral EP, composições de badges, arte de animação origin
 
 As composições SVG históricas do GitHub Profile permanecem sujeitas aos termos existentes da identidade visual e aos avisos aplicáveis às revisões em que são distribuídas.
 
-Os SVGs acadêmicos históricos incorporam os brasões PNG canônicos da UFV e da PUC Minas, mantidos em `assets/logos/academic/`. As fontes registradas e os hashes permanecem em `assets/media_provenance.json`. A incorporação e a apresentação adaptada ao tema não conferem direitos adicionais sobre as marcas institucionais.
+Os SVGs acadêmicos históricos incorporam os brasões PNG canônicos da UFV e da PUC Minas, anteriormente mantidos em `assets/logos/academic/`. As fontes e os hashes permanecem nas revisões históricas. A distribuição atual exclui esses PNGs. A incorporação e a apresentação adaptada ao tema não conferem direitos adicionais sobre as marcas institucionais.
 
 Artes tecnológicas e sociais mantêm os respectivos termos de terceiros. O catálogo de badges e os avisos existentes permanecem pertinentes quando aplicáveis. Proveniência específica ou direitos ainda não verificados permanecem pendentes. A distribuição histórica não amplia permissões nem resolve revisões de direitos pendentes.
 
