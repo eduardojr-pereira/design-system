@@ -47,7 +47,7 @@ Run `python3 tests/test_navigation.py` with Jinja2, Playwright and a Chromium-co
 
 Header consumes the scroll-navigation controller and a single native disclosure at every viewport. Section links use `nav_link(..., menu_arrow=true)`, while contextual and GitHub destinations use `menu_link`. Internal link activation closes the disclosure. See [Header and Footer](shell.md).
 
-An unlinked transition area may declare `data-ui-nav-neutral`; the same strict majority-of-usable-viewport rule as the footer clears the active section. `ui-underline[data-ui-focus-within]` reuses the underline primitive for a focusable descendant; this opt-in activates on descendant focus, not pointer hover.
+An unlinked transition area may declare `data-ui-nav-neutral`; the same strict majority-of-usable-viewport rule as the footer clears the active section. Measure against the group’s scroll root or the window below the sticky header. A neutral area covering more than half that space overrides the click lock. Otherwise the locked target takes precedence over scroll position. `ui-underline[data-ui-focus-within]` reuses the underline primitive for a focusable descendant; this opt-in activates on descendant focus, not pointer hover.
 
 A filter disclosure can opt into `multiple=true`: its summary stays static, choices stay open on selection, and `UI.navigation.select(group, values, notify)` accepts an array of stable option keys. `data-ui-value` stores the selected keys as JSON; the controller owns pressed states and checkbox artwork, not consumer filtering. An empty array clears the selection. Single-selection behavior is unchanged.
 

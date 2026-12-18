@@ -107,7 +107,7 @@ Source attribution does not constitute a grant of additional rights.
 
 ### Website integration
 
-The shared `badges(items)` macro renders licence images and their legal links; `method_badges(items)` renders informational text. The builder publishes only explicitly selected licence paths. Technology labels are text in the catalogue and report. Keep language bindings and legal destinations. Verify text fit and both themes before publication.
+The shared `badges(items)` macro renders licence images and their legal links; `method_badges(items)` renders informational text. The builder publishes only explicitly selected licence paths. Technology labels are text in the catalogue and report. Keep language bindings and legal destinations. Verify text fit and both themes before publication. Use only active license IDs in `report.badges` and their catalog paths in `report_badges`. Authorized SVG evidence is declared separately.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 

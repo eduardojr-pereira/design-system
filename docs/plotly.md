@@ -36,14 +36,14 @@ Use the existing locale-first message catalogs to produce only the missing langu
 <a id="styling-and-updates"></a>
 ### Styling and updates
 
-The runtime follows the existing language and theme preferences. After `Plotly.newPlot()`, it uses `Plotly.react()`, `Plotly.relayout()` and `Plotly.restyle()` for locale and contrast changes. Figures remain transparent; authored scientific colors are preserved. The section heading supplies the visible chart title. Responsive sizing uses native resize, and each graph serializes its updates. Validate the preservation of selection, range, menu and trace visibility in the browser before release.
+The runtime follows the existing language and theme preferences. On the standard path, compact charts use `staticPlot: true`. After `Plotly.newPlot()`, the adapter uses `Plotly.react()`, `Plotly.relayout()` and `Plotly.restyle()` for locale and contrast changes. Figures remain transparent; authored scientific colors are preserved. The section heading supplies the visible chart title. Standard mounts use native resize, and each graph serializes its updates. Validate the preservation of selection, range, menu and trace visibility in the browser before release.
 
 For editorial mounts with demonstrated narrow-width issues, the adapter composes the native layout from the current locale before rendering at the measured width. It rearranges margins, legends and visible heatmap colorbars at mount widths up to 480 px; the sensitivity figure retains its four panels in vertical order on narrow mounts. A clean native reconstruction restores the authored wide layout and carries explicit Cartesian ranges, trace visibility, selected points and drag mode. Narrow categorical axis labels may wrap at existing word boundaries; the original localized text and scientific arrays are unchanged. Compact and unaffected mounts use the standard update path. Validate transitions and interaction state before release.
 
 <a id="validation"></a>
 ### Validation
 
-Run `python -B tools/check_schemas.py --source <portfolio>` for native Plotly figure validation, `python -B tests/test_report_content.py` for consumer controls, and `python -B tests/test_plotly.py` with the configured browser for actual interaction regression. The shared optional runtime is `assets/vendor/plotly/plotly.min.js` (4.1.1, bytes from Plotly.py 7.1.0); see [MIT notice](../LICENSE.md#mit).
+Run `python -B tools/check_schemas.py --source <portfolio>` for native Plotly figure validation, `python -B tests/test_report_content.py` for consumer controls, and `python -B tests/test_plotly.py` with the configured browser for actual interaction regression. The shared optional runtime is `assets/vendor/plotly/plotly.min.js` (4.1.1, bytes from Plotly.py 7.1.0); see [MIT notice](../LICENSE.md#mit). Schema validation checks structure. Verify scientific equivalence separately by comparing values, trace order and identifiers across locales.
 
 <a id="editorial-chart-composition"></a>
 ### Editorial chart composition

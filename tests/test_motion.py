@@ -1,8 +1,33 @@
 """Responsibility: Verify motion first paint, directional triggers, visibility and fallbacks.
 Boundaries: No production animation implementation or integrated visual acceptance.
 """
+from contextlib import ExitStack, contextmanager
+from traceback import format_exception
+
 from support import ENV, load_page, launch_browser, new_page, close_browser
 from playwright.sync_api import sync_playwright
+
+
+@contextmanager
+def managed(resource, close):
+    """Keep the scenario failure primary if cleanup also fails."""
+    try:
+        yield resource
+    except BaseException as failure:
+        try:
+            close(resource)
+        except BaseException as cleanup:
+            detail = ''.join(format_exception(cleanup, chain=False))
+            failure.add_note(f"Fixture cleanup also failed: {detail}")
+        raise
+    else:
+        close(resource)
+
+
+def motion_page(browser, **options):
+    return managed(new_page(browser, **options), lambda page: page.close())
+
+
 fixture='''<section id="hero" data-motion="reveal-left" data-scroll-trigger="load" style="--ui-motion-distance:100vw;--ui-motion-opacity:.15;--ui-motion-duration:1650ms;--ui-motion-delay:50ms">Hero</section><script>window.initialOpacity=getComputedStyle(document.querySelector('#hero')).opacity;</script><div class="spacer"></div><section id="once" data-motion="reveal-up" data-scroll-trigger="once">Once</section><div class="spacer"></div><section id="repeat" data-ui-plotly-container data-motion="reveal-up" data-scroll-trigger="repeat"><div id="graph">Repeat</div></section><div class="spacer"></div><section id="focus" data-motion="fade" data-scroll-trigger="once"><button>Focus</button></section><div class="spacer"></div>'''
 def load(page):
     load_page(page, fixture, css='body{margin:0}section{height:120px}.spacer{height:1200px}')
@@ -12,31 +37,30 @@ def pointer_activation(browser):
     # Native pointer hit testing during actual locale-triggered entry, not a JS click.
     body = '''<section id="pointer-motion" data-motion="reveal-up" data-scroll-trigger="repeat" data-motion-order="2"><details class="ui-dropdown" data-ui-dropdown><summary>Mode</summary><div class="ui-dropdown__panel"><button type="button">Choice</button></div></details></section>'''
     for width,touch in ((1100,False),(390,True)):
-        page=new_page(browser,viewport={'width':width,'height':780},has_touch=touch)
-        load_page(page,body,css='body{margin:0;padding:120px 30px} #pointer-motion{width:260px;height:180px} summary{width:160px;height:25px;cursor:pointer}')
-        wrapper=page.locator('#pointer-motion');menu=wrapper.locator('details');summary=menu.locator('summary')
-        page.wait_for_function("document.querySelector('#pointer-motion').dataset.uiMotionState==='visible'")
-        # Initiate real locale replay with a free focus path.
-        page.evaluate("UI.i18n.set(UI.i18n.current()==='en'?'pt-BR':'en')")
-        assert wrapper.get_attribute('data-ui-motion-state')=='entering'
-        box=summary.bounding_box();assert box and box['height']>0
-        x,y=box['x']+40,box['y']+box['height']/2
-        if touch:
-            page.touchscreen.tap(x,y)
-        else:
-            page.mouse.move(x,y);page.mouse.down()
-            assert wrapper.get_attribute('data-ui-motion-pointer-held') is not None
-            down=summary.bounding_box();assert abs(down['y']-box['y'])<=2,(box,down)
-            page.mouse.up()
-        page.wait_for_function("document.querySelector('#pointer-motion details').open")
-        assert wrapper.get_attribute('data-ui-motion-pointer-held') is None
-        assert wrapper.get_attribute('data-ui-motion-state')=='visible'
-        page.keyboard.press('Escape')
-        page.wait_for_function("!document.querySelector('#pointer-motion details').open")
-        summary.blur();page.evaluate("UI.i18n.set(UI.i18n.current()==='en'?'pt-BR':'en')")
-        summary.focus();assert wrapper.get_attribute('data-ui-motion-state')=='visible'
-        page.keyboard.press('Enter');assert menu.evaluate('e=>e.open')
-        page.close()
+        with motion_page(browser,viewport={'width':width,'height':780},has_touch=touch) as page:
+            load_page(page,body,css='body{margin:0;padding:120px 30px} #pointer-motion{width:260px;height:180px} summary{width:160px;height:25px;cursor:pointer}')
+            wrapper=page.locator('#pointer-motion');menu=wrapper.locator('details');summary=menu.locator('summary')
+            page.wait_for_function("document.querySelector('#pointer-motion').dataset.uiMotionState==='visible'")
+            # Initiate real locale replay with a free focus path.
+            page.evaluate("UI.i18n.set(UI.i18n.current()==='en'?'pt-BR':'en')")
+            assert wrapper.get_attribute('data-ui-motion-state')=='entering'
+            box=summary.bounding_box();assert box and box['height']>0
+            x,y=box['x']+40,box['y']+box['height']/2
+            if touch:
+                page.touchscreen.tap(x,y)
+            else:
+                page.mouse.move(x,y);page.mouse.down()
+                assert wrapper.get_attribute('data-ui-motion-pointer-held') is not None
+                down=summary.bounding_box();assert abs(down['y']-box['y'])<=2,(box,down)
+                page.mouse.up()
+            page.wait_for_function("document.querySelector('#pointer-motion details').open")
+            assert wrapper.get_attribute('data-ui-motion-pointer-held') is None
+            assert wrapper.get_attribute('data-ui-motion-state')=='visible'
+            page.keyboard.press('Escape')
+            page.wait_for_function("!document.querySelector('#pointer-motion details').open")
+            summary.blur();page.evaluate("UI.i18n.set(UI.i18n.current()==='en'?'pt-BR':'en')")
+            summary.focus();assert wrapper.get_attribute('data-ui-motion-state')=='visible'
+            page.keyboard.press('Enter');assert menu.evaluate('e=>e.open')
         print('PASS: native pointer activation during locale replay, cleanup and keyboard focus',width,'touch' if touch else 'mouse',flush=True)
 
 def disclosure_contract(browser):
@@ -45,8 +69,7 @@ def disclosure_contract(browser):
     <section>{% call d.indexed_item(2,'Second',false,'b') %}<p>Two</p>{% endcall %}</section>
     <div data-ui-disclosure-required>{% call d.indexed_item(1,'Choice',true,'special',required_selection=true) %}<p>Choice body</p>{% endcall %}</div>""").render()
     for touch,scripts in ((False,True),(True,True),(False,False)):
-        page=new_page(browser,viewport={'width':390 if touch else 950,'height':800},has_touch=touch,reduced_motion='reduce',java_script_enabled=scripts)
-        try:
+        with motion_page(browser,viewport={'width':390 if touch else 950,'height':800},has_touch=touch,reduced_motion='reduce',java_script_enabled=scripts) as page:
             load_page(page,body,scripts=scripts)
             content=page.locator('details[name="ui-content-disclosure"]'); special=page.locator('details[name="special"]')
             assert content.count()==2 and page.locator('details[name="ui-content-disclosure"][open]').count()==0
@@ -59,14 +82,12 @@ def disclosure_contract(browser):
             assert page.locator('details[name="ui-content-disclosure"][open]').count()==0
             if scripts:
                 special.locator('summary').click();assert special.evaluate('e=>e.open')
-        finally: page.close()
     print('PASS: native content exclusivity across groups, close active, specialized selection independent, keyboard/touch/no JS',flush=True)
 
 
 def animated_icon_contract(browser):
     body=ENV.from_string("{% import 'components/web/animated_icons.html' as a %}<a id='animated' href='#end'>{{ a.icon('home') }}</a><p id='end'>End</p>").render()
-    page=new_page(browser,viewport={'width':950,'height':800})
-    try:
+    with motion_page(browser,viewport={'width':950,'height':800}) as page:
         load_page(page,body,'dark',lottie=True,css='#animated{display:block;width:44px;margin:40px}')
         link=page.locator('#animated');host=link.locator('[data-ui-icon-hover]')
         host.locator('svg').wait_for(state='attached')
@@ -82,26 +103,25 @@ def animated_icon_contract(browser):
         assert page.evaluate("""()=>{const p=UI.assets.get(document.querySelector('[data-ui-icon-hover]')),raw=getComputedStyle(document.documentElement).getPropertyValue('--ui-color-accent').trim(),rgb=[1,3,5].map(i=>parseInt(raw.slice(i,i+2),16)/255);let found=false;function walk(v){if(!v||typeof v!=='object')return;if(['st','fl'].includes(v.ty)&&v.c?.a===0&&rgb.every((x,i)=>Math.abs(x-v.c.k[i])<1e-9))found=true;Object.values(v).forEach(walk)}walk(p.animationData);return found}""")
         page.emulate_media(reduced_motion='reduce')
         page.wait_for_function("UI.assets.get(document.querySelector('[data-ui-icon-hover]')).isPaused")
-    finally: page.close()
     print('PASS: overlapping hover/focus does not restart; copper token on replacement and reduced motion',flush=True)
 
 
 def hash_navigation(browser):
-    page = new_page(browser, viewport={'width': 1000, 'height': 700})
-    body = '<div style="height:1600px"></div><section id="anchor"><div style="height:2200px"></div><div id="offscreen" data-motion="fade" data-scroll-trigger="once">Offscreen target descendant</div></section><div style="height:1600px"></div>'
-    load_page(page, body, css='body{margin:0}')
-    assert page.locator('#offscreen').get_attribute('data-ui-motion-state') is None
-    page.evaluate("location.hash='anchor'")
-    page.wait_for_function("document.querySelector('#offscreen').dataset.uiMotionState==='visible'")
-    assert page.locator('#offscreen').evaluate('e=>e.getBoundingClientRect().top>innerHeight')
-    page.close()
+    with motion_page(browser, viewport={'width': 1000, 'height': 700}) as page:
+        body = '<div style="height:1600px"></div><section id="anchor"><div style="height:2200px"></div><div id="offscreen" data-motion="fade" data-scroll-trigger="once">Offscreen target descendant</div></section><div style="height:1600px"></div>'
+        load_page(page, body, css='body{margin:0}')
+        assert page.locator('#offscreen').get_attribute('data-ui-motion-state') is None
+        page.evaluate("location.hash='anchor'")
+        page.wait_for_function("document.querySelector('#offscreen').dataset.uiMotionState==='visible'")
+        assert page.locator('#offscreen').evaluate('e=>e.getBoundingClientRect().top>innerHeight')
     print('PASS: programmatic hash reveals offscreen descendant', flush=True)
 
 if __name__ == '__main__':
-    with sync_playwright() as pw:
+    with sync_playwright() as pw, ExitStack() as fixtures:
 
-        browser=launch_browser(pw)
-        page=new_page(browser, viewport={'width':1000,'height':700})
+        browser = fixtures.enter_context(managed(launch_browser(pw), close_browser))
+        # Keep these four pages observable through the last scenario for late errors.
+        page = fixtures.enter_context(motion_page(browser, viewport={'width':1000,'height':700}))
 
         load(page);assert page.evaluate('window.initialOpacity')=='0.15',page.evaluate('window.initialOpacity')
         page.wait_for_function("document.querySelector('#hero').dataset.uiMotionState === 'visible'")
@@ -161,11 +181,23 @@ if __name__ == '__main__':
         page.wait_for_function("document.querySelector('#repeat').dataset.uiMotionState==='visible'")
         assert page.locator('#hero').get_attribute('data-ui-motion-state')=='visible'
         print('PASS: resume motion without hiding previous content and repeat')
-        page=new_page(browser, reduced_motion='reduce');load(page);assert page.evaluate('window.initialOpacity')=='1';assert page.locator('#once').evaluate('(e)=>getComputedStyle(e).opacity')=='1';print('PASS: reduced motion on load')
-        page=new_page(browser, java_script_enabled=False);load(page);assert page.locator('#hero').evaluate('(e)=>getComputedStyle(e).opacity')=='1';assert page.locator('#once').evaluate('(e)=>getComputedStyle(e).opacity')=='1';print('PASS: without JavaScript')
-        page=new_page(browser);page.add_init_script('delete window.IntersectionObserver');load(page);assert page.evaluate('window.initialOpacity')=='1';assert page.locator('#once').evaluate('(e)=>getComputedStyle(e).opacity')=='1';print('PASS: without IntersectionObserver')
+        page = fixtures.enter_context(motion_page(browser, reduced_motion='reduce'))
+        load(page)
+        assert page.evaluate('window.initialOpacity')=='1'
+        assert page.locator('#once').evaluate('(e)=>getComputedStyle(e).opacity')=='1'
+        print('PASS: reduced motion on load')
+        page = fixtures.enter_context(motion_page(browser, java_script_enabled=False))
+        load(page)
+        assert page.locator('#hero').evaluate('(e)=>getComputedStyle(e).opacity')=='1'
+        assert page.locator('#once').evaluate('(e)=>getComputedStyle(e).opacity')=='1'
+        print('PASS: without JavaScript')
+        page = fixtures.enter_context(motion_page(browser))
+        page.add_init_script('delete window.IntersectionObserver')
+        load(page)
+        assert page.evaluate('window.initialOpacity')=='1'
+        assert page.locator('#once').evaluate('(e)=>getComputedStyle(e).opacity')=='1'
+        print('PASS: without IntersectionObserver')
         pointer_activation(browser)
         hash_navigation(browser)
         disclosure_contract(browser)
         animated_icon_contract(browser)
-        close_browser(browser)

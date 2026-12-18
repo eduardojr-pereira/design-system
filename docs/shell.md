@@ -44,14 +44,14 @@ Load brand and navigation from the same immutable Design System version. The exi
 ```jinja
 {% import 'components/web/header.html' as h %}
 {% import 'components/web/footer.html' as f %}
-{{ h.landing_header(brand,navigation) }}
+{{ h.landing_header(brand,navigation,logo_src) }}
 {{ f.footer(brand,navigation,'',logo_src,privacy_href,terms_href,year=build_year) }}
 ```
 
 Report composition:
 
 ```jinja
-{{ h.report_header(brand,navigation,sections) }}
+{{ h.report_header(brand,navigation,sections,landing_url,logo_src) }}
 {{ f.footer(brand,navigation,none,logo_src,privacy_href,terms_href,year=build_year,report=true) }}
 ```
 
