@@ -36,14 +36,14 @@ Use os catálogos de mensagens existentes para produzir somente a variante lingu
 <a id="styling-and-updates"></a>
 ### Estilo e atualizações
 
-O runtime segue as preferências existentes de idioma e tema. Após `Plotly.newPlot()`, utiliza `Plotly.react()`, `Plotly.relayout()` e `Plotly.restyle()` para idioma e contraste. As figuras permanecem transparentes e as cores científicas são preservadas. O título visível vem do cabeçalho da seção. O redimensionamento é nativo e as atualizações são serializadas por figura. Valide a preservação da seleção, intervalos, menus e visibilidade antes da publicação.
+O runtime segue as preferências existentes de idioma e tema. No fluxo padrão, gráficos compactos usam `staticPlot: true`. Após `Plotly.newPlot()`, o adaptador utiliza `Plotly.react()`, `Plotly.relayout()` e `Plotly.restyle()` para idioma e contraste. As figuras permanecem transparentes e as cores científicas são preservadas. O título visível vem do cabeçalho da seção. No fluxo padrão, o redimensionamento é nativo e as atualizações são serializadas por figura. Valide a preservação da seleção, intervalos, menus e visibilidade antes da publicação.
 
 Nas montagens editoriais com problemas comprovados de largura, o adaptador compõe o layout nativo do idioma vigente antes da renderização na largura medida. Redistribui margens, legendas e escalas visíveis de heatmaps em montagens de até 480 px; a figura de sensibilidade mantém os quatro painéis em ordem vertical nas montagens estreitas. A reconstrução nativa limpa restaura o layout autoral largo e preserva intervalos cartesianos explícitos, visibilidade dos traces, pontos selecionados e modo de arraste. Rótulos categóricos estreitos podem quebrar linha entre palavras existentes; o texto localizado original e os arrays científicos permanecem intactos. Montagens compactas e não afetadas usam o fluxo padrão. Valide transições e estado interativo antes da publicação.
 
 <a id="validation"></a>
 ### Validação
 
-Execute `python -B tools/check_schemas.py --source <portfolio>` para validar figuras nativas, `python -B tests/test_report_content.py` para controles do consumidor e `python -B tests/test_plotly.py` com o navegador configurado para regressão real. O runtime opcional compartilhado é `assets/vendor/plotly/plotly.min.js` (4.1.1, bytes de Plotly.py 7.1.0); ver [licença MIT](../LICENSE.pt-BR.md#mit).
+Execute `python -B tools/check_schemas.py --source <portfolio>` para validar figuras nativas, `python -B tests/test_report_content.py` para controles do consumidor e `python -B tests/test_plotly.py` com o navegador configurado para regressão real. O runtime opcional compartilhado é `assets/vendor/plotly/plotly.min.js` (4.1.1, bytes de Plotly.py 7.1.0); ver [licença MIT](../LICENSE.pt-BR.md#mit). A validação de schema verifica a estrutura. Confira a equivalência científica separadamente, comparando valores, ordem dos traços e identificadores entre idiomas.
 
 <a id="editorial-chart-composition"></a>
 ### Composição editorial de gráficos

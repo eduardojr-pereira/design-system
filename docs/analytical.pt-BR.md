@@ -68,7 +68,7 @@ As linhas horizontais organizam as linhas de conteúdo. As verticais separam col
 
 Não se introduzem moldura externa, fundo individual de métrica, card decorativo ou cor independente de divisória.
 
-O grupo de métricas ocupa a largura inline que lhe foi atribuída, inclusive em composições de fontes de referência alinhadas ao início. A largura do componente determina o número de colunas. Os limiares iniciais do contêiner são 20rem para métricas compactas, 28rem para métricas padrão de duas colunas e 50rem para composições de três colunas ou assimétricas.
+O grupo de métricas ocupa a largura inline que lhe foi atribuída, inclusive em composições de fontes de referência alinhadas ao início. A largura do componente determina o número de colunas. Os limiares iniciais do contêiner são 20rem para métricas compactas e grupos equilibrados de três (duas acima e uma centralizada abaixo), 28rem para métricas padrão de duas colunas (faixas integradas não compactas com pelo menos três itens passam de uma para três colunas em 28rem) e 50rem para composições de três colunas ou assimétricas.
 
 O conteúdo do projeto é responsável por valores, unidades, períodos e seleção do protagonista. Nenhuma análise numérica ocorre no componente.
 
@@ -113,7 +113,7 @@ O texto se alinha ao início; valores numéricos se alinham ao final e usam alga
 
 Destaques exigem seleção explícita pelo consumidor por meio de highlight_rows ou highlight_cells. Nunca são inferidos pela ordem, magnitude ou sinal dos resultados numéricos.
 
-O Artifact Explorer usa o mesmo componente de tabela com editorial=false para manter uma legenda nativa visível compacta dentro da hierarquia de prévia de arquivos existente.
+Use `editorial=false` para uma tabela compacta com legenda nativa visível.
 
 A rolagem horizontal permanece local à área visível acessível da tabela. Não se introduz controlador independente de ordenação, filtragem ou paginação nesta implementação.
 

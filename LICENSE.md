@@ -245,7 +245,7 @@ EP original visual identity, badge compositions, original animation artwork and 
 ### Images and media
 
 - Portrait, two Contact lighthouse images and three About editorial images: own project production, including AI-assisted production. Source classification does not assert exclusive rights over third-party material.
-- UFV crest: [recorded source](https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_oficial_da_Universidade_Federal_de_Vi%C3%A7osa.gif). PUC Minas crests: [2025 brand manual](https://www.pucminas.br/Documentos/manual-de-marca-pucminas-2025.pdf). Used to identify academic credentials, subject to institutional terms; no ownership of the crests is claimed.
+- UFV crest: [recorded source](https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_oficial_da_Universidade_Federal_de_Vi%C3%A7osa.gif). PUC Minas crests: [2025 brand manual](https://www.pucminas.br/Documentos/manual-de-marca-pucminas-2025.pdf). Historically used to identify academic credentials, subject to institutional terms; no ownership of the crests is claimed.
 - CTA video and poster: origin and use/redistribution rights not established. Assets retained; this notice does not authorize publication.
 - Bike Sharing charts: original analytical production based on the [Bike Sharing Dataset — Hadi Fanaee-T, UCI](https://doi.org/10.24432/C5W894), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -253,7 +253,7 @@ EP original visual identity, badge compositions, original animation artwork and 
 
 Historical GitHub Profile SVG compositions remain subject to the existing brand-identity terms and applicable notices in the revisions where they are distributed.
 
-The historical academic SVGs embed the canonical UFV and PUC Minas PNG crests from `assets/logos/academic/`. Their recorded sources and hashes are retained in `assets/media_provenance.json`. Embedding and theme-specific presentation do not create additional rights over the institutional marks.
+The historical academic SVGs embed the canonical UFV and PUC Minas PNG crests from `assets/logos/academic/`. The original sources and hashes remain in historical revisions. The current distribution excludes these PNGs. Embedding and theme-specific presentation do not create additional rights over the institutional marks.
 
 Technology and social artwork retains its respective third-party terms. The existing badge catalogue and third-party notices remain relevant where applicable. Unverified asset-specific provenance or rights remain pending. Historical distribution does not grant additional permissions or resolve pending rights reviews.
 

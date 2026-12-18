@@ -238,11 +238,7 @@ design-system/
 │   ├── logos/
 │   │   ├── favicon.png
 │   │   ├── logo_initials.png
-│   │   ├── webclip.png
-│   │   └── academic/
-│   │       ├── puc_crest_black.png
-│   │       ├── puc_crest_white.png
-│   │       └── ufv_crest.png
+│   │   └── webclip.png
 │   ├── open_graph/
 │   │   ├── og_bike_sharing.jpg
 │   │   ├── og_default.jpg

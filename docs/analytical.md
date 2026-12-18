@@ -81,8 +81,8 @@ No exterior frame, individual metric background, decorative
 card or independent divider colour is introduced.
 
 The metric group fills its allocated inline width, including inside start-aligned reference source compositions. Component width determines the number of columns. The initial
-container thresholds are 20rem for compact metrics, 28rem for
-standard two-column metrics and 50rem for three-column or
+container thresholds are 20rem for compact metrics and balanced groups of three (two above, one centered below), 28rem for
+standard two-column metrics (integrated noncompact bands with at least three items switch directly from one to three columns at 28rem) and 50rem for three-column or
 asymmetric compositions.
 
 Project content owns values, units, periods and protagonist
@@ -140,9 +140,7 @@ Highlights require explicit consumer selection through
 highlight_rows or highlight_cells. They are never inferred from
 the ordering, magnitude or sign of numerical results.
 
-The Artifact Explorer uses the same table component with
-editorial=false to retain a compact visible native caption
-inside the existing file preview hierarchy.
+Use `editorial=false` for a compact table with a visible native caption.
 
 Horizontal scrolling remains local to the accessible table
 viewport. No independent sorting, filtering or pagination

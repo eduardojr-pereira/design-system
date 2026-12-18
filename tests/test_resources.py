@@ -66,7 +66,9 @@ class ResourceTests(unittest.TestCase):
         self.assertFalse(set(paths) & set(social))
         self.assertTrue(set(social).issubset(resource_paths(open_graph=social)))
         self.assertFalse(set(social) & set(resource_paths()))
-        self.assertEqual(len(paths), 11)
+        self.assertEqual(len(paths), 8)
+        self.assertFalse(any(p.startswith('assets/logos/academic/') for p in entries))
+        self.assertFalse(any((ROOT / 'assets/logos/academic').glob('*.png')))
         for name in paths:
             self.assertEqual(sha256((ROOT / name).read_bytes()).hexdigest(), entries[name]['sha256'])
             if name.startswith('assets/images/'):
