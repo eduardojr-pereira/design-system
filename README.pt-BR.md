@@ -72,7 +72,7 @@ A biblioteca contém 12 identidades e 12 arquivos JSON registrados em [config/ui
 <details>
 <summary><strong>Biblioteca de Badges</strong></summary>
 
-Quatro SVGs estáticos de licenças. Tecnologias e status comprovados usam texto. Os relatórios utilizam links textuais de Topics e tags informativas de Methods. SVGs estáticos; sem gerador. [Documentação](./docs/badges.pt-BR.md).
+Nove SVGs estáticos: quatro de licenças, dois de contribuições e três de segurança. Tecnologias e status comprovados usam texto. Os relatórios utilizam links textuais de Topics e tags informativas de Methods. SVGs estáticos; sem gerador. [Documentação](./docs/badges.pt-BR.md).
 
 </details>
 

@@ -24,7 +24,7 @@
 
 ### Visão Geral
 
-Quatro SVGs estáticos de licenças são preservados. Tecnologias usam Markdown nativo ou rótulos textuais; status comprovados usam texto. Topics e Methods permanecem em HTML/CSS. A revisão de direitos de terceiros é independente da validação técnica.
+A biblioteca contém nove SVGs estáticos: quatro de licenças, dois de contribuições e três de segurança. Tecnologias usam Markdown nativo ou rótulos textuais; status comprovados usam texto. Topics e Methods permanecem em HTML/CSS. A revisão de direitos de terceiros é independente da validação técnica.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -36,6 +36,8 @@ Quatro SVGs estáticos de licenças são preservados. Tecnologias usam Markdown 
 
 Os quatro SVGs de licenças usam 232 × 24 px, duas metades de 116 px, texto de 11 px e peso médio, raio de 3 px e borda neutra fina. A metade esquerda é branca com texto preto; a direita é preta com texto branco. O mesmo SVG atende aos dois temas.
 
+As badges de contribuições e segurança preservam a altura de 24 px, a fonte de 11 px, o peso médio e o raio de 3 px. A largura varia conforme o texto, com margem horizontal nominal de 12 px por lado. O segmento esquerdo é branco; o direito usa `#245B78` para contribuições e `#594568` para segurança.
+
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
@@ -45,6 +47,8 @@ Os quatro SVGs de licenças usam 232 × 24 px, duas metades de 116 px, texto de 
 ### Uso e manutenção
 
 `config/badges.json` mantém IDs e rótulos textuais de tecnologias e os quatro registros de licenças. `tools/badge_catalog.py` deriva caminhos apenas para licenças. Preserve a ordem declarada. Use inline code acima da finalidade em blockquote nos READMEs individuais; separe a nota de dependências. Resultados de status são texto, não imagens. Reutilize os caminhos e destinos legais originais. Sem gerador ou variantes temáticas.
+
+As cinco badges institucionais são destinadas à documentação Markdown. Não integram o catálogo de relatórios nem sua lista de recursos permitidos. Use quebra natural de linha, sem espaços inseparáveis. O espaçamento visual de referência é de 8 px. As indicações de segurança representam configurações habilitadas, não ausência de vulnerabilidades.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -65,6 +69,11 @@ As composições tipográficas EP preservam a autoria declarada; nomes de tecnol
 | `cc_by_nc_4_0` | ![CC BY-NC 4.0](../assets/badges/licenses/cc_by_nc_4_0.svg) | licenses |
 | `cc_by_sa_4_0_data` | ![CC BY-SA 4.0](../assets/badges/licenses/cc_by_sa_4_0_data.svg) | licenses |
 | `mit` | ![MIT](../assets/badges/licenses/mit.svg) | licenses |
+| `issues_open` | ![Issues — Open](../assets/badges/contributions/issues_open.svg) | contributions |
+| `prs_welcome` | ![PRs — Welcome](../assets/badges/contributions/prs_welcome.svg) | contributions |
+| `codeql_enabled` | ![CodeQL — Enabled](../assets/badges/security/codeql_enabled.svg) | security |
+| `dependabot_enabled` | ![Dependabot — Enabled](../assets/badges/security/dependabot_enabled.svg) | security |
+| `private_reporting_enabled` | ![Private Reporting — Enabled](../assets/badges/security/private_reporting_enabled.svg) | security |
 
 </details>
 
@@ -120,6 +129,8 @@ O macro compartilhado `badges(items)` renderiza imagens de licenças e links leg
 |---|---|---:|
 | Tecnologias | Texto, na ordem de IDs declarados | 0 |
 | Licenças | Links legais gráficos; escopo de código/conteúdo e dados | 4 |
+| Contribuições | Badges documentais | 2 |
+| Segurança | Badges documentais de configuração | 3 |
 | Status | Texto, somente resultados comprovados | 0 |
 | Topics | Links textuais | 0 |
 | Methods | Tags informativas HTML/CSS | 0 |

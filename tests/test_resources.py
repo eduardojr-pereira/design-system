@@ -44,6 +44,17 @@ class ResourceTests(unittest.TestCase):
         self.assertNotIn(license_badge, resource_paths())
         self.assertIn(license_badge, resource_paths(report_badges=[license_badge]))
         self.assertNotIn(badge, resource_paths(landing=True))
+        for name in (
+            'contributions/issues_open.svg',
+            'contributions/prs_welcome.svg',
+            'security/codeql_enabled.svg',
+            'security/dependabot_enabled.svg',
+            'security/private_reporting_enabled.svg',
+        ):
+            path = 'assets/badges/' + name
+            self.assertNotIn(path, resource_paths())
+            with self.subTest(institutional=path), self.assertRaises(ValueError):
+                resource_paths(report_badges=[path])
         for retired in (badge, 'assets/badges/status/passed_en.svg', 'assets/badges/monochrome/technologies/python.svg'):
             with self.subTest(retired=retired), self.assertRaises(ValueError):
                 resource_paths(report_badges=[retired])

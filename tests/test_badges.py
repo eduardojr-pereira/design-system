@@ -20,11 +20,99 @@ def contrast(bg, fg):
     a,b=sorted((luminance(bg),luminance(fg)))
     return (b+.05)/(a+.05)
 
+INSTITUTIONAL = {
+    'contributions/issues_open.svg': ('Issues', 'Open', '#245B78'),
+    'contributions/prs_welcome.svg': ('PRs', 'Welcome', '#245B78'),
+    'security/codeql_enabled.svg': ('CodeQL', 'Enabled', '#594568'),
+    'security/dependabot_enabled.svg': ('Dependabot', 'Enabled', '#594568'),
+    'security/private_reporting_enabled.svg': ('Private Reporting', 'Enabled', '#594568'),
+}
+
+def institutional_svg_checks():
+    ns = '{http://www.w3.org/2000/svg}'
+    enabled_widths = set()
+
+    for name, (left, right, color) in INSTITUTIONAL.items():
+        p = ROOT / 'assets/badges' / name
+        svg = ET.parse(p).getroot()
+
+        assert svg.tag == ns+'svg', p
+        assert svg.get('role') == 'img', p
+        assert svg.get('height') == '24', p
+
+        width = int(svg.get('width'))
+        assert width > 0, p
+        assert svg.get('viewBox') == f'0 0 {width} 24', p
+        assert svg.findtext(ns+'title') == svg.get('aria-label'), p
+
+        clip = svg.find(ns+'defs/'+ns+'clipPath/'+ns+'rect')
+        assert clip.attrib == {
+            'width': str(width), 'height': '24', 'rx': '3'
+        }, p
+
+        panels = svg.find(ns+'g')
+        assert panels.get('clip-path') == 'url(#badge)', p
+        rects = panels.findall(ns+'rect')
+        assert len(rects) == 2, p
+
+        split = int(rects[0].get('width'))
+        remainder = int(rects[1].get('width'))
+
+        assert split > 0 and remainder > 0, p
+        assert split + remainder == width, p
+        assert rects[1].get('x') == str(split), p
+        assert [r.get('fill') for r in rects] == ['#FFFFFF', color], p
+        assert all(r.get('height') == '24' for r in rects), p
+
+        group = panels.find(ns+'g')
+        assert group.get('font-family') == 'Verdana,DejaVu Sans,sans-serif', p
+        assert group.get('font-size') == '11', p
+        assert group.get('font-weight') == '500', p
+        assert group.get('text-anchor') == 'middle', p
+
+        texts = group.findall(ns+'text')
+        assert [t.text for t in texts] == [left, right], p
+        assert [t.get('fill') for t in texts] == [color, '#FFFFFF'], p
+        assert all(t.get('y') == '16' for t in texts), p
+
+        assert float(texts[0].get('x')) == split / 2, p
+        assert float(texts[1].get('x')) == split + remainder / 2, p
+
+        assert all(
+            contrast(r.get('fill'), t.get('fill')) >= 4.5
+            for r, t in zip(rects, texts)
+        ), p
+
+        outline = svg.find(ns+'rect')
+        assert outline.attrib == {
+            'x': '0.5', 'y': '0.5',
+            'width': str(width-1), 'height': '23',
+            'rx': '2.5', 'fill': 'none', 'stroke': '#41464D'
+        }, p
+
+        for element in svg.iter():
+            assert element.tag.split('}')[-1] in {
+                'svg', 'title', 'defs', 'clipPath',
+                'rect', 'g', 'text'
+            }, p
+            assert not any(
+                k.split('}')[-1] == 'href' or k.startswith('on')
+                for k in element.attrib
+            ), p
+
+        if right == 'Enabled':
+            enabled_widths.add(remainder)
+
+    assert len(enabled_widths) == 1
+    print('PASS: five institutional SVGs, geometry, palette, contrast and labels', flush=True)
+
 def static_svg_checks():
     ns = '{http://www.w3.org/2000/svg}'
     licenses = [e for e in CAT['entries'] if e['category'] == 'licenses']
     expected = {e['path'] for e in licenses}
-    assert expected == {p.relative_to(ROOT).as_posix() for p in (ROOT/'assets/badges').rglob('*.svg')}
+    institutional = {'assets/badges/'+name for name in INSTITUTIONAL}
+    actual = {p.relative_to(ROOT).as_posix() for p in (ROOT/'assets/badges').rglob('*.svg')}
+    assert expected | institutional == actual
     for e in licenses:
         p = ROOT/e['path']
         svg = ET.parse(p).getroot()
@@ -82,6 +170,7 @@ def catalog_checks():
     print(f'PASS: catalog IDs, retired graphical categories rejected, distinct Spark identities and stable technology order ({dict(counts)})',flush=True)
     assert active_entry('python')['label']=='Python' and 'path' not in active_entry('python')
     static_svg_checks()
+    institutional_svg_checks()
 
 FIXTURE='''{% import 'components/web/badges.html' as b %}
 {{ b.badges([{'src':'/'+code.path,'label':'MIT','href':'/license/'},{'src':'/'+content.path,'label':content.label}]) }}
@@ -92,12 +181,17 @@ def typography_checks(browser):
     page = browser.new_page()
     try:
         paths = [ROOT / e['path'] for e in CAT['entries'] if e['category']=='licenses']
+        paths += [ROOT/'assets/badges'/name for name in INSTITUTIONAL]
         page.set_content('<html><body>' + ''.join(p.read_text() for p in paths) + '</body></html>')
         for theme in ('light','dark'):
             page.emulate_media(color_scheme=theme)
             errors = page.evaluate("""() => [...document.querySelectorAll('svg')].flatMap(svg => {
               const w = svg.viewBox.baseVal.width;
-              return [...svg.querySelectorAll('text')].filter((t,i) => { const b=t.getBBox(), l=i*w/2, r=(i+1)*w/2; return b.x<l || b.x+b.width>r+0.01; }).map(t => t.textContent);
+              const split = Number(svg.querySelector('g[clip-path] > rect').getAttribute('width'));
+              return [...svg.querySelectorAll('text')].filter((t,i) => {
+                const b=t.getBBox(), l=i===0?0:split, r=i===0?split:w;
+                return b.x<l || b.x+b.width>r+0.01;
+              }).map(t => t.textContent);
             })""")
             assert not errors, (theme, errors)
         assert page.locator('svg image').count()==0
