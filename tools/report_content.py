@@ -115,7 +115,7 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
         if ident in license_sections:
             # Independently distributed portfolio code retains its local MIT notice.
             if ident == 'mit':
-                local_file(Path(source), 'LICENSE-CODE.txt')
+                local_file(Path(source), 'LICENSE.md')
             license_base = brand['brand_assets'].rstrip('/') + '/blob/main/'
             section = license_sections[ident]
             badges[ident]['href'] = license_base + 'LICENSE.md#' + section

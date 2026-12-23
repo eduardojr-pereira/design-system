@@ -753,7 +753,7 @@ class ReportContentTests(unittest.TestCase):
     def test_license_links_use_consolidated_bilingual_documents(self):
         self.meta['report']['badges']=[]
         self.save()
-        self.assertTrue((self.source/'LICENSE-CODE.txt').is_file())
+        self.assertTrue((self.source/'LICENSE.md').is_file())
         self.assertFalse((self.source/'LICENSE-CONTENT.md').exists())
         (self.project/'content/project_content.html').write_text(TEMPLATE.replace('{% for technology in report.technologies %}<code>{{ technology.label }}</code>{% endfor %}','{{ b.badges(report.licenses) }}'),encoding='utf-8')
         build(self.source,self.plan,self.output)
@@ -806,8 +806,8 @@ class ReportContentTests(unittest.TestCase):
         self.reject('duplicate project translation namespace')
 
     def test_missing_declared_license_file(self):
-        (self.source/'LICENSE-CODE.txt').unlink()
-        self.reject('Missing/unsafe file: LICENSE-CODE.txt')
+        (self.source/'LICENSE.md').unlink()
+        self.reject('Missing/unsafe file: LICENSE.md')
 
     def test_unknown_badge(self):
         self.meta['report']['badges']=['java']
