@@ -24,7 +24,7 @@
 
 ### Overview
 
-Four static licence SVGs are retained. Technologies use native Markdown or textual labels; evidenced statuses use text. Topics and Methods remain HTML/CSS. Third-party rights review is separate from technical validation.
+The library contains nine static SVGs: four licence, two contribution and three security badges. Technologies use native Markdown or textual labels; evidenced statuses use text. Topics and Methods remain HTML/CSS. Third-party rights review is separate from technical validation.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -36,6 +36,8 @@ Four static licence SVGs are retained. Technologies use native Markdown or textu
 
 All four licence SVGs use 232 × 24 px, two equal 116 px panels, 11 px medium text, 3 px corner radius, and a thin neutral border. The left panel is white with black text; the right panel is black with white text. The same SVG is used in both themes.
 
+Contribution and security badges retain the 24 px height, 11 px medium text and 3 px corner radius. Width follows the text, with nominal horizontal padding of 12 px per side. The left panel is white; the right panel uses `#245B78` for contributions and `#594568` for security.
+
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
@@ -45,6 +47,8 @@ All four licence SVGs use 232 × 24 px, two equal 116 px panels, 11 px medium te
 ### Usage and maintenance
 
 `config/badges.json` retains text-only technology IDs and labels and the four licence records. `tools/badge_catalog.py` derives paths only for licences. Keep the declared order. Use inline code above the purpose in a blockquote in individual READMEs; place the dependency note separately. Status results are text, not images. Reuse the original licence paths and legal destinations. No generator or theme variants.
+
+The five institutional badges are intended for Markdown documentation. They are excluded from the report catalog and resource allowlist. Use natural line wrapping without non-breaking spaces. The reference visual gap is 8 px. Security labels indicate enabled settings, not the absence of vulnerabilities.
 
 <p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
@@ -65,6 +69,11 @@ The EP typographic compositions retain declared authorship; technology names bel
 | `cc_by_nc_4_0` | ![CC BY-NC 4.0](../assets/badges/licenses/cc_by_nc_4_0.svg) | licenses |
 | `cc_by_sa_4_0_data` | ![CC BY-SA 4.0](../assets/badges/licenses/cc_by_sa_4_0_data.svg) | licenses |
 | `mit` | ![MIT](../assets/badges/licenses/mit.svg) | licenses |
+| `issues_open` | ![Issues — Open](../assets/badges/contributions/issues_open.svg) | contributions |
+| `prs_welcome` | ![PRs — Welcome](../assets/badges/contributions/prs_welcome.svg) | contributions |
+| `codeql_enabled` | ![CodeQL — Enabled](../assets/badges/security/codeql_enabled.svg) | security |
+| `dependabot_enabled` | ![Dependabot — Enabled](../assets/badges/security/dependabot_enabled.svg) | security |
+| `private_reporting_enabled` | ![Private Reporting — Enabled](../assets/badges/security/private_reporting_enabled.svg) | security |
 
 </details>
 
@@ -121,6 +130,8 @@ The shared `badges(items)` macro renders licence images and their legal links; `
 |---|---|---:|
 | Technologies | Text, ordered by declared ID | 0 |
 | Licenses | Graphical legal links; code/content and dataset scope | 4 |
+| Contributions | Documentation badges | 2 |
+| Security | Documentation badges for enabled settings | 3 |
 | Status | Text, evidenced results only | 0 |
 | Topics | Text links | 0 |
 | Methods | Informational HTML/CSS tags | 0 |

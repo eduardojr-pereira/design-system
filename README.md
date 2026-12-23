@@ -72,7 +72,7 @@ The library contains 12 identities and 12 JSON files registered in [config/ui.js
 <details>
 <summary><strong>Badge Library</strong></summary>
 
-Four static licence SVGs. Technologies and evidenced statuses use text. Reports use Topic text links and informational Method tags. Static SVG assets; no generator. [Documentation](./docs/badges.md).
+Nine static SVGs: four licence, two contribution and three security badges. Technologies and evidenced statuses use text. Reports use Topic text links and informational Method tags. Static SVG assets; no generator. [Documentation](./docs/badges.md).
 
 </details>
 
