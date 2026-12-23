@@ -77,7 +77,7 @@ def report_fixture(source, ident):
             'title': prefix+'title', 'subtitle': None, 'description': prefix+'description',
             'topic_ids': [], 'technologies': ['python'],
             'documentation': {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'}, 'notebooks': []}
-    filename = 'LICENSE-CODE.txt'
+    filename = 'LICENSE.md'
     if not (source/filename).exists():
         (source/filename).write_text('synthetic fixture', encoding='utf-8')
     meta['sections'] = [{'id': 'overview', 'label': prefix+'overview', 'title': prefix+'title', 'description': None}]
