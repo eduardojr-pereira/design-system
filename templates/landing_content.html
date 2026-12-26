@@ -40,8 +40,8 @@
   {{ e.section_heading(message('shared.nav.about'),c['about.description'],'landing-about-title',section_motion=true) }}
   <div class="ui-landing-about__composition">
     <div class="ui-landing-about__portrait"{{ motion.section('reveal-left') }}><img src="{{ landing.media.portrait }}" alt="{{ t.value(c['about.alt']) }}"{{ t.binding(c['about.alt'],'alt') }} loading="lazy" decoding="async" width="1089" height="1445"></div>
-    <div class="ui-landing-about__panels"{{ motion.section(order=2) }}>
-      {% for panel in landing.about %}{% call d.indexed_item(loop.index,panel.label,false,'landing-about',color_token='--ui-color-accent',inactive_color_token='--ui-color-text') %}
+    <div class="ui-landing-about__panels" data-ui-disclosure-required{{ motion.section(order=2) }}>
+      {% for panel in landing.about %}{% call d.indexed_item(loop.index,panel.label,opened=loop.first,group='landing-about',required_selection=true,color_token='--ui-color-accent',inactive_color_token='--ui-color-text') %}
       <div class="ui-landing-about__copy">
         {% if panel.background %}<div class="ui-landing-about__background-clip" aria-hidden="true"><img class="ui-landing-about__background" src="{{ panel.background }}" alt="" loading="lazy" decoding="async"></div>{% endif %}
         <div class="ui-landing-about__identifier"{{ t.binding(panel.eyebrow) }}>{{ t.value(panel.eyebrow) }}</div>

@@ -67,7 +67,11 @@ def disclosure_contract(browser):
     body=ENV.from_string("""{% import 'components/web/disclosure.html' as d %}
     <section>{% call d.indexed_item(1,'First',true,'a') %}<p>One</p>{% endcall %}</section>
     <section>{% call d.indexed_item(2,'Second',false,'b') %}<p>Two</p>{% endcall %}</section>
-    <div data-ui-disclosure-required>{% call d.indexed_item(1,'Choice',true,'special',required_selection=true) %}<p>Choice body</p>{% endcall %}</div>""").render()
+    <div data-ui-disclosure-required>
+      {% for label in ['Choice', 'Alternative'] %}
+        {% call d.indexed_item(loop.index,label,opened=loop.first,group='special',required_selection=true) %}<p>{{ label }}</p>{% endcall %}
+      {% endfor %}
+    </div>""").render()
     for touch,scripts in ((False,True),(True,True),(False,False)):
         with motion_page(browser,viewport={'width':390 if touch else 950,'height':800},has_touch=touch,reduced_motion='reduce',java_script_enabled=scripts) as page:
             load_page(page,body,scripts=scripts)
@@ -78,10 +82,18 @@ def disclosure_contract(browser):
                 if touch: summary.tap()
                 else: summary.focus();page.keyboard.press('Enter')
                 assert page.locator('details[name="ui-content-disclosure"][open]').count()==expected
-                assert special.evaluate('e=>e.open')
+                assert special.first.evaluate('e=>e.open')
             assert page.locator('details[name="ui-content-disclosure"][open]').count()==0
-            if scripts:
-                special.locator('summary').click();assert special.evaluate('e=>e.open')
+            for index in (1, 0):
+                summary = special.nth(index).locator('summary')
+                if touch:
+                    summary.tap()
+                else:
+                    summary.press('Enter')
+                assert special.evaluate_all('rows => rows.map(row => row.open)') == [index == 0, index == 1]
+                if scripts:
+                    summary.click()
+                    assert special.nth(index).evaluate('e => e.open')
     print('PASS: native content exclusivity across groups, close active, specialized selection independent, keyboard/touch/no JS',flush=True)
 
 

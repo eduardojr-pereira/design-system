@@ -1,6 +1,7 @@
 """Responsibility: Test the generic consumer contract with analytical, interactive and independent fixtures.
 Boundaries: Synthetic data only; no real report migration, model execution, or deployment.
 """
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -8,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from builder import build
+from presentation import ROOT
 from test_builder import fixture, inventory, bilingual, write_json, report_fixture, registry_entry
 from validation import read_json
 
@@ -200,6 +202,12 @@ class ReportContentTests(unittest.TestCase):
         pages,_=build(self.source,self.plan,self.output,complete_site=True)
         self.assertEqual(pages,6)
         html=(self.output/'index.html').read_text(encoding='utf-8')
+        about = html.split('id="about"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('data-ui-disclosure-required', about)
+        panels = re.findall(r'<details\b[^>]*>', about)
+        self.assertEqual(len(panels), len(read_json(ROOT / 'config/institutional.json')['about']))
+        self.assertTrue(all('name="landing-about"' in tag for tag in panels))
+        self.assertEqual([i for i, tag in enumerate(panels) if re.search(r'\sopen(?=[\s=>])', tag)], [0])
         for namespace in ('demo','second_example','third_example'):
             self.assertIn('content.'+namespace+'.chart',html)
         self.assertEqual(html.count('data-ui-plotly-compact'),3)
