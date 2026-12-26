@@ -48,7 +48,7 @@ Consulte os [tokens de identidade e tipografia](./styles/foundations.css).
 <details>
 <summary><strong>Biblioteca de Animações</strong></summary>
 
-A biblioteca contém 12 identidades e 12 arquivos JSON registrados em [config/ui.json](./config/ui.json). A tabela distingue aplicações e artes disponíveis na biblioteca.
+A biblioteca contém 13 identidades e 13 arquivos JSON registrados em [config/ui.json](./config/ui.json). A tabela distingue aplicações e artes disponíveis na biblioteca.
 
 | Animação | Aplicação |
 |---|---|
@@ -64,8 +64,9 @@ A biblioteca contém 12 identidades e 12 arquivos JSON registrados em [config/ui
 | [Search-to-X](./assets/animations/lottie_search_to_x_graphite.json) | Controles de busca e expansão |
 | [Checkbox](./assets/animations/lottie_checkbox_v1_orange.json) | Arte de controle Checkbox |
 | [Initials](./assets/animations/lottie_initials.json) | Arte das iniciais institucionais |
+| [Hamburger](./assets/animations/lottie_hamburger_universal.json) | Menu do cabeçalho |
 
-**Variantes cromáticas:** um JSON por identidade; dez usam recoloração grafite, branco e cobre em runtime. Checkbox e Initials mantêm seus arquivos originais. Autoria e proveniência: [documentação técnica](./docs/animations.pt-BR.md).
+**Variantes cromáticas:** um JSON por identidade; dez usam recoloração grafite, branco e cobre em runtime. Checkbox, Initials e Hamburger são registrados sem recoloração por tema. Autoria e proveniência: [documentação técnica](./docs/animations.pt-BR.md).
 
 </details>
 
@@ -180,10 +181,12 @@ design-system/
 ├── LICENSE.pt-BR.md
 ├── README.md
 ├── README.pt-BR.md
+├── SECURITY.md
 ├── requirements.txt
-├── requirements_test.txt
 ├── .github/
 │   ├── dependabot.yml
+│   ├── validation/
+│   │   └── requirements.txt
 │   └── workflows/
 │       └── ci.yml
 ├── assets/
@@ -195,6 +198,7 @@ design-system/
 │   │   ├── lottie_discord_graphite.json
 │   │   ├── lottie_github_graphite.json
 │   │   ├── lottie_gmail_graphite.json
+│   │   ├── lottie_hamburger_universal.json
 │   │   ├── lottie_home_graphite.json
 │   │   ├── lottie_initials.json
 │   │   ├── lottie_knowledge_graphite.json
@@ -202,11 +206,18 @@ design-system/
 │   │   ├── lottie_projects_graphite.json
 │   │   └── lottie_search_to_x_graphite.json
 │   ├── badges/
-│   │   └── licenses/
-│   │       ├── cc_by_4_0_data.svg
-│   │       ├── cc_by_nc_4_0.svg
-│   │       ├── cc_by_sa_4_0_data.svg
-│   │       └── mit.svg
+│   │   ├── contributions/
+│   │   │   ├── issues_open.svg
+│   │   │   └── prs_welcome.svg
+│   │   ├── licenses/
+│   │   │   ├── cc_by_4_0_data.svg
+│   │   │   ├── cc_by_nc_4_0.svg
+│   │   │   ├── cc_by_sa_4_0_data.svg
+│   │   │   └── mit.svg
+│   │   └── security/
+│   │       ├── codeql_enabled.svg
+│   │       ├── dependabot_enabled.svg
+│   │       └── private_reporting_enabled.svg
 │   ├── cv/
 │   │   ├── eduardo_pereira_cv_en.pdf
 │   │   └── eduardo_pereira_cv_pt_br.pdf
@@ -258,7 +269,6 @@ design-system/
 │   └── web/
 │       ├── analytical.html
 │       ├── animated_icons.html
-│       ├── assets.html
 │       ├── badges.html
 │       ├── buttons.html
 │       ├── disclosure.html
@@ -415,7 +425,7 @@ design-system/
 - `assets/` — Recursos de identidade visual e fontes.
 - `components/` — Rodapés Markdown e macros Jinja canônicas.
 - `config/` — Dados institucionais, catálogos e ordem de dependências.
-- Registro e metadados individuais: consulte o [contrato do catálogo](./docs/catalog.pt-BR.md). As dependências Python de build estão fixadas em [`requirements.txt`](./requirements.txt); as dependências de testes de navegador estão fixadas separadamente em [`requirements_test.txt`](./requirements_test.txt); as dependências analíticas pertencem aos projetos.
+- Registro e metadados individuais: consulte o [contrato do catálogo](./docs/catalog.pt-BR.md). As dependências Python de build estão fixadas em [`requirements.txt`](./requirements.txt); as dependências de validação institucional estão declaradas em [`.github/validation/requirements.txt`](./.github/validation/requirements.txt); as dependências analíticas pertencem aos projetos.
 - `docs/` — Contratos técnicos bilíngues e prévia das paletas analíticas.
 - `scripts/` e `styles/` — Comportamento e apresentação compartilhados.
 - `schemas/` — Contratos JSON para catálogos, metadados de projetos, traduções, gráficos e planos de site.
@@ -450,56 +460,7 @@ design-system/
 
 ### Testes e Validação
 
-Execute os procedimentos a partir da raiz do Design System. Utilize Python 3.14.4 e um navegador compatível com Chromium, instalado separadamente.
-
-**1. Prepare um ambiente isolado**
-
-Crie um ambiente virtual fora do repositório e ative-o.
-
-```bash
-python3 -m venv "$HOME/Downloads/design-system-test-env"
-source "$HOME/Downloads/design-system-test-env/bin/activate"
-```
-
-**2. Instale as dependências fixadas**
-
-O manifesto de testes inclui o de build; verifique as dependências instaladas.
-
-```bash
-python -m pip install -r requirements_test.txt
-python -m pip check
-```
-
-**3. Execute os testes automatizados**
-
-A suíte completa utiliza as fontes reais, componentes canônicos, runtime Lottie fixado e serviços de apresentação.
-
-```bash
-python -B tests/support.py
-```
-
-Os testes simulados de runtime/backend do contato são executados quando o Node.js já está disponível; caso contrário, o executor informa explicitamente a omissão. Para incluir o layout integrado do Contact, informe `--contact-site CAMINHO_DO_SITE_GERADO` após um build completo isolado (consulte o [guia do serviço de contato](./docs/contact.pt-BR.md)). O gate integrado exige também as dependências de validação do projeto de referência, schemas formais, evidências científicas regeneradas e verificações do site real no navegador. Consulte o [contrato de validação](./docs/validation.pt-BR.md#integrated-validation-and-release-gates).
-
-**4. Verifique os contratos estruturais**
-
-Execute o teste direcionado de validação; a suíte completa também verifica esses contratos.
-
-```bash
-python -B tests/test_validation.py
-```
-
-**5. Valide a integração visual**
-
-Gere o Portfolio em uma saída isolada, sem alterar os repositórios ou publicar. Ajuste `PORTFOLIO_ROOT` para o checkout local.
-
-```bash
-export PORTFOLIO_ROOT="../data-science-portfolio"
-WORK=$(mktemp -d "$HOME/Downloads/ep-portfolio-XXXXXX") &&
-python -B tools/builder.py --source "$PORTFOLIO_ROOT" \
-  --output "$WORK/site" --complete-site
-```
-
-**Observações:** `UI_TEST_BROWSER` permite selecionar o executável; registre a versão real do navegador, não fixada pelo pip. A suíte confere as versões dos dois manifestos. Os testes não substituem o aceite visual e funcional no GitHub Pages. Os testes de layout e simulações de runtime/backend do contato estão documentados no [guia do serviço de contato](./docs/contact.pt-BR.md). O serviço de contato está desabilitado na configuração institucional; sua ativação exige validação do backend e dos requisitos de publicação.
+O [guia de validação](./docs/validation.pt-BR.md#integrated-validation-and-release-gates) descreve a preparação do ambiente isolado, os testes locais e o gate integrado. A CI valida contratos e evidências salvas (sem ajuste de modelos ou execução de notebooks); não publica alterações. Testes técnicos não substituem o aceite visual e funcional da publicação.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 

@@ -38,7 +38,7 @@ Os serviços de catálogo, builder, recursos, apresentação, catálogo de badge
 
 Execute `python -B tests/test_validation.py` e `python -B tests/support.py` no ambiente de testes existente. A regressão completa abrange os contratos de domínio e os componentes existentes. Entradas canônicas válidas devem produzir artefatos de build inalterados; erros de schema devem provocar falhas explícitas.
 
-Os schemas formais Draft 2020-12 em `schemas/` descrevem o registro, os metadados dos projetos, o plano do site, as traduções de responsabilidade dos projetos e as especificações gráficas. Os validadores de domínio são a referência para a semântica entre arquivos (unicidade de namespaces, paridade bilíngue, autorização de artefatos, segurança de caminhos, cardinalidade das associações dos gráficos, links e licenciamento). `python -B tools/check_schemas.py --source <portfolio-root>` valida os schemas formais, os documentos registrados e os controles malformados utilizando o pacote `jsonschema` existente em um ambiente de auditoria. Não é uma dependência do builder de produção. O CI integrado instala o perfil de validação do Bike Sharing e o pin exato de nbformat do perfil analítico do Credit Risk; a verificação local exige que `jsonschema` já esteja disponível, sem instalação implícita pelo validador. Os schemas são contratos estruturais, não substitutos dos validadores de domínio.
+Os schemas formais Draft 2020-12 em `schemas/` descrevem o registro, os metadados dos projetos, o plano do site, as traduções de responsabilidade dos projetos e as especificações gráficas. Os validadores de domínio são a referência para a semântica entre arquivos (unicidade de namespaces, paridade bilíngue, autorização de artefatos, segurança de caminhos, cardinalidade das associações dos gráficos, links e licenciamento). `python -B tools/check_schemas.py --source <portfolio-root>` valida os schemas formais, os documentos registrados e os controles malformados utilizando o pacote `jsonschema` existente em um ambiente de auditoria. Não é uma dependência do builder de produção. O CI integrado instala o manifesto institucional de validação; a verificação local exige que `jsonschema` já esteja disponível, sem instalação implícita pelo validador. Os schemas são contratos estruturais, não substitutos dos validadores de domínio.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -50,7 +50,36 @@ Os schemas formais Draft 2020-12 em `schemas/` descrevem o registro, os metadado
 
 O workflow existente `.github/workflows/ci.yml` é o contrato canônico de orquestração. A EP é responsável pelo builder compartilhado, contratos estruturais e entre arquivos, testes de componentes e testes do site real; cada projeto é responsável por suas evidências analíticas, perfis de dependências e validação científica. O Registry é a fonte da identidade, do caminho-fonte e da rota pública do projeto. Não duplique esses caminhos nem a lógica analítica no builder compartilhado.
 
-Utilize um build completo isolado, fora dos repositórios-fonte. O ambiente de testes de referência utiliza Python 3.14.4 e as declarações exatas de `requirements_test.txt` da EP e `requirements_validation.txt` do Bike Sharing registrado, além de somente o requisito exato de `nbformat` lido do `requirements.txt` do Credit Risk registrado; valide a resolução combinada e execute `pip check`. O Node.js v24.23.0 precisa estar no PATH para os mocks do Contact. Um runtime portátil é suficiente; o executor não o instala. Quando necessário, o executável do navegador é selecionado por `UI_TEST_BROWSER`. O ambiente local auditado e o runner hospedado podem utilizar builds diferentes do navegador.
+Utilize um build completo isolado, fora dos repositórios-fonte. O ambiente de testes de referência utiliza Python 3.14.4 e as declarações exatas de `.github/validation/requirements.txt`; execute `pip check`. O Node.js v24.23.0 precisa estar no PATH para os mocks do Contact. Um runtime portátil é suficiente; o executor não o instala. Quando necessário, o executável do navegador é selecionado por `UI_TEST_BROWSER`. O ambiente local auditado e o runner hospedado podem utilizar builds diferentes do navegador.
+
+#### Preparação e testes locais
+
+Na raiz do Design System, crie e ative um ambiente virtual fora dos repositórios-fonte:
+
+```bash
+python3 -m venv "$HOME/Downloads/design-system-test-env"
+source "$HOME/Downloads/design-system-test-env/bin/activate"
+python -m pip install -r .github/validation/requirements.txt
+python -m pip check
+```
+
+Use Python 3.14.4, Node.js v24.23.0 para os mocks de Contact e Chromium disponível separadamente. Quando necessário, defina `UI_TEST_BROWSER` e registre a versão real do navegador. O executor verifica as versões declaradas nos dois manifestos. A execução de `tests/support.py` sem site integrado pode reportar omissões; isso não comprova aceite integral.
+
+```bash
+python -B tests/support.py
+python -B tests/test_validation.py
+```
+
+Para preparar uma saída isolada, ajuste `PORTFOLIO_ROOT` para a revisão do Portfolio previamente verificada:
+
+```bash
+export PORTFOLIO_ROOT="../data-science-portfolio"
+WORK=$(mktemp -d "$HOME/Downloads/ep-portfolio-XXXXXX") &&
+python -B tools/builder.py --source "$PORTFOLIO_ROOT" \
+  --output "$WORK/site" --complete-site
+```
+
+Para incluir o layout integrado de Contact, execute `python -B tests/support.py --contact-site "$WORK/site"`. Os testes utilizam fontes reais, componentes canônicos, runtime Lottie fixado e serviços de apresentação; consulte o [guia de Contact](./contact.pt-BR.md) para os mocks e seu escopo. O serviço permanece desativado. Ativação exige validação do backend e aceite de publicação. Testes técnicos não substituem o aceite visual e funcional no GitHub Pages.
 
 O gate integrado executa os seguintes pontos de entrada existentes, conforme o workflow de CI:
 
@@ -63,7 +92,7 @@ O gate integrado executa os seguintes pontos de entrada existentes, conforme o w
 
 Utilize Python com `-B` nos pontos de entrada Python. O gate valida evidências analíticas armazenadas sem executar notebooks nem ajustar estimadores. A geração de novas evidências exige execução analítica separada e autorizada. Dry-runs locais contra pacotes já instalados não comprovam instalação limpa nem sucesso do CI hospedado. Verificações locais equivalentes ao CI não constituem execução no GitHub Actions.
 
-Registre os SHAs reais e compatíveis do Design System e do Portfolio antes da integração; configure o SHA aprovado do Portfolio em `PORTFOLIO_COMMIT` antes de disparar ou mesclar o workflow de CI. Nunca utilize um SHA inventado nem uma branch mutável como substituto de uma referência de integração validada. Sucesso no CI não autoriza deploy. Defina o mesmo SHA revisado do Design System nas entradas versionadas `DESIGN_COMMIT` dos workflows CI e Pages do Portfolio antes da integração. Pages aceita apenas a entrada `publish`, não uma revisão de fonte informada no disparo. O workflow Pages do Portfolio é disparado com `publish=false` para verificação da release; a publicação exige autorização separada. Antes de enviar o artefato Pages com publicação habilitada, o workflow confere os atributos dos links de origem nos relatórios gerados e verifica HTTP 200 nos destinos únicos de Notebook e Documentation nos dois idiomas, derivados dos registros validados dos projetos. Esse controle de rede é separado do builder, dos testes offline e dos dry-runs; não verifica a página implantada nem simula cliques no navegador.
+Registre os SHAs reais e compatíveis do Design System e do Portfolio antes da integração; configure o SHA aprovado do Portfolio em `PORTFOLIO_COMMIT` antes de disparar ou mesclar o workflow de CI. Nunca utilize um SHA inventado nem uma branch mutável como substituto de uma referência de integração validada. Sucesso no CI não autoriza deploy. Registre o SHA revisado do Design System no arquivo `.github/design-system.sha` do Portfolio antes da integração; os workflows CI e Pages leem esse pin e derivam `DESIGN_COMMIT` em tempo de execução. Pages aceita apenas a entrada `publish`, não uma revisão de fonte informada no disparo. O workflow Pages do Portfolio é disparado com `publish=false` para verificação da release; a publicação exige autorização separada. Antes de enviar o artefato Pages com publicação habilitada, o workflow confere os atributos dos links de origem nos relatórios gerados e verifica HTTP 200 nos destinos únicos de Notebook e Documentation nos dois idiomas, derivados dos registros validados dos projetos. Esse controle de rede é separado do builder, dos testes offline e dos dry-runs; não verifica a página implantada nem simula cliques no navegador.
 
 Mantenha as mudanças proporcionais: amplie os responsáveis e testes existentes antes de introduzir novos módulos. Utilize código e comentários em inglês e convenções idiomáticas (`snake_case` para Python, nomes de arquivos e IDs semânticos internos; `PascalCase` para classes; `camelCase` em JavaScript; CSS kebab-case/BEM), preservando rotas e fragmentos públicos estabelecidos. Contratos públicos existentes prevalecem sobre renomeações cosméticas. Cabeçalhos Responsibility e Boundaries descrevem responsabilidades e limites, não detalhes de implementação duplicados do código.
 

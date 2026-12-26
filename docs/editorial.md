@@ -42,7 +42,7 @@
 
 `section_heading(title, description=none, id=none, level=2, section_motion=false, align='start')` renders one semantic heading (levels 1–6, default and fallback h2), optional italic description and the canonical one-pixel divider. The heading uses Manrope 500, uppercase, tracking -0.05em and line-height 1.05. The optional end alignment applies on notebook and desktop; smaller compositions remain start-aligned. Title-to-description spacing is 8px, description-to-divider 12px and divider-to-content 24px. Existing motion bindings are preserved.
 
-`hero_projects(project, id='project-intro')` expects `category`, `title`, `description` and optionally `subtitle`, `licenses`, `business_context`, `objectives` (list of references), `notebook_href`, `documentation_href`, `documentation_href_pt`, `technologies`. Text values are `message(key)` references unless invariant. The title is h1; use an ID matching the report navigation and a single intro per page. The license list uses the [shared badge contract](badges.md) with actual `href` values; technologies appear as text. The consumer resolves assets and legal/source destinations, supplies project-specific text and omits unavailable links and optional groups. No independent reproducibility section is needed; instructions belong in the linked documentation. Badge inventory and generation follow the badge library; analytical components and References are handled separately. The intro has no tabs, fixed height or separate language handler. Its title, subtitle, descriptive text, category and minor heading styles are shared with the existing Selected Projects, cards and shell where applicable.
+`hero_projects(project, id='project-intro', navigable=true)` expects `category`, `title`, `description` and optionally `subtitle`, `licenses`, `business_context`, `objectives` (list of references), `notebooks` (ordered list of `{href,label}` descriptors), `documentation_href`, `documentation_href_pt`, `technologies`. Text values are `message(key)` references unless invariant. The title is h1; use an ID matching the report navigation and a single intro per page. The license list uses the [shared badge contract](badges.md) with actual `href` values; technologies appear as text. The consumer resolves assets and legal/source destinations, supplies project-specific text and omits unavailable links and optional groups. No independent reproducibility section is needed; instructions belong in the linked documentation. Badge inventory and generation follow the badge library; analytical components and References are handled separately. The intro has no tabs, fixed height or separate language handler. Its title, subtitle, descriptive text, category and minor heading styles are shared with the existing Selected Projects, cards and shell where applicable.
 
 For prepared report data, `h.report_hero(report, section, business_context, objectives)` maps the existing report fields into the same Hero contract. Consumers supply localized references for the business context and objectives. Use `e.paragraph(message(key))` for an unstyled localized paragraph; the project retains ownership of the message namespace.
 
@@ -119,11 +119,7 @@ retains its contextual details and license badges.
 Graphical and methodological badge groups share the
 canonical 8px gap without modifying badge artwork.
 
-`split_project_name()` in `tools/catalog.py` derives the
-display title and subtitle from the existing localized
-project name. Landing and report preparation use that
-single function. The full project name remains available
-for document titles and catalog metadata.
+`resolve_editorial()` in `tools/catalog.py` resolves the localized title and optional subtitle from project-owned translation references and derives the full name in memory. Landing and report preparation consume the validated metadata.
 
 The diagonal link component supports localized destination
 bindings through `href_pt`. External Notebook and Documentation

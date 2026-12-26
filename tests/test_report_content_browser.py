@@ -197,7 +197,7 @@ def validate_existing_site(site, report_route, selected_count=None, *,
             widths = [320,390,650,1280]
             header_heights = {}
             def header_height():
-                page.evaluate("async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
+                page.evaluate("async()=>{await Promise.race([ (async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))})(), new Promise((_,reject)=>setTimeout(()=>reject(new Error('Header readiness timeout')),15000)) ])}")
                 header=page.locator('[data-ui-header]')
                 boxes=header_geometry(header)
                 assert boxes['aligned'] and boxes['contained'] and boxes['fullLabel'] and not boxes['overflow'],boxes
