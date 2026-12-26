@@ -99,7 +99,7 @@ jobs:
         working-directory: brand
         run: |
           python -m pip install -r requirements_test.txt \
-            -r "$REFERENCE_PROJECT/requirements_validation.txt" \
+            -r "$REFERENCE_PROJECT/requirements.txt" \
             "$NBFORMAT_REQUIREMENT"
           python -m pip check
 
