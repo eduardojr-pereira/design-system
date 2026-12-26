@@ -63,7 +63,7 @@ As composições tipográficas EP preservam a autoria declarada; nomes de tecnol
 <details>
 <summary><strong>Catálogo de badges e revisão de direitos</strong></summary>
 
-| ID | Colorido | Categoria |
+| ID | Cor | Categoria |
 |---|---|---|
 | `cc_by_4_0_data` | ![CC BY 4.0](../assets/badges/licenses/cc_by_4_0_data.svg) | licenses |
 | `cc_by_nc_4_0` | ![CC BY-NC 4.0](../assets/badges/licenses/cc_by_nc_4_0.svg) | licenses |

@@ -22,7 +22,7 @@
 
 ### Visão Geral
 
-Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem informada das animações de terceiros é LottieFiles; Award e Search-to-X conservam a fonte MIT comprovada de useAnimations. As demais páginas individuais de origem não foram verificadas. O registro canônico de execução é `config/ui.json`; ele declara 12 identidades e 12 arquivos JSON.
+Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem informada das animações de terceiros é LottieFiles; Award e Search-to-X conservam a fonte MIT comprovada de useAnimations. As demais páginas individuais de origem não foram verificadas. O registro canônico de execução é `config/ui.json`; ele declara 13 identidades e 13 arquivos JSON.
 
 <p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
@@ -49,6 +49,7 @@ Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem i
 | `discord` | LottieFiles — origem informada; adaptação/integração EP | Licença individual não verificada; direitos de marca separados. |
 | `knowledge` | LottieFiles — origem informada; adaptação/integração EP | Página e licença individuais não verificadas. |
 | `search_to_x` | [useAnimations](https://github.com/useAnimations/react-useanimations/blob/f7af6f53f6f1a97486ad95756b281a34e9f7c670/icons/searchToX.json) — MIT; adaptação cromática EP | O arquivo grafite preservado e as antigas variantes diferem da fonte original apenas nos valores RGB estáticos; a animação original é creditada a useAnimations. |
+| `hamburger` | Ilya Gusinski (Ilya G.) — adaptação cromática EP | Consulte o [aviso específico e os termos originais](../LICENSE.pt-BR.md#third-party-notices). |
 
 </details>
 
