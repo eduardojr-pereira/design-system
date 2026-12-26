@@ -17,13 +17,13 @@ EXTRA = '''{% import 'components/web/navigation.html' as n %}{% import 'componen
 <form>{{ b.send_action() }}</form>'''
 
 
-def fixture(page, theme='dark', scripts=True, lottie=False):
+def fixture(page, theme='dark', scripts=True, lottie=False, suffix=''):
     env = environment(LOCAL); projects=deepcopy(PROJECTS); msg=env.globals['message']
     projects[0]['description']=msg('content.description')
     projects[0]['frames'][0]['alt']=msg('content.alt')
     projects[0]['frames'][0]['caption']=msg('content.caption')
     body=env.from_string(EXTRA+INTERACTIVE).render(projects=projects,areas=[{'value':'analytics','label':msg('content.area')},{'value':'python','label':'Python'}])
-    load_page(page, body, theme, local=LOCAL, scripts=scripts,lottie=lottie,title='Portfolio test',title_key='content.title',css='section{margin:20px}#contact{height:1100px}')
+    load_page(page, body, theme, local=LOCAL, scripts=scripts,lottie=lottie,title='Portfolio test',title_key='content.title',css='section{margin:20px}#contact{height:1100px}',suffix=suffix)
 
 
 def switches(page):
@@ -100,6 +100,28 @@ def startup(browser):
     assert page.locator('html').get_attribute('data-ui-localizing') is None
     page.close()
     print('PASS: startup failure preserves complete English fallback and reveals page',flush=True)
+
+
+def explicit_locale(browser):
+    for saved, requested, expected in [('pt-BR','en','en'), ('en','pt-BR','pt-BR'), ('pt-BR','invalid','pt-BR'), ('en','','en')]:
+        page=new_page(browser, locale='fr-FR')
+        fixture(page)
+        page.evaluate("value => localStorage.setItem('ui.locale', value)", saved)
+        suffix='?lang='+requested+'&other=1#catalog'
+        fixture(page, suffix=suffix)
+        assert page.evaluate('UI.i18n.current()')==expected
+        assert page.locator('html').get_attribute('lang')==expected
+        assert page.title()==('Portfolio test' if expected=='en' else 'Teste do portfólio')
+        assert page.evaluate("localStorage.getItem('ui.locale')")==saved
+        assert page.url.endswith(suffix)
+        manual='pt-BR' if expected=='en' else 'en'
+        page.evaluate('value => UI.i18n.set(value)',manual)
+        assert page.evaluate('UI.i18n.current()')==manual
+        assert page.evaluate("localStorage.getItem('ui.locale')")==manual
+        page.reload(wait_until='load')
+        assert page.evaluate('UI.i18n.current()')==(requested if requested in ('en','pt-BR') else manual)
+        page.close()
+    print('PASS: explicit URL locale, preference preservation, fallback, manual switch and reload',flush=True)
 
 
 def validate():
@@ -219,6 +241,7 @@ if __name__=='__main__':
         page.unroute(ORIGIN + '/network-fixture')
         switches(page);page.close()
         startup(browser)
+        explicit_locale(browser)
         page=new_page(browser,viewport={'width':1280,'height':900});atomic_and_search(page);page.close()
         page=new_page(browser,viewport={'width':1280,'height':900});asset_recovery(page);page.close()
         close_browser(browser)

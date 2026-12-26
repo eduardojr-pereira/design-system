@@ -26,7 +26,7 @@ jobs:
       PYTHONDONTWRITEBYTECODE: '1'
       TMPDIR: /tmp
       # Immutable Portfolio reference validated with this EP integration.
-      PORTFOLIO_COMMIT: 'b0d459d800ec019cd9708f1e23d95fa23bf03f18'
+      PORTFOLIO_COMMIT: '20d7c33ef8a19ebdaa976a1024eec49c08bf1079'
       DESIGN_SYSTEM_ROOT: ${{ github.workspace }}/brand
 
     steps:
@@ -99,7 +99,7 @@ jobs:
         working-directory: brand
         run: |
           python -m pip install -r requirements_test.txt \
-            -r "$REFERENCE_PROJECT/requirements_validation.txt" \
+            -r "$REFERENCE_PROJECT/requirements.txt" \
             "$NBFORMAT_REQUIREMENT"
           python -m pip check
 

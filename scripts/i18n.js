@@ -19,7 +19,8 @@
     };
     const getSaved = () => { try { return localStorage.getItem(storageKey); } catch { return null; } };
     const resolve = () => normalize(getSaved()) || (navigator.languages || [navigator.language]).map(normalize).find(Boolean) || 'en';
-    let locale = resolve();
+    const requested = new URLSearchParams(window.location.search).get('lang');
+    let locale = (locales.includes(requested) ? requested : null) || resolve();
     let ready = false;
     const bindings = new WeakMap();
     function format(key, args = {}, language = locale) {

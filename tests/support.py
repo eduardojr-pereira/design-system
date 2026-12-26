@@ -57,7 +57,7 @@ def header_geometry(header):
     }""")
 
 
-def load_page(page, body, theme='dark', *, css='', scripts=True, local=None, lottie=False, title='Fixture', title_key=None):
+def load_page(page, body, theme='dark', *, css='', scripts=True, local=None, lottie=False, title='Fixture', title_key=None, suffix=''):
     """Serve a same-origin browser fixture from actual canonical files, without a live network."""
     missing = [name for name in FONT_PATHS if not (ROOT / name).is_file()]
     if missing:
@@ -82,7 +82,7 @@ def load_page(page, body, theme='dark', *, css='', scripts=True, local=None, lot
     page.route(ORIGIN+'/**',serve)
     # Without deferred scripts, DOMContentLoaded can precede CSS registration.
     # Wait for the actual stylesheet resources before requesting the canonical faces.
-    page.goto(ORIGIN+'/fixture',wait_until='load')
+    page.goto(ORIGIN+'/fixture'+suffix,wait_until='load')
     assert page.evaluate('''async () => {
           await Promise.all([document.fonts.load('400 16px Inter'), document.fonts.load('600 20px Manrope')]);
           await document.fonts.ready;
