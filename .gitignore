@@ -15,16 +15,14 @@ jupyter-env/
 .env
 .env.*
 !.env.example
-credentials.json
-service-account*.json
-secrets.json
 *.pem
 *.key
-.dev.vars
-.dev.vars.*
-!.dev.vars.example
-.wrangler/
-.clasprc.json
+*.p12
+*.pfx
+*.kdbx
+secrets.json
+credentials.json
+service-account*.json
 
 # Editors, operating systems and temporary files
 .DS_Store
@@ -40,3 +38,10 @@ Thumbs.db
 *.old
 *.orig
 .readme_backups/
+
+# Cloudflare and local deployment settings
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+.clasprc.json
