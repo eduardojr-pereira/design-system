@@ -144,15 +144,15 @@ class LegalTests(unittest.TestCase):
                 if name == 'terms':
                     for anchor in ('mit', 'cc-by-nc-4-0', 'brand-identity', 'third-party-notices'):
                         self.assertIn(brand['brand_assets']+'/blob/main/LICENSE.md#'+anchor, links)
-                        self.assertIn(brand['brand_assets']+'/blob/main/LICENSE.pt-BR.md#'+anchor, links)
+                        self.assertIn(brand['brand_assets']+'/blob/main/LICENSE.md#'+anchor+'-pt-br', links)
+                self.assertFalse(any('/blob/main/LICENSE.pt-BR.md' in link for link in links))
 
     def test_reject_invalid_legal_metadata(self):
         data = institutional_data(ROOT)
         with TemporaryDirectory() as directory:
             root = Path(directory)
             (root/'config').mkdir()
-            for name in ('LICENSE.md', 'LICENSE.pt-BR.md'):
-                copyfile(ROOT/name, root/name)
+            copyfile(ROOT/'LICENSE.md', root/'LICENSE.md')
             copyfile(ROOT/'config/brand.json', root/'config/brand.json')
             target = root/'config/institutional.json'
             for mode in ('date', 'section', 'url', 'anchor'):
@@ -171,12 +171,43 @@ class LegalTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         institutional_data(root)
 
+    def test_canonical_license_and_compatibility_anchors(self):
+        text = (ROOT/'LICENSE.md').read_text(encoding='utf-8')
+        bridge = (ROOT/'LICENSE.pt-BR.md').read_text(encoding='utf-8')
+        for anchor in ('scope', 'mit', 'cc-by-nc-4-0', 'brand-identity',
+                       'sil-ofl-1-1', 'scientific-colour-maps', 'third-party-notices'):
+            with self.subTest(anchor=anchor):
+                self.assertEqual(text.count(f'<a id="{anchor}"></a>'), 1)
+                self.assertEqual(text.count(f'<a id="{anchor}-pt-br"></a>'), 1)
+                self.assertEqual(bridge.count(f'<a id="{anchor}"></a>'), 1)
+                self.assertIn(f'(./LICENSE.md#{anchor}-pt-br)', bridge)
+        for notice in ('Permission is hereby granted, free of charge, to any person obtaining a copy\n'
+                       'of this software', 'SIL OPEN FONT LICENSE Version 1.1',
+                       'Copyright © 2021 Design Barn Inc.'):
+            self.assertEqual(text.count(notice), 1)
+            self.assertNotIn(notice, bridge)
+
+    def test_reject_missing_localized_license_anchor(self):
+        data = institutional_data(ROOT)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'config').mkdir()
+            copyfile(ROOT/'config/brand.json', root/'config/brand.json')
+            (root/'config/institutional.json').write_text(json.dumps(data), encoding='utf-8')
+            license_text = (ROOT/'LICENSE.md').read_text(encoding='utf-8')
+            for anchor in ('mit', 'mit-pt-br'):
+                with self.subTest(anchor=anchor):
+                    (root/'LICENSE.md').write_text(
+                        license_text.replace(f'<a id="{anchor}"></a>', ''), encoding='utf-8')
+                    with self.assertRaisesRegex(ValueError, 'Unknown license anchor'):
+                        institutional_data(root)
+
     def test_legal_https_syntax(self):
         data = institutional_data(ROOT)
         with TemporaryDirectory() as directory:
             root = Path(directory)
             (root/'config').mkdir()
-            for name in ('LICENSE.md', 'LICENSE.pt-BR.md', 'config/brand.json'):
+            for name in ('LICENSE.md', 'config/brand.json'):
                 copyfile(ROOT/name, root/name)
             link = data['legal']['privacy']['references']['hosting'][0]
             target = root/'config/institutional.json'

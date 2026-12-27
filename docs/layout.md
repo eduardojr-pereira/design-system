@@ -1,10 +1,12 @@
 <a id="readme-top"></a>
 
-<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="./layout.pt-BR.md">Ler em português</a></p>
+<a id="english"></a>
 
 <div align="center">
 
 # Canonical editorial layout
+
+<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="#portugues">Ler em português</a></p>
 
 *Responsive editorial containers, grids and typography resources.*
 
@@ -12,8 +14,7 @@
 
 <div align="center">
 
-[Overview](#overview) · [Composition](#composition) · [Consumer integration](#consumer-integration) · [Typography resources](#typography-resources)  
-[Contact](#contact)
+[Overview](#overview) · [Composition](#composition) · [Consumer integration](#consumer-integration) · [Typography resources](#typography-resources)
 
 </div>
 
@@ -26,8 +27,6 @@
 `styles/foundations.css` owns typography, semantic colours and
 spacing tokens. `styles/layout.css` owns all responsive layout
 tokens, editorial containers, grid and equal-column span variants. Page-specific styles compose these primitives.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -59,8 +58,6 @@ Verify responsive composition in each consumer and validate public delivery sepa
 
 No page-specific styles or independent theme tokens belong here.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="consumer-integration"></a>
@@ -77,8 +74,6 @@ span variants. Analytical evidence composition remains in
 limit prose width without restricting charts and tables.
 
 Nested Wide containers do not introduce a second page gutter.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -98,26 +93,79 @@ The canonical Inter family selects the genuine italic face
 through font-style: italic. Consumers must not register
 independent font families or duplicate font resources.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
-<a id="contact"></a>
+<a id="readme-top-pt-br"></a>
 
-<!-- EP-FOOTER:START -->
-### Contact
+<a id="portugues"></a>
 
 <div align="center">
 
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
+# Layout editorial canônico
 
-Let's connect and exchange ideas and opportunities.
+<p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
+*Contêineres editoriais responsivos, grids e recursos tipográficos.*
 
 </div>
 
-<!-- EP-FOOTER:END -->
+<div align="center">
+
+[Visão Geral](#overview-pt-br) · [Composição](#composition-pt-br) · [Integração dos consumidores](#consumer-integration-pt-br) · [Recursos tipográficos](#typography-resources-pt-br)
+
+</div>
+
+---
+
+<a id="overview-pt-br"></a>
+
+### Visão Geral
+
+`styles/foundations.css` é responsável pela tipografia, pelas cores semânticas e pelos tokens de espaçamento. `styles/layout.css` é responsável por todos os tokens de layout responsivo, contêineres editoriais, grid e variantes de extensão em colunas iguais. Os estilos específicos de cada página compõem essas primitivas.
+
+---
+
+<a id="composition-pt-br"></a>
+
+### Composição
+
+Seção → Contêiner → Grid → Componentes.
+
+- Full bleed: largura irrestrita.
+- Wide: até 120rem de conteúdo útil, com margens laterais responsivas.
+- Reading: até 70ch, alinhado à composição ao redor.
+- Grade editorial: 4 colunas em dispositivos móveis, 8 em tablets, 12 em notebooks e desktops. Os espaços entre colunas seguem os tokens canônicos de espaçamento.
+
+Defina a extensão de colunas usando `--ui-span-tablet` e `--ui-span-desktop` nos filhos diretos do grid. Cada filho direto ocupa inicialmente toda a largura, para que grids aninhados não herdem extensões da composição externa. A variante aplicável ou a composição do consumidor define extensões mais estreitas.
+
+As seções permanecem responsáveis pelo ritmo vertical, fundos e altura dependente do conteúdo. As primitivas de layout não impõem altura fixa à área visível.
+
+Os limiares responsivos iniciais são 48rem, 64rem e 90rem. O limite de interpolação de 80rem ajusta apenas as margens. Verifique a composição responsiva em cada consumidor e valide separadamente a disponibilização pública.
+
+Estilos específicos de páginas e tokens independentes de tema não pertencem a este módulo.
+
+---
+
+<a id="consumer-integration-pt-br"></a>
+
+### Integração dos consumidores
+
+As seções editoriais da Landing e as seções de relatórios utilizam o contêiner Wide. As composições imersivas da Landing utilizam o layout contextual do consumidor, em vez de impor a geometria da viewport às primitivas compartilhadas.
+
+Os grids analíticos e o catálogo All Projects utilizam o mesmo mecanismo `ui-editorial-grid` e as variantes de extensão `ui-grid--two` / `ui-grid--three`. A composição das evidências analíticas permanece em `styles/analytical.css`. Os contêineres Reading limitam a largura do texto sem restringir gráficos e tabelas.
+
+Contêineres Wide aninhados não acrescentam outra margem lateral à página.
+
+---
+
+<a id="typography-resources-pt-br"></a>
+
+### Recursos tipográficos
+
+Inter Regular e Inter Italic utilizam recursos de fontes variáveis correspondentes da versão 4.001 de Inter. A variante itálica é distribuída sob o aviso OFL existente de Inter.
+
+Fonte: https://github.com/google/fonts/tree/e1d6480102fed30739fead0faee463101f892c8f/ofl/inter
+
+Blob Git da variante itálica: c177578428248f08eedcc60e292acc6f414c2167
+
+A família canônica Inter seleciona a face itálica genuína por meio de font-style: italic. Os consumidores não devem registrar famílias de fontes independentes nem duplicar recursos tipográficos.
