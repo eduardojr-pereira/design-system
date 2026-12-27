@@ -173,6 +173,7 @@ A árvore apresenta os arquivos do repositório; arquivos ignorados e builds loc
 ```text
 design-system/
 ├── .gitignore
+├── CONTRIBUTING.md
 ├── LICENSE.md
 ├── LICENSE.pt-BR.md
 ├── README.md
