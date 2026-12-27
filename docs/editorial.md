@@ -41,7 +41,11 @@
 
 `section_heading(title, description=none, id=none, level=2, section_motion=false, align='start')` renders one semantic heading (levels 1–6, default and fallback h2), optional italic description and the canonical one-pixel divider. The heading uses Manrope 500, uppercase, tracking -0.05em and line-height 1.05. The optional end alignment applies on notebook and desktop; smaller compositions remain start-aligned. Title-to-description spacing is 8px, description-to-divider 12px and divider-to-content 24px. Existing motion bindings are preserved.
 
-`hero_projects(project, id='project-intro', navigable=true)` expects `category`, `title`, `description` and optionally `subtitle`, `licenses`, `business_context`, `objectives` (list of references), `notebooks` (ordered list of `{href,label}` descriptors), `documentation_href`, `documentation_href_pt`, `technologies`. Text values are `message(key)` references unless invariant. The title is h1; use an ID matching the report navigation and a single intro per page. The license list uses the [shared badge contract](badges.md#english) with actual `href` values; technologies appear as text. The consumer resolves assets and legal/source destinations, supplies project-specific text and omits unavailable links and optional groups. No independent reproducibility section is needed; instructions belong in the linked documentation. Badge inventory and generation follow the badge library; analytical components and References are handled separately. The intro has no tabs, fixed height or separate language handler. Its title, subtitle, descriptive text, category and minor heading styles are shared with the existing Selected Projects, cards and shell where applicable.
+`hero_projects(project, id='project-intro', navigable=true)` expects `category`, `title`, `description` and optionally `subtitle`, `licenses`, `business_context`, `objectives` (list of references), `notebooks` (ordered list of `{href,label}` descriptors), `documentation_href`, `documentation_href_pt`, `technologies`. Text values are `message(key)` references unless invariant.
+
+The title is h1; use an ID matching the report navigation and a single intro per page.
+
+The license list uses the [shared badge contract](badges.md#english) with actual `href` values; technologies appear as text. The consumer resolves assets and legal/source destinations, supplies project-specific text and omits unavailable links and optional groups. No independent reproducibility section is needed; instructions belong in the linked documentation. Badge inventory and generation follow the badge library; analytical components and References are handled separately. The intro has no tabs, fixed height or separate language handler. Its title, subtitle, descriptive text, category and minor heading styles are shared with the existing Selected Projects, cards and shell where applicable.
 
 For prepared report data, `h.report_hero(report, section, business_context, objectives)` maps the existing report fields into the same Hero contract. Consumers supply localized references for the business context and objectives. Use `e.paragraph(message(key))` for an unstyled localized paragraph; the project retains ownership of the message namespace.
 
@@ -153,7 +157,7 @@ The optional `section_heading` caller slot places an accessory alongside its tit
 
 ### Visão Geral
 
-`components/web/editorial.html` é responsável pelo título de seção compartilhado, eyebrow de categoria, título/subtítulo/descrição de projeto e título secundário. `styles/editorial.css` é responsável pela tipografia e geometria da introdução do relatório. `styles/motion.css` é responsável pelos tempos de entrada das seções. Todos os componentes usam os tokens canônicos de tema e vinculações de localização. Não se introduz tema, controlador de tradução ou script específico de página.
+`components/web/editorial.html` é responsável pelo título de seção compartilhado, eyebrow de categoria, título/subtítulo/descrição de projeto e título secundário. `styles/editorial.css` é responsável pela tipografia e geometria da introdução do relatório. `styles/motion.css` é responsável pelos tempos de entrada das seções. Todos os componentes usam os tokens canônicos de tema e vinculações de localização. Não introduza outro tema, controlador de tradução ou script específico da página.
 
 ---
 
@@ -170,7 +174,13 @@ The optional `section_heading` caller slot places an accessory alongside its tit
 
 `section_heading(title, description=none, id=none, level=2, section_motion=false, align='start')` renderiza um título semântico (níveis 1–6, h2 como padrão e alternativa), descrição opcional em itálico e a divisória canônica de um pixel. O título usa Manrope 500, caixa alta, tracking -0.05em e line-height 1.05. O alinhamento opcional ao final se aplica a notebook e desktop; composições menores permanecem alinhadas ao início. O espaçamento título-descrição é de 8px, descrição-divisória de 12px e divisória-conteúdo de 24px. As vinculações de movimento existentes são preservadas.
 
-`hero_projects(project, id='project-intro', navigable=true)` espera `category`, `title`, `description` e opcionalmente `subtitle`, `licenses`, `business_context`, `objectives` (lista de referências), `notebooks` (lista ordenada de descritores `{href,label}`), `documentation_href`, `documentation_href_pt`, `technologies`. Os valores textuais são referências `message(key)` a menos que sejam invariantes. O título é h1; use um ID correspondente à navegação do relatório e uma única introdução por página. A lista de licenças usa o [contrato compartilhado de badges](badges.md#portugues) com valores `href` reais; as tecnologias aparecem como texto. O consumidor resolve recursos e destinos legais/de fontes, fornece textos específicos do projeto e omite links indisponíveis e grupos opcionais. Não é necessária uma seção independente de reprodutibilidade; as instruções pertencem à documentação vinculada. Inventário e geração de badges seguem a biblioteca de badges; componentes analíticos e References são tratados separadamente. A introdução não possui abas, altura fixa ou controlador de idioma separado. Seus estilos de título, subtítulo, texto descritivo, categoria e título secundário são compartilhados com Selected Projects, cards e a estrutura existente quando aplicável.
+`hero_projects(project, id='project-intro', navigable=true)` espera `category`, `title`, `description` e opcionalmente `subtitle`, `licenses`, `business_context`, `objectives` (lista de referências), `notebooks` (lista ordenada de descritores `{href,label}`), `documentation_href`, `documentation_href_pt`, `technologies`. Os valores textuais são referências `message(key)` a menos que sejam invariantes.
+
+O título é h1; use um ID correspondente à navegação do relatório e uma única introdução por página.
+
+A lista de licenças usa o [contrato compartilhado de badges](badges.md#portugues) com valores `href` reais; as tecnologias aparecem como texto. O consumidor resolve recursos e destinos legais/de fontes, fornece textos específicos do projeto e omite links indisponíveis e grupos opcionais. Não é necessária uma seção independente de reprodutibilidade; as instruções pertencem à documentação vinculada. Consulte a biblioteca de badges para o inventário; componentes analíticos e References são tratados separadamente.
+
+A introdução não possui abas, altura fixa ou controlador de idioma separado. Seus estilos de título, subtítulo, texto descritivo, categoria e título secundário são compartilhados com Selected Projects, cards e a estrutura existente quando aplicável.
 
 Para dados preparados do relatório, `h.report_hero(report, section, business_context, objectives)` mapeia os campos existentes para o mesmo contrato Hero. Consumidores fornecem referências localizadas para contexto de negócio e objetivos. Use `e.paragraph(message(key))` para um parágrafo localizado sem estilo próprio; o projeto mantém a responsabilidade pelo namespace da mensagem.
 
@@ -212,7 +222,7 @@ Com largura de pelo menos 851px e altura de até 780px, `--ui-section-title-scal
 
 As seções da Landing consomem as dimensões canônicas dos títulos em vez de sobrescritas tipográficas locais baseadas na altura da área visível. Os cards de projeto consomem a descrição canônica de projeto enquanto mantêm sua composição compacta de título de card.
 
-Testes em cenários isolados não substituem o aceite do consumidor ou verificações de disponibilização pública.
+Valide os consumidores e as páginas públicas separadamente dos cenários isolados.
 
 ---
 

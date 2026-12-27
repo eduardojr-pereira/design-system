@@ -134,11 +134,11 @@ Seção → Contêiner → Grid → Componentes.
 - Full bleed: largura irrestrita.
 - Wide: até 120rem de conteúdo útil, com margens laterais responsivas.
 - Reading: até 70ch, alinhado à composição ao redor.
-- Grid editorial: 4 colunas em dispositivos móveis, 8 em tablets, 12 em notebooks e desktops. Os espaços entre colunas seguem os tokens canônicos de espaçamento.
+- Grade editorial: 4 colunas em dispositivos móveis, 8 em tablets, 12 em notebooks e desktops. Os espaços entre colunas seguem os tokens canônicos de espaçamento.
 
-Os consumidores selecionam extensões utilizando `--ui-span-tablet` e `--ui-span-desktop` nos filhos diretos do grid. Cada filho direto começa com extensão de largura total, para que grids aninhados não herdem extensões da composição externa. A variante aplicável ou a composição do consumidor define extensões mais estreitas.
+Defina a extensão de colunas usando `--ui-span-tablet` e `--ui-span-desktop` nos filhos diretos do grid. Cada filho direto ocupa inicialmente toda a largura, para que grids aninhados não herdem extensões da composição externa. A variante aplicável ou a composição do consumidor define extensões mais estreitas.
 
-As seções permanecem responsáveis pelo ritmo vertical, fundos e altura dependente do conteúdo. As primitivas compartilhadas de layout não impõem altura fixa da viewport.
+As seções permanecem responsáveis pelo ritmo vertical, fundos e altura dependente do conteúdo. As primitivas de layout não impõem altura fixa à área visível.
 
 Os limiares responsivos iniciais são 48rem, 64rem e 90rem. O limite de interpolação de 80rem ajusta apenas as margens. Verifique a composição responsiva em cada consumidor e valide separadamente a disponibilização pública.
 
@@ -154,7 +154,7 @@ As seções editoriais da Landing e as seções de relatórios utilizam o contê
 
 Os grids analíticos e o catálogo All Projects utilizam o mesmo mecanismo `ui-editorial-grid` e as variantes de extensão `ui-grid--two` / `ui-grid--three`. A composição das evidências analíticas permanece em `styles/analytical.css`. Os contêineres Reading limitam a largura do texto sem restringir gráficos e tabelas.
 
-Contêineres Wide aninhados não introduzem uma segunda margem lateral de página.
+Contêineres Wide aninhados não acrescentam outra margem lateral à página.
 
 ---
 

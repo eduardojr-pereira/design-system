@@ -59,7 +59,7 @@ EP animation integration and adaptations: Eduardo Junior Pereira. The reported s
 
 ### Licensing and integration
 
-The Lottie-web runtime (MIT) is separate from animation artwork. Do not infer an artwork license from an exporter or player. Both retained useAnimations animations retain the upstream notice in [global third-party notices](../LICENSE.md#third-party-notices). The registry and consuming components define the JSON assets, timing, scale, geometry and colour.
+Lottie-web is an MIT-licensed runtime, not a license for the animation artwork. Do not infer artwork rights from an exporter or player. The two useAnimations assets preserve the upstream notice in [global third-party notices](../LICENSE.md#third-party-notices). The registry and consuming components define the JSON assets, timing, scale, geometry and colour.
 
 Animated icons and interactive state integration use [animated_icons.html](../components/web/animated_icons.html), [animated_icons.css](../styles/animated_icons.css) and [animated_icons.js](../scripts/animated_icons.js). The [presentation contract](presentation.md#english) documents shared loading.
 
@@ -126,6 +126,6 @@ Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem i
 
 ### Licenciamento e integração
 
-O runtime Lottie-web (MIT) é distinto das artes de animação. Não deduza a licença de uma arte a partir do exportador ou do player. As duas animações de useAnimations preservam o aviso da fonte original nos [avisos globais de terceiros](../LICENSE.md#third-party-notices-pt-br). O registro e os componentes consumidores definem os recursos JSON, temporização, escala, geometria e cor.
+Lottie-web é um runtime sob licença MIT, não uma licença para as artes das animações. Não deduza os direitos sobre a arte a partir do exportador ou do player. Os dois recursos de useAnimations preservam o aviso da fonte original nos [avisos globais de terceiros](../LICENSE.md#third-party-notices-pt-br). O registro e os componentes consumidores definem os recursos JSON, temporização, escala, geometria e cor.
 
 A integração dos ícones animados e dos estados interativos utiliza [animated_icons.html](../components/web/animated_icons.html), [animated_icons.css](../styles/animated_icons.css) e [animated_icons.js](../scripts/animated_icons.js). O [contrato de apresentação](presentation.md#portugues) documenta o carregamento compartilhado.

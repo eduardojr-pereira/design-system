@@ -16,11 +16,9 @@
 
 ### Overview
 
-Design System is the canonical source of visual identity and shared presentation infrastructure for the EP ecosystem. It centralizes design tokens, typography, themes, bilingual interface mechanisms, visual assets, components and renderers for the interactive portfolio, project reports and professional READMEs.
+Design System is the canonical source of design tokens, visual identity, UI components and build tools for the Portfolio and Knowledge Base. It centralizes typography, themes, localization and presentation assets for the website, reports and Markdown documentation.
 
-Consuming projects retain their own data, analyses and project-specific content. Shared components are maintained here rather than duplicated across repositories.
-
-Institutional infrastructure includes a contact service, disabled in the institutional configuration and deployed independently of static page composition.
+Keep project-specific data, analysis and content in consuming repositories. Reuse the shared components instead of maintaining local copies.
 
 ---
 
@@ -50,7 +48,7 @@ See the [identity and typography tokens](./styles/foundations.css).
 
 ### Technical Documentation
 
-The bilingual guides describe component responsibilities and integration contracts.
+Use these guides to integrate components and validate their contracts.
 
 | Component | Guide |
 | --- | :---: |
@@ -75,7 +73,7 @@ The bilingual guides describe component responsibilities and integration contrac
 
 <a id="testing-and-validation"></a>
 
-The [validation guide](./docs/validation.md#integrated-validation-and-release-gates) describes isolated environment setup, local tests and the integrated gate. CI validates contracts and saved evidence (without fitting models or executing notebooks); it does not publish changes. Technical checks do not replace visual and functional publication acceptance.
+Follow the [validation guide](./docs/validation.md#integrated-validation-and-release-gates) to prepare the environment and run the integrated regression. CI checks contracts and saved evidence without fitting models, running notebooks or publishing changes. Visual and functional acceptance is separate.
 
 ---
 
@@ -93,7 +91,7 @@ cd design-system
 
 Consult the [setup guide](./CONTRIBUTING.md#setup). Build dependencies are declared in [`requirements.txt`](./requirements.txt), and validation dependencies in [`.github/validation/requirements.txt`](./.github/validation/requirements.txt). Analytical dependencies belong to consuming projects.
 
-Consumers retain project-specific data, analyses and content. Consult the [builder contract](./docs/builder.md#immutable-consumption), [project catalog](./docs/catalog.md#english), [presentation services](./docs/presentation.md#english), [profile and sharing assets](./docs/presentation.md#profile-and-sharing-assets) and [contact service integration](./docs/contact.md#english). The [validation guide](./docs/validation.md#integrated-validation-and-release-gates) describes setup and release gates. Check consumers before renaming resources; local generation does not publish changes.
+Integrate the builder using an [approved immutable revision](./docs/builder.md#immutable-consumption). Check consumers before renaming resources. Use the technical index above for the remaining contracts.
 
 <details>
 <summary><strong>Repository tree (selected directories)</strong></summary>

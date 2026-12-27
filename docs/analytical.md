@@ -36,7 +36,9 @@ Optional primitives for report content; no imposed report grid, data processing,
 
 </details>
 
-The All Projects catalogue consumes `ui-editorial-grid ui-grid--three` and `ui-surface` directly; Selected Projects consumes `metrics(...,true)`. These primitives preserve the approved canonical geometry used by Selected Projects and All Projects. Analytical surfaces do not inherit catalogue hover motion. Figures, tables and prose may be used without a surface; interactive applications can use a surface or free composition. Reuse `interactive.evidence()` for image evidence playback, Navigation for links and Buttons for actions. Do not add separate chart/table/application cards, per-project palettes, independent preference state or duplicate Evidence controls. Plotly, Conclusion and References consume the integrated canonical components documented in their respective contracts.
+All Projects uses `ui-editorial-grid ui-grid--three` and `ui-surface`; Selected Projects uses `metrics(...,true)`. Both retain the canonical geometry. Analytical surfaces do not inherit catalogue hover motion.
+
+Use figures, tables and prose directly when a surface is unnecessary. Interactive applications may use either a surface or free composition. Reuse `interactive.evidence()` for image playback, Navigation for links and Buttons for actions. Do not add separate chart/table/application cards, per-project palettes, independent preference state or duplicate Evidence controls. Follow the respective Plotly, Conclusion and References contracts for their compositions.
 
 Supply translated content through the existing presentation dictionary and `message(key)`. Do not use fixture numbers as project results. Table values and units, captions, figure alt text, accessible controls and plot behavior are the consumer's responsibility. An empty table body is valid only when the consumer intentionally supplies headers without observations; provide explanatory text in the surrounding content when applicable.
 
@@ -186,7 +188,9 @@ Primitivas opcionais para conteúdo de relatório; sem imposição de grade de r
 
 </details>
 
-O catálogo All Projects consome `ui-editorial-grid ui-grid--three` e `ui-surface` diretamente; Selected Projects consome `metrics(...,true)`. Essas primitivas preservam a geometria canônica aprovada utilizada por Selected Projects e All Projects. Superfícies analíticas não herdam o movimento de hover do catálogo. Figuras, tabelas e textos podem ser usados sem superfície; aplicações interativas podem usar superfície ou composição livre. Reutilize `interactive.evidence()` para reprodução de evidências de imagem, Navigation para links e Buttons para ações. Não adicione cards separados para gráficos/tabelas/aplicações, paletas por projeto, estados independentes de preferências ou controles de Evidence duplicados. Plotly, Conclusion e References consomem os componentes canônicos integrados documentados em seus respectivos contratos.
+All Projects usa `ui-editorial-grid ui-grid--three` e `ui-surface`; Selected Projects usa `metrics(...,true)`. Ambos preservam a geometria canônica. As superfícies analíticas não herdam o movimento de hover do catálogo.
+
+Use figuras, tabelas e textos sem superfície quando ela não for necessária. Aplicações interativas podem usar uma superfície ou composição livre. Reutilize `interactive.evidence()` para reprodução de imagens, Navigation para links e Buttons para ações. Não adicione cards separados para gráficos, tabelas ou aplicações, paletas por projeto, estados independentes de preferências ou controles duplicados de Evidence. Siga os contratos de Plotly, Conclusion e References para suas composições.
 
 Forneça conteúdo traduzido por meio do dicionário de apresentação existente e `message(key)`. Não use números de cenários de teste como resultados de projeto. Valores e unidades de tabelas, legendas, texto alternativo de figuras, controles acessíveis e comportamento dos gráficos são responsabilidade do consumidor. Um corpo de tabela vazio só é válido quando o consumidor fornece intencionalmente cabeçalhos sem observações; forneça texto explicativo no conteúdo circundante quando aplicável.
 
@@ -215,9 +219,9 @@ Ambas as composições editoriais usam o mesmo token canônico de borda de um pi
 
 As linhas horizontais organizam as linhas de conteúdo. As verticais separam colunas adjacentes e ficam no ponto médio do espaçamento entre colunas. Quando os indicadores se empilham, as linhas verticais na borda externa da grade são recortadas, mantendo a separação horizontal.
 
-Não se introduzem moldura externa, fundo individual de métrica, card decorativo ou cor independente de divisória.
+Não adicione moldura externa, fundo individual de métrica, card decorativo nem cor própria para divisórias.
 
-O grupo de métricas ocupa a largura inline que lhe foi atribuída, inclusive em composições de fontes de referência alinhadas ao início. A largura do componente determina o número de colunas. Os limiares iniciais do contêiner são 20rem para métricas compactas e grupos equilibrados de três (duas acima e uma centralizada abaixo), 28rem para métricas padrão de duas colunas (faixas integradas não compactas com pelo menos três itens passam de uma para três colunas em 28rem) e 50rem para composições de três colunas ou assimétricas.
+O grupo de métricas ocupa a largura disponível no eixo inline, inclusive em composições de fontes de referência alinhadas ao início. A largura do componente determina o número de colunas. Os limiares iniciais do contêiner são 20rem para métricas compactas e grupos equilibrados de três (duas acima e uma centralizada abaixo), 28rem para métricas padrão de duas colunas (faixas integradas não compactas com pelo menos três itens passam de uma para três colunas em 28rem) e 50rem para composições de três colunas ou assimétricas.
 
 O conteúdo do projeto é responsável por valores, unidades, períodos e seleção do protagonista. Nenhuma análise numérica ocorre no componente.
 
@@ -229,9 +233,9 @@ Verifique as composições integradas da Landing e dos relatórios de projetos s
 
 ### Composição integrada de evidências
 
-A grade canônica aceita evidence=true para uma figura analítica seguida de sua interpretação. Em larguras de pelo menos 64rem, o par utiliza uma composição assimétrica de 8/4 colunas com o espaçamento editorial, não uma linha vertical adicional. `reverse=true` inverte o posicionamento no desktop enquanto preserva a ordem de origem com o gráfico primeiro e o empilhamento em telas estreitas.
+A grade canônica aceita `evidence=true` para uma figura analítica seguida de sua interpretação. Em larguras de pelo menos 64rem, o par utiliza uma composição assimétrica de 8/4 colunas com o espaçamento editorial, não uma linha vertical adicional. `reverse=true` inverte o posicionamento no desktop enquanto preserva a ordem de origem com o gráfico primeiro e o empilhamento em telas estreitas.
 
-Em dimensões menores, a figura e a interpretação se empilham, preservando a largura disponível do gráfico. Grades comparativas comuns continuam disponíveis por meio do argumento columns existente.
+Em dimensões menores, a figura e a interpretação se empilham, preservando a largura disponível do gráfico. Grades comparativas comuns continuam disponíveis por meio do argumento `columns`.
 
 As seções de relatório usam o ritmo compartilhado de conteúdo de 24px. O título da seção não introduz margem inferior duplicada nessa composição.
 

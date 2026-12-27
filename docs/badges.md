@@ -24,7 +24,7 @@
 
 ### Overview
 
-The library contains nine static SVGs: four licence, two contribution and three security badges. Technologies use native Markdown or textual labels; evidenced statuses use text. Topics and Methods remain HTML/CSS. Third-party rights review is separate from technical validation.
+The library contains nine static SVGs: four licence, two contribution and three security badges. Use native Markdown or text labels for technologies. Report evidence-backed status results as text. Topics and Methods remain HTML/CSS. Third-party rights review is separate from technical validation.
 
 ---
 
@@ -164,7 +164,7 @@ Run `python tests/test_badges.py` for static geometry, contrast and browser cont
 
 ### Visão Geral
 
-A biblioteca contém nove SVGs estáticos: quatro de licenças, dois de contribuições e três de segurança. Tecnologias usam Markdown nativo ou rótulos textuais; status comprovados usam texto. Topics e Methods permanecem em HTML/CSS. A revisão de direitos de terceiros é independente da validação técnica.
+A biblioteca contém nove SVGs estáticos: quatro de licenças, dois de contribuições e três de segurança. Use Markdown nativo ou rótulos textuais para tecnologias. Apresente resultados de status comprovados como texto. Topics e Methods permanecem em HTML/CSS. A revisão de direitos de terceiros é independente da validação técnica.
 
 ---
 
@@ -253,7 +253,7 @@ Artes de terceiros não são relicenciadas sob as licenças EP. A atribuição d
 
 Os componentes [badges.html](../components/web/badges.html) e [badges.css](../styles/badges.css) utilizam os metadados do [catálogo canônico](../config/badges.json).
 
-O macro compartilhado `badges(items)` renderiza imagens de licenças e links legais; `method_badges(items)` renderiza texto informativo. O builder publica apenas caminhos de licenças explicitamente selecionados. Tecnologias são rótulos textuais no catálogo e nos relatórios. Preserve vinculações de idioma e destinos legais. Verifique encaixe do texto e ambos os temas antes de publicar. Use apenas IDs ativos de licença em `report.badges` e os respectivos caminhos do catálogo em `report_badges`. Declare evidências SVG autorizadas separadamente.
+A macro compartilhada `badges(items)` renderiza imagens de licenças e links legais; `method_badges(items)` renderiza texto informativo. O builder publica apenas caminhos de licenças explicitamente selecionados. Tecnologias são rótulos textuais no catálogo e nos relatórios. Preserve vinculações de idioma e destinos legais. Verifique se o texto cabe no componente e teste os dois temas antes de publicar. Use apenas IDs ativos de licença em `report.badges` e os respectivos caminhos do catálogo em `report_badges`. Declare evidências SVG autorizadas separadamente.
 
 ---
 

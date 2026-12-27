@@ -50,7 +50,7 @@ Formal Draft 2020-12 schemas in `schemas/` describe registry, project metadata, 
 
 The existing [CI workflow](../.github/workflows/ci.yml) is the canonical orchestration contract. It runs the canonical suite on manual dispatch, push and pull requests targeting `main`, with an immutable Portfolio revision; it does not deploy. EP owns the shared builder, structural and cross-file contracts, component tests and real-site browser tests; each project owns its analytical evidence, dependency profiles and scientific validation. The registry owns project identity, source path and public route. Do not duplicate those paths or analytical logic in the shared builder.
 
-Use an isolated complete build outside the source repositories. The reference test environment is Python 3.14.4 with the exact declarations in `.github/validation/requirements.txt`; run `pip check`. Node.js v24.23.0 must be available on PATH for the Contact mocks. A portable runtime is sufficient; the runner does not install it. The browser executable is selected through `UI_TEST_BROWSER` when needed. The audited local environment and the hosted runner can use different browser builds.
+Use an isolated complete build outside both source repositories. Match the Python 3.14.4 and Node.js v24.23.0 reference runtimes in the CI workflow, install the exact declarations in `.github/validation/requirements.txt` and run `pip check`. Keep Node.js on PATH for the Contact mocks; the runner does not install it. Provide Chromium separately, set `UI_TEST_BROWSER` when needed and record its version. The local browser build may differ from hosted CI.
 
 #### Local setup and tests
 
@@ -63,7 +63,7 @@ python -m pip install -r .github/validation/requirements.txt
 python -m pip check
 ```
 
-Use Python 3.14.4, Node.js v24.23.0 for Contact mocks, and a separately available Chromium browser. Set `UI_TEST_BROWSER` when needed and record the actual browser version. The runner verifies versions declared in both manifests. Running `tests/support.py` without the integrated site may report skips; this does not establish full acceptance.
+The runner verifies package versions declared in both manifests. Running `tests/support.py` without the integrated site may skip tests. Treat the following commands as partial checks, not full acceptance.
 
 ```bash
 python -B tests/support.py
@@ -150,7 +150,7 @@ Os schemas formais Draft 2020-12 em `schemas/` descrevem o registro, os metadado
 
 O [workflow de CI](../.github/workflows/ci.yml) existente é o contrato canônico de orquestração. Executa a suíte canônica em acionamento manual, push e pull request para `main`, com revisão imutável do Portfolio; não realiza deploy. A EP é responsável pelo builder compartilhado, contratos estruturais e entre arquivos, testes de componentes e testes do site real; cada projeto é responsável por suas evidências analíticas, perfis de dependências e validação científica. O Registry é a fonte da identidade, do caminho-fonte e da rota pública do projeto. Não duplique esses caminhos nem a lógica analítica no builder compartilhado.
 
-Utilize um build completo isolado, fora dos repositórios-fonte. O ambiente de testes de referência utiliza Python 3.14.4 e as declarações exatas de `.github/validation/requirements.txt`; execute `pip check`. O Node.js v24.23.0 precisa estar no PATH para os mocks do Contact. Um runtime portátil é suficiente; o executor não o instala. Quando necessário, o executável do navegador é selecionado por `UI_TEST_BROWSER`. O ambiente local auditado e o runner hospedado podem utilizar builds diferentes do navegador.
+Use um build completo isolado, fora dos dois repositórios de origem. Siga as versões de referência do workflow de CI (Python 3.14.4 e Node.js v24.23.0), instale as dependências exatas de `.github/validation/requirements.txt` e execute `pip check`. Mantenha Node.js no PATH para as simulações de Contact; o executor não o instala. Disponibilize Chromium separadamente, defina `UI_TEST_BROWSER` quando necessário e registre a versão do navegador. O build local do navegador pode diferir do ambiente de CI.
 
 #### Preparação e testes locais
 
@@ -163,7 +163,7 @@ python -m pip install -r .github/validation/requirements.txt
 python -m pip check
 ```
 
-Use Python 3.14.4, Node.js v24.23.0 para os mocks de Contact e Chromium disponível separadamente. Quando necessário, defina `UI_TEST_BROWSER` e registre a versão real do navegador. O executor verifica as versões declaradas nos dois manifestos. A execução de `tests/support.py` sem site integrado pode reportar omissões; isso não comprova aceite integral.
+O executor verifica as versões dos pacotes declarados nos dois manifestos. Executar `tests/support.py` sem o site integrado pode indicar testes ignorados. Os comandos a seguir são verificações parciais, não comprovam o aceite integral.
 
 ```bash
 python -B tests/support.py

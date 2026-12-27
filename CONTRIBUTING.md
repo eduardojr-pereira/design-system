@@ -50,7 +50,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-For validation, use a separate environment and follow the [integrated validation guide](./docs/validation.md#integrated-validation-and-release-gates). It documents the reference Python and Node.js versions, Chromium setup, pinned Portfolio revision, isolated build and regression entry points. Follow the [CI workflow](./.github/workflows/ci.yml) for the complete gate; a build-only installation does not establish validation.
+To validate changes, follow the [integrated validation guide](./docs/validation.md#integrated-validation-and-release-gates) and the [CI workflow](./.github/workflows/ci.yml). Installing build dependencies does not establish full regression acceptance.
 
 ---
 
@@ -107,7 +107,7 @@ Follow the recommended structures above when writing the respective descriptions
 
 ### Documentation Standards
 
-Maintain the organization of components and consistency between English and Brazilian Portuguese versions. Preserve established public routes, anchors, contracts and precise technical terminology.
+Keep English and Brazilian Portuguese documentation equivalent. Write in active voice, specify usage and exceptions, and prefer examples from the implementation. Preserve established public routes, anchors, contracts and technical terminology.
 
 Extend the responsible modules and their tests before introducing parallel implementations. Keep reusable design tokens, assets, components and localized messages in their canonical locations. Keep technical details in the relevant guide; use the [validation guide](./docs/validation.md#english) for shared checks.
 
@@ -185,7 +185,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Para validação, utilize um ambiente separado e siga o [guia de validação integrada](./docs/validation.md#integrated-validation-and-release-gates-pt-br). Ele documenta as versões de referência do Python e Node.js, a configuração do Chromium, a revisão fixada do Portfolio, o build isolado e os pontos de entrada da regressão. Siga o [workflow de CI](./.github/workflows/ci.yml) para o gate completo; a instalação exclusiva do ambiente de build não comprova a validação.
+Para validar alterações, siga o [guia de validação integrada](./docs/validation.md#integrated-validation-and-release-gates-pt-br) e o [workflow de CI](./.github/workflows/ci.yml). A instalação das dependências de build não comprova a regressão completa.
 
 ---
 
@@ -242,7 +242,7 @@ Utilize as estruturas recomendadas acima no corpo das respectivas contribuiçõe
 
 ### Padrões de Documentação
 
-Mantenha a organização dos componentes e a consistência entre as versões em inglês e português brasileiro. Preserve rotas públicas, âncoras, contratos estabelecidos e a precisão da terminologia técnica.
+Mantenha equivalência entre a documentação em inglês e português brasileiro. Use voz ativa, explique o uso e as exceções e priorize exemplos da implementação. Preserve rotas públicas, âncoras, contratos e terminologia técnica.
 
 Amplie os módulos responsáveis e seus testes antes de introduzir implementações paralelas. Mantenha tokens de design, ativos, componentes reutilizáveis e mensagens localizadas em seus locais canônicos. Mantenha os detalhes técnicos no guia correspondente; utilize o [guia de validação](./docs/validation.md#portugues) para as verificações compartilhadas.
 
@@ -256,8 +256,8 @@ Antes de propor alterações em ativos, componentes ou artefatos gerados, verifi
 
 - A proveniência, as atribuições e os direitos de uso e redistribuição aplicáveis.
 - A ausência de credenciais, dados pessoais e materiais de acesso restrito.
-- A compatibilidade com a revisão aprovada do consumidor e a preservação das árvores de fontes.
-- Os gates de liberação e as revisões de direitos pendentes; êxito técnico não autoriza a publicação.
+- A compatibilidade com a revisão aprovada do consumidor e a preservação dos repositórios de origem.
+- Os requisitos de liberação e as revisões de direitos pendentes; êxito técnico não autoriza a publicação.
 
 As regras do `.gitignore` não se aplicam a arquivos já rastreados pelo Git, que também devem ser avaliados antes da publicação.
 

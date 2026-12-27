@@ -55,7 +55,7 @@ Use GitHub's [private vulnerability reporting](https://github.com/eduardojr-pere
 
 ### Vulnerability Management
 
-CodeQL and Dependabot support the review of code and dependencies. Findings are assessed according to their impact, exposure, affected components and available remediation options. Consider compatibility with the validated consumers and the shared build contract when evaluating changes.
+CodeQL and Dependabot support the review of code and dependencies. Assess findings according to impact, exposure, affected components and available remediation options. Consider compatibility with the validated consumers and the shared build contract when evaluating changes.
 
 ---
 
@@ -63,7 +63,7 @@ CodeQL and Dependabot support the review of code and dependencies. Findings are 
 
 Avoid accessing, modifying, or disclosing other people's data or disrupting services. Do not test against systems without authorization. Share only the minimum evidence needed to demonstrate the issue. Coordinate any public disclosure with the maintainer through the private report.
 
-Reports are reviewed on a best-effort basis. Confirmed issues are assessed according to their impact and available remediation options. This policy does not establish a guaranteed response time or a bug bounty program.
+Reports are reviewed on a best-effort basis, using the assessment criteria above. This policy does not establish a guaranteed response time or a bug bounty program.
 
 ---
 
@@ -124,7 +124,7 @@ Revise scripts, dependências e entradas do build antes da execução. Realize b
 
 ### Gestão de Vulnerabilidades
 
-CodeQL e Dependabot apoiam a revisão do código e das dependências. Os achados são avaliados conforme impacto, exposição, componentes afetados e opções de correção disponíveis. Ao avaliar alterações, considere a compatibilidade com os consumidores validados e o contrato de build compartilhado.
+CodeQL e Dependabot apoiam a revisão do código e das dependências. Avalie os achados conforme impacto, exposição, componentes afetados e opções de correção disponíveis. Ao avaliar alterações, considere a compatibilidade com os consumidores validados e o contrato de build compartilhado.
 
 ---
 
@@ -132,4 +132,4 @@ CodeQL e Dependabot apoiam a revisão do código e das dependências. Os achados
 
 Não acesse, modifique ou divulgue dados de outras pessoas nem interrompa serviços. Não teste sistemas sem autorização. Compartilhe apenas a evidência mínima necessária para demonstrar o problema. Coordene a divulgação pública com o mantenedor pelo canal privado do relato.
 
-Os relatos são avaliados conforme a disponibilidade. Problemas confirmados são avaliados de acordo com seu impacto e as opções de correção disponíveis. Esta política não estabelece prazo garantido de resposta nem programa de recompensas por vulnerabilidades.
+Os relatos são avaliados conforme a disponibilidade, seguindo os critérios de avaliação acima. Esta política não estabelece prazo garantido de resposta nem programa de recompensas por vulnerabilidades.

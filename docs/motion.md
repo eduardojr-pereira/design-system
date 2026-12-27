@@ -32,7 +32,13 @@ Load the shared styles and scripts in the order declared in `config/ui.json`. Th
 
 ### Entry contract
 
-Use `data-motion="fade|reveal-up|reveal-left|reveal-right|scale-in|mask-line"` on dedicated wrappers and `data-scroll-trigger="load|once|repeat"`. `components/web/motion.html` declares origin, trigger and bounded order (0–4). Shared editorial entry uses 1400ms, 75px, 160ms stagger and `cubic-bezier(.16,1,.3,1)`. `load` enters on DOMContentLoaded, `once` enters once, and `repeat` rearms only after a full viewport exit associated with scrolling. Vertical reveals follow scroll direction; horizontal origins follow composition. The observer targets 25% of reachable area; very large elements and rapid scroll use a visible fallback. Keyboard/programmatic focus and anchors reveal immediately. A native pointer press pauses entry along its target path until activation or release, preventing a focus-triggered geometry jump from losing the click; cancellation, keyboard input, page hide and window blur release the hold. Locale commits replay only visible editorial targets, except focused or targeted content; theme updates do not replay entry. Avoid nested wrappers or motion on a component-owned transform.
+Use `data-motion="fade|reveal-up|reveal-left|reveal-right|scale-in|mask-line"` on dedicated wrappers and `data-scroll-trigger="load|once|repeat"`. `components/web/motion.html` declares origin, trigger and bounded order (0–4). Shared editorial entry uses 1400ms, 75px, 160ms stagger and `cubic-bezier(.16,1,.3,1)`.
+
+`load` enters on DOMContentLoaded, `once` enters once, and `repeat` rearms only after a full viewport exit associated with scrolling. Vertical reveals follow scroll direction; horizontal origins follow composition. The observer targets 25% of reachable area; very large elements and rapid scroll use a visible fallback. Keyboard/programmatic focus and anchors reveal immediately.
+
+A native pointer press pauses entry along its target path until activation or release, preventing a focus-triggered geometry jump from losing the click; cancellation, keyboard input, page hide and window blur release the hold.
+
+Locale commits replay only visible editorial targets, except focused or targeted content; theme updates do not replay entry. Avoid nested wrappers or motion on a component-owned transform.
 
 ---
 
@@ -94,7 +100,13 @@ Carregue os estilos e scripts compartilhados na ordem de `config/ui.json`. O con
 
 ### Contrato de entrada
 
-Use `data-motion="fade|reveal-up|reveal-left|reveal-right|scale-in|mask-line"` em wrappers dedicados e `data-scroll-trigger="load|once|repeat"`. `components/web/motion.html` declara origem, gatilho e ordem limitada (0–4). A entrada editorial compartilhada usa 1400ms, 75px, escalonamento de 160ms e `cubic-bezier(.16,1,.3,1)`. `load` entra em DOMContentLoaded, `once` entra uma vez e `repeat` rearma somente após saída completa da área visível associada à rolagem. Revelações verticais acompanham o sentido da rolagem; origens horizontais seguem a composição. O observador considera 25% da área alcançável, com alternativa visível para elementos muito grandes ou rolagem rápida. Foco e âncoras revelam imediatamente. Durante um pressionamento nativo, a entrada no caminho do alvo é pausada até a ativação ou soltura, evitando perda do clique por deslocamento; cancelamento, teclado, saída de página e perda de foco da janela liberam a pausa. Mudanças efetivas de idioma repetem somente os alvos editoriais visíveis, exceto conteúdo com foco ou alvo de âncora; mudanças de tema não repetem a entrada. Evite wrappers aninhados e movimento em transformações de responsabilidade de outro componente.
+Use `data-motion="fade|reveal-up|reveal-left|reveal-right|scale-in|mask-line"` em wrappers dedicados e `data-scroll-trigger="load|once|repeat"`. `components/web/motion.html` declara origem, gatilho e ordem limitada (0–4). A entrada editorial compartilhada usa 1400ms, 75px, escalonamento de 160ms e `cubic-bezier(.16,1,.3,1)`.
+
+`load` entra em DOMContentLoaded, `once` entra uma vez e `repeat` rearma somente após saída completa da área visível associada à rolagem. Revelações verticais acompanham o sentido da rolagem; origens horizontais seguem a composição. O observador considera 25% da área alcançável, com alternativa visível para elementos muito grandes ou rolagem rápida. Foco e âncoras revelam imediatamente.
+
+Durante um pressionamento nativo, a entrada no caminho do alvo é pausada até a ativação ou soltura, evitando perda do clique por deslocamento; cancelamento, teclado, saída de página e perda de foco da janela liberam a pausa.
+
+Mudanças efetivas de idioma repetem somente os alvos editoriais visíveis, exceto conteúdo com foco ou alvo de âncora; mudanças de tema não repetem a entrada. Evite contêineres de animação aninhados. Não anime transformações controladas por outro componente.
 
 ---
 
@@ -118,4 +130,4 @@ A rolagem suave global é uma primitiva nativa opcional por `data-ui-smooth-scro
 
 ### Visibilidade e validação
 
-`UI.motion.observeVisibility(element, listener)` mantém observador independente e retorna função de cancelamento; sem IntersectionObserver, informa visibilidade positiva. O retorno do movimento reduzido preserva conteúdo já visível e restaura repetição genuína por rolagem. Execute `python3 tests/test_motion.py` e as suítes integradas de relatório e shell com o navegador Chromium-compatible instalado (`UI_TEST_BROWSER`); aparência e desempenho finais são verificados nas páginas reais do build.
+`UI.motion.observeVisibility(element, listener)` mantém observador independente e retorna função de cancelamento; sem IntersectionObserver, informa visibilidade positiva. Ao desativar a preferência de movimento reduzido, preserve o conteúdo já visível; repita a entrada apenas após nova saída e entrada por rolagem. Execute `python3 tests/test_motion.py` e as suítes integradas de relatório e shell com o navegador compatível com Chromium instalado (`UI_TEST_BROWSER`); aparência e desempenho finais são verificados nas páginas reais do build.

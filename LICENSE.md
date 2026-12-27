@@ -82,7 +82,7 @@ Original content for which the author holds the necessary rights is licensed und
 
 | Repository | Included material, when original and appropriately owned |
 |---|---|
-| Design System | README prose, original technical and editorial prose, explanations, methodological explanations and documentation diagrams in `docs/`. |
+| Design System | README prose, original technical and editorial prose, explanations (including methodological explanations) and documentation diagrams in `docs/`. |
 | Data Science Portfolio | README prose, original notebook narrative/Markdown, case studies, methodological explanations, report narratives, diagrams and original visual content. |
 | Data Science Knowledge Base | README prose, original notebook narrative/Markdown, original explanatory material in PDFs in `reference_materials/` and `cheat_sheets/`, educational prose and diagrams. |
 
@@ -259,8 +259,8 @@ Technology and social artwork retains its respective third-party terms. The exis
 
 The current canonical library uses typographic compositions. Individual source links and original source hashes are retained in the prior revision catalog and authenticated local backup. The following notices document artwork used in earlier graphical badge compositions and remain applicable wherever that artwork is still distributed, including retained historical revisions. Current canonical technology badges contain text rather than embedded artwork. Source provenance is not a license.
 
-- Markdown Mark by Dustin Curtis: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), [author dedication](https://github.com/dcurtis/markdown-mark/blob/99572b4a4f71b4ea2b1186a30f440ff2fcf66d27/LICENSE). Original blob matches; Former EP graphical badge composition used rasterized artwork.
-- JavaScript Logo by Christopher Williams: MIT, [source license](https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/LICENSE). Original blob matches; Former EP graphical badge composition used rasterized artwork.
+- Markdown Mark by Dustin Curtis: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), [author dedication](https://github.com/dcurtis/markdown-mark/blob/99572b4a4f71b4ea2b1186a30f440ff2fcf66d27/LICENSE). Original blob matches; the former EP graphical badge composition used rasterized artwork.
+- JavaScript Logo by Christopher Williams: MIT, [source license](https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/LICENSE). Original blob matches; the former EP graphical badge composition used rasterized artwork.
 - HTML5 Logo by [W3C](https://www.w3.org/), [source and attribution guidance](https://www.w3.org/html/logo/faq.html), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Historical adaptation: rasterized and incorporated in the former graphical EP badge. Source recorded; exact upstream bytes not independently matched.
 - Devicon artwork: [MIT source notice](https://github.com/devicons/devicon/blob/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/LICENSE); Jupyter original matched. Other recorded Devicon sources have changed upstream or have not been matched. [Trademark terms](https://devicons.io/legal/) remain separate.
 - Simple Icons: [CC0 project license and icon-specific disclaimer](https://github.com/simple-icons/simple-icons/blob/801eaab5b70f4933137069397ebbd2ce5f9ad56e/DISCLAIMER.md). dlib original matches; individual rights remain pending.
@@ -331,7 +331,7 @@ Mixed materials retain the applicable terms for each part. Preserve the relevant
 
 ### Escopo do Licenciamento
 
-Esta licença consolida os termos aplicáveis aos três repositórios principais. As licenças aplicam-se exclusivamente aos materiais para os quais seus titulares detêm os direitos necessários; a publicação não amplia permissões, nem altera licenças de dados. As licenças MIT locais do Portfolio e da Knowledge Base acompanham o código distribuído independentemente. Os avisos e termos abaixo devem acompanhar as redistribuições pertinentes.
+Esta licença consolida os termos aplicáveis aos três repositórios principais. As licenças aplicam-se exclusivamente aos materiais para os quais seus titulares detêm os direitos necessários; a publicação não amplia permissões nem altera licenças de dados. As licenças MIT locais do Portfolio e da Knowledge Base acompanham o código distribuído independentemente. Os avisos e termos abaixo devem acompanhar as redistribuições pertinentes.
 
 | Material | Licença |
 | --- | --- |
@@ -360,9 +360,9 @@ Copyright © 2026 Eduardo Junior Pereira.
 
 O conteúdo autoral para o qual o autor detenha os direitos necessários é licenciado sob Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0). É permitido compartilhar e adaptar o material abrangido para fins não comerciais, com crédito adequado, link para a licença e indicação de alterações. Prevalece o texto jurídico oficial, não este resumo.
 
-| Repositório | Material abrangido, quando autoral e devidamente titularizado |
+| Repositório | Material abrangido, quando autoral e com os direitos necessários |
 |---|---|
-| Design System | Textos dos READMEs, textos técnicos e editoriais, explicações, explicações metodológicas e diagramas de documentação autorais em `docs/`. |
+| Design System | Textos dos READMEs, textos técnicos e editoriais, explicações (inclusive metodológicas) e diagramas de documentação autorais em `docs/`. |
 | Data Science Portfolio | Textos dos READMEs, narrativa e Markdown autorais dos notebooks, estudos de caso, explicações metodológicas, narrativas de relatórios, diagramas e conteúdo visual autoral. |
 | Data Science Knowledge Base | Textos dos READMEs, narrativa e Markdown autorais dos notebooks, materiais explicativos autorais em PDFs de `reference_materials/` e `cheat_sheets/`, textos didáticos e diagramas. |
 
