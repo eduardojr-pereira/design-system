@@ -1,10 +1,12 @@
 <a id="readme-top"></a>
 
-<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="./badges.pt-BR.md">Ler em português</a></p>
+<a id="english"></a>
 
 <div align="center">
 
 # EP Badge Library
+
+<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="#portugues">Ler em português</a></p>
 
 *Visual specifications, usage, provenance and maintenance of the shared badge library.*
 
@@ -12,8 +14,7 @@
 
 <div align="center">
 
-[Overview](#overview) · [Visual specification](#visual-specification) · [Usage and maintenance](#usage-and-maintenance) · [Catalog, sources and rights review](#catalog-sources-and-rights-review)  
-[Licensing and third-party attribution](#licensing-and-third-party-attribution) · [Website integration](#website-integration) · [Category rules](#category-rules)  
+[Overview](#overview) · [Visual specification](#visual-specification) · [Usage and maintenance](#usage-and-maintenance) · [Catalog, sources and rights review](#catalog-sources-and-rights-review) · [Licensing and third-party attribution](#licensing-and-third-party-attribution) · [Website integration](#website-integration) · [Category rules](#category-rules)
 
 </div>
 
@@ -56,17 +57,23 @@ The EP typographic compositions retain declared authorship; technology names bel
 <details>
 <summary><strong>Badge catalog and rights review</strong></summary>
 
-| ID | Colour | Category |
-|---|---|---|
-| `cc_by_4_0_data` | ![CC BY 4.0](../assets/badges/licenses/cc_by_4_0_data.svg) | licenses |
-| `cc_by_nc_4_0` | ![CC BY-NC 4.0](../assets/badges/licenses/cc_by_nc_4_0.svg) | licenses |
-| `cc_by_sa_4_0_data` | ![CC BY-SA 4.0](../assets/badges/licenses/cc_by_sa_4_0_data.svg) | licenses |
-| `mit` | ![MIT](../assets/badges/licenses/mit.svg) | licenses |
-| `issues_open` | ![Issues — Open](../assets/badges/contributions/issues_open.svg) | contributions |
-| `prs_welcome` | ![PRs — Welcome](../assets/badges/contributions/prs_welcome.svg) | contributions |
-| `codeql_enabled` | ![CodeQL — Enabled](../assets/badges/security/codeql_enabled.svg) | security |
-| `dependabot_enabled` | ![Dependabot — Enabled](../assets/badges/security/dependabot_enabled.svg) | security |
-| `private_reporting_enabled` | ![Private Reporting — Enabled](../assets/badges/security/private_reporting_enabled.svg) | security |
+**Licenses (`licenses`)**
+
+- `cc_by_4_0_data` — ![CC BY 4.0](../assets/badges/licenses/cc_by_4_0_data.svg)
+- `cc_by_nc_4_0` — ![CC BY-NC 4.0](../assets/badges/licenses/cc_by_nc_4_0.svg)
+- `cc_by_sa_4_0_data` — ![CC BY-SA 4.0](../assets/badges/licenses/cc_by_sa_4_0_data.svg)
+- `mit` — ![MIT](../assets/badges/licenses/mit.svg)
+
+**Contributions (`contributions`)**
+
+- `issues_open` — ![Issues — Open](../assets/badges/contributions/issues_open.svg)
+- `prs_welcome` — ![PRs — Welcome](../assets/badges/contributions/prs_welcome.svg)
+
+**Security (`security`)**
+
+- `codeql_enabled` — ![CodeQL — Enabled](../assets/badges/security/codeql_enabled.svg)
+- `dependabot_enabled` — ![Dependabot — Enabled](../assets/badges/security/dependabot_enabled.svg)
+- `private_reporting_enabled` — ![Private Reporting — Enabled](../assets/badges/security/private_reporting_enabled.svg)
 
 </details>
 
@@ -105,6 +112,8 @@ Source attribution does not constitute a grant of additional rights.
 
 ### Website integration
 
+The [badges.html](../components/web/badges.html) and [badges.css](../styles/badges.css) components use metadata from the [canonical catalog](../config/badges.json).
+
 The shared `badges(items)` macro renders licence images and their legal links; `method_badges(items)` renders informational text. The builder publishes only explicitly selected licence paths. Technology labels are text in the catalogue and report. Keep language bindings and legal destinations. Verify text fit and both themes before publication. Use only active license IDs in `report.badges` and their catalog paths in `report_badges`. Authorized SVG evidence is declared separately.
 
 ---
@@ -126,3 +135,142 @@ The shared `badges(items)` macro renders licence images and their legal links; `
 `technology_ids(ids)` validates and deduplicates textual IDs, preserving order. `active_entry(id)` resolves catalog metadata; only licence records have a path. Preserve distinct Apache Spark and PySpark IDs. The report resource allowlist rejects non-licence SVGs. Data licences do not imply a licence for authored code or content.
 
 Run `python tests/test_badges.py` for static geometry, contrast and browser controls; validate actual consumers before coordinated publication. Maintain SVG files directly; no generation during builds.
+
+---
+
+<a id="readme-top-pt-br"></a>
+
+<a id="portugues"></a>
+
+<div align="center">
+
+# Biblioteca de Badges EP
+
+<p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
+
+*Especificações visuais, uso, proveniência e manutenção da biblioteca compartilhada de badges.*
+
+</div>
+
+<div align="center">
+
+[Visão Geral](#overview-pt-br) · [Especificação visual](#visual-specification-pt-br) · [Uso e manutenção](#usage-and-maintenance-pt-br) · [Catálogo, fontes e revisão de direitos](#catalog-sources-and-rights-review-pt-br) · [Licenciamento e atribuição de terceiros](#licensing-and-third-party-attribution-pt-br) · [Integração ao site](#website-integration-pt-br) · [Regras de categorias](#category-rules-pt-br)
+
+</div>
+
+---
+
+<a id="overview-pt-br"></a>
+
+### Visão Geral
+
+A biblioteca contém nove SVGs estáticos: quatro de licenças, dois de contribuições e três de segurança. Tecnologias usam Markdown nativo ou rótulos textuais; status comprovados usam texto. Topics e Methods permanecem em HTML/CSS. A revisão de direitos de terceiros é independente da validação técnica.
+
+---
+
+<a id="visual-specification-pt-br"></a>
+
+### Especificação visual
+
+Os quatro SVGs de licenças usam 232 × 24 px, duas metades de 116 px, texto de 11 px e peso médio, raio de 3 px e borda neutra fina. A metade esquerda é branca com texto preto; a direita é preta com texto branco. O mesmo SVG atende aos dois temas.
+
+As badges de contribuições e segurança preservam a altura de 24 px, a fonte de 11 px, o peso médio e o raio de 3 px. A largura varia conforme o texto, com margem horizontal nominal de 12 px por lado. O segmento esquerdo é branco; o direito usa `#245B78` para contribuições e `#594568` para segurança.
+
+---
+
+<a id="usage-and-maintenance-pt-br"></a>
+
+### Uso e manutenção
+
+`config/badges.json` mantém IDs e rótulos textuais de tecnologias e os quatro registros de licenças. `tools/badge_catalog.py` deriva caminhos apenas para licenças. Preserve a ordem declarada. Use inline code acima da finalidade em blockquote nos READMEs individuais; separe a nota de dependências. Resultados de status são texto, não imagens. Reutilize os caminhos e destinos legais originais. Sem gerador ou variantes temáticas.
+
+As cinco badges institucionais são destinadas à documentação Markdown. Não integram o catálogo de relatórios nem sua lista de recursos permitidos. Use quebra natural de linha, sem espaços inseparáveis. O espaçamento visual de referência é de 8 px. As indicações de segurança representam configurações habilitadas, não ausência de vulnerabilidades.
+
+---
+
+<a id="catalog-sources-and-rights-review-pt-br"></a>
+
+### Catálogo, fontes e revisão de direitos
+
+As composições tipográficas EP preservam a autoria declarada; nomes de tecnologias pertencem a seus titulares. Veja [avisos de terceiros](../LICENSE.md#third-party-notices-pt-br).
+
+<details>
+<summary><strong>Catálogo de badges e revisão de direitos</strong></summary>
+
+**Licenças (`licenses`)**
+
+- `cc_by_4_0_data` — ![CC BY 4.0](../assets/badges/licenses/cc_by_4_0_data.svg)
+- `cc_by_nc_4_0` — ![CC BY-NC 4.0](../assets/badges/licenses/cc_by_nc_4_0.svg)
+- `cc_by_sa_4_0_data` — ![CC BY-SA 4.0](../assets/badges/licenses/cc_by_sa_4_0_data.svg)
+- `mit` — ![MIT](../assets/badges/licenses/mit.svg)
+
+**Contribuições (`contributions`)**
+
+- `issues_open` — ![Issues — Open](../assets/badges/contributions/issues_open.svg)
+- `prs_welcome` — ![PRs — Welcome](../assets/badges/contributions/prs_welcome.svg)
+
+**Segurança (`security`)**
+
+- `codeql_enabled` — ![CodeQL — Enabled](../assets/badges/security/codeql_enabled.svg)
+- `dependabot_enabled` — ![Dependabot — Enabled](../assets/badges/security/dependabot_enabled.svg)
+- `private_reporting_enabled` — ![Private Reporting — Enabled](../assets/badges/security/private_reporting_enabled.svg)
+
+</details>
+
+---
+
+<a id="licensing-and-third-party-attribution-pt-br"></a>
+
+### Licenciamento e atribuição de terceiros
+
+Nomes tecnológicos e marcas de terceiros pertencem a seus respectivos titulares. A identificação de tecnologias usa texto, sem badges gráficos. A identificação de tecnologias não implica endosso, patrocínio ou afiliação.
+
+Atribuição de artes de terceiros (não são dependências da geração tipográfica):
+
+- [Devicon](https://github.com/devicons/devicon/blob/master/LICENSE)
+  — MIT.
+- [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md)
+  — CC0 1.0, sujeito a restrições individuais de marcas.
+- [Markdown Mark](https://github.com/dcurtis/markdown-mark)
+  — CC0 1.0.
+- [HTML5 Logo](https://www.w3.org/html/logo/)
+  — CC BY 3.0, atribuído ao W3C.
+- Outras marcas de tecnologia mantêm seus respectivos direitos e termos.
+
+Licenças do repositório EP:
+
+- [Código — MIT](../LICENSE.md#mit-pt-br)
+- [Documentação autoral — CC BY-NC 4.0](../LICENSE.md#cc-by-nc-4-0-pt-br)
+- [Identidade visual EP](../LICENSE.md#brand-identity-pt-br)
+
+Artes de terceiros não são relicenciadas sob as licenças EP. A atribuição de origem não constitui concessão de direitos adicionais.
+
+---
+
+<a id="website-integration-pt-br"></a>
+
+### Integração ao site
+
+Os componentes [badges.html](../components/web/badges.html) e [badges.css](../styles/badges.css) utilizam os metadados do [catálogo canônico](../config/badges.json).
+
+O macro compartilhado `badges(items)` renderiza imagens de licenças e links legais; `method_badges(items)` renderiza texto informativo. O builder publica apenas caminhos de licenças explicitamente selecionados. Tecnologias são rótulos textuais no catálogo e nos relatórios. Preserve vinculações de idioma e destinos legais. Verifique encaixe do texto e ambos os temas antes de publicar. Use apenas IDs ativos de licença em `report.badges` e os respectivos caminhos do catálogo em `report_badges`. Declare evidências SVG autorizadas separadamente.
+
+---
+
+<a id="category-rules-pt-br"></a>
+
+### Regras de categorias
+
+| Categoria | Apresentação | SVGs |
+|---|---|---:|
+| Tecnologias | Texto, na ordem de IDs declarados | 0 |
+| Licenças | Links legais gráficos; escopo de código/conteúdo e dados | 4 |
+| Contribuições | Badges documentais | 2 |
+| Segurança | Badges documentais de configuração | 3 |
+| Status | Texto, somente resultados comprovados | 0 |
+| Topics | Links textuais | 0 |
+| Methods | Tags informativas HTML/CSS | 0 |
+
+`technology_ids(ids)` valida e deduplica IDs textuais preservando a ordem. `active_entry(id)` resolve metadados do catálogo; somente licenças possuem caminho. Preserve IDs distintos Apache Spark e PySpark. A lista de recursos do relatório rejeita SVGs que não sejam licenças. Licença de dados não implica licença de código ou conteúdo autoral.
+
+Execute `python tests/test_badges.py` para geometria, contraste e controles de navegador; valide consumidores antes da publicação coordenada. Mantenha os SVGs diretamente, sem geração durante o build.

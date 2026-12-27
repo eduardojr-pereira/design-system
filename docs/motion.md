@@ -1,10 +1,12 @@
 <a id="readme-top"></a>
 
-<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="./motion.pt-BR.md">Ler em português</a></p>
+<a id="english"></a>
 
 <div align="center">
 
 # Motion Library
+
+<p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="#portugues">Ler em português</a></p>
 
 *Shared entry animations, transitions and motion preferences.*
 
@@ -55,3 +57,65 @@ Global smooth scroll is an opt-in native primitive via `data-ui-smooth-scroll`. 
 ### Visibility and validation
 
 `UI.motion.observeVisibility(element, listener)` retains its independent observer and returns an unsubscribe function; without IntersectionObserver it reports visible. Returning from reduced motion preserves already visible content and restores genuine scroll repeat. Test with `python3 tests/test_motion.py` and the integrated report and shell suites using the installed Chromium-compatible browser (`UI_TEST_BROWSER`); final visual appearance and performance are verified on actual built pages.
+
+---
+
+<a id="readme-top-pt-br"></a>
+
+<a id="portugues"></a>
+
+<div align="center">
+
+# Biblioteca de Movimento
+
+<p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
+
+*Animações de entrada, transições e preferências de movimento compartilhadas.*
+
+</div>
+
+<div align="center">
+
+[Visão Geral](#overview-pt-br) · [Contrato de entrada](#entry-contract-pt-br) · [Movimento dos componentes](#component-motion-pt-br) · [Tempos de interação](#interaction-timing-pt-br) · [Visibilidade e validação](#validation-pt-br)
+
+</div>
+
+---
+
+<a id="overview-pt-br"></a>
+
+### Visão Geral
+
+Carregue os estilos e scripts compartilhados na ordem de `config/ui.json`. O controlador de entrada executa de forma síncrona no head; sem JavaScript ou IntersectionObserver, o conteúdo permanece visível. O Builder compartilhado fornece esses recursos.
+
+---
+
+<a id="entry-contract-pt-br"></a>
+
+### Contrato de entrada
+
+Use `data-motion="fade|reveal-up|reveal-left|reveal-right|scale-in|mask-line"` em wrappers dedicados e `data-scroll-trigger="load|once|repeat"`. `components/web/motion.html` declara origem, gatilho e ordem limitada (0–4). A entrada editorial compartilhada usa 1400ms, 75px, escalonamento de 160ms e `cubic-bezier(.16,1,.3,1)`. `load` entra em DOMContentLoaded, `once` entra uma vez e `repeat` rearma somente após saída completa da área visível associada à rolagem. Revelações verticais acompanham o sentido da rolagem; origens horizontais seguem a composição. O observador considera 25% da área alcançável, com alternativa visível para elementos muito grandes ou rolagem rápida. Foco e âncoras revelam imediatamente. Durante um pressionamento nativo, a entrada no caminho do alvo é pausada até a ativação ou soltura, evitando perda do clique por deslocamento; cancelamento, teclado, saída de página e perda de foco da janela liberam a pausa. Mudanças efetivas de idioma repetem somente os alvos editoriais visíveis, exceto conteúdo com foco ou alvo de âncora; mudanças de tema não repetem a entrada. Evite wrappers aninhados e movimento em transformações de responsabilidade de outro componente.
+
+---
+
+<a id="component-motion-pt-br"></a>
+
+### Movimento dos componentes
+
+O Hero da Landing usa máscaras por linha com atrasos de 0/160/320ms; a órbita e os detalhes inferiores seguem com 480/640ms. O ciclo independente de especialidades mantém estado e inscrição de visibilidade. Os títulos das seções legais usam máscaras sem deslocamento externo; o índice permanece estático. Títulos e grupos editoriais dos relatórios compartilham o controlador; wrappers Plotly editoriais usam entrada direcional repetível sem animar os pontos de montagem ou alterar os dados; evidências compactas acompanham seu componente. O Header permanece visível durante a rolagem, inclusive na área de leitura das páginas legais. Documento, Header e Footer compartilham a duração cromática existente de 200ms para transições de fundo, texto e borda; as atualizações de tema dos gráficos e recursos mantêm seus contratos existentes. About preserva disclosure nativo, geometria natural e seleção exclusiva, com 1100ms de transições coordenadas dos painéis e imagens e defasagem de 160ms do texto dentro dessa duração. Movimento reduzido desativa esses efeitos sem ocultar conteúdo.
+
+---
+
+<a id="interaction-timing-pt-br"></a>
+
+### Tempos de interação
+
+A rolagem suave global é uma primitiva nativa opcional por `data-ui-smooth-scroll`. Tempos protegidos: 450ms para link diagonal, 550ms para sublinhado e preenchimento radial, 420ms para navegação, 250ms para feedback, 20s para rótulo orbital e 3370ms para ciclo da seta. Tempos de slides, velocidades da marquee, vídeo CTA e interações Lottie pertencem aos respectivos componentes. Sem interceptação da rolagem ou efeitos editoriais continuamente vinculados a ela.
+
+---
+
+<a id="validation-pt-br"></a>
+
+### Visibilidade e validação
+
+`UI.motion.observeVisibility(element, listener)` mantém observador independente e retorna função de cancelamento; sem IntersectionObserver, informa visibilidade positiva. O retorno do movimento reduzido preserva conteúdo já visível e restaura repetição genuína por rolagem. Execute `python3 tests/test_motion.py` e as suítes integradas de relatório e shell com o navegador Chromium-compatible instalado (`UI_TEST_BROWSER`); aparência e desempenho finais são verificados nas páginas reais do build.

@@ -45,37 +45,8 @@ The institutional identity combines the EP logo, graphite and copper, Manrope an
 
 See the [identity and typography tokens](./styles/foundations.css).
 
-<details>
-<summary><strong>Animation Library</strong></summary>
-
-The library contains 13 identities and 13 JSON files registered in [config/ui.json](./config/ui.json). The table distinguishes applications and artwork available in the library.
-
-| Animation | Application |
-|---|---|
-| [Home](./assets/animations/lottie_home_graphite.json) | Home navigation |
-| [Award](./assets/animations/lottie_award_graphite.json) | Selected Projects |
-| [Projects](./assets/animations/lottie_projects_graphite.json) | All Projects |
-| [About](./assets/animations/lottie_about_graphite.json) | About Me |
-| [Gmail](./assets/animations/lottie_gmail_graphite.json) | Contact and social navigation |
-| [LinkedIn](./assets/animations/lottie_linkedin_graphite.json) | Social navigation |
-| [GitHub](./assets/animations/lottie_github_graphite.json) | Social navigation |
-| [Discord](./assets/animations/lottie_discord_graphite.json) | Social navigation |
-| [Knowledge](./assets/animations/lottie_knowledge_graphite.json) | Knowledge Base artwork in the library |
-| [Search-to-X](./assets/animations/lottie_search_to_x_graphite.json) | Search and disclosure controls |
-| [Checkbox](./assets/animations/lottie_checkbox_v1_orange.json) | Checkbox control artwork |
-| [Initials](./assets/animations/lottie_initials.json) | Institutional initials artwork |
-| [Hamburger](./assets/animations/lottie_hamburger_universal.json) | Header menu |
-
-**Colour variants:** one JSON per identity; ten use runtime graphite, white and copper recolouring. Checkbox, Initials and Hamburger are registered without theme recolouring. Authorship and provenance: [technical documentation](./docs/animations.md).
-
-</details>
-
-<details>
-<summary><strong>Badge Library</strong></summary>
-
-Nine static SVGs: four licence, two contribution and three security badges. Technologies and evidenced statuses use text. Reports use Topic text links and informational Method tags. Static SVG assets; no generator. [Documentation](./docs/badges.md).
-
-</details>
+- [Animation Library](./docs/animations.md#english)
+- [Badge Library](./docs/badges.md#english)
 
 ---
 
@@ -94,9 +65,9 @@ The documents describe the architecture, responsibilities and current contracts.
 
 | Component | Source | Responsibility |
 |---|---|---|
-| [Builder](./docs/builder.md) | [`builder.py`](./tools/builder.py) · [`resources.py`](./tools/resources.py) · [`routing.py`](./tools/routing.py) · [`base.html`](./templates/base.html) | Static composition, resources and routes. |
-| [Catalogue](./docs/catalog.md) | [`catalog.py`](./tools/catalog.py) · [`schemas/`](./schemas/) | Project registration and metadata. |
-| [Validation](./docs/validation.md) | [`validation.py`](./tools/validation.py) · [`check_schemas.py`](./tools/check_schemas.py) | Build contracts and schema validation. |
+| [Builder](./docs/builder.md#english) | [`builder.py`](./tools/builder.py) · [`resources.py`](./tools/resources.py) · [`routing.py`](./tools/routing.py) · [`base.html`](./templates/base.html) | Static composition, resources and routes. |
+| [Catalogue](./docs/catalog.md#english) | [`catalog.py`](./tools/catalog.py) · [`schemas/`](./schemas/) | Project registration and metadata. |
+| [Validation](./docs/validation.md#english) | [`validation.py`](./tools/validation.py) · [`check_schemas.py`](./tools/check_schemas.py) | Build contracts and schema validation. |
 
 </details>
 
@@ -105,13 +76,13 @@ The documents describe the architecture, responsibilities and current contracts.
 
 | Component | Source | Responsibility |
 |---|---|---|
-| [Layout](./docs/layout.md) | [`layout.css`](./styles/layout.css) | Responsive grid and containers. |
-| [Editorial](./docs/editorial.md) | [`editorial.html`](./components/web/editorial.html) · [`editorial.css`](./styles/editorial.css) | Typography, hierarchy and project introduction. |
-| [Buttons & Actions](./docs/buttons.md) | [`buttons.html`](./components/web/buttons.html) · [`buttons.css`](./styles/buttons.css) · [`buttons.js`](./scripts/buttons.js) | Action controls and localized notices. |
-| [Cards & Interactive](./docs/interactive.md) | [`interactive.html`](./components/web/interactive.html) · [`interactive.css`](./styles/interactive.css) · [`interactive.js`](./scripts/interactive.js) | Cards, filters and catalogue interaction. |
-| [Disclosure & Search](./docs/disclosure.md) | [`disclosure.html`](./components/web/disclosure.html) · [`disclosure.css`](./styles/disclosure.css) · [`links.css`](./styles/links.css) · [`disclosure.js`](./scripts/disclosure.js) | Reusable disclosure and search controls. |
-| [Navigation](./docs/navigation.md) | [`navigation.html`](./components/web/navigation.html) · [`links.css`](./styles/links.css) · [`navigation.js`](./scripts/navigation.js) | Links, menus and navigation states. |
-| [Header & Footer](./docs/shell.md) | [`header.html`](./components/web/header.html) · [`footer.html`](./components/web/footer.html) · [`header.css`](./styles/header.css) · [`footer.css`](./styles/footer.css) · [`navigation.js`](./scripts/navigation.js) | Shared shell, social navigation. |
+| [Layout](./docs/layout.md#english) | [`layout.css`](./styles/layout.css) | Responsive grid and containers. |
+| [Editorial](./docs/editorial.md#english) | [`editorial.html`](./components/web/editorial.html) · [`editorial.css`](./styles/editorial.css) | Typography, hierarchy and project introduction. |
+| [Buttons & Actions](./docs/buttons.md#english) | [`buttons.html`](./components/web/buttons.html) · [`buttons.css`](./styles/buttons.css) · [`buttons.js`](./scripts/buttons.js) | Action controls and localized notices. |
+| [Cards & Interactive](./docs/interactive.md#english) | [`interactive.html`](./components/web/interactive.html) · [`interactive.css`](./styles/interactive.css) · [`interactive.js`](./scripts/interactive.js) | Cards, filters and catalogue interaction. |
+| [Disclosure & Search](./docs/disclosure.md#english) | [`disclosure.html`](./components/web/disclosure.html) · [`disclosure.css`](./styles/disclosure.css) · [`links.css`](./styles/links.css) · [`disclosure.js`](./scripts/disclosure.js) | Reusable disclosure and search controls. |
+| [Navigation](./docs/navigation.md#english) | [`navigation.html`](./components/web/navigation.html) · [`links.css`](./styles/links.css) · [`navigation.js`](./scripts/navigation.js) | Links, menus and navigation states. |
+| [Header & Footer](./docs/shell.md#english) | [`header.html`](./components/web/header.html) · [`footer.html`](./components/web/footer.html) · [`header.css`](./styles/header.css) · [`footer.css`](./styles/footer.css) · [`navigation.js`](./scripts/navigation.js) | Shared shell, social navigation. |
 
 </details>
 
@@ -120,10 +91,8 @@ The documents describe the architecture, responsibilities and current contracts.
 
 | Component | Source | Responsibility |
 |---|---|---|
-| [Presentation](./docs/presentation.md) | [`presentation.py`](./tools/presentation.py) · [`ui.json`](./config/ui.json) · [`localization.html`](./components/web/localization.html) · [`theme.js`](./scripts/theme.js) · [`i18n.js`](./scripts/i18n.js) · [`assets.js`](./scripts/assets.js) | Shared theme, locale and resource services. |
-| [Motion](./docs/motion.md) | [`motion.html`](./components/web/motion.html) · [`motion.css`](./styles/motion.css) · [`scroll_trigger.js`](./scripts/scroll_trigger.js) | Transitions, entry animations and reduced motion. |
-| [Animated Icons](./docs/animations.md) | [`animated_icons.html`](./components/web/animated_icons.html) · [`animated_icons.css`](./styles/animated_icons.css) · [`animated_icons.js`](./scripts/animated_icons.js) · [`assets/animations/`](./assets/animations/) | Animated artwork and interactive states. |
-| [Badges](./docs/badges.md) | [`badges.html`](./components/web/badges.html) · [`badges.css`](./styles/badges.css) · [`badges.json`](./config/badges.json) | Textual technology metadata and graphical licence identification. |
+| [Presentation](./docs/presentation.md#english) | [`presentation.py`](./tools/presentation.py) · [`ui.json`](./config/ui.json) · [`localization.html`](./components/web/localization.html) · [`theme.js`](./scripts/theme.js) · [`i18n.js`](./scripts/i18n.js) · [`assets.js`](./scripts/assets.js) | Shared theme, locale and resource services. |
+| [Motion](./docs/motion.md#english) | [`motion.html`](./components/web/motion.html) · [`motion.css`](./styles/motion.css) · [`scroll_trigger.js`](./scripts/scroll_trigger.js) | Transitions, entry animations and reduced motion. |
 
 <a id="themes-and-internationalization"></a>
 
@@ -132,8 +101,8 @@ The documents describe the architecture, responsibilities and current contracts.
 - **Internationalization:** English and Brazilian Portuguese, via [i18n](./scripts/i18n.js) and [shared keys](./config/translations.json), with validated local translations.
 - **Localization:** text, accessible attributes, SVG and dynamic messages; translation preserves component state.
 - **Assets:** the [loader](./scripts/assets.js) resolves paths, variants and animations from the same version.
-- **Charts:** the [Plotly adapter](./docs/plotly.md) integrates theme and locale without changing analytical values.
-- **Technical contract:** [presentation services](./docs/presentation.md).
+- **Charts:** the [Plotly adapter](./docs/plotly.md#english) integrates theme and locale without changing analytical values.
+- **Technical contract:** [presentation services](./docs/presentation.md#english).
 
 </details>
 
@@ -142,10 +111,10 @@ The documents describe the architecture, responsibilities and current contracts.
 
 | Component | Source | Responsibility |
 |---|---|---|
-| [Analytical](./docs/analytical.md) | [`analytical.html`](./components/web/analytical.html) · [`analytical.css`](./styles/analytical.css) | Metrics, evidence compositions and tables. |
-| [Plotly](./docs/plotly.md) | [`plotly.html`](./components/web/plotly.html) · [`plotly.css`](./styles/plotly.css) · [`plotly.js`](./scripts/plotly.js) | Chart presentation and localization. |
-| [Report Content](./docs/report_content.md) | [`report_content.py`](./tools/report_content.py) · [`report.html`](./templates/report.html) · [`hero_projects.html`](./components/web/hero_projects.html) | Project-owned content and authorized evidence. |
-| [Report Sections](./docs/report_sections.md) | [`report_sections.html`](./components/web/report_sections.html) · [`report_sections.css`](./styles/report_sections.css) | Conclusions, outputs and references. |
+| [Analytical](./docs/analytical.md#english) | [`analytical.html`](./components/web/analytical.html) · [`analytical.css`](./styles/analytical.css) | Metrics, evidence compositions and tables. |
+| [Plotly](./docs/plotly.md#english) | [`plotly.html`](./components/web/plotly.html) · [`plotly.css`](./styles/plotly.css) · [`plotly.js`](./scripts/plotly.js) | Chart presentation and localization. |
+| [Report Content](./docs/report_content.md#english) | [`report_content.py`](./tools/report_content.py) · [`report.html`](./templates/report.html) · [`hero_projects.html`](./components/web/hero_projects.html) | Project-owned content and authorized evidence. |
+| [Report Sections](./docs/report_sections.md#english) | [`report_sections.html`](./components/web/report_sections.html) · [`report_sections.css`](./styles/report_sections.css) | Conclusions, outputs and references. |
 
 </details>
 
@@ -154,8 +123,8 @@ The documents describe the architecture, responsibilities and current contracts.
 
 | Component | Source | Responsibility |
 |---|---|---|
-| [Landing](./docs/landing.md) | [`landing.py`](./tools/landing.py) · [`landing.html`](./templates/landing.html) · [`landing_content.html`](./templates/landing_content.html) · [`landing.css`](./styles/landing.css) · [`landing.js`](./scripts/landing.js) | Institutional page composition. |
-| [Contact Service](./docs/contact.md) | [`contact.js`](./scripts/contact.js) · [`services/contact/`](./services/contact/) | Form validation, abuse prevention and authenticated message delivery. |
+| [Landing](./docs/landing.md#english) | [`landing.py`](./tools/landing.py) · [`landing.html`](./templates/landing.html) · [`landing_content.html`](./templates/landing_content.html) · [`landing.css`](./styles/landing.css) · [`landing.js`](./scripts/landing.js) | Institutional page composition. |
+| [Contact Service](./docs/contact.md#english) | [`contact.js`](./scripts/contact.js) · [`services/contact/`](./services/contact/) | Form validation, abuse prevention and authenticated message delivery. |
 
 </details>
 
@@ -285,45 +254,26 @@ design-system/
 │   └── ui.json
 ├── docs/
 │   ├── analytical.md
-│   ├── analytical.pt-BR.md
 │   ├── animations.md
-│   ├── animations.pt-BR.md
 │   ├── badges.md
-│   ├── badges.pt-BR.md
 │   ├── builder.md
 │   ├── builder.pt-BR.md
 │   ├── buttons.md
-│   ├── buttons.pt-BR.md
 │   ├── catalog.md
-│   ├── catalog.pt-BR.md
 │   ├── contact.md
-│   ├── contact.pt-BR.md
 │   ├── disclosure.md
-│   ├── disclosure.pt-BR.md
 │   ├── editorial.md
-│   ├── editorial.pt-BR.md
 │   ├── interactive.md
-│   ├── interactive.pt-BR.md
 │   ├── landing.md
-│   ├── landing.pt-BR.md
 │   ├── layout.md
-│   ├── layout.pt-BR.md
 │   ├── motion.md
-│   ├── motion.pt-BR.md
 │   ├── navigation.md
-│   ├── navigation.pt-BR.md
 │   ├── plotly.md
-│   ├── plotly.pt-BR.md
 │   ├── presentation.md
-│   ├── presentation.pt-BR.md
 │   ├── report_content.md
-│   ├── report_content.pt-BR.md
 │   ├── report_sections.md
-│   ├── report_sections.pt-BR.md
 │   ├── shell.md
-│   ├── shell.pt-BR.md
-│   ├── validation.md
-│   └── validation.pt-BR.md
+│   └── validation.md
 ├── schemas/
 │   ├── project.schema.json
 │   ├── project_translations.schema.json
@@ -419,7 +369,7 @@ design-system/
 - `assets/` — Visual identity resources and fonts.
 - `components/` — Canonical Jinja macros.
 - `config/` — Institutional data, catalogues and dependency order.
-- Project registry and per-project metadata: see [catalog contract](./docs/catalog.md). Build-time Python dependencies are pinned in [`requirements.txt`](./requirements.txt); institutional validation dependencies are declared in [`.github/validation/requirements.txt`](./.github/validation/requirements.txt); analytical dependencies remain project-owned.
+- Project registry and per-project metadata: see [catalog contract](./docs/catalog.md#english). Build-time Python dependencies are pinned in [`requirements.txt`](./requirements.txt); institutional validation dependencies are declared in [`.github/validation/requirements.txt`](./.github/validation/requirements.txt); analytical dependencies remain project-owned.
 - `docs/` — Bilingual technical contracts and the analytical palette preview.
 - `scripts/` and `styles/` — Shared behavior and presentation.
 - `schemas/` — JSON contracts for catalogs, project metadata, translations, charts and site plans.
@@ -433,16 +383,7 @@ design-system/
 
 ### Usage and Integration
 
-- **LinkedIn Profile:** [assets/linkedin_profile/](./assets/linkedin_profile/) contains the profile banner (`banner_linkedin_1584x396.png`), profile photo (`perfil_gray.png`) and featured-item thumbnails (`thumb_ds_portfolio.png`, `thumb_github.png`, `thumb_knowledge_base.png`). These files serve LinkedIn, an external consumer independent of the builder.
-- **Open Graph:** [assets/open_graph/](./assets/open_graph/) centralizes original EP social-sharing artwork with provenance documented in the manifest. The mandatory image format is optimized JPEG at 1200 × 630 px (1.91:1), preferably below 300 KB, named `og_<identifier>.jpg`. The existing `config/brand.json` associates project registry paths with their covers; unassigned projects use the institutional fallback. Project titles and descriptions come from `project.json`. Complete-site builds validate dimensions, provenance hashes and absolute sharing URLs. Sharing metadata is rendered in English. Provenance is recorded in [media_provenance.json](./assets/media_provenance.json).
-- **Versioning:** use immutable Git references or checkouts for builds and snapshots. Documentation references to continuously maintained shared resources may follow `main`. [brand.json](./config/brand.json) defines `asset_root` relative to the consumed version.
-- **Components:** Jinja macros in [components/web/](./components/web/) use HTML autoescaping.
-- **Presentation:** [`presentation.py`](./tools/presentation.py) prepares the Jinja environment, messages and resources in the order declared in [config/ui.json](./config/ui.json).
-- **Build and distribution:** the [canonical builder](./docs/builder.md) composes declared pages and resolves resources from the same version, including the Landing and the registered project reports.
-- **Project integration:** follow the [catalogue contract](./docs/catalog.md) and keep data, analysis and project-specific content in the consumer.
-- **Contact service:** the [contact service documentation](./docs/contact.md) describes the serverless architecture, security controls, configuration, deployment and maintenance. External services are deployed independently of the builder.
-- **Continuous integration:** [ci.yml](./.github/workflows/ci.yml) runs the canonical suite on manual dispatch, push and pull requests targeting `main`, with an immutable Portfolio revision; it does not deploy.
-- **Publication:** check consumers before renaming assets; local generation does not publish changes.
+Consumers retain project-specific data, analyses and content. Consult the [builder contract](./docs/builder.md#immutable-consumption), [project catalog](./docs/catalog.md#english), [presentation services](./docs/presentation.md#english), [profile and sharing assets](./docs/presentation.md#profile-and-sharing-assets) and [contact service integration](./docs/contact.md#english). The [validation guide](./docs/validation.md#integrated-validation-and-release-gates) describes setup and release gates. Check consumers before renaming resources; local generation does not publish changes.
 
 ---
 

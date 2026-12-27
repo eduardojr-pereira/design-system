@@ -109,7 +109,7 @@ Follow the recommended structures above when writing the respective descriptions
 
 Maintain the organization of components and consistency between English and Brazilian Portuguese versions. Preserve established public routes, anchors, contracts and precise technical terminology.
 
-Extend the responsible modules and their tests before introducing parallel implementations. Keep reusable design tokens, assets, components and localized messages in their canonical locations. Keep technical details in the relevant guide; use the [validation guide](./docs/validation.md) for shared checks.
+Extend the responsible modules and their tests before introducing parallel implementations. Keep reusable design tokens, assets, components and localized messages in their canonical locations. Keep technical details in the relevant guide; use the [validation guide](./docs/validation.md#english) for shared checks.
 
 Identify the checks actually performed, their results and any limitations in the pull request. Distinguish structural checks from browser acceptance and scientific validation owned by consumer projects.
 
@@ -185,7 +185,7 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Para validação, utilize um ambiente separado e siga o [guia de validação integrada](./docs/validation.pt-BR.md#integrated-validation-and-release-gates). Ele documenta as versões de referência do Python e Node.js, a configuração do Chromium, a revisão fixada do Portfolio, o build isolado e os pontos de entrada da regressão. Siga o [workflow de CI](./.github/workflows/ci.yml) para o gate completo; a instalação exclusiva do ambiente de build não comprova a validação.
+Para validação, utilize um ambiente separado e siga o [guia de validação integrada](./docs/validation.md#integrated-validation-and-release-gates-pt-br). Ele documenta as versões de referência do Python e Node.js, a configuração do Chromium, a revisão fixada do Portfolio, o build isolado e os pontos de entrada da regressão. Siga o [workflow de CI](./.github/workflows/ci.yml) para o gate completo; a instalação exclusiva do ambiente de build não comprova a validação.
 
 ---
 
@@ -244,7 +244,7 @@ Utilize as estruturas recomendadas acima no corpo das respectivas contribuiçõe
 
 Mantenha a organização dos componentes e a consistência entre as versões em inglês e português brasileiro. Preserve rotas públicas, âncoras, contratos estabelecidos e a precisão da terminologia técnica.
 
-Amplie os módulos responsáveis e seus testes antes de introduzir implementações paralelas. Mantenha tokens de design, ativos, componentes reutilizáveis e mensagens localizadas em seus locais canônicos. Mantenha os detalhes técnicos no guia correspondente; utilize o [guia de validação](./docs/validation.pt-BR.md) para as verificações compartilhadas.
+Amplie os módulos responsáveis e seus testes antes de introduzir implementações paralelas. Mantenha tokens de design, ativos, componentes reutilizáveis e mensagens localizadas em seus locais canônicos. Mantenha os detalhes técnicos no guia correspondente; utilize o [guia de validação](./docs/validation.md#portugues) para as verificações compartilhadas.
 
 Identifique no pull request as verificações efetivamente executadas, seus resultados e limitações. Diferencie as verificações estruturais da homologação em navegador e da validação científica de responsabilidade dos projetos consumidores.
 
@@ -264,4 +264,4 @@ As regras do `.gitignore` não se aplicam a arquivos já rastreados pelo Git, qu
 > [!CAUTION]
 > A presença de um arquivo no repositório não comprova que sua publicação esteja autorizada.
 
-Consulte as [licenças aplicáveis](./LICENSE.md#portugues), o [guia de validação](./docs/validation.pt-BR.md#integrated-validation-and-release-gates) e a [Política de Segurança](./SECURITY.md#portugues).
+Consulte as [licenças aplicáveis](./LICENSE.md#portugues), o [guia de validação](./docs/validation.md#integrated-validation-and-release-gates-pt-br) e a [Política de Segurança](./SECURITY.md#portugues).
