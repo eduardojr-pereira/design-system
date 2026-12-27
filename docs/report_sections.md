@@ -12,12 +12,6 @@
 
 </div>
 
-<div align="center">
-
-[Generic content slot](#generic-content-slot) · [Conclusion and reusable disclosure](#conclusion-and-reusable-disclosure) · [Evidence downloads](#evidence-downloads) · [References](#references) · [Verification](#verification)
-
-</div>
-
 ---
 
 Load resources from `config/ui.json` in canonical order; use `tools/presentation.py` for shared and content message references. No report-specific preference, dictionary, or page builder is required. Every project-specific visible string must be a `message('content.…')` reference except invariant evidence (filenames, format identifiers, source data). Technical text/CSV values are displayed as authored, not machine-translated. Do not bind translation text to a parent containing controls or child markup.
@@ -87,12 +81,6 @@ Run `python tests/test_report_sections.py` and `python tests/test_interactive.py
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
 *Seções reutilizáveis de relatório, conclusões, referências e navegação de evidências.*
-
-</div>
-
-<div align="center">
-
-[Slot de conteúdo genérico](#generic-content-slot-pt-br) · [Conclusão e expansíveis reutilizáveis](#conclusion-and-reusable-disclosure-pt-br) · [Downloads de evidências](#evidence-downloads-pt-br) · [Referências](#references-pt-br) · [Verificação](#verification-pt-br)
 
 </div>
 

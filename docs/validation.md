@@ -8,13 +8,7 @@
 
 <p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="#portugues">Ler em português</a></p>
 
-*Shared structural checks, schema validation and build-time contracts.*
-
-</div>
-
-<div align="center">
-
-[Overview](#overview) · [Integrated validation and release gates](#integrated-validation-and-release-gates)
+*Common validation contracts and integrated build verification.*
 
 </div>
 
@@ -22,7 +16,7 @@
 
 <a id="overview"></a>
 
-### Overview
+### Validation API
 
 `tools/validation.py` provides the shared build-time validation contract. It uses only the Python standard library and has no dependency on the catalog, presentation, resources or builder modules.
 
@@ -108,13 +102,7 @@ Keep changes proportional: extend existing owners and tests before introducing n
 
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
-*Verificações estruturais compartilhadas, validação de schemas e contratos de build.*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview-pt-br) · [Gates de validação integrada e liberação](#integrated-validation-and-release-gates-pt-br)
+*Contratos comuns de validação e verificação integrada do build.*
 
 </div>
 
@@ -122,7 +110,7 @@ Keep changes proportional: extend existing owners and tests before introducing n
 
 <a id="overview-pt-br"></a>
 
-### Visão Geral
+### API de validação
 
 `tools/validation.py` fornece o contrato compartilhado de validação durante o build. Utiliza apenas a biblioteca padrão do Python e não depende dos módulos de catálogo, apresentação, recursos ou builder.
 

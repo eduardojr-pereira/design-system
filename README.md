@@ -6,21 +6,13 @@
 
 <p align="center"><a href="./README.pt-BR.md">Ler em português</a></p>
 
-*Visual identity, shared components and presentation infrastructure for the EP ecosystem.*
+*Canonical design tokens, shared components and build tools for the Portfolio and Knowledge Base.*
 
 </div>
 
 ---
 
 <a id="overview"></a>
-
-### Overview
-
-Design System is the canonical source of design tokens, visual identity, UI components and build tools for the Portfolio and Knowledge Base. It centralizes typography, themes, localization and presentation assets for the website, reports and Markdown documentation.
-
-Keep project-specific data, analysis and content in consuming repositories. Reuse the shared components instead of maintaining local copies.
-
----
 
 <a id="visual-identity"></a>
 
@@ -47,6 +39,8 @@ See the [identity and typography tokens](./styles/foundations.css).
 <a id="themes-and-internationalization"></a>
 
 ### Technical Documentation
+
+Keep project-specific data, analysis and content in consuming repositories. Reuse the shared components instead of maintaining local copies.
 
 Use these guides to integrate components and validate their contracts.
 

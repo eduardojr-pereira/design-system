@@ -12,12 +12,6 @@
 
 </div>
 
-<div align="center">
-
-[Architecture and responsibilities](#architecture-and-responsibilities) · [Configuration and deployment](#configuration-and-deployment) · [Security and limits](#security-and-limits) · [Privacy and operations](#privacy-and-operations) · [Testing and release](#testing-and-release) · [References](#references)
-
-</div>
-
 ---
 
 <a id="architecture-and-responsibilities"></a>
@@ -167,12 +161,6 @@ Run the canonical suite with `python -B tests/support.py --contact-site PATH_TO_
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
 *Arquitetura, segurança, implantação e manutenção.*
-
-</div>
-
-<div align="center">
-
-[Arquitetura e responsabilidades](#architecture-and-responsibilities-pt-br) · [Configuração e implantação](#configuration-and-deployment-pt-br) · [Segurança e limites](#security-and-limits-pt-br) · [Privacidade e operação](#privacy-and-operations-pt-br) · [Testes e liberação](#testing-and-release-pt-br) · [Referências](#references-pt-br)
 
 </div>
 

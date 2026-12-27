@@ -8,13 +8,7 @@
 
 <p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="#portugues">Ler em português</a></p>
 
-*Visual specifications, usage, provenance and maintenance of the shared badge library.*
-
-</div>
-
-<div align="center">
-
-[Overview](#overview) · [Visual specification](#visual-specification) · [Usage and maintenance](#usage-and-maintenance) · [Catalog, sources and rights review](#catalog-sources-and-rights-review) · [Licensing and third-party attribution](#licensing-and-third-party-attribution) · [Website integration](#website-integration) · [Category rules](#category-rules)
+*Visual standards, maintenance and licensing of shared badges.*
 
 </div>
 
@@ -22,15 +16,11 @@
 
 <a id="overview"></a>
 
-### Overview
-
-The library contains nine static SVGs: four licence, two contribution and three security badges. Use native Markdown or text labels for technologies. Report evidence-backed status results as text. Topics and Methods remain HTML/CSS. Third-party rights review is separate from technical validation.
-
----
-
 <a id="visual-specification"></a>
 
 ### Visual specification
+
+The library contains nine static SVGs: four licence, two contribution and three security badges.
 
 All four licence SVGs use 232 × 24 px, two equal 116 px panels, 11 px medium text, 3 px corner radius, and a thin neutral border. The left panel is white with black text; the right panel is black with white text. The same SVG is used in both themes.
 
@@ -42,7 +32,7 @@ Contribution and security badges retain the 24 px height, 11 px medium text and 
 
 ### Usage and maintenance
 
-`config/badges.json` retains text-only technology IDs and labels and the four licence records. `tools/badge_catalog.py` derives paths only for licences. Keep the declared order. Use inline code above the purpose in a blockquote in individual READMEs; place the dependency note separately. Status results are text, not images. Reuse the original licence paths and legal destinations. No generator or theme variants.
+`config/badges.json` retains text-only technology IDs and labels and the four licence records. `tools/badge_catalog.py` derives paths only for licences. Keep the declared order. Use inline code above the purpose in a blockquote in individual READMEs; place the dependency note separately. Use native Markdown or text labels for technologies. Report evidence-backed status results as text, not images. Topics and Methods remain HTML/CSS. Reuse the original licence paths and legal destinations. No generator or theme variants.
 
 The five institutional badges are intended for Markdown documentation. They are excluded from the report catalog and resource allowlist. Use natural line wrapping without non-breaking spaces. The reference visual gap is 8 px. Security labels indicate enabled settings, not the absence of vulnerabilities.
 
@@ -52,7 +42,7 @@ The five institutional badges are intended for Markdown documentation. They are 
 
 ### Catalog, sources and rights review
 
-The EP typographic compositions retain declared authorship; technology names belong to their respective owners. See [third-party notices](../LICENSE.md#third-party-notices).
+The EP typographic compositions retain declared authorship. Third-party rights review is separate from technical validation. See [third-party notices](../LICENSE.md#third-party-notices).
 
 <details>
 <summary><strong>Badge catalog and rights review</strong></summary>
@@ -114,7 +104,7 @@ Source attribution does not constitute a grant of additional rights.
 
 The [badges.html](../components/web/badges.html) and [badges.css](../styles/badges.css) components use metadata from the [canonical catalog](../config/badges.json).
 
-The shared `badges(items)` macro renders licence images and their legal links; `method_badges(items)` renders informational text. The builder publishes only explicitly selected licence paths. Technology labels are text in the catalogue and report. Keep language bindings and legal destinations. Verify text fit and both themes before publication. Use only active license IDs in `report.badges` and their catalog paths in `report_badges`. Authorized SVG evidence is declared separately.
+The shared `badges(items)` macro renders licence images and their legal links; `method_badges(items)` renders informational text. The builder publishes only explicitly selected licence paths. Technology labels are text in reports and non-editorial cards; editorial Landing cards omit graphical badges while retaining searchable technology labels. Keep language bindings and legal destinations. Verify text fit and both themes before publication. Use only active license IDs in `report.badges` and their catalog paths in `report_badges`. Authorized SVG evidence is declared separately.
 
 ---
 
@@ -148,13 +138,7 @@ Run `python tests/test_badges.py` for static geometry, contrast and browser cont
 
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
-*Especificações visuais, uso, proveniência e manutenção da biblioteca compartilhada de badges.*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview-pt-br) · [Especificação visual](#visual-specification-pt-br) · [Uso e manutenção](#usage-and-maintenance-pt-br) · [Catálogo, fontes e revisão de direitos](#catalog-sources-and-rights-review-pt-br) · [Licenciamento e atribuição de terceiros](#licensing-and-third-party-attribution-pt-br) · [Integração ao site](#website-integration-pt-br) · [Regras de categorias](#category-rules-pt-br)
+*Padrões visuais, manutenção e licenciamento dos badges compartilhados.*
 
 </div>
 
@@ -162,15 +146,11 @@ Run `python tests/test_badges.py` for static geometry, contrast and browser cont
 
 <a id="overview-pt-br"></a>
 
-### Visão Geral
-
-A biblioteca contém nove SVGs estáticos: quatro de licenças, dois de contribuições e três de segurança. Use Markdown nativo ou rótulos textuais para tecnologias. Apresente resultados de status comprovados como texto. Topics e Methods permanecem em HTML/CSS. A revisão de direitos de terceiros é independente da validação técnica.
-
----
-
 <a id="visual-specification-pt-br"></a>
 
 ### Especificação visual
+
+A biblioteca contém nove SVGs estáticos: quatro de licenças, dois de contribuições e três de segurança.
 
 Os quatro SVGs de licenças usam 232 × 24 px, duas metades de 116 px, texto de 11 px e peso médio, raio de 3 px e borda neutra fina. A metade esquerda é branca com texto preto; a direita é preta com texto branco. O mesmo SVG atende aos dois temas.
 
@@ -182,7 +162,7 @@ As badges de contribuições e segurança preservam a altura de 24 px, a fonte d
 
 ### Uso e manutenção
 
-`config/badges.json` mantém IDs e rótulos textuais de tecnologias e os quatro registros de licenças. `tools/badge_catalog.py` deriva caminhos apenas para licenças. Preserve a ordem declarada. Use inline code acima da finalidade em blockquote nos READMEs individuais; separe a nota de dependências. Resultados de status são texto, não imagens. Reutilize os caminhos e destinos legais originais. Sem gerador ou variantes temáticas.
+`config/badges.json` mantém IDs e rótulos textuais de tecnologias e os quatro registros de licenças. `tools/badge_catalog.py` deriva caminhos apenas para licenças. Preserve a ordem declarada. Use inline code acima da finalidade em blockquote nos READMEs individuais; separe a nota de dependências. Use Markdown nativo ou rótulos textuais para tecnologias. Apresente resultados de status comprovados como texto, não como imagens. Topics e Methods permanecem em HTML/CSS. Reutilize os caminhos e destinos legais originais. Sem gerador ou variantes temáticas.
 
 As cinco badges institucionais são destinadas à documentação Markdown. Não integram o catálogo de relatórios nem sua lista de recursos permitidos. Use quebra natural de linha, sem espaços inseparáveis. O espaçamento visual de referência é de 8 px. As indicações de segurança representam configurações habilitadas, não ausência de vulnerabilidades.
 
@@ -192,7 +172,7 @@ As cinco badges institucionais são destinadas à documentação Markdown. Não 
 
 ### Catálogo, fontes e revisão de direitos
 
-As composições tipográficas EP preservam a autoria declarada; nomes de tecnologias pertencem a seus titulares. Veja [avisos de terceiros](../LICENSE.md#third-party-notices-pt-br).
+As composições tipográficas EP preservam a autoria declarada. A revisão de direitos de terceiros é independente da validação técnica. Veja [avisos de terceiros](../LICENSE.md#third-party-notices-pt-br).
 
 <details>
 <summary><strong>Catálogo de badges e revisão de direitos</strong></summary>
@@ -253,7 +233,7 @@ Artes de terceiros não são relicenciadas sob as licenças EP. A atribuição d
 
 Os componentes [badges.html](../components/web/badges.html) e [badges.css](../styles/badges.css) utilizam os metadados do [catálogo canônico](../config/badges.json).
 
-A macro compartilhada `badges(items)` renderiza imagens de licenças e links legais; `method_badges(items)` renderiza texto informativo. O builder publica apenas caminhos de licenças explicitamente selecionados. Tecnologias são rótulos textuais no catálogo e nos relatórios. Preserve vinculações de idioma e destinos legais. Verifique se o texto cabe no componente e teste os dois temas antes de publicar. Use apenas IDs ativos de licença em `report.badges` e os respectivos caminhos do catálogo em `report_badges`. Declare evidências SVG autorizadas separadamente.
+A macro compartilhada `badges(items)` renderiza imagens de licenças e links legais; `method_badges(items)` renderiza texto informativo. O builder publica apenas caminhos de licenças explicitamente selecionados. Tecnologias aparecem como texto nos relatórios e nos cards não editoriais; os cards editoriais da Landing omitem badges gráficos, preservando os rótulos pesquisáveis das tecnologias. Preserve vinculações de idioma e destinos legais. Verifique se o texto cabe no componente e teste os dois temas antes de publicar. Use apenas IDs ativos de licença em `report.badges` e os respectivos caminhos do catálogo em `report_badges`. Declare evidências SVG autorizadas separadamente.
 
 ---
 

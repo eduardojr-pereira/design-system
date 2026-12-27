@@ -6,21 +6,13 @@
 
 <p align="center"><a href="./README.md">Read in English</a></p>
 
-*Identidade visual, componentes compartilhados e infraestrutura de apresentação para o ecossistema EP.*
+*Fonte canônica de tokens de design, componentes compartilhados e ferramentas de build para o Portfolio e a Knowledge Base.*
 
 </div>
 
 ---
 
 <a id="overview"></a>
-
-### Visão Geral
-
-O Design System é a fonte canônica dos tokens de design, da identidade visual, dos componentes de interface e das ferramentas de construção usados pelo Portfolio e pela Knowledge Base. Centraliza tipografia, temas, localização e recursos de apresentação para o site, os relatórios e a documentação em Markdown.
-
-Mantenha os dados, as análises e os conteúdos específicos nos projetos consumidores. Reutilize os componentes deste repositório em vez de manter cópias locais.
-
----
 
 <a id="visual-identity"></a>
 
@@ -47,6 +39,8 @@ Consulte os [tokens de identidade e tipografia](./styles/foundations.css).
 <a id="themes-and-internationalization"></a>
 
 ### Documentação Técnica
+
+Mantenha os dados, as análises e os conteúdos específicos nos projetos consumidores. Reutilize os componentes deste repositório em vez de manter cópias locais.
 
 Consulte os guias para integrar componentes e validar seus contratos.
 

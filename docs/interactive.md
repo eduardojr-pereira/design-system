@@ -8,13 +8,7 @@
 
 <p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="#portugues">Ler em português</a></p>
 
-*Project cards, catalog interactions and consumer integration.*
-
-</div>
-
-<div align="center">
-
-[Overview](#overview) · [Contracts](#contracts) · [Verification](#verification)
+*Project cards, catalog interactions and interactive evidence components.*
 
 </div>
 
@@ -22,15 +16,11 @@
 
 <a id="overview"></a>
 
-### Overview
-
-Load assets in the order declared in `config/ui.json`. Import `components/web/interactive.html` using the canonical Jinja environment with HTML autoescaping enabled. Use the [builder](builder.md#english) to compose pages.
-
----
-
 <a id="contracts"></a>
 
 ### Contracts
+
+Load assets in the order declared in `config/ui.json`. Import `components/web/interactive.html` using the canonical Jinja environment with HTML autoescaping enabled. Use the [builder](builder.md#english) to compose pages.
 
 - Graphical license badges are rendered by the shared [badge library](badges.md#english).
 - `project_card(project, section_motion=false, order=0, editorial=false)` accepts localized `title`, `subtitle`, original `description` and optional `search_title` for indexing, `collection`, `collection_label`, `areas`, `topics`, `domains`, `badges`, optional `search`, and `links`. Only the primary report link is rendered; original metadata and Areas remain searchable. The subtitle falls back to the description for older consumers. The opt-in `editorial` variant used by the Landing catalog omits rendered badges (labels stay indexed), uses upright uppercase eyebrow text without changing its canonical size or dot, and aligns the primary link to the right. The default variant and featured carousel display technology labels as text.
@@ -70,13 +60,7 @@ Hover-only styles use the primary input capability marker provided by navigation
 
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
-*Cards de projetos, interações do catálogo e integração dos consumidores.*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview-pt-br) · [Contratos](#contracts-pt-br) · [Verificação](#verification-pt-br)
+*Cards de projetos, interações do catálogo e componentes interativos de evidências.*
 
 </div>
 
@@ -84,15 +68,11 @@ Hover-only styles use the primary input capability marker provided by navigation
 
 <a id="overview-pt-br"></a>
 
-### Visão Geral
-
-Carregue os recursos na ordem de `config/ui.json`. Importe `components/web/interactive.html` no ambiente canônico do Jinja, com escape automático de HTML. Use o [builder](builder.md#portugues) para compor páginas.
-
----
-
 <a id="contracts-pt-br"></a>
 
 ### Contratos
+
+Carregue os recursos na ordem de `config/ui.json`. Importe `components/web/interactive.html` no ambiente canônico do Jinja, com escape automático de HTML. Use o [builder](builder.md#portugues) para compor páginas.
 
 - Badges gráficos de licença são renderizados pela [biblioteca de badges](badges.md#portugues) compartilhada.
 - `project_card(project, section_motion=false, order=0, editorial=false)` aceita `title`, `subtitle`, `description` original e `search_title` opcional para indexação, `collection`, `collection_label`, `areas`, `topics`, `domains`, `badges`, `search` opcional e `links`. O card renderiza apenas o link primário do relatório. A busca continua usando os metadados originais e Areas. O subtítulo usa a descrição como fallback para consumidores anteriores.

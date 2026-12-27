@@ -8,13 +8,7 @@
 
 <p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="#portugues">Ler em português</a></p>
 
-*Shared editorial hierarchy, typography and project introduction composition.*
-
-</div>
-
-<div align="center">
-
-[Overview](#overview) · [Usage](#usage) · [Verification](#verification) · [Approved editorial hierarchy](#approved-editorial-hierarchy) · [Project introduction composition](#project-introduction-composition)
+*Shared components for editorial hierarchy and project introductions.*
 
 </div>
 
@@ -22,15 +16,11 @@
 
 <a id="overview"></a>
 
-### Overview
-
-`components/web/editorial.html` owns the shared section heading, category eyebrow, project title/subtitle/description and minor heading. `styles/editorial.css` owns their typography and report introduction geometry. `styles/motion.css` owns the section entry timings. All components use the canonical theme tokens and localization bindings. No page-specific theme, translation controller or script is introduced.
-
----
-
 <a id="usage"></a>
 
 ### Usage
+
+`components/web/editorial.html` owns the shared section heading, category eyebrow, project title/subtitle/description and minor heading. `styles/editorial.css` owns their typography and report introduction geometry. `styles/motion.css` owns the section entry timings. All components use the canonical theme tokens and localization bindings. No page-specific theme, translation controller or script is introduced.
 
 ```jinja
 {% import 'components/web/editorial.html' as e %}
@@ -96,8 +86,6 @@ local viewport-height typography overrides. Project cards consume
 the canonical project description while retaining their compact
 card-title composition.
 
-Fixture tests do not substitute for consumer acceptance or public delivery checks.
-
 ---
 
 <a id="project-introduction-composition"></a>
@@ -141,13 +129,7 @@ The optional `section_heading` caller slot places an accessory alongside its tit
 
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
-*Hierarquia editorial compartilhada, tipografia e composição da introdução de projetos.*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview-pt-br) · [Uso](#usage-pt-br) · [Verificação](#verification-pt-br) · [Hierarquia editorial aprovada](#approved-editorial-hierarchy-pt-br) · [Composição da introdução de projetos](#project-introduction-composition-pt-br)
+*Componentes compartilhados para hierarquia editorial e introduções de projetos.*
 
 </div>
 
@@ -155,15 +137,11 @@ The optional `section_heading` caller slot places an accessory alongside its tit
 
 <a id="overview-pt-br"></a>
 
-### Visão Geral
-
-`components/web/editorial.html` é responsável pelo título de seção compartilhado, eyebrow de categoria, título/subtítulo/descrição de projeto e título secundário. `styles/editorial.css` é responsável pela tipografia e geometria da introdução do relatório. `styles/motion.css` é responsável pelos tempos de entrada das seções. Todos os componentes usam os tokens canônicos de tema e vinculações de localização. Não introduza outro tema, controlador de tradução ou script específico da página.
-
----
-
 <a id="usage-pt-br"></a>
 
 ### Uso
+
+`components/web/editorial.html` é responsável pelo título de seção compartilhado, eyebrow de categoria, título/subtítulo/descrição de projeto e título secundário. `styles/editorial.css` é responsável pela tipografia e geometria da introdução do relatório. `styles/motion.css` é responsável pelos tempos de entrada das seções. Todos os componentes usam os tokens canônicos de tema e vinculações de localização. Não introduza outro tema, controlador de tradução ou script específico da página.
 
 ```jinja
 {% import 'components/web/editorial.html' as e %}
@@ -221,8 +199,6 @@ O título secundário existente permanece disponível para os papéis estabeleci
 Com largura de pelo menos 851px e altura de até 780px, `--ui-section-title-scale` reduz os títulos de seção da Landing e dos relatórios a 95% dos respectivos tamanhos sem alterar o espaçamento das seções.
 
 As seções da Landing consomem as dimensões canônicas dos títulos em vez de sobrescritas tipográficas locais baseadas na altura da área visível. Os cards de projeto consomem a descrição canônica de projeto enquanto mantêm sua composição compacta de título de card.
-
-Valide os consumidores e as páginas públicas separadamente dos cenários isolados.
 
 ---
 

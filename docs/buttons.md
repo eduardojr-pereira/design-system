@@ -8,13 +8,7 @@
 
 <p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="#portugues">Ler em português</a></p>
 
-*Shared action controls, interaction contracts and localized notices.*
-
-</div>
-
-<div align="center">
-
-[Overview](#overview) · [Contracts](#contracts)
+*Shared action controls and localized notices.*
 
 </div>
 
@@ -22,15 +16,11 @@
 
 <a id="overview"></a>
 
-### Overview
-
-Load assets in the order declared in `config/ui.json`. Import `components/web/buttons.html` using the canonical Jinja environment with HTML autoescaping enabled. Use the [builder](builder.md#english) to compose pages.
-
----
-
 <a id="contracts"></a>
 
 ### Contracts
+
+Load assets in the order declared in `config/ui.json`. Import `components/web/buttons.html` using the canonical Jinja environment with HTML autoescaping enabled. Use the [builder](builder.md#english) to compose pages.
 
 - `radial_link(label, href)` supplies Learn More and equivalent actions. The arrow macro and diagonal movement classes are imported from Links & Navigation. The radial surface uses the common 550ms outCirc fill; it inverts black/white, with no duplicate arrow or underline rules.
 - `carousel_arrow(label, direction='next', disabled=false)` supplies Previous/Next with horizontal SVG arrows, a circular border and the same radial surface, without magnetism. The carousel controller owns slide selection and disabled state; read `data-ui-carousel-action` for the action. Default dimensions are 45px desktop, 40px at <=720px and 36px at <=420px, with contextual `--ui-carousel-size` available. Preserve the approved section geometry when composing the page.
@@ -45,7 +35,7 @@ Load assets in the order declared in `config/ui.json`. Import `components/web/bu
 
   Only after the real transport confirms acceptance may the form controller call `UI.actions.setSendState(wrapper, 'success', {confirmed: true})`. This explicit flag is an integration contract, not a network verification mechanism; this library performs no network request, intercepts no native submit and does not simulate success on click.
 
-  The success state uses the existing semantic success color, shows a check instead of the arrow and reveals the supplied live-region copy. The canonical message keys in `config/translations.json` and `UI.i18n` update the label and live-region feedback without resetting the state. The transport provider and form validation remain the Contact Form's responsibility. Shared interface messages are maintained in the central dictionary. Success text: “Message sent” / “Mensagem enviada”; feedback: “We'll be in touch soon.” / “Entraremos em contato em breve.”
+  The success state uses the existing semantic success color, shows a check instead of the arrow and reveals the supplied live-region copy. The canonical message keys in `config/translations.json` and `UI.i18n` update the label and live-region feedback without resetting the state. The transport provider and form validation remain the Contact Form's responsibility. Success text: “Message sent” / “Mensagem enviada”; feedback: “We'll be in touch soon.” / “Entraremos em contato em breve.”
 
 Contextual properties include `--ui-action-padding`, `--ui-action-gap`, `--ui-carousel-size`, `--ui-orbit-size`, `--ui-color-ink` and `--ui-color-on-ink`. Black/white radial ink values apply to the approved monochrome action variants; no changes to Foundations. The shared Follow & Connect component uses this radial surface for social icons with canonical Lottie artwork; the shared footer owns its placement; the Contact form does not render the social component. Pill sizing follows the shared tokens; consumer placement and contextual geometry are not owned by the button primitive.
 
@@ -69,13 +59,7 @@ Pending actions use `data-ui-notice` and the shared action controller to resolve
 
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
-*Controles de ação compartilhados, contratos de interação e avisos localizados.*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview-pt-br) · [Contratos](#contracts-pt-br)
+*Controles de ação e avisos localizados compartilhados.*
 
 </div>
 
@@ -83,15 +67,11 @@ Pending actions use `data-ui-notice` and the shared action controller to resolve
 
 <a id="overview-pt-br"></a>
 
-### Visão Geral
-
-Carregue os recursos na ordem de `config/ui.json`. Importe `components/web/buttons.html` no ambiente canônico do Jinja, com escape automático de HTML. Use o [builder](builder.md#portugues) para compor páginas.
-
----
-
 <a id="contracts-pt-br"></a>
 
 ### Contratos
+
+Carregue os recursos na ordem de `config/ui.json`. Importe `components/web/buttons.html` no ambiente canônico do Jinja, com escape automático de HTML. Use o [builder](builder.md#portugues) para compor páginas.
 
 - `radial_link(label, href)` fornece Learn More e ações equivalentes. A macro da seta e as classes de deslocamento diagonal são importadas de Links e Navegação. A superfície radial utiliza o preenchimento comum de 550ms outCirc; inverte preto e branco, sem duplicar regras de seta ou sublinhado.
 - `carousel_arrow(label, direction='next', disabled=false)` fornece Previous/Next com setas SVG horizontais, borda circular e a mesma superfície radial, sem magnetismo. O controlador do carrossel define o slide selecionado e o estado desabilitado; consulte `data-ui-carousel-action` para identificar a ação. As dimensões padrão são 45px no desktop, 40px até 720px e 36px até 420px, com `--ui-carousel-size` disponível para ajustes contextuais. Preserve a geometria aprovada da seção ao compor a página.
@@ -106,7 +86,7 @@ Carregue os recursos na ordem de `config/ui.json`. Importe `components/web/butto
 
   Somente após a confirmação de recebimento pelo transporte real o controlador do formulário pode chamar `UI.actions.setSendState(wrapper, 'success', {confirmed: true})`. Essa sinalização explícita é um contrato de integração, não um mecanismo de verificação de rede; esta biblioteca não realiza requisições de rede, não intercepta o envio nativo nem simula sucesso ao clicar.
 
-  O estado de sucesso usa a cor semântica de sucesso existente, apresenta um sinal de confirmação no lugar da seta e revela o texto fornecido para a região dinâmica acessível. As chaves canônicas de mensagens em `config/translations.json` e `UI.i18n` atualizam o rótulo e o feedback da região dinâmica sem redefinir o estado. O [serviço de contato](contact.md#portugues) controla o transporte e a validação do formulário. As mensagens compartilhadas da interface são mantidas no dicionário central. Texto de sucesso: “Message sent” / “Mensagem enviada”; feedback: “We'll be in touch soon.” / “Entraremos em contato em breve.”
+  O estado de sucesso usa a cor semântica de sucesso existente, apresenta um sinal de confirmação no lugar da seta e revela o texto fornecido para a região dinâmica acessível. As chaves canônicas de mensagens em `config/translations.json` e `UI.i18n` atualizam o rótulo e o feedback da região dinâmica sem redefinir o estado. O [serviço de contato](contact.md#portugues) controla o transporte e a validação do formulário. Texto de sucesso: “Message sent” / “Mensagem enviada”; feedback: “We'll be in touch soon.” / “Entraremos em contato em breve.”
 
 As propriedades contextuais incluem `--ui-action-padding`, `--ui-action-gap`, `--ui-carousel-size`, `--ui-orbit-size`, `--ui-color-ink` e `--ui-color-on-ink`. Os valores preto/branco da superfície radial aplicam-se às variantes monocromáticas de ação aprovadas; sem alterações em Foundations. O componente compartilhado Follow & Connect usa essa superfície radial nos ícones sociais com as artes Lottie canônicas; o rodapé compartilhado é responsável pelo posicionamento; o formulário de contato não renderiza o componente social. As dimensões dos botões em formato de cápsula seguem os tokens compartilhados; o posicionamento pelo consumidor e a geometria contextual não são responsabilidades da primitiva de botão.
 

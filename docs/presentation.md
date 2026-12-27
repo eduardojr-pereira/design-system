@@ -12,12 +12,6 @@
 
 </div>
 
-<div align="center">
-
-[Ownership and loading contract](#ownership-and-loading-contract) · [Translation references](#translation-references) · [Shared assets and Lottie](#shared-assets-and-lottie) · [Profile and sharing assets](#profile-and-sharing-assets) · [Validation](#validation)
-
-</div>
-
 ---
 
 <a id="ownership-and-loading-contract"></a>
@@ -85,7 +79,7 @@ The SVG player explicitly sets `rendererSettings.runExpressions=false` for every
 
 Runtime: Lottie-web 5.12.2, upstream `airbnb/lottie-web` commit `846dbf2a5c40df245db4307490cecae02b9dcca4`; the pinned `build/player/lottie.min.js` is stored verbatim in `assets/vendor/lottie/`. The original player and license Git blob hashes are recorded as upstream provenance in the manifest; the MIT notice must accompany the runtime. Individual animation authorship and source evidence are documented in [animations.md](animations.md#english); the player license is not the animation license. The [global third-party notices](../LICENSE.md#third-party-notices) accompany distributed resources. The canonical contract tests verify the pinned player and consolidated MIT notice against upstream provenance. No runtime CDN fetch or additional copy per component. The structural builder copies the declared canonical runtime resources and the consolidated bilingual `LICENSE.md` from the same version. Real consumer publication must preserve that immutable-version contract. Other original visual assets and licenses are unchanged.
 
-Static images retain a fixed source and localized alternative text. Use intrinsically theme-aware SVGs when needed. The `badges(items)` macro accepts resolved pairs from the canonical catalog. Reports render graphical license badges. Technology labels are text in reports and non-editorial cards; editorial Landing cards omit graphical badges while retaining searchable technology labels. Verify consumer composition separately from public delivery. `UI.assets.json(path)` exposes the same cached JSON source loader for canonical asset files, including the optional Plotly locale; consumers must not mutate cached source objects. Failed runtime/source requests are evicted; a subsequent mount or relevant theme refresh can retry. Static fallbacks remain accessible and failures are reported to the browser console.
+Static images retain a fixed source and localized alternative text. Use intrinsically theme-aware SVGs when needed. The `badges(items)` macro accepts resolved pairs from the canonical catalog; follow the [badge guide](badges.md#website-integration) for report and card presentation. `UI.assets.json(path)` exposes the same cached JSON source loader for canonical asset files, including the optional Plotly locale; consumers must not mutate cached source objects. Failed runtime/source requests are evicted; a subsequent mount or relevant theme refresh can retry. Static fallbacks remain accessible and failures are reported to the browser console.
 
 ---
 
@@ -102,9 +96,7 @@ Static images retain a fixed source and localized alternative text. Use intrinsi
 
 ### Validation
 
-Run `python -B tests/support.py` in an isolated environment installed from `.github/validation/requirements.txt`, with a Chromium-compatible browser, canonical fonts and the pinned runtime. The full runner validates both dependency manifests before regression. Tests use the same manifest/head helper and an intercepted same-origin fixture serving actual local files; no external network is needed after installation. The checkbox test requires the real player, not a mock; tests validate translation parity, first-render guard, language changes, dynamic states, reload persistence, theme preference and fallback. Header/Footer optical scales are covered by the local shell suite; see [Header and Footer](shell.md#english). Verify integrated consumer pages, including Plotly content, and public delivery separately. Contact transport is disabled in the current site configuration; provider validation is required before enabling it.
-
-For Header and Footer composition and configuration, see [Header and Footer](shell.md#english).
+Run `python -B tests/support.py` in an isolated environment installed from `.github/validation/requirements.txt`, with a Chromium-compatible browser, canonical fonts and the pinned runtime. The full runner validates both dependency manifests before regression. Tests use the same manifest/head helper and an intercepted same-origin fixture serving actual local files; no external network is needed after installation. The checkbox test requires the real player, not a mock; tests validate translation parity, first-render guard, language changes, dynamic states, reload persistence, theme preference and fallback. The local shell suite covers optical scales; see [Header and Footer](shell.md#english) for composition and configuration. Verify integrated consumer pages, including Plotly content, and public delivery separately. Contact transport is disabled in the current site configuration; provider validation is required before enabling it.
 
 ---
 
@@ -119,12 +111,6 @@ For Header and Footer composition and configuration, see [Header and Footer](she
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
 *Serviços canônicos de tema, idioma e recursos compartilhados.*
-
-</div>
-
-<div align="center">
-
-[Responsabilidades e contrato de carregamento](#ownership-and-loading-contract-pt-br) · [Referências de tradução](#translation-references-pt-br) · [Recursos compartilhados e Lottie](#shared-assets-and-lottie-pt-br) · [Recursos de perfil e compartilhamento](#profile-and-sharing-assets-pt-br) · [Validação](#validation-pt-br)
 
 </div>
 
@@ -195,7 +181,7 @@ O player SVG define explicitamente `rendererSettings.runExpressions=false` para 
 
 Runtime: Lottie-web 5.12.2, commit upstream `airbnb/lottie-web` `846dbf2a5c40df245db4307490cecae02b9dcca4`; o `build/player/lottie.min.js` fixado é armazenado literalmente em `assets/vendor/lottie/`. Os hashes de blobs Git originais do player e licença são registrados como proveniência upstream no manifesto; o aviso MIT deve acompanhar o runtime. Autoria individual de animações e evidências de origem são documentadas em [guia de animações](animations.md#portugues); a licença do player não é a licença da animação. Os [avisos globais de terceiros](../LICENSE.md#third-party-notices-pt-br) acompanham os recursos distribuídos. Os testes de contrato canônicos verificam o player fixado e o aviso MIT consolidado em relação à proveniência upstream. Sem consulta a CDN em runtime ou cópia adicional por componente. O builder estrutural copia os recursos canônicos de runtime declarados e o arquivo bilíngue consolidado `LICENSE.md` da mesma versão. A publicação real do consumidor deve preservar esse contrato de versão imutável. Outros recursos visuais e licenças originais permanecem inalterados.
 
-As imagens estáticas mantêm sua origem e o texto alternativo localizado. Use SVG intrinsecamente adaptável ao tema quando necessário. A macro `badges(items)` aceita pares resolvidos do catálogo canônico. Relatórios exibem badges gráficos de licença. Tecnologias aparecem como texto nos relatórios e nos cards não editoriais; os cards editoriais da Landing omitem as imagens, preservando os rótulos pesquisáveis das tecnologias. Verifique a composição dos consumidores separadamente da disponibilização pública. `UI.assets.json(path)` disponibiliza o mesmo carregador de origem JSON com cache para arquivos canônicos de recursos, incluindo o idioma opcional de Plotly; consumidores não devem modificar objetos de origem em cache. Requisições de runtime/origem com falha são removidas do cache; uma montagem posterior ou atualização pertinente de tema pode tentar novamente. Alternativas estáticas permanecem acessíveis e falhas são informadas no console do navegador.
+As imagens estáticas mantêm sua origem e o texto alternativo localizado. Use SVG intrinsecamente adaptável ao tema quando necessário. A macro `badges(items)` aceita pares resolvidos do catálogo canônico; siga o [guia de badges](badges.md#website-integration-pt-br) para a apresentação em relatórios e cards. `UI.assets.json(path)` disponibiliza o mesmo carregador de origem JSON com cache para arquivos canônicos de recursos, incluindo o idioma opcional de Plotly; consumidores não devem modificar objetos de origem em cache. Requisições de runtime/origem com falha são removidas do cache; uma montagem posterior ou atualização pertinente de tema pode tentar novamente. Alternativas estáticas permanecem acessíveis e falhas são informadas no console do navegador.
 
 ---
 
@@ -212,6 +198,4 @@ As imagens estáticas mantêm sua origem e o texto alternativo localizado. Use S
 
 ### Validação
 
-Execute `python -B tests/support.py` em ambiente isolado instalado a partir de `.github/validation/requirements.txt`, com navegador compatível com Chromium, fontes canônicas e runtime fixado. O executor completo valida ambos os manifestos de dependências antes da regressão. Os testes usam o mesmo manifesto/auxiliar de head e um cenário de mesma origem interceptado que serve arquivos locais reais; nenhuma rede externa é necessária após instalação. O teste do checkbox exige o player real, não um mock; testes validam paridade de tradução, proteção da primeira renderização, mudanças de idioma, estados dinâmicos, persistência após recarregamento, preferência de tema e alternativa. As escalas ópticas de Header/Footer são cobertas pela suíte local da estrutura; consulte [Cabeçalho e Rodapé](shell.md#portugues). Verifique separadamente as páginas integradas dos consumidores, incluindo conteúdo Plotly, e a disponibilização pública. O transporte de contato está desabilitado na configuração vigente; a validação do provedor é necessária antes de habilitá-lo.
-
-Para composição e configuração de Header e Footer, consulte [Cabeçalho e Rodapé](shell.md#portugues).
+Execute `python -B tests/support.py` em ambiente isolado instalado a partir de `.github/validation/requirements.txt`, com navegador compatível com Chromium, fontes canônicas e runtime fixado. O executor completo valida ambos os manifestos de dependências antes da regressão. Os testes usam o mesmo manifesto/auxiliar de head e um cenário de mesma origem interceptado que serve arquivos locais reais; nenhuma rede externa é necessária após instalação. O teste do checkbox exige o player real, não um mock; testes validam paridade de tradução, proteção da primeira renderização, mudanças de idioma, estados dinâmicos, persistência após recarregamento, preferência de tema e alternativa. A suíte local da estrutura cobre as escalas ópticas; consulte [Cabeçalho e Rodapé](shell.md#portugues) para composição e configuração. Verifique separadamente as páginas integradas dos consumidores, incluindo conteúdo Plotly, e a disponibilização pública. O transporte de contato está desabilitado na configuração vigente; a validação do provedor é necessária antes de habilitá-lo.

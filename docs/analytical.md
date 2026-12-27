@@ -12,12 +12,6 @@
 
 </div>
 
-<div align="center">
-
-[Editorial indicators](#editorial-indicators) · [Integrated evidence composition](#integrated-evidence-composition) · [Editorial tables](#editorial-tables)
-
-</div>
-
 ---
 
 Optional primitives for report content; no imposed report grid, data processing, chart engine or builder. Import `components/web/analytical.html` with the canonical Jinja environment. Use the shared resource manifest. A project can also supply ordinary semantic HTML directly. Do not duplicate the shared CSS in project content.
@@ -146,7 +140,7 @@ controller is introduced in this implementation.
 All data, numerical precision, localized formatting and
 analytical interpretation remain consumer-owned.
 
-Integrated metric bands suppress cell-top rules because the surrounding summary owns its horizontal dividers. All values and units remain consumer-supplied.
+Integrated metric bands suppress cell-top rules because the surrounding summary owns its horizontal dividers.
 
 ---
 
@@ -161,12 +155,6 @@ Integrated metric bands suppress cell-top rules because the surrounding summary 
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
 *Primitivas compartilhadas de relatório para métricas, composições de evidências e tabelas editoriais.*
-
-</div>
-
-<div align="center">
-
-[Indicadores editoriais](#editorial-indicators-pt-br) · [Composição integrada de evidências](#integrated-evidence-composition-pt-br) · [Tabelas editoriais](#editorial-tables-pt-br)
 
 </div>
 
@@ -268,4 +256,4 @@ A rolagem horizontal permanece local à área visível acessível da tabela. Nã
 
 Todos os dados, precisão numérica, formatação localizada e interpretação analítica permanecem sob responsabilidade do consumidor.
 
-Faixas de métricas integradas suprimem linhas superiores das células porque o resumo circundante é responsável por suas divisórias horizontais. Todos os valores e unidades permanecem fornecidos pelo consumidor.
+Faixas de métricas integradas suprimem linhas superiores das células porque o resumo circundante é responsável por suas divisórias horizontais.
