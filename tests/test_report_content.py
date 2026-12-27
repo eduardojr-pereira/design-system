@@ -758,7 +758,7 @@ class ReportContentTests(unittest.TestCase):
         self.meta['report']['files'].append({'path':'outputs/figures/line.json','role':'artifact','label':None})
         self.reject('build-only')
 
-    def test_license_links_use_consolidated_bilingual_documents(self):
+    def test_license_links_use_consolidated_bilingual_document(self):
         self.meta['report']['badges']=[]
         self.save()
         self.assertTrue((self.source/'LICENSE.md').is_file())
@@ -769,9 +769,12 @@ class ReportContentTests(unittest.TestCase):
         base = 'https://github.com/eduardojr-pereira/design-system/blob/main/'
         for section in ('mit', 'cc-by-nc-4-0'):
             en = base + 'LICENSE.md#' + section
-            pt = base + 'LICENSE.pt-BR.md#' + section
+            pt = base + 'LICENSE.md#' + section + '-pt-br'
             self.assertIn(f'href="{en}" target="_blank" rel="noopener noreferrer"', html)
             self.assertIn(f'data-ui-href-en="{en}" data-ui-href-pt-br="{pt}"', html)
+        self.assertNotIn('/blob/main/LICENSE.pt-BR.md', html)
+        self.assertTrue((self.output/'shared/LICENSE.md').is_file())
+        self.assertFalse((self.output/'shared/LICENSE.pt-BR.md').exists())
 
     def test_license_exception_is_explicit(self):
         self.meta['report']['license_exceptions']={'cc_by_nc_4_0':'Fixture has no covered editorial material'}
@@ -780,9 +783,9 @@ class ReportContentTests(unittest.TestCase):
         build(self.source,self.plan,self.output)
         html=(self.output/'reports/demo/index.html').read_text(encoding='utf-8')
         self.assertIn('/blob/main/LICENSE.md#mit',html)
-        self.assertIn('/blob/main/LICENSE.pt-BR.md#mit',html)
+        self.assertIn('/blob/main/LICENSE.md#mit-pt-br',html)
         self.assertNotIn('/blob/main/LICENSE.md#cc-by-nc-4-0',html)
-        self.assertNotIn('/blob/main/LICENSE.pt-BR.md#cc-by-nc-4-0',html)
+        self.assertNotIn('/blob/main/LICENSE.md#cc-by-nc-4-0-pt-br',html)
 
     def test_conflicting_license_exception(self):
         self.meta['report']['license_exceptions']={'mit':'Fixture exception'}

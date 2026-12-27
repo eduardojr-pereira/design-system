@@ -133,7 +133,7 @@ def _resource_paths(root=ROOT, *, plotly_runtime=False, landing=False, report_ba
             if not target.startswith(asset + '/'):
                 raise ValueError(f'CSS resource outside canonical assets: {name}: {ref}')
             paths.append(target)
-    paths += ['LICENSE.md', 'LICENSE.pt-BR.md']
+    paths.append('LICENSE.md')
     if plotly_runtime:
         paths.append(PLOTLY_RUNTIME)
     if landing:

@@ -47,7 +47,7 @@ Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem i
 | `discord` | LottieFiles — origem informada; adaptação/integração EP | Licença individual não verificada; direitos de marca separados. |
 | `knowledge` | LottieFiles — origem informada; adaptação/integração EP | Página e licença individuais não verificadas. |
 | `search_to_x` | [useAnimations](https://github.com/useAnimations/react-useanimations/blob/f7af6f53f6f1a97486ad95756b281a34e9f7c670/icons/searchToX.json) — MIT; adaptação cromática EP | O arquivo grafite preservado e as antigas variantes diferem da fonte original apenas nos valores RGB estáticos; a animação original é creditada a useAnimations. |
-| `hamburger` | Ilya Gusinski (Ilya G.) — adaptação cromática EP | Consulte o [aviso específico e os termos originais](../LICENSE.pt-BR.md#third-party-notices). |
+| `hamburger` | Ilya Gusinski (Ilya G.) — adaptação cromática EP | Consulte o [aviso específico e os termos originais](../LICENSE.md#third-party-notices-pt-br). |
 
 </details>
 
@@ -57,4 +57,4 @@ Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem i
 
 ### Licenciamento e integração
 
-O runtime Lottie-web (MIT) é distinto das artes de animação. Não deduza a licença de uma arte a partir do exportador ou do player. As duas animações de useAnimations preservam o aviso da fonte original nos [avisos globais de terceiros](../LICENSE.pt-BR.md#third-party-notices). O registro e os componentes consumidores definem os recursos JSON, temporização, escala, geometria e cor.
+O runtime Lottie-web (MIT) é distinto das artes de animação. Não deduza a licença de uma arte a partir do exportador ou do player. As duas animações de useAnimations preservam o aviso da fonte original nos [avisos globais de terceiros](../LICENSE.md#third-party-notices-pt-br). O registro e os componentes consumidores definem os recursos JSON, temporização, escala, geometria e cor.

@@ -119,7 +119,7 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
             license_base = brand['brand_assets'].rstrip('/') + '/blob/main/'
             section = license_sections[ident]
             badges[ident]['href'] = license_base + 'LICENSE.md#' + section
-            badges[ident]['href_pt'] = license_base + 'LICENSE.pt-BR.md#' + section
+            badges[ident]['href_pt'] = license_base + 'LICENSE.md#' + section + '-pt-br'
     context = {'title': message('content.page.title'), 'description': message('content.page.description'),
                'collection_label': message('content.page.collection'),
                'intro_title': message('content.project.intro.title'),

@@ -51,7 +51,7 @@ As cinco badges institucionais são destinadas à documentação Markdown. Não 
 
 ### Catálogo, fontes e revisão de direitos
 
-As composições tipográficas EP preservam a autoria declarada; nomes de tecnologias pertencem a seus titulares. Veja [avisos de terceiros](../LICENSE.pt-BR.md#third-party-notices).
+As composições tipográficas EP preservam a autoria declarada; nomes de tecnologias pertencem a seus titulares. Veja [avisos de terceiros](../LICENSE.md#third-party-notices-pt-br).
 
 <details>
 <summary><strong>Catálogo de badges e revisão de direitos</strong></summary>
@@ -92,9 +92,9 @@ Atribuição de artes de terceiros (não são dependências da geração tipogr�
 
 Licenças do repositório EP:
 
-- [Código — MIT](../LICENSE.pt-BR.md#mit)
-- [Documentação autoral — CC BY-NC 4.0](../LICENSE.pt-BR.md#cc-by-nc-4-0)
-- [Identidade visual EP](../LICENSE.pt-BR.md#brand-identity)
+- [Código — MIT](../LICENSE.md#mit-pt-br)
+- [Documentação autoral — CC BY-NC 4.0](../LICENSE.md#cc-by-nc-4-0-pt-br)
+- [Identidade visual EP](../LICENSE.md#brand-identity-pt-br)
 
 Artes de terceiros não são relicenciadas sob as licenças EP. A atribuição de origem não constitui concessão de direitos adicionais.
 

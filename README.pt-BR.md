@@ -471,15 +471,15 @@ O [guia de validação](./docs/validation.pt-BR.md#integrated-validation-and-rel
 Os termos a seguir aplicam-se somente aos materiais sobre os quais o autor detém os direitos necessários.
 
 <table>
-<tr><td align="center" valign="middle"><a href="./LICENSE.pt-BR.md#mit"><img src="./assets/badges/licenses/mit.svg" alt="MIT"></a></td><td valign="middle"><strong>Código-fonte</strong> | Scripts, componentes, renderizadores e testes autorais.</td></tr>
-<tr><td align="center" valign="middle"><a href="./LICENSE.pt-BR.md#cc-by-nc-4-0"><img src="./assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td><td valign="middle"><strong>Documentação</strong> | Conteúdo técnico e editorial autoral.</td></tr>
-<tr><td align="center" valign="middle"><a href="./LICENSE.pt-BR.md#brand-identity">Todos os direitos reservados</a></td><td valign="middle"><strong>Identidade visual EP</strong> | Ativos autorais da identidade institucional; sem permissão automática de reutilização ou redistribuição.</td></tr>
+<tr><td align="center" valign="middle"><a href="./LICENSE.md#mit-pt-br"><img src="./assets/badges/licenses/mit.svg" alt="MIT"></a></td><td valign="middle"><strong>Código-fonte</strong> | Scripts, componentes, renderizadores e testes autorais.</td></tr>
+<tr><td align="center" valign="middle"><a href="./LICENSE.md#cc-by-nc-4-0-pt-br"><img src="./assets/badges/licenses/cc_by_nc_4_0.svg" alt="CC BY-NC 4.0"></a></td><td valign="middle"><strong>Documentação</strong> | Conteúdo técnico e editorial autoral.</td></tr>
+<tr><td align="center" valign="middle"><a href="./LICENSE.md#brand-identity-pt-br">Todos os direitos reservados</a></td><td valign="middle"><strong>Identidade visual EP</strong> | Ativos autorais da identidade institucional; sem permissão automática de reutilização ou redistribuição.</td></tr>
 <tr><td align="center" valign="middle">Termos de terceiros</td><td valign="middle"><strong>Ativos externos</strong> | As licenças e permissões originais permanecem aplicáveis.</td></tr>
 </table>
 
 <a id="scientific-colour-maps--licença-mit"></a>
 
-Scientific Colour Maps 9.0.0 — Fabio Crameri: consulte os [termos MIT, créditos e proveniência](./LICENSE.pt-BR.md#scientific-colour-maps). Os [avisos de terceiros](./LICENSE.pt-BR.md#third-party-notices) reúnem as demais atribuições e exceções.
+Scientific Colour Maps 9.0.0 — Fabio Crameri: consulte os [termos MIT, créditos e proveniência](./LICENSE.md#scientific-colour-maps-pt-br). Os [avisos de terceiros](./LICENSE.md#third-party-notices-pt-br) reúnem as demais atribuições e exceções.
 
 > [!WARNING]
 > Ícones, marcas, animações, bibliotecas e mapas cromáticos de terceiros mantêm seus respectivos direitos e termos de licença. Revise a procedência, os direitos de redistribuição e os avisos aplicáveis antes da publicação.

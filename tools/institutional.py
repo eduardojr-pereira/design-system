@@ -36,8 +36,9 @@ def institutional_data(root):
                 else:
                     anchor = link['license_anchor']
                     require(isinstance(anchor, str) and anchor.isascii() and anchor.replace('-', '').isalnum(), 'Invalid license anchor')
-                    for filename in ('LICENSE.md', 'LICENSE.pt-BR.md'):
-                        require(f'<a id="{anchor}">' in local_file(root, filename).read_text(encoding='utf-8'), 'Unknown license anchor')
+                    license_text = local_file(root, 'LICENSE.md').read_text(encoding='utf-8')
+                    for localized_anchor in (anchor, anchor + '-pt-br'):
+                        require(f'<a id="{localized_anchor}">' in license_text, 'Unknown license anchor')
     contact = data['contact']
     fields(contact, {'ready', 'endpoint', 'site_key', 'origin', 'limits'}, 'contact transport')
     require(type(contact['ready']) is bool, 'Invalid contact release state')
@@ -113,7 +114,7 @@ def legal_context(page, local, brand):
                 prefix = brand['brand_assets'].rstrip('/') + '/blob/main/'
                 anchor = '#' + link['license_anchor']
                 href = prefix + 'LICENSE.md' + anchor
-                href_pt = prefix + 'LICENSE.pt-BR.md' + anchor
+                href_pt = href + '-pt-br'
             references[section_id].append({'label': label, 'href': href, 'href_pt': href_pt})
     return {'subtitle': bind('subtitle', page['subtitle']), 'updated': page['updated'],
             'references': references}
