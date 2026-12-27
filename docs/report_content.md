@@ -14,7 +14,6 @@
 
 [Ownership](#ownership) · [Metadata and site plan](#metadata-and-site-plan) · [Trusted content slot](#trusted-content-slot)  
 [Authorized files and charts](#authorized-files-and-charts) · [Acceptance](#acceptance) · [Selected-project evidence contract](#selected-project-evidence-contract)  
-[Contact](#contact)
 
 </div>
 
@@ -27,8 +26,6 @@
 `project.json` owns metadata, ordered section IDs/labels/titles/descriptions and explicit resource declarations. `translations.json` owns the project-only locale dictionaries. `content/project_content.html` owns the composition of the report body using trusted Jinja and existing EP components. Project-specific Python may prepare evidence or JSON figure specifications before a build; the builder never imports or executes it. Project-specific browser code may implement an application in the declared content slot; it must use the canonical `UI.i18n` and `UI.theme` services and events, not redefine preference storage, navigation, component behavior or shared styles. Source analysis, datasets, notebooks and Python code remain outside the published artifact.
 
 `tools/catalog.py` validates the project metadata and section structure. `tools/report_content.py` prepares one project context, validates its declared files, composes the trusted macro and checks rendered section order and chart identity. `tools/project_evidence.py` loads native chart pairs and declared evidence. `tools/routing.py` supplies source links and local route validation; `tools/resources.py` selects shared runtime files; `tools/builder.py` orchestrates a single atomic build. The existing report shell remains the only owner of the page head, header, main and footer. No project name, collection-specific rendering rule, secondary builder or template replacement is required.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -68,8 +65,6 @@ Schema v4 uses `title`, `subtitle` (optional; omission or null), and `descriptio
 
 `sections` is nonempty and ordered. Optional boolean `navigable` defaults to `true`; `false` excludes only the local menu destination, not the report section. The `content(sections, report)` macro receives an ordered mapping by ID; use `sections["id"]` or iterate over `sections.values()`. Composition follows declared order, and `data-ui-section` markers represent only the navigable subset. Authored semantic IDs and generated `content.section.<id>.` keys use strict snake_case. The prepared descriptor contains the internal `id` and public `fragment`, derived by replacing underscores with hyphens; use `section.fragment` for links. The fragment is not a second authored field. Invalid and duplicate IDs and destination collisions are rejected; Explicit fragment links use the prepared public fragment. A null `title` is permitted only on the first section and derives its value from the project `name`; its navigation label stays explicit. `label` is navigation copy; omitting `title` reuses the localized label as the heading. Declare an explicit reference for a distinct heading; explicit null remains reserved for the first section. `description` is an optional static project-owned translation reference; omission and explicit null are equivalent. `id` is unique, lowercase and portable; `top` is reserved. `report.files`, `report.charts` and `report.badges` are explicit lists (empty is valid). `report.metrics` is an optional map of generated numeric translation keys to the numeric selector contract below. It must not collide with static or generated message keys. Technologies are inherited from the existing metadata, not repeated in `report.badges`; `report.badges` accepts only active license IDs and `report_badges` only their catalog paths. Authorized SVG evidence remains independent. A badge declaration is not license or trademark clearance. A derived plan report entry uses `project` equal to the immutable registered project ID, `title: null`, and `sections: []`; the latter prevents a second section source. The registry owns the public route, not report copy; source locations are independent. Project metadata requires schema v4. Version 1 applies to the derived site plan only. The authorial registry uses schema v3; the internal plan is derived in memory.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="trusted-content-slot"></a>
@@ -102,8 +97,6 @@ The file is `content/project_content.html`, relative to the project. Its top-lev
 
 The context supplies `report.title`, `report.description` (shared message-reference format), `report.technologies` (ordered technology labels), `report.badges` (map by ID), `report.links` (repository source, ordered notebook link descriptors (`href`, `label`), bilingual documentation destinations from the same resolver as the Landing), `report.files` (map of publishable project-relative paths to report-relative URLs), `report.artifacts` (prepared download metadata), and `report.charts` (map by declared chart ID). Section heading/label/description values in `sections` are translation keys; call `message(...)` to obtain a reference. `translations.json` uses the existing locale-first `{"en": {"content.example.key": "..."}, "pt-BR": {"content.example.key": "..."}}` format, including existing argument/plural rules. Generated section and page keys may not be overridden. Shared messages remain in EP. Use stable data identifiers and localized display copy separately.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="authorized-files-and-charts"></a>
@@ -119,8 +112,6 @@ The context supplies `report.title`, `report.description` (shared message-refere
 
 Native figure inputs stay under `outputs/figures/` (English) and its `pt-BR/` subdirectory (Portuguese); they are build-only JSON files with `data` and `layout`, loaded by `ProjectEvidence`. `report.chart_fallback` is an optional static project or shared message reference, resolved in both locales. A chart without an explicit `fallback` inherits that reference. A chart-specific reference overrides it; `fallback: null` retains the behavior without a specific message. Without a report default, each chart must declare `fallback` explicitly. `p.prepared_chart(spec)` composes the existing mount and canonical inert payload. Each declared chart must occur exactly once; undeclared, missing, altered and duplicate specs/mounts fail. Only pages with declared charts load the pinned Plotly bundle (including compact Selected Projects). The bundle and shared badges appear once in the artifact. No data generation, training or figure recreation occurs inside the builder. Prepared chart data is published in the HTML by design; review all traces and hover/custom data for publishability.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="acceptance"></a>
@@ -128,8 +119,6 @@ Native figure inputs stay under `outputs/figures/` (English) and its `pt-BR/` su
 ### Acceptance
 
 Run `python -B tests/test_report_content.py` and `python -B tests/test_report_content_browser.py`, along with the builder, routing, resources, catalog, validation and canonical component checks. The fixtures exercise an analytical consumer, a client-side application, and an independent consumer without editing the builder. Synthetic fixtures do not establish acceptance of real reports. The validated registry determines which real consumers are included in the build; visual acceptance is candidate-specific. Public delivery, legal text, contact transport, rights and deployment authorization require separate validation. See [builder](builder.md).
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -150,27 +139,3 @@ Report refinement: Hero technologies and external source links live within the b
 Validation summaries pair prose with integrated metric bands on desktop, with a single external separator and stacked content below the existing desktop breakpoint. Evidence gutters separate chart and prose without additional vertical rules.
 
 General original-code and original-content license badges are inherited under the general policy (MIT and CC BY-NC 4.0), with destinations in EP `LICENSE.md` and `LICENSE.pt-BR.md`. `report.licenses` is the prepared ordered list of inherited badges; `report.license_exceptions` optionally maps either general badge ID to a nonempty reason for exclusion. Excluded badges cannot also be explicitly declared. Third-party data, media and trademarks are not licensed by inheritance; their declarations and rights remain independent. Project-owned translation and numeric metric keys use `content.<translation_namespace>.*`; the namespace is declared in v4 metadata and unique in the registry.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

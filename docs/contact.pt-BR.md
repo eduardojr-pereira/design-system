@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Arquitetura e responsabilidades](#architecture-and-responsibilities) · [Configuração e implantação](#configuration-and-deployment) · [Segurança e limites](#security-and-limits) · [Privacidade e operação](#privacy-and-operations) · [Testes e liberação](#testing-and-release) · [Referências](#references) · [Contato](#contact)
+[Arquitetura e responsabilidades](#architecture-and-responsibilities) · [Configuração e implantação](#configuration-and-deployment) · [Segurança e limites](#security-and-limits) · [Privacidade e operação](#privacy-and-operations) · [Testes e liberação](#testing-and-release) · [Referências](#references)
 
 </div>
 
@@ -46,8 +46,6 @@ flowchart LR
 
 As fontes dos serviços, credenciais e configurações de implantação não são recursos públicos do site. Consulte a [integração da Landing](./landing.pt-BR.md).
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="configuration-and-deployment"></a>
@@ -60,8 +58,6 @@ As fontes dos serviços, credenciais e configurações de implantação não sã
 4. Configure o Worker `ep-portfolio-contact` no plano Free, utilizando `worker.js` e `wrangler.jsonc` como contrato de configuração. Defina os secrets `TURNSTILE_SECRET_KEY`, `CONTACT_SHARED_SECRET` (mesmo valor) e `CONTACT_MAIL_ENDPOINT` (URL `/exec` do Apps Script). Vincule `CONTACT_RATE_LIMITER`, namespace `1001`, cinco solicitações por 60 segundos. Desative observabilidade e URLs de prévia; confira as configurações reais no painel. A rota pública é `/contact`. Não há implantação automática. Não execute comandos de implantação sem aprovação explícita.
 5. Confirme que Worker e Apps Script ativos correspondem às fontes revisadas e preserve o estado desabilitado até o aceite controlado. Publique os avisos legais antes de aceitar mensagens reais. Somente após atender às condições de privacidade, segurança das contas e liberação, habilite o transporte em teste controlado e verifique a entrega com dados sintéticos. Desabilite novamente se qualquer verificação falhar.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="security-and-limits"></a>
@@ -71,8 +67,6 @@ As fontes dos serviços, credenciais e configurações de implantação não sã
 Navegador, Worker e Apps Script validam limites de forma independente: nome 120, e-mail 254, assunto 160, mensagem 4.000 caracteres (unidades de string JavaScript). O Worker limita o corpo a 32.768 bytes; o Apps Script limita o envelope a 32.768 caracteres e o payload a 24.000 caracteres. O Worker verifica origem, método, tipo de conteúdo, campos exatos, hostname e ação do Turnstile; CORS não é autenticação. O rate limiting usa derivado do IP com chave, não dado anônimo, e é aproximado e dependente da localização. HMAC-SHA256 autentica `v1`, timestamp, nonce e payload unidos por quebras de linha. O Apps Script verifica o envelope exato, idade de ±120 segundos, repetição do nonce, interruptor e cota sob bloqueio. Nonces expiram logicamente em timestamp + 120 segundos e podem permanecer nas propriedades até que nova solicitação elegível acione a limpeza. Contadores diários reservam tentativas antes do envio; falhas podem consumir cota. Não há repetição automática; resposta ambígua pode corresponder a mensagem já enviada.
 
 O limite da aplicação é de 80 tentativas por dia civil de São Paulo, condicionado também à cota restante do MailApp. O Google lista atualmente 100 destinatários/dia para contas pessoais; limites e períodos de renovação podem mudar. Limites Cloudflare Free dependem do provedor. O custo pretendido é zero dentro das cotas gratuitas, sem garantia de disponibilidade ininterrupta. O endpoint público do Apps Script ainda pode consumir recursos de execução ao rejeitar solicitações sem autenticação. HMAC protege autenticidade, não confidencialidade por si só; HTTPS protege o transporte. Não se pretende registrar dados pessoais em logs próprios; registros técnicos dos provedores podem permanecer. Aceitação pelo MailApp não garante entrega na caixa postal nem resposta.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -128,8 +122,6 @@ Em suspeita de incidente: conter prontamente, desabilitar envios públicos e `CO
 
 Confirmar MFA em Google, Cloudflare e GitHub, meios de recuperação, sessões ativas, permissões mínimas, ausência de encaminhamentos ou delegações desnecessários na caixa postal, proteção dos códigos de recuperação e observabilidade desnecessária desabilitada. Guardar evidências privadamente; nunca versionar capturas de contas, segredos, mensagens reais ou códigos de recuperação. Verificações pendentes até comprovação pelo titular das contas. Manter ambas as páginas legais em `config/institutional.json`, preservando paridade bilíngue. Antes da ativação pública, adotar este procedimento, resolver transferências internacionais, verificar contas, atualizar aviso público para refletir estado habilitado e garantias aplicáveis, e obter aceite técnico e jurídico. Não se declara certificação jurídica; ambos os interruptores permanecem falsos até autorização.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="testing-and-release"></a>
@@ -139,8 +131,6 @@ Confirmar MFA em Google, Cloudflare e GitHub, meios de recuperação, sessões a
 Após um build completo isolado, execute a suíte canônica com `python -B tests/support.py --contact-site CAMINHO_DO_SITE_GERADO`. O executor informa explicitamente a ausência do Node.js, sem instalá-lo. Para verificações específicas:
 
 Execute `node tests/test_contact_runtime.cjs` e `node tests/test_contact_backend.cjs` onde Node já estiver disponível; não há instalação de dependências para essas simulações. Execute `python -B tests/test_contact_layout.py CAMINHO_DO_SITE_GERADO` após build completo isolado. Testes utilizam dados sintéticos e não comprovam entrega real. Confirme que o build exclui fontes dos serviços, segredos e currículos provisórios; valide regressões legais e dos botões. Verificações diretas do backend e validação visual local não substituem testes do código implantado. Revalide casos negativos afetados, HMAC válido, repetição, cota e interruptor; depois teste o Turnstile real no hostname autorizado, feedback bilíngue, geometria responsiva do CAPTCHA e um e-mail sintético com Reply-To correto. Registre evidências sem dados pessoais ou segredos. Não habilite transporte público até aprovação de todas as condições.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -163,27 +153,3 @@ Execute `node tests/test_contact_runtime.cjs` e `node tests/test_contact_backend
 - [Cloudflare — DPA](https://www.cloudflare.com/cloudflare-customer-dpa/)
 - [Google — Data transfer frameworks / Transferências](https://policies.google.com/privacy/frameworks?hl=pt-BR)
 - [Google — Apps Script terms](https://developers.google.com/apps-script/terms)
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

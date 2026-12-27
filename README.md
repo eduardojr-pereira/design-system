@@ -13,7 +13,7 @@
 <div align="center">
 
 [Overview](#overview) · [Visual Identity](#visual-identity) · [Technical Documentation](#technical-documentation) · [Directory Structure](#directory-structure) · [Usage and Integration](#usage-and-integration)  
-[Testing and Validation](#testing-and-validation) · [Related Repositories](#related-repositories) · [License](#license) · [Contact](#contact)
+[Testing and Validation](#testing-and-validation) · [Related Repositories](#related-repositories) · [License](#license)
 
 </div>
 
@@ -77,8 +77,6 @@ Nine static SVGs: four licence, two contribution and three security badges. Tech
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="ecosystem-documentation"></a>
@@ -113,7 +111,7 @@ The documents describe the architecture, responsibilities and current contracts.
 | [Cards & Interactive](./docs/interactive.md) | [`interactive.html`](./components/web/interactive.html) · [`interactive.css`](./styles/interactive.css) · [`interactive.js`](./scripts/interactive.js) | Cards, filters and catalogue interaction. |
 | [Disclosure & Search](./docs/disclosure.md) | [`disclosure.html`](./components/web/disclosure.html) · [`disclosure.css`](./styles/disclosure.css) · [`links.css`](./styles/links.css) · [`disclosure.js`](./scripts/disclosure.js) | Reusable disclosure and search controls. |
 | [Navigation](./docs/navigation.md) | [`navigation.html`](./components/web/navigation.html) · [`links.css`](./styles/links.css) · [`navigation.js`](./scripts/navigation.js) | Links, menus and navigation states. |
-| [Header & Footer](./docs/shell.md) | [`header.html`](./components/web/header.html) · [`footer.html`](./components/web/footer.html) · [`header.css`](./styles/header.css) · [`footer.css`](./styles/footer.css) · [`navigation.js`](./scripts/navigation.js) · [`components/markdown/`](./components/markdown/) | Shared shell, social navigation and Markdown footers. |
+| [Header & Footer](./docs/shell.md) | [`header.html`](./components/web/header.html) · [`footer.html`](./components/web/footer.html) · [`header.css`](./styles/header.css) · [`footer.css`](./styles/footer.css) · [`navigation.js`](./scripts/navigation.js) | Shared shell, social navigation. |
 
 </details>
 
@@ -160,8 +158,6 @@ The documents describe the architecture, responsibilities and current contracts.
 | [Contact Service](./docs/contact.md) | [`contact.js`](./scripts/contact.js) · [`services/contact/`](./services/contact/) | Form validation, abuse prevention and authenticated message delivery. |
 
 </details>
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -263,9 +259,6 @@ design-system/
 │   └── videos/
 │       └── cta_video.mp4
 ├── components/
-│   ├── markdown/
-│   │   ├── footer.en.md
-│   │   └── footer.pt-BR.md
 │   └── web/
 │       ├── analytical.html
 │       ├── animated_icons.html
@@ -423,7 +416,7 @@ design-system/
 </details>
 
 - `assets/` — Visual identity resources and fonts.
-- `components/` — Markdown footers and canonical Jinja macros.
+- `components/` — Canonical Jinja macros.
 - `config/` — Institutional data, catalogues and dependency order.
 - Project registry and per-project metadata: see [catalog contract](./docs/catalog.md). Build-time Python dependencies are pinned in [`requirements.txt`](./requirements.txt); institutional validation dependencies are declared in [`.github/validation/requirements.txt`](./.github/validation/requirements.txt); analytical dependencies remain project-owned.
 - `docs/` — Bilingual technical contracts and the analytical palette preview.
@@ -432,8 +425,6 @@ design-system/
 - `templates/` and `tools/` — Static composition and build-time infrastructure.
 - `services/` — External service implementations and deployment contracts.
 - `tests/` — Component tests with shared infrastructure.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -444,15 +435,13 @@ design-system/
 - **LinkedIn Profile:** [assets/linkedin_profile/](./assets/linkedin_profile/) contains the profile banner (`banner_linkedin_1584x396.png`), profile photo (`perfil_gray.png`) and featured-item thumbnails (`thumb_ds_portfolio.png`, `thumb_github.png`, `thumb_knowledge_base.png`). These files serve LinkedIn, an external consumer independent of the builder.
 - **Open Graph:** [assets/open_graph/](./assets/open_graph/) centralizes original EP social-sharing artwork with provenance documented in the manifest. The mandatory image format is optimized JPEG at 1200 × 630 px (1.91:1), preferably below 300 KB, named `og_<identifier>.jpg`. The existing `config/brand.json` associates project registry paths with their covers; unassigned projects use the institutional fallback. Project titles and descriptions come from `project.json`. Complete-site builds validate dimensions, provenance hashes and absolute sharing URLs. Sharing metadata is rendered in English. Provenance is recorded in [media_provenance.json](./assets/media_provenance.json).
 - **Versioning:** use immutable Git references or checkouts for builds and snapshots. Documentation references to continuously maintained shared resources may follow `main`. [brand.json](./config/brand.json) defines `asset_root` relative to the consumed version.
-- **Components:** Jinja macros in [components/web/](./components/web/) use HTML autoescaping; [Markdown footers](./components/markdown/) are independent of web composition.
+- **Components:** Jinja macros in [components/web/](./components/web/) use HTML autoescaping.
 - **Presentation:** [`presentation.py`](./tools/presentation.py) prepares the Jinja environment, messages and resources in the order declared in [config/ui.json](./config/ui.json).
 - **Build and distribution:** the [canonical builder](./docs/builder.md) composes declared pages and resolves resources from the same version, including the Landing and the registered project reports.
 - **Project integration:** follow the [catalogue contract](./docs/catalog.md) and keep data, analysis and project-specific content in the consumer.
 - **Contact service:** the [contact service documentation](./docs/contact.md) describes the serverless architecture, security controls, configuration, deployment and maintenance. External services are deployed independently of the builder.
 - **Continuous integration:** [ci.yml](./.github/workflows/ci.yml) runs the canonical suite on manual dispatch, push and pull requests targeting `main`, with an immutable Portfolio revision; it does not deploy.
 - **Publication:** check consumers before renaming assets; local generation does not publish changes.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -461,8 +450,6 @@ design-system/
 ### Testing and Validation
 
 The [validation guide](./docs/validation.md#integrated-validation-and-release-gates) describes isolated environment setup, local tests and the integrated gate. CI validates contracts and saved evidence (without fitting models or executing notebooks); it does not publish changes. Technical checks do not replace visual and functional publication acceptance.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -474,8 +461,6 @@ The [validation guide](./docs/validation.md#integrated-validation-and-release-ga
 |---|---|
 | [Data Science Portfolio](https://github.com/eduardojr-pereira/data-science-portfolio) | Applied projects, interactive portfolio and project reports. |
 | [Data Science Knowledge Base](https://github.com/eduardojr-pereira/data-science-knowledge-base) | Study notebooks, guides and technical reference materials. |
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -498,27 +483,3 @@ Scientific Colour Maps 9.0.0 — Fabio Crameri: see the [MIT terms, credits and 
 
 > [!WARNING]
 > Third-party icons, trademarks, animations, libraries and colour maps retain their respective rights and license terms. Review provenance, redistribution rights and applicable notices before publication.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="./assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="./assets/icons/gmail_icon.svg" alt="Email" height="48"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="./assets/icons/linkedin_icon.svg" alt="LinkedIn" height="48"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="./assets/icons/github_icon.svg" alt="GitHub" height="48"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="./assets/icons/discord_icon.svg" alt="Discord" height="48"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

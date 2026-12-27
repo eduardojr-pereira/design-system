@@ -13,7 +13,6 @@
 <div align="center">
 
 [Visão Geral](#overview) · [Composição](#composition) · [Integração dos consumidores](#consumer-integration) · [Recursos tipográficos](#typography-resources)  
-[Contato](#contact)
 
 </div>
 
@@ -24,8 +23,6 @@
 ### Visão Geral
 
 `styles/foundations.css` é responsável pela tipografia, pelas cores semânticas e pelos tokens de espaçamento. `styles/layout.css` é responsável por todos os tokens de layout responsivo, contêineres editoriais, grid e variantes de extensão em colunas iguais. Os estilos específicos de cada página compõem essas primitivas.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -48,8 +45,6 @@ Os limiares responsivos iniciais são 48rem, 64rem e 90rem. O limite de interpol
 
 Estilos específicos de páginas e tokens independentes de tema não pertencem a este módulo.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="consumer-integration"></a>
@@ -61,8 +56,6 @@ As seções editoriais da Landing e as seções de relatórios utilizam o contê
 Os grids analíticos e o catálogo All Projects utilizam o mesmo mecanismo `ui-editorial-grid` e as variantes de extensão `ui-grid--two` / `ui-grid--three`. A composição das evidências analíticas permanece em `styles/analytical.css`. Os contêineres Reading limitam a largura do texto sem restringir gráficos e tabelas.
 
 Contêineres Wide aninhados não introduzem uma segunda margem lateral de página.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -77,27 +70,3 @@ Fonte: https://github.com/google/fonts/tree/e1d6480102fed30739fead0faee463101f89
 Blob Git da variante itálica: c177578428248f08eedcc60e292acc6f414c2167
 
 A família canônica Inter seleciona a face itálica genuína por meio de font-style: italic. Os consumidores não devem registrar famílias de fontes independentes nem duplicar recursos tipográficos.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

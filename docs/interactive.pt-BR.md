@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Visão Geral](#overview) · [Contratos](#contracts) · [Verificação](#verification) · [Contato](#contact)
+[Visão Geral](#overview) · [Contratos](#contracts) · [Verificação](#verification)
 
 </div>
 
@@ -23,8 +23,6 @@
 ### Visão Geral
 
 Carregue os estilos e scripts compartilhados na ordem declarada em `config/ui.json`. Use as macros canônicas do Jinja com escape automático de HTML habilitado. Nenhum construtor de páginas separado é definido aqui.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -40,8 +38,6 @@ Carregue os estilos e scripts compartilhados na ordem declarada em `config/ui.js
 
 Superfícies de cards, grades de catálogo e métricas de Selected Projects reutilizam [primitivas analíticas](analytical.pt-BR.md). Interações de hover e carrossel permanecem contextuais a este componente. A tipografia de título, subtítulo, descrição e categoria do projeto usa [primitivas editoriais](editorial.pt-BR.md). A introdução do relatório usa badges gráficos apenas para licenças. O [serviço de contato](contact.pt-BR.md) é responsável pelo transporte do formulário, desabilitado na configuração vigente; as [seções de relatório](report_sections.pt-BR.md) documentam os downloads contextuais e os [expansíveis compartilhados](disclosure.pt-BR.md) são responsáveis pelos controles reutilizáveis de busca; a [estrutura](shell.pt-BR.md) está disponível. Abas de relatório ou slider de referências não são exigidos pelo contrato de layout atual.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="verification"></a>
@@ -53,27 +49,3 @@ Execute `python3 tests/test_interactive.py` com Jinja2, Playwright e Chromium (s
 Um carrossel de um único slide não possui contêiner de rolagem aninhado ou snap. O catálogo pode optar pela busca persistente em um breakpoint responsivo; a ação de limpeza mantém o campo aberto.
 
 Estilos exclusivos de hover usam o marcador de capacidade do dispositivo primário de entrada fornecido por navigation; focus-visible e estados selecionados explícitos permanecem independentes.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

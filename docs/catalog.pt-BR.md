@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Responsabilidades](#ownership) · [Validação](#validation) · [Contato](#contact)
+[Responsabilidades](#ownership) · [Validação](#validation)
 
 </div>
 
@@ -34,8 +34,6 @@ Cada projeto incluído no build possui `project.json` (schema v4): referências 
 
 As dependências de build têm versões fixadas no `requirements.txt` da raiz; `.github/validation/requirements.txt` inclui essas versões e as dependências adicionais de validação institucional. O Chromium permanece uma dependência de sistema separada. O consumo com versão fixada e o plano derivado em memória são documentados no [contrato do builder](builder.pt-BR.md), não no registro. O registro seleciona os relatórios incluídos no build; a Landing institucional e as páginas legais integram o plano derivado. A inclusão no build não autoriza deploy.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="validation"></a>
@@ -45,27 +43,3 @@ As dependências de build têm versões fixadas no `requirements.txt` da raiz; `
 Execute `python3 -B tests/test_catalog.py` a partir do Design System (fixtures isoladas em `~/Downloads`). Para metadados reais, chame `load_projects` com a raiz do consumidor. A validação arquitetural em `tests/support.py` exige que o cabeçalho do código autoral contenha `Responsibility:` e `Boundaries:` em inglês; a responsabilidade pelo JSON é documentada aqui, sem utilizar comentários inválidos.
 
 Cada projeto v4 declara um `translation_namespace` único (slug em minúsculas; `page`, `section`, `project`, `landing` são reservados). O registro rejeita namespaces duplicados; as chaves do dicionário e das métricas de responsabilidade do projeto devem começar com `content.<namespace>.`. As chaves de página geradas e as mensagens compartilhadas permanecem sob suas responsabilidades existentes.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

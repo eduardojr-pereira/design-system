@@ -13,7 +13,6 @@
 <div align="center">
 
 [Indicadores editoriais](#editorial-indicators) · [Composição integrada de evidências](#integrated-evidence-composition) · [Tabelas editoriais](#editorial-tables)  
-[Contato](#contact)
 
 </div>
 
@@ -40,8 +39,6 @@ O catálogo All Projects consome `ui-editorial-grid ui-grid--three` e `ui-surfac
 Forneça conteúdo traduzido por meio do dicionário de apresentação existente e `message(key)`. Não use números de cenários de teste como resultados de projeto. Valores e unidades de tabelas, legendas, texto alternativo de figuras, controles acessíveis e comportamento dos gráficos são responsabilidade do consumidor. Um corpo de tabela vazio só é válido quando o consumidor fornece intencionalmente cabeçalhos sem observações; forneça texto explicativo no conteúdo circundante quando aplicável.
 
 Verificação: `python tests/test_analytical.py` e `python tests/test_interactive.py`. Cenários de teste no navegador usam evidências sintéticas e exigem as fontes canônicas. Teste ambos os temas, mudança de idioma, semântica das tabelas e contenção do transbordamento, geometria compartilhada de métricas/cards, colunas responsivas e alternativa sem JavaScript. Trata-se de validação técnica, não de aceite visual integrado ou publicação.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -74,8 +71,6 @@ O conteúdo do projeto é responsável por valores, unidades, períodos e seleç
 
 Verifique as composições integradas da Landing e dos relatórios de projetos separadamente dos testes de componentes e da disponibilização pública.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="integrated-evidence-composition"></a>
@@ -87,8 +82,6 @@ A grade canônica aceita evidence=true para uma figura analítica seguida de sua
 Em dimensões menores, a figura e a interpretação se empilham, preservando a largura disponível do gráfico. Grades comparativas comuns continuam disponíveis por meio do argumento columns existente.
 
 As seções de relatório usam o ritmo compartilhado de conteúdo de 24px. O título da seção não introduz margem inferior duplicada nessa composição.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -120,27 +113,3 @@ A rolagem horizontal permanece local à área visível acessível da tabela. Nã
 Todos os dados, precisão numérica, formatação localizada e interpretação analítica permanecem sob responsabilidade do consumidor.
 
 Faixas de métricas integradas suprimem linhas superiores das células porque o resumo circundante é responsável por suas divisórias horizontais. Todos os valores e unidades permanecem fornecidos pelo consumidor.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

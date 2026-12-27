@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Visão Geral](#overview) · [Gates de validação integrada e liberação](#integrated-validation-and-release-gates) · [Contato](#contact)
+[Visão Geral](#overview) · [Gates de validação integrada e liberação](#integrated-validation-and-release-gates)
 
 </div>
 
@@ -39,8 +39,6 @@ Os serviços de catálogo, builder, recursos, apresentação, catálogo de badge
 Execute `python -B tests/test_validation.py` e `python -B tests/support.py` no ambiente de testes existente. A regressão completa abrange os contratos de domínio e os componentes existentes. Entradas canônicas válidas devem produzir artefatos de build inalterados; erros de schema devem provocar falhas explícitas.
 
 Os schemas formais Draft 2020-12 em `schemas/` descrevem o registro, os metadados dos projetos, o plano do site, as traduções de responsabilidade dos projetos e as especificações gráficas. Os validadores de domínio são a referência para a semântica entre arquivos (unicidade de namespaces, paridade bilíngue, autorização de artefatos, segurança de caminhos, cardinalidade das associações dos gráficos, links e licenciamento). `python -B tools/check_schemas.py --source <portfolio-root>` valida os schemas formais, os documentos registrados e os controles malformados utilizando o pacote `jsonschema` existente em um ambiente de auditoria. Não é uma dependência do builder de produção. O CI integrado instala o manifesto institucional de validação; a verificação local exige que `jsonschema` já esteja disponível, sem instalação implícita pelo validador. Os schemas são contratos estruturais, não substitutos dos validadores de domínio.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -95,27 +93,3 @@ Utilize Python com `-B` nos pontos de entrada Python. O gate valida evidências 
 Registre os SHAs reais e compatíveis do Design System e do Portfolio antes da integração; configure o SHA aprovado do Portfolio em `PORTFOLIO_COMMIT` antes de disparar ou mesclar o workflow de CI. Nunca utilize um SHA inventado nem uma branch mutável como substituto de uma referência de integração validada. Sucesso no CI não autoriza deploy. Registre o SHA revisado do Design System no arquivo `.github/design-system.sha` do Portfolio antes da integração; os workflows CI e Pages leem esse pin e derivam `DESIGN_COMMIT` em tempo de execução. Pages aceita apenas a entrada `publish`, não uma revisão de fonte informada no disparo. O workflow Pages do Portfolio é disparado com `publish=false` para verificação da release; a publicação exige autorização separada. Antes de enviar o artefato Pages com publicação habilitada, o workflow confere os atributos dos links de origem nos relatórios gerados e verifica HTTP 200 nos destinos únicos de Notebook e Documentation nos dois idiomas, derivados dos registros validados dos projetos. Esse controle de rede é separado do builder, dos testes offline e dos dry-runs; não verifica a página implantada nem simula cliques no navegador.
 
 Mantenha as mudanças proporcionais: amplie os responsáveis e testes existentes antes de introduzir novos módulos. Utilize código e comentários em inglês e convenções idiomáticas (`snake_case` para Python, nomes de arquivos e IDs semânticos internos; `PascalCase` para classes; `camelCase` em JavaScript; CSS kebab-case/BEM), preservando rotas e fragmentos públicos estabelecidos. Contratos públicos existentes prevalecem sobre renomeações cosméticas. Cabeçalhos Responsibility e Boundaries descrevem responsabilidades e limites, não detalhes de implementação duplicados do código.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Visão Geral](#overview) · [Evidências das fontes](#source-evidence) · [Licenciamento e integração](#licensing) · [Contato](#contact)
+[Visão Geral](#overview) · [Evidências das fontes](#source-evidence) · [Licenciamento e integração](#licensing)
 
 </div>
 
@@ -23,8 +23,6 @@
 ### Visão Geral
 
 Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem informada das animações de terceiros é LottieFiles; Award e Search-to-X conservam a fonte MIT comprovada de useAnimations. As demais páginas individuais de origem não foram verificadas. O registro canônico de execução é `config/ui.json`; ele declara 13 identidades e 13 arquivos JSON.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -53,8 +51,6 @@ Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem i
 
 </details>
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="licensing"></a>
@@ -62,27 +58,3 @@ Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem i
 ### Licenciamento e integração
 
 O runtime Lottie-web (MIT) é distinto das artes de animação. Não deduza a licença de uma arte a partir do exportador ou do player. As duas animações de useAnimations preservam o aviso da fonte original nos [avisos globais de terceiros](../LICENSE.pt-BR.md#third-party-notices). O registro e os componentes consumidores definem os recursos JSON, temporização, escala, geometria e cor.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

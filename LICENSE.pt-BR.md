@@ -24,8 +24,6 @@
 
 Esta licença consolida os termos aplicáveis aos três repositórios principais. As licenças aplicam-se exclusivamente aos materiais para os quais seus titulares detêm os direitos necessários; a publicação não amplia permissões, nem altera licenças de dados. As licenças MIT locais do Portfolio e da Knowledge Base acompanham o código distribuído independentemente. Os avisos e termos abaixo devem acompanhar as redistribuições pertinentes.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="mit"></a>
@@ -62,8 +60,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="cc-by-nc-4-0"></a>
@@ -91,8 +87,6 @@ Licença oficial, texto jurídico e resumo em português:
 
 **Data Science Portfolio — Jogo da Forca:** a CC BY-NC 4.0 não se estende aos dados lexicais derivados do wordfreq. Esses dados e suas adaptações seguem [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) na extensão dos direitos licenciáveis; os termos e atribuições originais dos dicionários de terceiros são preservados. A MIT se limita ao código autoral.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="brand-identity"></a>
@@ -102,8 +96,6 @@ Licença oficial, texto jurídico e resumo em português:
 Todos os direitos reservados sobre os ativos autorais da identidade visual EP para os quais Eduardo Junior Pereira detenha os direitos necessários, incluindo o logotipo EP, a arte institucional, as animações originais e as composições e adaptações autorais dos badges, na extensão da proteção legal aplicável. A autoria declarada pelo titular não transfere direitos sobre marcas ou obras preexistentes de terceiros. O acesso público ao repositório não concede automaticamente autorização para reprodução, modificação, redistribuição, reutilização comercial ou indicação de endosso ou vínculo institucional. É necessária autorização específica, salvo quando a legislação aplicável permitir o uso. Códigos e documentação autorais seguem suas respectivas licenças; elementos de terceiros permanecem sujeitos aos seus termos originais. Nenhum direito sobre ativos de terceiros é reivindicado por este aviso.
 
 Copyright © 2026 Eduardo Junior Pereira. Este aviso não restringe direitos já concedidos por licenças de terceiros ou pela legislação aplicável. Veja [MIT](#mit), [CC BY-NC 4.0](#cc-by-nc-4-0), [Scientific Colour Maps](#scientific-colour-maps) e [avisos de terceiros](#third-party-notices).
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -207,8 +199,6 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="scientific-colour-maps"></a>
@@ -216,8 +206,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 ## Scientific Colour Maps
 
 Scientific Colour Maps 9.0.0 — Fabio Crameri. Copyright (c) 2026, Fabio Crameri. [MIT](#mit). [DOI](https://doi.org/10.5281/zenodo.24343380). Preserve créditos e licença ao distribuir paletas derivadas.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -267,8 +255,6 @@ Os nomes e logotipos tecnológicos e sociais são usados para identificação de
 - Lottie-web: [MIT](#mit), versão fixada 5.12.2.
 - Plotly.js e locale: [MIT](#mit); runtime JS 4.1.1 extraído byte a byte do Plotly.py 7.1.0 fixado; [licença na tag de origem](https://github.com/plotly/plotly.js/blob/v4.1.1/LICENSE). Cabeçalho original de copyright JS preservado. SHA-256 do runtime: `3b6e15d45dbb7fca5bd2094291e961ddc5472cd887009e6009a56dab668d721f`. Runtime copiado apenas por seleção explícita; locale português permanece compartilhado.
 - Scientific Colour Maps 9.0.0, Fabio Crameri: [aviso MIT](#scientific-colour-maps), [DOI](https://doi.org/10.5281/zenodo.24343380). Preservar créditos e licença ao distribuir paletas derivadas.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 
 ### Animação robótica do menu hambúrguer

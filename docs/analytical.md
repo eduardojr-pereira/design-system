@@ -13,7 +13,6 @@
 <div align="center">
 
 [Editorial indicators](#editorial-indicators) · [Integrated evidence composition](#integrated-evidence-composition) · [Editorial tables](#editorial-tables)  
-[Contact](#contact)
 
 </div>
 
@@ -40,8 +39,6 @@ The All Projects catalogue consumes `ui-editorial-grid ui-grid--three` and `ui-s
 Supply translated content through the existing presentation dictionary and `message(key)`. Do not use fixture numbers as project results. Table values and units, captions, figure alt text, accessible controls and plot behavior are the consumer's responsibility. An empty table body is valid only when the consumer intentionally supplies headers without observations; provide explanatory text in the surrounding content when applicable.
 
 Verification: `python tests/test_analytical.py` and `python tests/test_interactive.py`. Browser fixtures use synthetic evidence and require the canonical fonts. Test both themes, language change, table semantics and contained overflow, shared metric/card geometry, responsive columns and no-JavaScript fallback. This is technical validation, not integrated visual acceptance or publication.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -90,8 +87,6 @@ selection. No numerical analysis occurs in the component.
 
 Verify integrated Landing and project report compositions separately from component tests and public delivery.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="integrated-evidence-composition"></a>
@@ -108,8 +103,6 @@ available through the existing columns argument.
 Report sections use the shared 24px content rhythm. The section
 heading does not introduce a duplicate bottom margin in this
 composition.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -150,27 +143,3 @@ All data, numerical precision, localized formatting and
 analytical interpretation remain consumer-owned.
 
 Integrated metric bands suppress cell-top rules because the surrounding summary owns its horizontal dividers. All values and units remain consumer-supplied.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

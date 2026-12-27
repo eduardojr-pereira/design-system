@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Overview](#overview) · [Contracts](#contracts) · [Contact](#contact)
+[Overview](#overview) · [Contracts](#contracts)
 
 </div>
 
@@ -23,8 +23,6 @@
 ### Overview
 
 `components/web/disclosure.html`, `styles/disclosure.css` and `scripts/disclosure.js` own indexed native disclosure rows, Search-to-X artwork, and the reusable search control. They do not own consumer selection, search data, result rendering, or locale/theme preferences.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -47,27 +45,3 @@ Indexed consumers may set `--ui-disclosure-duration` on their container to synch
 `search_control(..., editorial=true)` uses the canonical `.ui-field` / `.ui-field__control` primitive in `styles/links.css` with the shared focus-only underline and high-contrast native text selection. Contact uses the same primitive with contextual color and spacing variables; neither search nor Contact-specific validation or submission belongs to that stylesheet. The standard artifact-search presentation remains unchanged.
 
 `indexed_item(..., color_token=...)` optionally binds the existing Search-to-X artwork to a consumer-selected semantic color token; `inactive_color_token` optionally selects a separate inactive artwork colour. The default tokens and native disclosure behavior apply. Artwork uses the shared player and preference state.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

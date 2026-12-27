@@ -13,7 +13,7 @@
 <div align="center">
 
 [Ownership and loading contract](#ownership-and-loading-contract) · [Translation references](#translation-references) · [Shared assets and Lottie](#shared-assets-and-lottie)  
-[Validation](#validation) · [Contact](#contact)
+[Validation](#validation)
 
 </div>
 
@@ -45,8 +45,6 @@ The locale precedence is an explicit stored choice (`ui.locale`), first supporte
 
 Build-time JSON configuration is read through [validation.py](validation.md), which also declares the supported build-time locale identifiers. Message-key ownership, argument parity, inert serialization and Jinja bindings remain presentation responsibilities.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="translation-references"></a>
@@ -64,8 +62,6 @@ Build-time JSON configuration is read through [validation.py](validation.md), wh
 
 A macro writes the English fallback and `data-i18n-text`, `data-i18n-aria-label`, `data-i18n-placeholder`, `data-i18n-alt` or `data-i18n-title` using the common binding helper. Bind text only on leaf nodes, not wrappers containing icons or controls. No translated HTML strings or `innerHTML` are used. Runtime `UI.i18n.bind(node,target,key,args)` updates dynamic bindings; `bindFrom` transfers an existing message binding or invariant literal; `clear` removes it. Catalog counts use one complete plural message with numeric arguments; zero is plural. Send state binds the corresponding message, not a second dictionary. Changes keep current filter identifiers, query, slide, playback intent, and submission state. Marquee clones are decorative copies without translation bindings. Native Plotly `%{...}` tokens are preserved by the message formatter; [the optional chart adapter](plotly.md) consumes the same dictionary. Published project reports use the current chart contract. Chart integration is validated per consumer; public delivery and actual contact transport remain separate.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="shared-assets-and-lottie"></a>
@@ -78,8 +74,6 @@ Runtime: Lottie-web 5.12.2, upstream `airbnb/lottie-web` commit `846dbf2a5c40df2
 
 Static images retain a fixed source and localized alternative text. Use intrinsically theme-aware SVGs when needed. The `badges(items)` macro accepts resolved pairs from the canonical catalog. Reports render graphical license badges. Technology labels are text in reports and non-editorial cards; editorial Landing cards omit graphical badges while retaining searchable technology labels. Verify consumer composition separately from public delivery. `UI.assets.json(path)` exposes the same cached JSON source loader for canonical asset files, including the optional Plotly locale; consumers must not mutate cached source objects. Failed runtime/source requests are evicted; a subsequent mount or relevant theme refresh can retry. Static fallbacks remain accessible and failures are reported to the browser console.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="validation"></a>
@@ -89,27 +83,3 @@ Static images retain a fixed source and localized alternative text. Use intrinsi
 Run `python -B tests/support.py` in an isolated environment installed from `.github/validation/requirements.txt`, with a Chromium-compatible browser, canonical fonts and the pinned runtime. The full runner validates both dependency manifests before regression. Tests use the same manifest/head helper and an intercepted same-origin fixture serving actual local files; no external network is needed after installation. The checkbox test requires the real player, not a mock; tests validate translation parity, first-render guard, language changes, dynamic states, reload persistence, theme preference and fallback. Header/Footer optical scales are covered by the local shell suite; see [Header and Footer](shell.md). Verify integrated consumer pages, including Plotly content, and public delivery separately. Contact transport is disabled in the current site configuration; provider validation is required before enabling it.
 
 For Header and Footer composition and configuration, see [Header and Footer](shell.md).
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

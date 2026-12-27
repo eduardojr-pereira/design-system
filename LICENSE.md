@@ -24,8 +24,6 @@
 
 This document consolidates the terms applicable to the three core repositories. Licenses apply only to materials the respective holders have the right to license; publication neither expands permissions nor changes dataset licenses. The local MIT notices in Portfolio and Knowledge Base accompany independently distributed code. The applicable notices and terms below must accompany redistribution.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="mit"></a>
@@ -62,8 +60,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="cc-by-nc-4-0"></a>
@@ -91,8 +87,6 @@ Official license, legal code and Portuguese overview:
 
 **Data Science Portfolio — Hangman:** CC BY-NC 4.0 does not extend to lexical data derived from wordfreq. Those data and their adaptations follow [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) to the extent of licensable rights; original dictionary terms and attributions are preserved. MIT covers original code only.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="brand-identity"></a>
@@ -111,8 +105,6 @@ Public access to this repository does not grant permission to reproduce, modify,
 - Third-party trademarks, icons, animations, libraries and colour maps retain their respective rights and license terms. See [third-party notices](#third-party-notices). No ownership of third-party assets is claimed by this notice.
 - Scientific Colour Maps material retains its original [MIT license](#scientific-colour-maps).
 - This notice does not restrict rights already granted by applicable third-party licenses or applicable law.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -216,8 +208,6 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="scientific-colour-maps"></a>
@@ -225,8 +215,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 ## Scientific Colour Maps
 
 Scientific Colour Maps 9.0.0 — Fabio Crameri. Copyright (c) 2026, Fabio Crameri. [MIT](#mit). [DOI](https://doi.org/10.5281/zenodo.24343380). Preserve credit and licence when distributing derived palettes.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -277,8 +265,6 @@ Technology and social names and logos identify technologies and contact channels
 - [Lottie-web MIT](#mit), pinned version 5.12.2.
 - [Plotly.js and locale MIT](#mit): JS runtime 4.1.1 extracted byte-for-byte from pinned Plotly.py 7.1.0; tagged [upstream license](https://github.com/plotly/plotly.js/blob/v4.1.1/LICENSE). The original JS copyright header is preserved. Runtime SHA-256: `3b6e15d45dbb7fca5bd2094291e961ddc5472cd887009e6009a56dab668d721f`. The runtime is copied only by explicit selection; Portuguese locale remains shared.
 - Scientific Colour Maps 9.0.0, Fabio Crameri, [MIT notice](#scientific-colour-maps), [DOI](https://doi.org/10.5281/zenodo.24343380). Preserve credit and licence when distributing derived palettes.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 
 ### Robotic hamburger menu animation

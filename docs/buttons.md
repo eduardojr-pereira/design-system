@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Overview](#overview) · [Contracts](#contracts) · [Contact](#contact)
+[Overview](#overview) · [Contracts](#contracts)
 
 </div>
 
@@ -23,8 +23,6 @@
 ### Overview
 
 Load the shared styles and scripts in the order declared in `config/ui.json`. Use the canonical Jinja macros with HTML autoescaping enabled. No separate page builder is defined here.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -46,27 +44,3 @@ Run `python3 tests/test_buttons.py` with Jinja2, Playwright and Chromium (or set
 The optional `download` icon uses the canonical navigation SVG and shared link-layer downward hover/focus movement (static with reduced motion); the caller owns the action and enables it only when a real handler is available.
 
 Pending actions use `data-ui-notice` and the shared action controller to resolve an existing i18n key at activation. When a CV download is unavailable, Hero and Footer use `shared.action.cv_pending`. When the Blog is unavailable, use `shared.action.blog_pending`, without a fabricated destination. Available CV downloads use the localized download links. Controls are disabled until enhanced.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

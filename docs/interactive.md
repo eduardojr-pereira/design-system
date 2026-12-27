@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Overview](#overview) · [Contracts](#contracts) · [Verification](#verification) · [Contact](#contact)
+[Overview](#overview) · [Contracts](#contracts) · [Verification](#verification)
 
 </div>
 
@@ -23,8 +23,6 @@
 ### Overview
 
 Load the shared styles and scripts in the order declared in `config/ui.json`. Use the canonical Jinja macros with HTML autoescaping enabled. No separate page builder is defined here.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -40,8 +38,6 @@ Load the shared styles and scripts in the order declared in `config/ui.json`. Us
 
 Card surfaces, catalogue grids and Selected Projects metrics reuse [analytical primitives](analytical.md). Hover and carousel interactions remain contextual to this component. Project title, subtitle, description and category typography use [editorial primitives](editorial.md). The report introduction uses graphical badges for licenses only. The [Contact service](contact.md) owns form transport, which is disabled in the current configuration; the [report sections](report_sections.md) document contextual downloads and [shared disclosure](disclosure.md) owns reusable search controls; the [shell](shell.md) is available. No report tabs or reference slider are required by the current layout contract.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="verification"></a>
@@ -53,27 +49,3 @@ Run `python3 tests/test_interactive.py` with Jinja2, Playwright and Chromium (ov
 A one-slide carousel has no nested scroll container or snap. The catalog may opt into persistent search at a responsive breakpoint; the clear action keeps the field open.
 
 Hover-only styles use the primary input capability marker provided by navigation; focus-visible and explicit selected states remain independent.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

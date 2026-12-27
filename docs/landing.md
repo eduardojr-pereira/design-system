@@ -13,7 +13,6 @@
 <div align="center">
 
 [Overview](#overview) · [Institutional configuration and media contracts](#institutional-configuration-and-media-contracts) · [Section composition](#section-composition) · [Motion and localization](#motion-and-localization)  
-[Contact](#contact)
 
 </div>
 
@@ -24,8 +23,6 @@
 ### Overview
 
 The derived registry plan selects the canonical institutional landing with `landing_content: true`. Without that field, technical fixtures retain their original contract. `config/institutional.json` owns the bilingual page title, editorial copy, About panels, media references, CTA geometry and current legal page content; `config/brand.json` and `config/navigation.json` remain authoritative for identity and navigation. `tools/institutional.py` loads the content and validates institutional media; `tools/landing.py` maps authorized catalog records and project evidence into canonical component inputs. `templates/landing_content.html` composes the approved sections through `templates/landing.html`. `styles/landing.css` and `scripts/landing.js` own landing-specific layout and behavior, not global preference or motion state.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -43,8 +40,6 @@ Static images retain a fixed source and localized alternative text. Routing vali
 Validate institutional media, browser delivery and public routes independently of component tests. Contact transport remains disabled until technical, legal and third-party rights requirements are satisfied. The institutional composition does not own scientific evidence.
 
 The shared CV action uses `config/institutional.json` (`cv.ready`, `cv.files`). The canonical paths are `assets/cv/eduardo_pereira_cv_en.pdf` and `assets/cv/eduardo_pereira_cv_pt_br.pdf`. While `ready` is false, the existing localized notice is preserved and neither PDF is copied into the site. Both approved CVs are enabled (`ready: true`); update their contents at the same canonical paths. The institutional validator rejects the generated placeholder marker. The builder resolves localized relative download links for the Hero and shared Footer, using the existing navigation service.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -85,8 +80,6 @@ Contact uses shared focus-only underlines, high-contrast text selection, context
 
 The `scripts/contact.js` controller owns validation, deferred Turnstile verification and transport; `scripts/landing.js` retains illustration behavior. Reserved error, feedback and CAPTCHA slots preserve the approved geometry. See the [contact service documentation](./contact.md) for configuration, security, tests and release.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="motion-and-localization"></a>
@@ -94,27 +87,3 @@ The `scripts/contact.js` controller owns validation, deferred Turnstile verifica
 ### Motion and localization
 
 The landing consumes the shared editorial scroll-motion profile for headings, Selected copy/evidence/metrics/controls, catalog controls/grid, marquee, About portrait/panels, contact fields and footer content. Editorial repeat targets re-enter on scroll; Contact entry runs once. The About portrait uses the shared in-view gate; only About decorative backgrounds move within clipped panels. The Hero specialty loop remains independent of title entry. Locale changes replay visible editorial entry without changing scroll or component state; ordinary scroll retains the Contact once-only contract. Form state, CTA scroll progress and playback, and other interactive state are preserved. Slide/evidence changes, disclosure transitions and CTA mask use their existing component behavior. There is no second observer, locale controller or landing-specific scroll engine.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

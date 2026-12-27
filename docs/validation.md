@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Overview](#overview) · [Integrated validation and release gates](#integrated-validation-and-release-gates) · [Contact](#contact)
+[Overview](#overview) · [Integrated validation and release gates](#integrated-validation-and-release-gates)
 
 </div>
 
@@ -39,8 +39,6 @@ The catalog, builder, resources, presentation, badge catalog, badge renderer and
 Run `python -B tests/test_validation.py` and `python -B tests/support.py` in the existing test environment. The full regression covers domain contracts and existing components. Valid canonical input must produce unchanged build artifacts; schema errors must fail explicitly.
 
 Formal Draft 2020-12 schemas in `schemas/` describe registry, project metadata, site plan, project-owned translations and chart specifications. Domain validators are authoritative for cross-file semantics (namespace uniqueness, bilingual parity, artifact authorization, path safety, chart binding cardinality, links and licensing). `python -B tools/check_schemas.py --source <portfolio-root>` validates the formal schemas, registered documents and malformed controls using the existing `jsonschema` package in an audit environment. It is not a dependency of the production builder. Integrated CI installs the institutional validation manifest; local validation requires `jsonschema` to be available, without implicit installation by the validator. The schemas are structural contracts, not a replacement for those domain validators.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -95,27 +93,3 @@ Use Python with `-B` for the Python entry points. The gate validates stored anal
 Record the actual compatible Design System and Portfolio commit SHAs before integration; configure the approved Portfolio SHA in `PORTFOLIO_COMMIT` before dispatching or merging the CI workflow. Never use an invented SHA or a mutable branch as a substitute for a validated integration reference. A successful CI run is not permission to deploy. Record the reviewed Design System SHA in the Portfolio's `.github/design-system.sha` file before integration; CI and Pages read that pin and derive `DESIGN_COMMIT` at runtime. Pages accepts only the `publish` input, not a source revision supplied at dispatch. The Portfolio Pages workflow is dispatched with `publish=false` for release verification; publication requires separate authorization. Before uploading a publish-enabled Pages artifact, the workflow checks the built report source-link attributes and verifies HTTP 200 for the deduplicated Notebook and bilingual Documentation destinations derived from the validated project records. This network check is separate from the builder, offline tests and dry-run releases; it does not verify the deployed page or simulate browser clicks.
 
 Keep changes proportional: extend existing owners and tests before introducing new modules. Use English code and comments, idiomatic conventions (`snake_case` for Python, filenames and internal semantic IDs; `PascalCase` for classes; `camelCase` in JavaScript; CSS kebab-case/BEM), and preserve established public routes and fragments. Existing public contracts take precedence over cosmetic renaming. Responsibility and Boundaries headers describe ownership and exclusions, not implementation details duplicated from code.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

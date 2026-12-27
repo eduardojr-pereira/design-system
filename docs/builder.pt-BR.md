@@ -13,7 +13,7 @@
 <div align="center">
 
 [Responsabilidades](#ownership) · [Entrada e saída](#input-and-output) · [Validação estrutural do site completo](#complete-site-structural-gate)  
-[Consumo imutável](#immutable-consumption) · [Validação](#validation) · [Contato](#contact)
+[Consumo imutável](#immutable-consumption) · [Validação](#validation)
 
 </div>
 
@@ -26,8 +26,6 @@
 `tools/builder.py` é o único orquestrador: consome o registro validado de [catalog.py](../tools/catalog.py), um plano de páginas derivado em memória e os [serviços de apresentação](presentation.pt-BR.md) canônicos. `tools/routing.py` resolve rotas relativas e valida IDs dos documentos gerados e destinos locais. `tools/resources.py` é responsável pela lista de runtimes permitidos, dependências de recursos CSS e cópia única dos recursos canônicos. Os templates em `templates/` estendem `base.html`; `landing.html` e `report.html` consomem as macros existentes da estrutura. O template base suporta documentos simples e uma composição bilíngue mínima de seções. O [contrato genérico de relatório](report_content.pt-BR.md) adiciona o slot confiável de conteúdo do projeto, gráficos declarados e recursos explícitos; não aprova layouts individuais dos consumidores.
 
 O builder e o serviço de recursos consomem [validation.py](validation.pt-BR.md) diretamente para validação compartilhada; o serviço de recursos não depende do catálogo de projetos ou mecanismo de apresentação. Políticas de schema e URL do domínio permanecem sob responsabilidade de seus respectivos componentes.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -46,8 +44,6 @@ O builder rejeita colisões de arquivos/diretórios de páginas antes da renderi
 
 A saída deve ser um novo diretório isolado fora de ambos os repositórios de origem; seu diretório pai deve existir. Um diretório temporário irmão é utilizado e movido somente após validação. Saídas existentes nunca são sobrescritas. O builder cria `.nojekyll`, mas não cria workflow nem publica. A mesma versão, entradas e ano de referência produzem conteúdos de arquivo idênticos; timestamps não são garantia de reprodutibilidade. O Builder resolve a data UTC atual uma única vez por padrão. Informe `--build-date YYYY-MM-DD` (ou `build_date=date(...)` na API Python) para reproduzir uma data de referência escolhida; somente o ano de copyright é repassado ao rodapé.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="complete-site-structural-gate"></a>
@@ -55,8 +51,6 @@ A saída deve ser um novo diretório isolado fora de ambos os repositórios de o
 ### Validação estrutural do site completo
 
 Use `--complete-site` para um candidato integrado. O plano derivado seleciona conteúdo institucional com `landing_content: true`. O builder exige conteúdo institucional canônico da Landing, um relatório para cada projeto incluído no build na rota canônica resolvida do registro, e as duas rotas legais canônicas. Cada relatório usa o contrato v4 do slot de conteúdo. Links de relatórios declarados nos cards da Landing são resolvidos do plano e validados como destinos locais. Âncoras HTTPS absolutas dentro do prefixo do site institucional são verificadas contra o mesmo artefato gerado, incluindo fragmentos. Prévias técnicas parciais continuam suportadas, mas não são candidatas à publicação. Essa validação estabelece somente cobertura estrutural: conteúdo analítico real, aprovação legal, transporte do formulário, direitos de artes, compatibilidade das rotas públicas, aceite no navegador e autorização Git permanecem requisitos de lançamento separados. Não trate cenários de teste como páginas publicáveis.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -85,8 +79,6 @@ python3 -m venv "$HOME/Downloads/design-system-build-env"
 
 Não consuma branches mutáveis no momento do build. Não crie cópia permanente da biblioteca dentro do consumidor. O Portfolio possui workflow de publicação manual; o SHA imutável aprovado do EP e autorização explícita de deploy são necessários na etapa de publicação. Resultado de teste técnico local não é publicação ou aceite visual.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="validation"></a>
@@ -102,27 +94,3 @@ O orquestrador compartilha um único registro e catálogo de badges validados co
 O builder compartilha o dicionário de traduções validado, identidade de marca, conteúdo institucional, catálogo de badges e manifesto de dependências de UI com os consumidores durante uma renderização/build. Vinculações de tradução por página e projeto permanecem isoladas. A seleção de recursos é revalidada antes da cópia; não se introduz cache global mutável nem política específica de projeto. Auxiliares independentes mantêm sua validação e comportamento padrão de carregamento.
 
 CSS exclusivo da Landing e scripts deferidos são declarados em `config/ui.json` sob `conditional.landing`; o builder os resolve para a Landing institucional e o copiador de recursos valida o mesmo contrato. Metadados de tecnologias e licenças são compartilhados no contexto do build, sem cache global.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

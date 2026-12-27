@@ -13,7 +13,6 @@
 <div align="center">
 
 [Visão Geral](#overview) · [Configuração institucional e contratos de mídia](#institutional-configuration-and-media-contracts) · [Composição das seções](#section-composition) · [Movimento e localização](#motion-and-localization)  
-[Contato](#contact)
 
 </div>
 
@@ -24,8 +23,6 @@
 ### Visão Geral
 
 O plano derivado do registro seleciona a Landing institucional canônica com `landing_content: true`. Sem esse campo, cenários técnicos de teste mantêm seu contrato original. `config/institutional.json` é responsável pelo título bilíngue da página, texto editorial, painéis About, referências de mídia, geometria do CTA e conteúdo atual das páginas legais; `config/brand.json` e `config/navigation.json` permanecem fontes de autoridade para identidade e navegação. `tools/institutional.py` carrega o conteúdo e valida a mídia institucional; `tools/landing.py` mapeia registros autorizados do catálogo e evidências de projetos para entradas dos componentes canônicos. `templates/landing_content.html` compõe as seções aprovadas por meio de `templates/landing.html`. `styles/landing.css` e `scripts/landing.js` são responsáveis pelo layout e comportamento específicos da Landing, não pelo estado global de preferências ou movimento.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -43,8 +40,6 @@ Imagens estáticas mantêm sua origem e o texto alternativo localizado. A valida
 Valide a mídia institucional, a entrega no navegador e as rotas públicas independentemente dos testes de componentes. O transporte de contato permanece desabilitado até o atendimento dos requisitos técnicos, jurídicos e de direitos de terceiros. A composição institucional não é responsável pelas evidências científicas.
 
 A ação compartilhada de currículo usa `config/institutional.json` (`cv.ready`, `cv.files`). Os caminhos canônicos são `assets/cv/eduardo_pereira_cv_en.pdf` e `assets/cv/eduardo_pereira_cv_pt_br.pdf`. Enquanto `ready` for falso, o aviso localizado existente é preservado e nenhum PDF é copiado para o site. Os dois currículos aprovados estão habilitados (`ready: true`); atualize seu conteúdo nos mesmos caminhos canônicos. O validador institucional rejeita o marcador provisório gerado. O builder resolve os links relativos de download por idioma para a Hero e o Footer compartilhado, usando o serviço de navegação existente.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -85,8 +80,6 @@ Contact usa sublinhados compartilhados exclusivos de foco, seleção de texto de
 
 O controlador `scripts/contact.js` possui a validação, a verificação Turnstile sob demanda e o transporte; `scripts/landing.js` mantém a ilustração. Os espaços de erro, feedback e CAPTCHA preservam a geometria aprovada. Consulte a [documentação do serviço de contato](./contact.pt-BR.md) para configuração, segurança, testes e liberação.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="motion-and-localization"></a>
@@ -94,27 +87,3 @@ O controlador `scripts/contact.js` possui a validação, a verificação Turnsti
 ### Movimento e localização
 
 A Landing consome o perfil compartilhado de movimento editorial por rolagem para títulos, texto/evidências/métricas/controles de Selected, controles/grade do catálogo, marquee, retrato/painéis de About, campos de contato e conteúdo do rodapé. Alvos editoriais repeat retornam na rolagem; a entrada de Contact executa uma vez. O retrato de About usa o limiar compartilhado in-view; somente os fundos decorativos de About se movem dentro de painéis recortados. O loop de especialidades do Hero permanece independente da entrada do título. Mudanças de idioma repetem a entrada editorial visível sem alterar rolagem ou estado dos componentes; a rolagem ordinária preserva o contrato de entrada única de Contact. Estado do formulário, progresso de rolagem e reprodução do CTA e outros estados interativos são preservados. Mudanças de slide/evidência, transições dos expansíveis e máscara do CTA usam o comportamento de seus componentes existentes. Não há segundo observador, controlador de idioma ou mecanismo de rolagem específico da Landing.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

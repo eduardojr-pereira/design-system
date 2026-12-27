@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Architecture and responsibilities](#architecture-and-responsibilities) · [Configuration and deployment](#configuration-and-deployment) · [Security and limits](#security-and-limits) · [Privacy and operations](#privacy-and-operations) · [Testing and release](#testing-and-release) · [References](#references) · [Contact](#contact)
+[Architecture and responsibilities](#architecture-and-responsibilities) · [Configuration and deployment](#configuration-and-deployment) · [Security and limits](#security-and-limits) · [Privacy and operations](#privacy-and-operations) · [Testing and release](#testing-and-release) · [References](#references)
 
 </div>
 
@@ -46,8 +46,6 @@ flowchart LR
 
 The service sources, credentials and deployment settings are not public site resources. See [Landing integration](./landing.md).
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="configuration-and-deployment"></a>
@@ -60,8 +58,6 @@ The service sources, credentials and deployment settings are not public site res
 4. Configure Worker `ep-portfolio-contact` on the Free plan, using `worker.js` and `wrangler.jsonc` as the configuration contract. Set secrets `TURNSTILE_SECRET_KEY`, `CONTACT_SHARED_SECRET` (same value), `CONTACT_MAIL_ENDPOINT` (Apps Script `/exec` URL). Bind `CONTACT_RATE_LIMITER`, namespace `1001`, five requests per 60 seconds. Disable observability and preview URLs; verify actual dashboard settings. The public route is `/contact`. No automatic deployment is configured. Do not run a deployment command without explicit approval.
 5. Confirm the live Worker and Apps Script match the reviewed sources and preserve the disabled state until controlled acceptance. Publish legal notices before accepting real messages. Only after privacy, account security and release gates are satisfied, enable transport in a controlled test and verify delivery using synthetic data. Disable again if any check fails.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="security-and-limits"></a>
@@ -71,8 +67,6 @@ The service sources, credentials and deployment settings are not public site res
 The browser, Worker and Apps Script independently enforce limits: name 120, email 254, subject 160, message 4,000 characters (JavaScript string units). The Worker caps the body at 32,768 bytes; Apps Script caps the envelope at 32,768 characters and its payload at 24,000 characters. The Worker checks origin, method, content type, exact fields, Turnstile hostname and action; CORS is not authentication. Rate limiting uses a keyed IP derivative, not anonymous data, and is approximate and location-dependent. HMAC-SHA256 authenticates `v1`, timestamp, nonce and payload joined with newline characters. Apps Script validates the exact envelope, ±120-second age, nonce replay, switch and quota under a lock. Nonces expire logically at timestamp + 120 seconds and may remain in properties until a later eligible request cleans them up. Daily counters reserve attempts before sending; failed attempts can consume quota. No automatic retry is performed; an ambiguous response may still correspond to a sent message.
 
 The application cap is 80 attempts per São Paulo calendar day, subject also to MailApp remaining quota. Google currently lists 100 recipients/day for consumer accounts; limits and reset periods can change. Cloudflare Free limits are provider-dependent. Target cost is zero within free quotas, not guaranteed uninterrupted availability. The public Apps Script endpoint can still consume execution resources when unauthenticated requests are rejected. HMAC protects authenticity, not confidentiality by itself; HTTPS protects transport. No custom logging of personal data is intended; provider technical records may persist. MailApp acceptance does not guarantee inbox delivery or response.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -128,8 +122,6 @@ On suspected incidents: contain promptly, disable public submissions and `CONTAC
 
 Confirm MFA on Google, Cloudflare and GitHub, recovery methods, active sessions, minimum permissions, no unnecessary mailbox forwarding or delegation, protected recovery codes and disabled unnecessary observability. Store evidence privately; never commit account screenshots, secrets, real messages or recovery codes. These checks are pending until verified by the account owner. Maintain both legal pages in `config/institutional.json`, retaining bilingual parity. Before public activation, adopt this procedure, resolve international transfers, verify accounts, update the public notice to reflect the enabled state and applicable guarantees, and obtain technical and legal acceptance. No legal certification is claimed; both release switches remain false until authorized.
 
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
 ---
 
 <a id="testing-and-release"></a>
@@ -137,8 +129,6 @@ Confirm MFA on Google, Cloudflare and GitHub, recovery methods, active sessions,
 ### Testing and release
 
 Run the canonical suite with `python -B tests/support.py --contact-site PATH_TO_BUILT_SITE` after an isolated complete build. The runner reports missing Node.js explicitly without installing it. For targeted checks, run `node tests/test_contact_runtime.cjs` and `node tests/test_contact_backend.cjs` where Node is already available; no dependency installation is required for these mocks. Run `python -B tests/test_contact_layout.py PATH_TO_BUILT_SITE` after an isolated complete build. Tests use synthetic data and do not prove live delivery. Verify the build excludes service sources, secrets and provisional CV assets; validate legal and button regressions. Direct backend checks and local layout validation do not replace tests of the deployed code. Revalidate affected negative cases, valid HMAC, replay, quota and switch; then test the real Turnstile on the authorized hostname, bilingual feedback, responsive CAPTCHA geometry and one synthetic email with correct Reply-To. Record evidence without personal data or secrets. Do not enable public transport until all gates are approved.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -161,27 +151,3 @@ Run the canonical suite with `python -B tests/support.py --contact-site PATH_TO_
 - [Cloudflare — DPA](https://www.cloudflare.com/cloudflare-customer-dpa/)
 - [Google — Data transfer frameworks / Transferências](https://policies.google.com/privacy/frameworks?hl=pt-BR)
 - [Google — Apps Script terms](https://developers.google.com/apps-script/terms)
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

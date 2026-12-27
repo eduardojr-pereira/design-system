@@ -12,7 +12,7 @@
 
 <div align="center">
 
-[Overview](#overview) · [Contracts](#contracts) · [Contact](#contact)
+[Overview](#overview) · [Contracts](#contracts)
 
 </div>
 
@@ -23,8 +23,6 @@
 ### Overview
 
 Load the shared styles and scripts in the order declared in `config/ui.json`. Use the canonical Jinja macros with HTML autoescaping enabled. No separate page builder is defined here.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
 
 ---
 
@@ -52,27 +50,3 @@ An unlinked transition area may declare `data-ui-nav-neutral`; the same strict m
 A filter disclosure can opt into `multiple=true`: its summary stays static, choices stay open on selection, and `UI.navigation.select(group, values, notify)` accepts an array of stable option keys. `data-ui-value` stores the selected keys as JSON; the controller owns pressed states and checkbox artwork, not consumer filtering. An empty array clears the selection. Single-selection behavior is unchanged.
 
 For `diagonal` and `text_link`, `href_pt` declares the Portuguese destination while `href` remains the English fallback. `diagonal` supports a muted non-accent variant and `wrap_arrow` for a nonbreaking space before the arrow. The compact artwork link consumes the canonical underline and animated icon service without descriptions, arrows or borders. `diagonal` accepts a notice key for a pending destination; it renders a native button with the same text/arrow motion and uses the shared action controller.
-
-<p align="right"><sub><a href="#readme-top">↑ Back to top</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contact
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Let's connect and exchange ideas and opportunities.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

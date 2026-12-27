@@ -13,7 +13,6 @@
 <div align="center">
 
 [Responsabilidades](#ownership) · [Uso](#usage) · [Validação](#validation)  
-[Contato](#contact)
 
 </div>
 
@@ -30,8 +29,6 @@
 - `components/web/footer.html` e `styles/animated_icons.css`: conteúdo Follow & Connect, ações somente com ícones e geometria. O elemento pai controla o posicionamento; não há player ou estado de preferências separado.
 
 Os títulos do rodapé usam as [primitivas editoriais](editorial.pt-BR.md) compartilhadas; posicionamento e espaçamento permanecem responsabilidades da estrutura.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -61,8 +58,6 @@ Composição do relatório:
 
 Landing, relatórios e páginas legais compartilham um expansível nativo de navegação em todas as larguras. A linha única contém o logo, seletores de idioma e tema e o menu à direita. O painel reúne links contextuais de seções, retorno nos relatórios e páginas legais e os três destinos GitHub, sem submenu. A seção ativa permanece marcada. O expansível e a arte estática Hamburger/X funcionam sem JavaScript ou Lottie; variantes temáticas opcionais aprovadas usam UI.assets e nunca bloqueiam abertura ou fechamento. Movimento reduzido mantém a arte estática. O cabeçalho mede `--ui-sticky-offset` e permanece visível durante a rolagem e preserva a repetição da entrada por idioma visível. O rodapé usa uma coluna de identidade e três colunas de mesma largura para navegação, recursos e redes sociais, com espaçamentos iguais; tablet mantém as três últimas iguais e mobile centraliza a ação do CV. A identidade consiste em logo/nome, dois parágrafos compartilhados de biografia e a ação canônica do CV; sem tagline, título About ou marca d'água. Navigation usa links compactos com arte, sem descrições ou setas. Resources contém Portfolio, Knowledge Base e Blog; este último usa o aviso compartilhado de desenvolvimento em vez de um destino fictício. Os links legais permanecem ao lado do copyright, com Back to Top somente nos relatórios. Tablet e mobile reorganizam o layout sem alterar a ordem. Escalas ópticas editoriais: Home 136%, Award 100%, All Projects 95%, About Me 180%, Contact 80%. Os ícones editoriais usam a cor do tema em repouso e cobre em hover. `logo_src` resolve o logo canônico; URLs legais devem ser destinos reais fornecidos pelo builder, não placeholders. Nenhuma migração de documentos ou conteúdo legal é gerada aqui.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="validation"></a>
@@ -70,27 +65,3 @@ Landing, relatórios e páginas legais compartilham um expansível nativo de nav
 ### Validação
 
 Execute `python3 tests/support.py` com os recursos canônicos e o navegador suportado. Os cenários de teste da estrutura cobrem destinos contextuais, posicionamento/ordem das redes sociais, navegação universal, temas/idiomas, alternativa nativa e reprodução real do Lottie compartilhado. Os testes locais são somente verificações técnicas. Verifique separadamente a composição integrada da estrutura e a disponibilização pelo GitHub Pages.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

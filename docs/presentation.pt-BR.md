@@ -13,7 +13,7 @@
 <div align="center">
 
 [Responsabilidades e contrato de carregamento](#ownership-and-loading-contract) · [Referências de tradução](#translation-references) · [Recursos compartilhados e Lottie](#shared-assets-and-lottie)  
-[Validação](#validation) · [Contato](#contact)
+[Validação](#validation)
 
 </div>
 
@@ -45,8 +45,6 @@ A precedência de idioma é uma escolha explícita armazenada (`ui.locale`), pri
 
 A configuração JSON de build é lida por [validation.py](validation.pt-BR.md), que também declara os identificadores de idioma suportados no build. Responsabilidade pelas chaves de mensagens, paridade de argumentos, serialização inerte e vinculações Jinja permanecem com presentation.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="translation-references"></a>
@@ -64,8 +62,6 @@ A configuração JSON de build é lida por [validation.py](validation.pt-BR.md),
 
 Uma macro grava a alternativa em inglês e `data-i18n-text`, `data-i18n-aria-label`, `data-i18n-placeholder`, `data-i18n-alt` ou `data-i18n-title` usando o auxiliar comum de vinculação. Vincule texto somente em nós folha, não em wrappers contendo ícones ou controles. Não são utilizados textos HTML traduzidos nem `innerHTML`. `UI.i18n.bind(node,target,key,args)` em runtime atualiza vinculações dinâmicas; `bindFrom` transfere uma vinculação existente de mensagem ou literal invariante; `clear` a remove. Contagens do catálogo usam uma mensagem plural completa com argumentos numéricos; zero é plural. Estado de envio vincula a mensagem correspondente, não um segundo dicionário. Mudanças mantêm identificadores atuais de filtros, consulta, slide, intenção de reprodução e estado de envio. Clones da marquee são cópias decorativas sem vinculações de tradução. Tokens nativos de Plotly `%{...}` são preservados pelo formatador de mensagens; [o adaptador opcional de gráficos](plotly.pt-BR.md) consome o mesmo dicionário. Os relatórios de projetos publicados utilizam o contrato atual de gráficos. A integração é validada por consumidor; disponibilização pública e transporte real de contato permanecem separados.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="shared-assets-and-lottie"></a>
@@ -78,8 +74,6 @@ Runtime: Lottie-web 5.12.2, commit upstream `airbnb/lottie-web` `846dbf2a5c40df2
 
 As imagens estáticas mantêm sua origem e o texto alternativo localizado. Use SVG intrinsecamente adaptável ao tema quando necessário. A macro `badges(items)` aceita pares resolvidos do catálogo canônico. Relatórios exibem badges gráficos de licença. Tecnologias aparecem como texto nos relatórios e nos cards não editoriais; os cards editoriais da Landing omitem as imagens, preservando os rótulos pesquisáveis das tecnologias. Verifique a composição dos consumidores separadamente da disponibilização pública. `UI.assets.json(path)` disponibiliza o mesmo carregador de origem JSON com cache para arquivos canônicos de recursos, incluindo o idioma opcional de Plotly; consumidores não devem modificar objetos de origem em cache. Requisições de runtime/origem com falha são removidas do cache; uma montagem posterior ou atualização pertinente de tema pode tentar novamente. Alternativas estáticas permanecem acessíveis e falhas são informadas no console do navegador.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="validation"></a>
@@ -89,27 +83,3 @@ As imagens estáticas mantêm sua origem e o texto alternativo localizado. Use S
 Execute `python -B tests/support.py` em ambiente isolado instalado a partir de `.github/validation/requirements.txt`, com navegador compatível com Chromium, fontes canônicas e runtime fixado. O executor completo valida ambos os manifestos de dependências antes da regressão. Os testes usam o mesmo manifesto/auxiliar de head e um cenário de mesma origem interceptado que serve arquivos locais reais; nenhuma rede externa é necessária após instalação. O teste do checkbox exige o player real, não um mock; testes validam paridade de tradução, proteção da primeira renderização, mudanças de idioma, estados dinâmicos, persistência após recarregamento, preferência de tema e alternativa. As escalas ópticas de Header/Footer são cobertas pela suíte local da estrutura; consulte [Cabeçalho e Rodapé](shell.pt-BR.md). Verifique separadamente as páginas integradas dos consumidores, incluindo conteúdo Plotly, e a disponibilização pública. O transporte de contato está desabilitado na configuração vigente; a validação do provedor é necessária antes de habilitá-lo.
 
 Para composição e configuração de Header e Footer, consulte [Cabeçalho e Rodapé](shell.pt-BR.md).
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->

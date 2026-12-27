@@ -14,7 +14,6 @@
 
 [Responsabilidades](#ownership) · [Metadados e plano do site](#metadata-and-site-plan) · [Slot de conteúdo confiável](#trusted-content-slot)  
 [Arquivos e gráficos autorizados](#authorized-files-and-charts) · [Aceite](#acceptance) · [Contrato de evidências dos projetos selecionados](#selected-project-evidence-contract)  
-[Contato](#contact)
 
 </div>
 
@@ -27,8 +26,6 @@
 `project.json` é responsável por metadados, IDs/rótulos/títulos/descrições ordenados de seções e declarações explícitas de recursos. `translations.json` é responsável pelos dicionários de idioma exclusivos do projeto. `content/project_content.html` é responsável pela composição do corpo do relatório usando Jinja confiável e componentes EP existentes. Python específico do projeto pode preparar evidências ou especificações JSON de figuras antes de um build; o builder nunca o importa nem executa. Código de navegador específico do projeto pode implementar uma aplicação no slot de conteúdo declarado; deve utilizar os serviços e eventos canônicos `UI.i18n` e `UI.theme`, sem redefinir armazenamento de preferências, navegação, comportamento de componentes ou estilos compartilhados. Análises de origem, datasets, notebooks e código Python permanecem fora do artefato publicado.
 
 `tools/catalog.py` valida os metadados do projeto e a estrutura de seções. `tools/report_content.py` prepara um contexto de projeto, valida seus arquivos declarados, compõe a macro confiável e verifica a ordem de seções renderizadas e identidade de gráficos. `tools/project_evidence.py` carrega pares de figuras nativas e evidências declaradas. `tools/routing.py` fornece links de origem e validação de rotas locais; `tools/resources.py` seleciona arquivos compartilhados de runtime; `tools/builder.py` orquestra um único build atômico. A estrutura existente do relatório permanece a única responsável pelo head, cabeçalho, main e rodapé da página. Nenhum nome de projeto, regra de renderização específica de coleção, builder secundário ou substituição de template é necessário.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -68,8 +65,6 @@ O schema v4 utiliza `title`, `subtitle` (opcional; omissão ou null) e `descript
 
 `sections` é não vazio e ordenado. `navigable` é um booleano opcional (default `true`); `false` exclui apenas o destino do menu local, não a seção do relatório. O macro `content(sections, report)` recebe um mapa ordenado por ID; consulte `sections["id"]` ou itere sobre `sections.values()`. A composição acompanha a ordem declarada, e os marcadores `data-ui-section` correspondem somente ao subconjunto navegável. IDs semânticos autorais e chaves geradas `content.section.<id>.` usam snake_case estrito. O descritor preparado contém `id` interno e `fragment` público derivado trocando underscores por hífens; para links use `section.fragment`. O fragmento não é um segundo campo autoral. IDs inválidos, duplicados e colisões de destinos são rejeitados; links explícitos usam o fragmento público preparado. Um `title` null é permitido somente na primeira seção e deriva seu valor de `name` do projeto; seu rótulo de navegação permanece explícito. `label` é texto de navegação; quando `title` é omitido, o título utiliza o mesmo rótulo localizado. Declare uma referência explícita para um título distinto; null explícito continua reservado à primeira seção. `description` é uma referência estática opcional do dicionário do projeto; omissão e null explícito são equivalentes. `id` é único, minúsculo e portável; `top` é reservado. `report.files`, `report.charts` e `report.badges` são listas explícitas (vazio é válido). `report.metrics` é um mapa opcional de chaves de tradução numéricas geradas para o contrato de seletores numéricos abaixo. Não deve colidir com chaves de mensagem estáticas ou geradas. Tecnologias são herdadas dos metadados existentes, não repetidas em `report.badges`; `report.badges` aceita apenas IDs ativos de licença e `report_badges` apenas os respectivos caminhos do catálogo. Evidências SVG autorizadas permanecem independentes. Uma declaração de badge não constitui liberação de licença ou marca. Uma entrada de relatório no plano derivado usa `project` igual ao ID imutável registrado do projeto, `title: null` e `sections: []`; este último evita uma segunda fonte de seções. O registro é responsável pela rota pública, não pelo texto do relatório; os caminhos físicos de origem são independentes. Os metadados do projeto exigem schema v4. A versão 1 se aplica apenas ao plano de site derivado. O registro autoral usa schema v3; o plano interno é derivado em memória.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="trusted-content-slot"></a>
@@ -102,8 +97,6 @@ O arquivo é `content/project_content.html`, relativo ao projeto. Sua saída no 
 
 O contexto fornece `report.title`, `report.description` (formato compartilhado de referência de mensagem), `report.technologies` (rótulos de tecnologias ordenados), `report.badges` (mapa por ID), `report.links` (origem no repositório, descritores ordenados de links dos notebooks (`href`, `label`), destinos bilíngues de documentação do mesmo resolvedor da Landing), `report.files` (mapa de caminhos publicáveis relativos ao projeto para URLs relativas ao relatório), `report.artifacts` (metadados de download preparados) e `report.charts` (mapa por ID de gráfico declarado). Valores de título/rótulo/descrição da seção em `sections` são chaves de tradução; chame `message(...)` para obter uma referência. `translations.json` usa o formato existente organizado primeiro por idioma `{"en": {"content.example.key": "..."}, "pt-BR": {"content.example.key": "..."}}`, incluindo as regras existentes de argumentos/plurais. Chaves de seções e páginas geradas não podem ser sobrescritas. Mensagens compartilhadas permanecem no EP. Use separadamente identificadores estáveis de dados e textos localizados de exibição.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="authorized-files-and-charts"></a>
@@ -119,8 +112,6 @@ Entradas `report.files` exigem `path` e `role`. O campo opcional `label` é uma 
 
 As figuras nativas ficam em `outputs/figures/` (inglês) e no subdiretório `pt-BR/` (português); são JSONs exclusivos do build com `data` e `layout`, carregados por `ProjectEvidence`. `report.chart_fallback` é uma referência opcional de mensagem estática do projeto ou compartilhada, resolvida em ambos os idiomas. Um gráfico sem `fallback` explícito herda essa referência. Uma referência própria substitui o padrão; `fallback: null` preserva o comportamento sem mensagem específica. Sem padrão no relatório, cada gráfico deve declarar `fallback` explicitamente. `p.prepared_chart(spec)` compõe a montagem existente e payload inerte canônico. Cada gráfico declarado deve ocorrer exatamente uma vez; especificações/montagens não declaradas, ausentes, alteradas e duplicadas falham. Somente páginas com gráficos declarados carregam o bundle Plotly fixado (incluindo Selected Projects compacto). O bundle e badges compartilhados aparecem uma vez no artefato. Nenhuma geração de dados, treinamento ou recriação de figuras ocorre dentro do builder. Dados de gráficos preparados são publicados no HTML por design; revise todos os traces e dados de hover/custom quanto à possibilidade de publicação.
 
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
 ---
 
 <a id="acceptance"></a>
@@ -128,8 +119,6 @@ As figuras nativas ficam em `outputs/figures/` (inglês) e no subdiretório `pt-
 ### Aceite
 
 Execute `python -B tests/test_report_content.py` e `python -B tests/test_report_content_browser.py`, junto com verificações de builder, roteamento, recursos, catálogo, validação e componentes canônicos. Os cenários de teste exercitam um consumidor analítico, uma aplicação no cliente e um consumidor independente sem editar o builder. Cenários sintéticos não estabelecem o aceite dos relatórios reais. Os consumidores reais incluídos no build são determinados pelo registro validado; o aceite visual é específico de cada candidato. Disponibilização pública, texto legal, transporte de contato, direitos e autorização de deploy exigem validação separada. Consulte [builder](builder.pt-BR.md).
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
 
 ---
 
@@ -150,27 +139,3 @@ Refinamento do relatório: tecnologias do Hero e links externos de origem ficam 
 Resumos de validação combinam texto com faixas integradas de métricas no desktop, com um único separador externo e conteúdo empilhado abaixo do breakpoint desktop existente. Espaçamentos de evidências separam gráfico e texto sem linhas verticais adicionais.
 
 Badges gerais de licença de código autoral e conteúdo autoral são herdados conforme a política geral (MIT e CC BY-NC 4.0), com destinos em `LICENSE.md` e `LICENSE.pt-BR.md` do EP. `report.licenses` é a lista preparada de badges herdados ordenados; `report.license_exceptions` mapeia opcionalmente qualquer um dos IDs gerais de badges para motivo não vazio de exclusão. Badges excluídos não podem também ser declarados explicitamente. Dados, mídias e marcas de terceiros não são licenciados por herança; suas declarações e direitos permanecem independentes. Chaves de tradução e métricas numéricas pertencentes ao projeto usam `content.<translation_namespace>.*`; o namespace é declarado em metadados v4 e único no registro.
-
-<p align="right"><sub><a href="#readme-top">↑ Voltar ao topo</a></sub></p>
-
----
-
-<a id="contact"></a>
-
-<!-- EP-FOOTER:START -->
-### Contato
-
-<div align="center">
-
-<a href="https://eduardojr-pereira.github.io/data-science-portfolio/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/logos/logo_initials.png" alt="EP logo" height="90"></a>
-
-Vamos nos conectar e trocar ideias e oportunidades.
-
-<a href="mailto:eduardojr.pereira@gmail.com"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/gmail_icon.svg" alt="Email" height="27"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/eduardo-jr-pereira/"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/linkedin_icon.svg" alt="LinkedIn" height="27"></a>&nbsp;&nbsp;
-<a href="https://github.com/eduardojr-pereira"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/github_icon.svg" alt="GitHub" height="27"></a>&nbsp;&nbsp;
-<a href="https://discord.com/users/533043855122235393"><img src="https://raw.githubusercontent.com/eduardojr-pereira/design-system/main/assets/icons/discord_icon.svg" alt="Discord" height="27"></a>
-
-</div>
-
-<!-- EP-FOOTER:END -->
