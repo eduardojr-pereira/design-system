@@ -8,13 +8,7 @@
 
 <p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="#portugues">Ler em português</a></p>
 
-*Reusable disclosure rows, search controls and contextual interaction states.*
-
-</div>
-
-<div align="center">
-
-[Overview](#overview) · [Contracts](#contracts)
+*Reusable native disclosure and search controls.*
 
 </div>
 
@@ -22,15 +16,11 @@
 
 <a id="overview"></a>
 
-### Overview
-
-`components/web/disclosure.html`, `styles/disclosure.css` and `scripts/disclosure.js` own indexed native disclosure rows, Search-to-X artwork, and the reusable search control. They do not own consumer selection, search data, result rendering, or locale/theme preferences.
-
----
-
 <a id="contracts"></a>
 
 ### Contracts
+
+`components/web/disclosure.html`, `styles/disclosure.css` and `scripts/disclosure.js` own indexed native disclosure rows, Search-to-X artwork, and the reusable search control. They do not own consumer selection, search data, result rendering, or locale/theme preferences.
 
 `indexed_item(number,label,opened=false,group=none,comment=none,color_token=none,inactive_color_token=none,required_selection=false)` accepts trusted Jinja caller content. An optional localized `comment` selects the editorial variant: the comment remains in the native summary, the index uses the caption color when closed, and the index, label and artwork share the accent on activation. The expanded body is separated by a canonical border.
 
@@ -64,13 +54,7 @@ Indexed consumers may set `--ui-disclosure-duration` on their container to synch
 
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
-*Linhas expansíveis reutilizáveis, controles de busca e estados contextuais de interação.*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview-pt-br) · [Contratos](#contracts-pt-br)
+*Controles reutilizáveis de expansão nativa e busca.*
 
 </div>
 
@@ -78,15 +62,11 @@ Indexed consumers may set `--ui-disclosure-duration` on their container to synch
 
 <a id="overview-pt-br"></a>
 
-### Visão Geral
-
-`components/web/disclosure.html`, `styles/disclosure.css` e `scripts/disclosure.js` são responsáveis pelas linhas expansíveis nativas indexadas, pela arte Search-to-X e pelo controle reutilizável de busca. Não são responsáveis pela seleção do consumidor, pelos dados da busca, pela renderização dos resultados ou pelas preferências de idioma/tema.
-
----
-
 <a id="contracts-pt-br"></a>
 
 ### Contratos
+
+`components/web/disclosure.html`, `styles/disclosure.css` e `scripts/disclosure.js` são responsáveis pelas linhas expansíveis nativas indexadas, pela arte Search-to-X e pelo controle reutilizável de busca. Não são responsáveis pela seleção do consumidor, pelos dados da busca, pela renderização dos resultados ou pelas preferências de idioma/tema.
 
 `indexed_item(number,label,opened=false,group=none,comment=none,color_token=none,inactive_color_token=none,required_selection=false)` aceita conteúdo confiável do chamador Jinja. Um `comment` localizado opcional seleciona a variante editorial: o comentário permanece no summary nativo, o índice usa a cor de legenda quando fechado, e o índice, o rótulo e a arte compartilham a cor de destaque na ativação. O corpo expandido é separado por uma borda canônica.
 

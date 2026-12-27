@@ -12,12 +12,6 @@
 
 </div>
 
-<div align="center">
-
-[Ownership](#ownership) · [Usage](#usage) · [Validation](#validation)
-
-</div>
-
 ---
 
 <a id="ownership"></a>
@@ -83,12 +77,6 @@ Run `python3 tests/support.py` with canonical assets and the supported browser. 
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
 *Composição compartilhada do cabeçalho e rodapé, responsabilidades e validação.*
-
-</div>
-
-<div align="center">
-
-[Responsabilidades](#ownership-pt-br) · [Uso](#usage-pt-br) · [Validação](#validation-pt-br)
 
 </div>
 

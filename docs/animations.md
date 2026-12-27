@@ -8,13 +8,7 @@
 
 <p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="#portugues">Ler em português</a></p>
 
-*Authorship, provenance and integration of shared animation artwork.*
-
-</div>
-
-<div align="center">
-
-[Overview](#overview) · [Source evidence](#source-evidence) · [Licensing and integration](#licensing)
+*Authorship, source verification, licensing and runtime recolouring of shared animation artwork.*
 
 </div>
 
@@ -22,15 +16,11 @@
 
 <a id="overview"></a>
 
-### Overview
-
-EP animation integration and adaptations: Eduardo Junior Pereira. The reported source of third-party animations is LottieFiles; Award and Search-to-X retain the verified useAnimations MIT source. Other individual source pages have not been verified. The canonical runtime registry is [config/ui.json](../config/ui.json); it declares 13 identities and 13 JSON files. Ten use runtime graphite, white and copper recolouring; Checkbox, Initials and Hamburger do not use theme recolouring.
-
----
-
 <a id="source-evidence"></a>
 
 ### Source evidence
+
+EP animation integration and adaptations: Eduardo Junior Pereira. The reported source of third-party animations is LottieFiles; Award and Search-to-X retain the verified useAnimations MIT source. Other individual source pages have not been verified. The canonical runtime registry is [config/ui.json](../config/ui.json); it declares 13 identities and 13 JSON files. Ten use runtime graphite, white and copper recolouring; Checkbox, Initials and Hamburger do not use theme recolouring.
 
 <details>
 <summary><strong>Animation authorship and source evidence</strong></summary>
@@ -75,13 +65,7 @@ Animated icons and interactive state integration use [animated_icons.html](../co
 
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
-*Autoria, proveniência e integração das artes de animação compartilhadas.*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview-pt-br) · [Evidências das fontes](#source-evidence-pt-br) · [Licenciamento e integração](#licensing-pt-br)
+*Autoria, verificação de fontes, licenciamento e recoloração em runtime das artes de animação compartilhadas.*
 
 </div>
 
@@ -89,15 +73,11 @@ Animated icons and interactive state integration use [animated_icons.html](../co
 
 <a id="overview-pt-br"></a>
 
-### Visão Geral
-
-Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem informada das animações de terceiros é LottieFiles; Award e Search-to-X conservam a fonte MIT comprovada de useAnimations. As demais páginas individuais de origem não foram verificadas. O registro canônico de execução é [config/ui.json](../config/ui.json); ele declara 13 identidades e 13 arquivos JSON. Dez usam recoloração grafite, branco e cobre em runtime; Checkbox, Initials e Hamburger não usam recoloração por tema.
-
----
-
 <a id="source-evidence-pt-br"></a>
 
 ### Evidências das fontes
+
+Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem informada das animações de terceiros é LottieFiles; Award e Search-to-X conservam a fonte MIT comprovada de useAnimations. As demais páginas individuais de origem não foram verificadas. O registro canônico de execução é [config/ui.json](../config/ui.json); ele declara 13 identidades e 13 arquivos JSON. Dez usam recoloração grafite, branco e cobre em runtime; Checkbox, Initials e Hamburger não usam recoloração por tema.
 
 <details>
 <summary><strong>Autoria das animações e evidências das fontes</strong></summary>

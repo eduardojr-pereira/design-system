@@ -8,13 +8,7 @@
 
 <p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="#portugues">Ler em português</a></p>
 
-*Shared links, navigation controls and contextual interaction states.*
-
-</div>
-
-<div align="center">
-
-[Overview](#overview) · [Contracts](#contracts)
+*Shared links and navigation controls.*
 
 </div>
 
@@ -22,15 +16,11 @@
 
 <a id="overview"></a>
 
-### Overview
-
-Load assets in the order declared in `config/ui.json`. Import `components/web/navigation.html` using the canonical Jinja environment with HTML autoescaping enabled. Use the [builder](builder.md#english) to compose pages.
-
----
-
 <a id="contracts"></a>
 
 ### Contracts
+
+Load assets in the order declared in `config/ui.json`. Import `components/web/navigation.html` using the canonical Jinja environment with HTML autoescaping enabled. Use the [builder](builder.md#english) to compose pages.
 
 - `diagonal(label, href, accent=true, spread=false, underline=true, href_pt=none, muted=false, notice=none, wrap_arrow=false)` supplies the shared diagonal arrow, directional underline and simultaneous text displacement. Cards, project links and Knowledge Base links use this same primitive. Radial buttons reuse its arrow and movement classes; see [buttons](buttons.md#english).
 - `text_link(label, href, muted=true, href_pt=none)` is the ordinary shared underlined link without an arrow.
@@ -67,13 +57,7 @@ For `diagonal` and `text_link`, `href_pt` declares the Portuguese destination wh
 
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
-*Links compartilhados, controles de navegação e estados contextuais de interação.*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview-pt-br) · [Contratos](#contracts-pt-br)
+*Links e controles de navegação compartilhados.*
 
 </div>
 
@@ -81,15 +65,11 @@ For `diagonal` and `text_link`, `href_pt` declares the Portuguese destination wh
 
 <a id="overview-pt-br"></a>
 
-### Visão Geral
-
-Carregue os recursos na ordem de `config/ui.json`. Importe `components/web/navigation.html` no ambiente canônico do Jinja, com escape automático de HTML. Use o [builder](builder.md#portugues) para compor páginas.
-
----
-
 <a id="contracts-pt-br"></a>
 
 ### Contratos
+
+Carregue os recursos na ordem de `config/ui.json`. Importe `components/web/navigation.html` no ambiente canônico do Jinja, com escape automático de HTML. Use o [builder](builder.md#portugues) para compor páginas.
 
 - `diagonal(label, href, accent=true, spread=false, underline=true, href_pt=none, muted=false, notice=none, wrap_arrow=false)` fornece a seta diagonal compartilhada, o sublinhado direcional e o deslocamento simultâneo do texto. Cards, links de projetos e links da Knowledge Base usam essa mesma primitiva. Os botões radiais reutilizam sua seta e classes de movimento; consulte [botões](buttons.md#portugues).
 - `text_link(label, href, muted=true, href_pt=none)` é o link sublinhado compartilhado comum, sem seta.

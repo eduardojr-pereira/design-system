@@ -12,12 +12,6 @@
 
 </div>
 
-<div align="center">
-
-[Ownership](#ownership) · [Input and output](#input-and-output) · [Complete-site structural gate](#complete-site-structural-gate) · [Immutable consumption](#immutable-consumption) · [Validation](#validation)
-
-</div>
-
 ---
 
 <a id="ownership"></a>
@@ -102,11 +96,9 @@ Do not consume mutable branches at build time. Do not create a permanent library
 
 From Design System, run `python -B tests/test_routing.py`, `python -B tests/test_resources.py` and `python -B tests/test_builder.py`. Tests use temporary fixtures under Downloads and actual canonical resources when run in the repository. The existing architecture checks enforce `Responsibility:` and `Boundaries:`. Full browser regression uses the separate `.github/validation/requirements.txt` environment; integrated build review and release approval are distinct steps. The Python package pins do not fix the OS, browser binary or wheel hashes.
 
-The orchestrator shares one validated registry and badge catalog with Landing and reports; a build-local project evidence cache reads declared translations and chart inputs once. The Landing selects compact chart mounts from the project metadata rather than copying consumer evidence images. Declared report artifacts are copied once at their declared paths.
-
 #### Build-scoped configuration reuse
 
-The builder shares the validated translation dictionary, brand identity, institutional content, badge catalog and UI dependency manifest with consumers during a render/build. Per-page and per-project translation bindings remain isolated. Resource selection is revalidated before copying; no global mutable cache or project-specific policy is introduced. Standalone helpers retain their validation and default loading behavior.
+The builder shares one validated registry, translation dictionary, brand identity, institutional content, badge catalog and UI dependency manifest with Landing and reports during a render/build. A build-local project evidence cache reads declared translations and chart inputs once. The Landing selects compact chart mounts from project metadata rather than copying consumer evidence images. Declared report artifacts are copied once at their declared paths. Per-page and per-project translation bindings remain isolated. Resource selection is revalidated before copying; no global mutable cache or project-specific policy is introduced. Standalone helpers retain their validation and default loading behavior.
 
 Landing-only CSS and deferred scripts are declared in `config/ui.json` under `conditional.landing`; the builder resolves them for the institutional landing and the resource copier validates the same contract. Technology and licence metadata are shared within the build context, not cached globally.
 
@@ -123,12 +115,6 @@ Landing-only CSS and deferred scripts are declared in `config/ui.json` under `co
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
 *Composição de páginas estáticas, distribuição de recursos e validação estrutural.*
-
-</div>
-
-<div align="center">
-
-[Responsabilidades](#ownership-pt-br) · [Entrada e saída](#input-and-output-pt-br) · [Validação estrutural do site completo](#complete-site-structural-gate-pt-br) · [Consumo imutável](#immutable-consumption-pt-br) · [Validação](#validation-pt-br)
 
 </div>
 
@@ -218,10 +204,8 @@ Não consuma branches mutáveis no momento do build. Não crie cópia permanente
 
 A partir do Design System, execute `python -B tests/test_routing.py`, `python -B tests/test_resources.py` e `python -B tests/test_builder.py`. Os testes usam cenários temporários em Downloads e recursos canônicos reais quando executados no repositório. As verificações de arquitetura existentes exigem `Responsibility:` e `Boundaries:`. A regressão completa no navegador utiliza o ambiente separado `.github/validation/requirements.txt`; revisão do build integrado e aprovação de lançamento são etapas distintas. As versões fixadas de pacotes Python não fixam o SO, binário do navegador ou hashes das wheels.
 
-O orquestrador compartilha um único registro e catálogo de badges validados com a Landing e relatórios; um cache de evidências de projeto limitado ao build lê traduções declaradas e entradas de gráficos uma vez. A Landing seleciona montagens compactas de gráficos dos metadados do projeto em vez de copiar imagens de evidências do consumidor. Os artefatos declarados do relatório são copiados uma vez em seus caminhos declarados.
-
 #### Reutilização de configurações no escopo do build
 
-O builder compartilha o dicionário de traduções validado, identidade de marca, conteúdo institucional, catálogo de badges e manifesto de dependências de UI com os consumidores durante uma renderização/build. Vinculações de tradução por página e projeto permanecem isoladas. A seleção de recursos é revalidada antes da cópia; não se introduz cache global mutável nem política específica de projeto. Auxiliares independentes mantêm sua validação e comportamento padrão de carregamento.
+O builder compartilha um único registro validado, dicionário de traduções, identidade de marca, conteúdo institucional, catálogo de badges e manifesto de dependências de UI com a Landing e os relatórios durante a renderização/build. O cache de evidências limitado ao build lê traduções declaradas e entradas de gráficos uma vez. A Landing seleciona montagens compactas de gráficos dos metadados do projeto em vez de copiar imagens de evidências do consumidor. Os artefatos declarados dos relatórios são copiados uma vez nos caminhos declarados. As vinculações de tradução por página e projeto permanecem isoladas. A seleção de recursos é revalidada antes da cópia; não se introduz cache global mutável nem política específica de projeto. Auxiliares independentes mantêm sua validação e comportamento padrão de carregamento.
 
 CSS exclusivo da Landing e scripts deferidos são declarados em `config/ui.json` sob `conditional.landing`; o builder os resolve para a Landing institucional e o copiador de recursos valida o mesmo contrato. Metadados de tecnologias e licenças são compartilhados no contexto do build, sem cache global.

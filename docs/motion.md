@@ -8,13 +8,7 @@
 
 <p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="#portugues">Ler em português</a></p>
 
-*Shared entry animations, transitions and motion preferences.*
-
-</div>
-
-<div align="center">
-
-[Overview](#overview) · [Entry contract](#entry-contract) · [Component motion](#component-motion) · [Interaction timing](#interaction-timing) · [Visibility and validation](#validation)
+*Shared entrance animations and interaction transitions with reduced-motion support.*
 
 </div>
 
@@ -22,15 +16,11 @@
 
 <a id="overview"></a>
 
-### Overview
-
-Load the shared styles and scripts in the order declared in `config/ui.json`. The entry controller runs synchronously in the head; without JavaScript or IntersectionObserver, content remains visible. The shared Builder supplies these assets.
-
----
-
 <a id="entry-contract"></a>
 
 ### Entry contract
+
+Load the shared styles and scripts in the order declared in `config/ui.json`. The entry controller runs synchronously in the head; without JavaScript or IntersectionObserver, content remains visible. The shared Builder supplies these assets.
 
 Use `data-motion="fade|reveal-up|reveal-left|reveal-right|scale-in|mask-line"` on dedicated wrappers and `data-scroll-trigger="load|once|repeat"`. `components/web/motion.html` declares origin, trigger and bounded order (0–4). Shared editorial entry uses 1400ms, 75px, 160ms stagger and `cubic-bezier(.16,1,.3,1)`.
 
@@ -76,13 +66,7 @@ Global smooth scroll is an opt-in native primitive via `data-ui-smooth-scroll`. 
 
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
-*Animações de entrada, transições e preferências de movimento compartilhadas.*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview-pt-br) · [Contrato de entrada](#entry-contract-pt-br) · [Movimento dos componentes](#component-motion-pt-br) · [Tempos de interação](#interaction-timing-pt-br) · [Visibilidade e validação](#validation-pt-br)
+*Animações de entrada e transições de interação compartilhadas, com suporte a movimento reduzido.*
 
 </div>
 
@@ -90,15 +74,11 @@ Global smooth scroll is an opt-in native primitive via `data-ui-smooth-scroll`. 
 
 <a id="overview-pt-br"></a>
 
-### Visão Geral
-
-Carregue os estilos e scripts compartilhados na ordem de `config/ui.json`. O controlador de entrada executa de forma síncrona no head; sem JavaScript ou IntersectionObserver, o conteúdo permanece visível. O Builder compartilhado fornece esses recursos.
-
----
-
 <a id="entry-contract-pt-br"></a>
 
 ### Contrato de entrada
+
+Carregue os estilos e scripts compartilhados na ordem de `config/ui.json`. O controlador de entrada executa de forma síncrona no head; sem JavaScript ou IntersectionObserver, o conteúdo permanece visível. O Builder compartilhado fornece esses recursos.
 
 Use `data-motion="fade|reveal-up|reveal-left|reveal-right|scale-in|mask-line"` em wrappers dedicados e `data-scroll-trigger="load|once|repeat"`. `components/web/motion.html` declara origem, gatilho e ordem limitada (0–4). A entrada editorial compartilhada usa 1400ms, 75px, escalonamento de 160ms e `cubic-bezier(.16,1,.3,1)`.
 

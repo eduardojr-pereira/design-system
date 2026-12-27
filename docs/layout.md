@@ -8,13 +8,7 @@
 
 <p align="center"><a href="../README.md#technical-documentation">← Technical Documentation</a> | <a href="#portugues">Ler em português</a></p>
 
-*Responsive editorial containers, grids and typography resources.*
-
-</div>
-
-<div align="center">
-
-[Overview](#overview) · [Composition](#composition) · [Consumer integration](#consumer-integration) · [Typography resources](#typography-resources)
+*Responsive editorial layouts, grids and typography.*
 
 </div>
 
@@ -22,17 +16,13 @@
 
 <a id="overview"></a>
 
-### Overview
+<a id="composition"></a>
+
+### Composition
 
 `styles/foundations.css` owns typography, semantic colours and
 spacing tokens. `styles/layout.css` owns all responsive layout
 tokens, editorial containers, grid and equal-column span variants. Page-specific styles compose these primitives.
-
----
-
-<a id="composition"></a>
-
-### Composition
 
 Section → Container → Grid → Components.
 
@@ -105,13 +95,7 @@ independent font families or duplicate font resources.
 
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
-*Contêineres editoriais responsivos, grids e recursos tipográficos.*
-
-</div>
-
-<div align="center">
-
-[Visão Geral](#overview-pt-br) · [Composição](#composition-pt-br) · [Integração dos consumidores](#consumer-integration-pt-br) · [Recursos tipográficos](#typography-resources-pt-br)
+*Layouts editoriais responsivos, grids e tipografia.*
 
 </div>
 
@@ -119,15 +103,11 @@ independent font families or duplicate font resources.
 
 <a id="overview-pt-br"></a>
 
-### Visão Geral
-
-`styles/foundations.css` é responsável pela tipografia, pelas cores semânticas e pelos tokens de espaçamento. `styles/layout.css` é responsável por todos os tokens de layout responsivo, contêineres editoriais, grid e variantes de extensão em colunas iguais. Os estilos específicos de cada página compõem essas primitivas.
-
----
-
 <a id="composition-pt-br"></a>
 
 ### Composição
+
+`styles/foundations.css` é responsável pela tipografia, pelas cores semânticas e pelos tokens de espaçamento. `styles/layout.css` é responsável por todos os tokens de layout responsivo, contêineres editoriais, grid e variantes de extensão em colunas iguais. Os estilos específicos de cada página compõem essas primitivas.
 
 Seção → Contêiner → Grid → Componentes.
 

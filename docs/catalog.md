@@ -12,12 +12,6 @@
 
 </div>
 
-<div align="center">
-
-[Ownership](#ownership) · [Validation](#validation)
-
-</div>
-
 ---
 
 <a id="ownership"></a>
@@ -50,7 +44,7 @@ Unknown fields, duplicates, traversal and symlinks are rejected. It resolves can
 
 For real reports v4 requires ordered `sections` (unique ID, required label reference, optional title and description) and a `report` declaration. See the [generic report contract](report_content.md#english) for composition and explicit files/charts; do not invent paths to absent reports.
 
-Build dependencies are pinned in root `requirements.txt`; `.github/validation/requirements.txt` includes those pins and the additional institutional validation dependencies. Chromium remains a separate system dependency. Version-pinned consumption and the derived in-memory plan are documented in [the builder contract](builder.md#english), not in the registry. The registry selects reports included in the build; the institutional Landing and legal pages belong to the derived plan. Build inclusion does not authorize deployment.
+For environment setup and pinned dependencies, follow the [validation guide](validation.md#integrated-validation-and-release-gates). Version-pinned consumption and the derived in-memory plan are documented in [the builder contract](builder.md#english), not in the registry. The registry selects reports included in the build; the institutional Landing and legal pages belong to the derived plan. Build inclusion does not authorize deployment.
 
 ---
 
@@ -75,12 +69,6 @@ Every v4 project declares a unique `translation_namespace` (lowercase slug; `pag
 <p align="center"><a href="../README.pt-BR.md#technical-documentation">← Documentação Técnica</a> | <a href="#english">Read in English</a></p>
 
 *Registro de projetos, metadados e validação do catálogo.*
-
-</div>
-
-<div align="center">
-
-[Responsabilidades](#ownership-pt-br) · [Validação](#validation-pt-br)
 
 </div>
 
@@ -116,7 +104,7 @@ Campos desconhecidos, duplicidades, travessia de caminhos e links simbólicos s�
 
 Para relatórios reais, o v4 exige adicionalmente `sections` ordenadas (ID único, referência de rótulo obrigatória, título e descrição opcionais) e uma declaração `report`. Consulte o [contrato de relatórios genéricos](report_content.md#portugues) para a composição e os arquivos/gráficos explícitos; não invente caminhos para relatórios ausentes.
 
-As dependências de build têm versões fixadas no `requirements.txt` da raiz; `.github/validation/requirements.txt` inclui essas versões e as dependências adicionais de validação institucional. O Chromium permanece uma dependência de sistema separada. O consumo com versão fixada e o plano derivado em memória são documentados no [contrato do builder](builder.md#portugues), não no registro. O registro seleciona os relatórios incluídos no build; a Landing institucional e as páginas legais integram o plano derivado. A inclusão no build não autoriza deploy.
+Para configurar o ambiente e instalar as dependências com versões fixadas, consulte o [guia de validação](validation.md#integrated-validation-and-release-gates-pt-br). O consumo com versão fixada e o plano derivado em memória são documentados no [contrato do builder](builder.md#portugues), não no registro. O registro seleciona os relatórios incluídos no build; a Landing institucional e as páginas legais integram o plano derivado. A inclusão no build não autoriza deploy.
 
 ---
 
