@@ -27,9 +27,19 @@
     }
     track(document);
     document.addEventListener('scroll',onScroll,{capture:true,passive:true});
+    const thresholds = Array.from({length:101},(_,i)=>i/100);
+    function reachableVisibility(entry, viewport=entry.rootBounds) {
+        const box=entry.boundingClientRect;
+        if (!entry.isIntersecting || !viewport || !box.width || !box.height) return 0;
+        const visible=entry.intersectionRect.width*entry.intersectionRect.height;
+        if (!visible) return 0;
+        const reachable=Math.min(box.width,viewport.width)*Math.min(box.height,viewport.height);
+        // Very large targets use first intersection when native ratio resolution is insufficient.
+        return reachable/(box.width*box.height)<.04 ? 1 : visible/reachable;
+    }
     const visibilityListeners = new Map();
     let visibilityObserver = null;
-    function observeVisibility(element, listener) {
+    function observeVisibility(element, listener, {editorial=false}={}) {
         if (!('IntersectionObserver' in window)) {
             listener(true);
             return () => {};
@@ -37,11 +47,16 @@
         if (!visibilityObserver) {
             visibilityObserver = new IntersectionObserver(entries => {
                 for (const entry of entries) {
-                    for (const callback of visibilityListeners.get(entry.target) || []) {
-                        callback(entry.isIntersecting);
+                    for (const subscription of visibilityListeners.get(entry.target) || []) {
+                        const visible=subscription.editorial ?
+                            reachableVisibility(entry)>=(subscription.visible ? .20 : .25) :
+                            entry.isIntersecting;
+                        if (visible===subscription.visible) continue;
+                        subscription.visible=visible;
+                        subscription.listener(visible,track(scrollRoot(entry.target)).direction);
                     }
                 }
-            });
+            },{threshold:thresholds});
         }
         let listeners = visibilityListeners.get(element);
         if (!listeners) {
@@ -49,16 +64,16 @@
             visibilityListeners.set(element, listeners);
             visibilityObserver.observe(element);
         }
-        listeners.add(listener);
+        const subscription={listener,editorial,visible:undefined};
+        listeners.add(subscription);
         return () => {
-            listeners.delete(listener);
+            listeners.delete(subscription);
             if (!listeners.size && visibilityListeners.get(element) === listeners) {
                 visibilityListeners.delete(element);
                 visibilityObserver.unobserve(element);
             }
         };
     }
-    const thresholds = Array.from({length:101},(_,i)=>i/100);
     function show(element,animate=false) {
         element.setAttribute(state,animate && active?'entering':'visible');
         if (element.dataset.scrollTrigger==='once') observer?.unobserve(element);
@@ -95,13 +110,10 @@
                     }
                     entered.add(el);
                     if(el.hasAttribute(state)) continue;
-                    const box=entry.boundingClientRect, viewport=scrollRoot(el)===document?entry.rootBounds:scrollRoot(el).getBoundingClientRect();
-                    if (!viewport || !box.width || !box.height) continue;
-                    const reachable=Math.min(box.width,viewport.width)*Math.min(box.height,viewport.height);
-                    const visible=entry.intersectionRect.width*entry.intersectionRect.height;
-                    // Very large targets use first intersection when the native ratio resolution is insufficient.
+                    const viewport=scrollRoot(el)===document?entry.rootBounds:scrollRoot(el).getBoundingClientRect();
+                    if (!viewport || !entry.boundingClientRect.width || !entry.boundingClientRect.height) continue;
                     const fast=scroll.fast && performance.now()-scroll.time<220;
-                    if(!fast && visible<reachable*.25 && reachable/(box.width*box.height)>=.04) continue;
+                    if(!fast && reachableVisibility(entry,viewport)<.25) continue;
                     el.toggleAttribute('data-ui-motion-reverse',scroll.direction<0);
                     show(el,!fast && armedAt.get(el)!==scroll.y && !el.matches(':focus-within,:target'));
                     armedAt.delete(el);

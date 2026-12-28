@@ -144,13 +144,13 @@ def load_projects(source, badge_data=None, *, registry=None):
         required_fields = {'schema_version', 'description', 'topic_ids', 'technologies',
                            'title', 'sections', 'report', 'translation_namespace'}
         optional_fields = {'showcase', 'documentation', 'subtitle', 'notebooks'}
-        require(isinstance(data, dict) and type(data.get('schema_version')) is int and data['schema_version'] == 4, f'Unsupported project schema: {path}')
+        require(isinstance(data, dict) and type(data.get('schema_version')) is int and data['schema_version'] == 5, f'Unsupported project schema: {path}')
         fields(data, required_fields, path, optional=optional_fields)
         data.setdefault('documentation', {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'})
         data.setdefault('subtitle', None)
         data.setdefault('notebooks', [])
         if 'showcase' in data:
-            fields(data['showcase'], {'frames', 'metrics'}, 'project showcase')
+            fields(data['showcase'], {'chart'}, 'project showcase')
         namespace = data['translation_namespace']
         require(isinstance(namespace, str) and SLUG.fullmatch(namespace) and namespace not in {'page', 'section', 'project', 'landing'} and namespace not in namespaces, 'Invalid, reserved or duplicate project translation namespace')
         namespaces.add(namespace)
@@ -200,9 +200,8 @@ def load_projects(source, badge_data=None, *, registry=None):
             local_file(meta_file.parent, name)
         if entry['featured_order'] is not None:
             require('showcase' in data,
-                    'Featured project requires v4 showcase metadata')
-            for field in ('frames', 'metrics'):
-                require(isinstance(data['showcase'][field], list) and data['showcase'][field],
-                        f'Featured project requires nonempty {field}')
+                    'Featured project requires v5 showcase metadata')
+        if 'showcase' in data:
+            require(isinstance(data['showcase']['chart'], str) and data['showcase']['chart'], 'Invalid showcase chart')
         records.append({**data, **entry, 'collection_label': collection_labels[entry['collection_id']], 'topics': project_topics, 'domains': [domains[ident] for ident in [entry['primary_domain_id'], *entry['secondary_domain_ids']] if ident is not None], 'technologies': ordered})
     return records

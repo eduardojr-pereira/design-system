@@ -125,12 +125,13 @@ def test_check_adapter(page):
     page.wait_for_function("document.querySelectorAll('[data-ui-check-player][data-ui-lottie-ready]').length===2",timeout=15000)
     assert page.locator('[data-ui-check-player] svg').count()==2
     assert page.evaluate("window.lottie.version") == '5.12.2'
-    page.evaluate('''() => {window.checkCalls=[]; for(const host of document.querySelectorAll('[data-ui-check-player]')) {const p=UI.assets.get(host); const play=p.playSegments.bind(p);p.playSegments=(s,force)=>{checkCalls.push(s);return play(s,force);};}}''')
+    page.evaluate('''() => {window.checkCalls=[]; window.checkSpeeds=[]; for(const host of document.querySelectorAll('[data-ui-check-player]')) {const p=UI.assets.get(host); const play=p.playSegments.bind(p);p.playSegments=(s,force)=>{checkCalls.push(s);checkSpeeds.push([s,p.playSpeed,p.frameRate]);return play(s,force);};}}''')
     area = page.locator('#areas details');area.locator('summary').click(); area.get_by_role('button',name='Data Analytics').click()
     assert area.get_attribute('open') is not None
     page.wait_for_function("!document.querySelector('#areas details').open")
     segments = page.evaluate('checkCalls')
     assert [0,44] in segments and [85,119] in segments
+    assert all(abs(speed-(end-start)/rate/1.5)<0.001 for (start,end),speed,rate in page.evaluate("checkSpeeds"))
     page.evaluate("UI.theme.set('light')")
     page.wait_for_function("document.querySelectorAll('[data-ui-check-player][data-ui-lottie-ready]').length===2")
     # Closed details hides the panel: Chromium innerText can be empty even with intact DOM labels.

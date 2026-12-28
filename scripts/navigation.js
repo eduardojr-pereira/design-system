@@ -1,5 +1,5 @@
 /*
- * Responsibility: Manage header geometry and controls, menu disclosure, filter selection and active section navigation.
+ * Responsibility: Manage header geometry, visibility and controls, menu disclosure, filter selection and active section navigation.
  * Boundaries: Consume global asset and i18n services; no preference ownership.
  */
 
@@ -24,20 +24,15 @@
         player.resetSegments(true);
         player.goToAndStop(selected ? 44 : 0, true);
     }
-    function checkDuration() {
-        const value = getComputedStyle(document.documentElement).getPropertyValue('--ui-duration-link').trim();
-        return parseFloat(value) * (value.endsWith('ms') ? 1 : 1000) || 0;
-    }
     function animateCheck(item, selected, animate) {
         const host = checkHost(item);
         const player = host && UI.assets.get(host);
         if (!player) return false;
-        if (reduced.matches || !animate || !checkDuration() || !player.frameRate) {
+        const segment = selected ? [0, 44] : [85, 119];
+        if (reduced.matches || !animate || !UI.assets.setInteractiveSpeed(player, segment[1] - segment[0])) {
             snapCheck(player, selected);
             return false;
         }
-        const segment = selected ? [0, 44] : [85, 119];
-        player.setSpeed((segment[1] - segment[0]) / player.frameRate / (checkDuration() / 1000));
         player.playSegments(segment, true);
         return true;
     }
@@ -70,6 +65,44 @@
         clearTimeout(closeTimers.get(el));
         el.open = false;
         if (restore) el.querySelector('summary').focus();
+    }
+    function initHeaderVisibility(header, details) {
+        const position = () => Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+        const hideDistance = 24, showDistance = 12;
+        const hidden = 'data-ui-header-hidden';
+        let edge = position(), frame = 0;
+        function reveal() {
+            edge = position();
+            header.removeAttribute(hidden);
+        }
+        function update() {
+            frame = 0;
+            const y = position();
+            if (reduced.matches || details.open || header.querySelector(':focus-visible') || y <= header.offsetHeight) {
+                reveal();
+                return;
+            }
+            // Track the directional extreme, not individual scroll-event deltas.
+            // Small reversals around the same position must not toggle visibility.
+            if (header.hasAttribute(hidden)) {
+                edge = Math.max(edge, y);
+                if (edge - y >= showDistance) reveal();
+            } else {
+                edge = Math.min(edge, y);
+                if (y - edge >= hideDistance) {
+                    header.setAttribute(hidden, '');
+                    edge = y;
+                }
+            }
+        }
+        window.addEventListener('scroll', () => {
+            if (!frame) frame = requestAnimationFrame(update);
+        }, { passive: true });
+        window.addEventListener('resize', reveal, { passive: true });
+        window.addEventListener('pageshow', reveal);
+        header.addEventListener('focusin', reveal);
+        details.addEventListener('toggle', reveal);
+        reduced.addEventListener('change', reveal);
     }
     function initHeader(header) {
         const details = header.querySelector('[data-ui-header-menu]');
@@ -125,19 +158,18 @@
             if (!player) return;
             const end = details.open ? openedFrame : 0;
             target = null;
-            if (!animate || reduced.matches || Math.abs(player.currentFrame-end)<1) {
+            if (!animate || reduced.matches || Math.abs(player.currentFrame-end)<1 || !UI.assets.setInteractiveSpeed(player, openedFrame)) {
                 player.goToAndStop(end,true);
                 return;
             }
             target = end;
             player.setDirection(end>player.currentFrame?1:-1);
-            player.setSpeed(1);
             player.play();
         }
         function configureAnimation() {
             target = null;
             if (!hasAnimation || reduced.matches) { UI.assets.unmount(host); return; }
-            UI.assets.mount(host,{id:'hamburger',variant:'theme',onReady:player=>{
+            UI.assets.mount(host,{id:'hamburger',onReady:player=>{
                 player.addEventListener('enterFrame',()=>{
                     if (target===null || UI.assets.get(host)!==player) return;
                     if ((target===openedFrame && player.currentFrame>=target) || (target===0 && player.currentFrame<=target)) {
@@ -161,6 +193,7 @@
         });
         reduced.addEventListener('change',configureAnimation);
         configureAnimation();
+        initHeaderVisibility(header, details);
     }
     function init() {
         document.querySelectorAll('[data-ui-header]').forEach(initHeader);
@@ -195,8 +228,9 @@
                 const result=select(group,multiple?(values.includes(value)?values.filter(v=>v!==value):[...values,value]):value);
                 if (group.matches(dropdown) && !multiple) {
                     clearTimeout(closeTimers.get(group));
+                    // Keep the existing brief single-select feedback window independent of full Lottie travel.
                     if (result?.animated) {
-                        closeTimers.set(group, setTimeout(() => closeDisclosure(group, true), checkDuration() + 10));
+                        closeTimers.set(group, setTimeout(() => closeDisclosure(group, true), 460));
                     } else closeDisclosure(group, true);
                 }
             } else if (target.matches('a') && target.closest(dropdown)) {

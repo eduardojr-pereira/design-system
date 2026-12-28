@@ -40,11 +40,11 @@ The browser uses the two native figures and applies localized text differences t
 
 ### Styling and updates
 
-The runtime follows the existing language and theme preferences. On the standard path, compact charts use `staticPlot: true`. After `Plotly.newPlot()`, the adapter uses `Plotly.react()`, `Plotly.relayout()` and `Plotly.restyle()` for locale and contrast changes. Figures remain transparent; authored scientific colors are preserved. The section heading supplies the visible chart title. Standard mounts use native resize, and each graph serializes its updates. Validate the preservation of selection, range, menu and trace visibility in the browser before release.
+The runtime follows the existing language and theme preferences. After `Plotly.newPlot()`, the adapter uses `Plotly.react()`, `Plotly.relayout()` and `Plotly.restyle()` for locale and contrast changes. Figures remain transparent; authored scientific colors are preserved. The section heading supplies the visible chart title. Standard mounts use native resize, and each graph serializes its updates. Validate the preservation of selection, range, menu and trace visibility in the browser before release.
 
 For editorial mounts with demonstrated narrow-width issues, the adapter composes the native layout from the current locale before rendering at the measured width. It rearranges margins, legends and visible heatmap colorbars at mount widths up to 480 px; the sensitivity figure retains its four panels in vertical order on narrow mounts.
 
-A clean native reconstruction restores the authored wide layout and carries explicit Cartesian ranges, trace visibility, selected points and drag mode. Narrow categorical axis labels may wrap at existing word boundaries; the original localized text and scientific arrays are unchanged. Compact and unaffected mounts use the standard update path. Validate transitions and interaction state before release.
+A clean native reconstruction restores the authored wide layout and carries explicit Cartesian ranges, trace visibility, selected points and drag mode. Narrow categorical axis labels may wrap at existing word boundaries; the original localized text and scientific arrays are unchanged. Unaffected mounts use the standard update path. Validate transitions and interaction state before release.
 
 ---
 
@@ -108,11 +108,11 @@ O navegador usa as duas figuras nativas e aplica diferenças de texto pelas APIs
 
 ### Estilo e atualizações
 
-O runtime segue as preferências existentes de idioma e tema. No fluxo padrão, gráficos compactos usam `staticPlot: true`. Após `Plotly.newPlot()`, o adaptador utiliza `Plotly.react()`, `Plotly.relayout()` e `Plotly.restyle()` para idioma e contraste. As figuras permanecem transparentes e as cores científicas são preservadas. O título visível vem do cabeçalho da seção. No fluxo padrão, o redimensionamento é nativo e as atualizações são serializadas por figura. Valide a preservação da seleção, intervalos, menus e visibilidade antes da publicação.
+O runtime segue as preferências existentes de idioma e tema. Após `Plotly.newPlot()`, o adaptador utiliza `Plotly.react()`, `Plotly.relayout()` e `Plotly.restyle()` para idioma e contraste. As figuras permanecem transparentes e as cores científicas são preservadas. O título visível vem do cabeçalho da seção. No fluxo padrão, o redimensionamento é nativo e as atualizações são serializadas por figura. Valide a preservação da seleção, intervalos, menus e visibilidade antes da publicação.
 
 Nas montagens editoriais com problemas comprovados de largura, o adaptador compõe o layout nativo do idioma vigente antes da renderização na largura medida. Redistribui margens, legendas e escalas visíveis de heatmaps em montagens de até 480 px; a figura de sensibilidade mantém os quatro painéis em ordem vertical nas montagens estreitas.
 
-A reconstrução nativa limpa restaura o layout autoral largo e preserva intervalos cartesianos explícitos, visibilidade dos traços, pontos selecionados e modo de arraste. Rótulos categóricos estreitos podem quebrar linha entre palavras existentes; o texto localizado original e os arrays científicos permanecem intactos. Montagens compactas e não afetadas usam o fluxo padrão. Valide transições e estado interativo antes da publicação.
+A reconstrução nativa limpa restaura o layout autoral largo e preserva intervalos cartesianos explícitos, visibilidade dos traços, pontos selecionados e modo de arraste. Rótulos categóricos estreitos podem quebrar linha entre palavras existentes; o texto localizado original e os arrays científicos permanecem intactos. Montagens não afetadas usam o fluxo padrão. Valide transições e estado interativo antes da publicação.
 
 ---
 

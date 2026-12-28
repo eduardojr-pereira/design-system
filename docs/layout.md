@@ -38,7 +38,7 @@ child starts with full-width spans so nested grids do not inherit
 outer composition spans. The applicable variant or consumer
 composition supplies any narrower span.
 
-Sections retain ownership of vertical rhythm, backgrounds and
+Primary sections use the shared 4rem block padding (in both directions); component-internal spacing remains independent. Sections retain ownership of backgrounds and
 content-dependent height. No fixed viewport height is imposed by
 the shared layout primitives.
 
@@ -70,6 +70,19 @@ Nested Wide containers do not introduce a second page gutter.
 <a id="typography-resources"></a>
 
 ### Typography resources
+
+The Web font inventory is flat in `assets/fonts/`. Foundations owns the five local faces and the four semantic family tokens.
+
+| Token | File(s) | Native weight/style | Role |
+| --- | --- | --- | --- |
+| `--ui-font-heading` | Manrope.ttf | 200–800, normal | Headings |
+| `--ui-font-body` | Inter.ttf, Inter-Italic.ttf | 100–900, normal and italic | Interface and body |
+| `--ui-font-editorial` | SourceSerif4.ttf | 200–900, normal | Editorial accents |
+| `--ui-font-mono` | IBMPlexMono-Regular.ttf | 400, normal | Code and technical metadata |
+
+Source Serif 4 is the unmodified variable Roman face (optical-size axis 8–60); IBM Plex Mono is the unmodified static Regular face. These resources follow the editorial identity of the approved academic guides A00-01 and A00-02 without creating a dependency on the independent PDF Builder. Their original notices are in [LICENSE.md](../LICENSE.md#sil-ofl-1-1).
+
+The Web builder copies CSS-referenced assets once; the browser requests font faces as used. New tokens are available for incremental component adoption without changing existing heading or body defaults. Do not assume unavailable native weights or italic variants; STIX Two Math remains outside the Web inventory.
 
 Inter Regular and Inter Italic use matching variable-font
 resources from Inter version 4.001. The italic variant is
@@ -118,7 +131,7 @@ Seção → Contêiner → Grid → Componentes.
 
 Defina a extensão de colunas usando `--ui-span-tablet` e `--ui-span-desktop` nos filhos diretos do grid. Cada filho direto ocupa inicialmente toda a largura, para que grids aninhados não herdem extensões da composição externa. A variante aplicável ou a composição do consumidor define extensões mais estreitas.
 
-As seções permanecem responsáveis pelo ritmo vertical, fundos e altura dependente do conteúdo. As primitivas de layout não impõem altura fixa à área visível.
+As seções principais usam o padding de bloco compartilhado de 4rem em cada extremidade; o espaçamento interno dos componentes permanece independente. As seções permanecem responsáveis por fundos e altura dependente do conteúdo. As primitivas de layout não impõem altura fixa à área visível.
 
 Os limiares responsivos iniciais são 48rem, 64rem e 90rem. O limite de interpolação de 80rem ajusta apenas as margens. Verifique a composição responsiva em cada consumidor e valide separadamente a disponibilização pública.
 
@@ -141,6 +154,19 @@ Contêineres Wide aninhados não acrescentam outra margem lateral à página.
 <a id="typography-resources-pt-br"></a>
 
 ### Recursos tipográficos
+
+O inventário Web é plano em `assets/fonts/`. Foundations é responsável pelas cinco faces locais e pelos quatro tokens semânticos de família.
+
+| Token | Arquivo(s) | Peso/estilo nativo | Função |
+| --- | --- | --- | --- |
+| `--ui-font-heading` | Manrope.ttf | 200–800, normal | Títulos |
+| `--ui-font-body` | Inter.ttf, Inter-Italic.ttf | 100–900, normal e itálico | Interface e corpo textual |
+| `--ui-font-editorial` | SourceSerif4.ttf | 200–900, normal | Destaques editoriais |
+| `--ui-font-mono` | IBMPlexMono-Regular.ttf | 400, normal | Código e metadados técnicos |
+
+Source Serif 4 utiliza a face romana variável inalterada (eixo de tamanho óptico 8–60); IBM Plex Mono utiliza a face Regular estática inalterada. Esses recursos seguem a identidade editorial dos guias acadêmicos homologados A00-01 e A00-02 sem criar dependência do PDF Builder independente. Os avisos originais constam em [LICENSE.md](../LICENSE.md#sil-ofl-1-1-pt-br).
+
+O builder Web copia uma única vez os recursos referenciados pelo CSS; o navegador solicita as faces conforme o uso. Os novos tokens ficam disponíveis para adoção incremental pelos componentes, sem alterar os padrões existentes de título e corpo. Não pressuponha pesos ou variantes itálicas nativas indisponíveis; STIX Two Math permanece fora do inventário Web.
 
 Inter Regular e Inter Italic utilizam recursos de fontes variáveis correspondentes da versão 4.001 de Inter. A variante itálica é distribuída sob o aviso OFL existente de Inter.
 

@@ -20,6 +20,60 @@ def matrix(locator):
     return locator.evaluate('(e)=>{const m=new DOMMatrix(getComputedStyle(e).transform);return [m.m11,m.m22,m.m41,m.m42]}')
 
 
+def orbit_startup(page):
+    page.add_init_script("document.hasFocus = () => false")
+    load(page)
+    orbit = page.locator('#orbits [data-ui-orbit]').first
+    ring = orbit.locator('.ui-action__ring')
+    page.wait_for_function("""() => {
+        const ring = document.querySelector('#orbits .ui-action__ring');
+        return ring.getAnimations().some(animation => animation.currentTime > 100 &&
+            animation.playState === 'running');
+    }""")
+    assert not page.evaluate('document.hasFocus()')
+    for locale in ('en', 'pt-BR'):
+        page.evaluate('locale => UI.i18n.set(locale)', locale)
+        for label in page.locator('#orbits [data-ui-ring-label]').all():
+            assert label.text_content().endswith(' · ')
+            assert label.evaluate('e => getComputedStyle(e).whiteSpace') == 'pre'
+    page.evaluate("""() => {
+        Object.defineProperty(document, 'hidden', {configurable:true, value:true});
+        document.dispatchEvent(new Event('visibilitychange'));
+    }""")
+    assert ring.evaluate('e => getComputedStyle(e).animationPlayState') == 'paused'
+    page.evaluate("delete document.hidden; document.dispatchEvent(new Event('visibilitychange'))")
+    assert ring.evaluate('e => getComputedStyle(e).animationPlayState') == 'running'
+    page.emulate_media(reduced_motion='reduce')
+    assert ring.evaluate('e => getComputedStyle(e).animationName') == 'none'
+    print('PASS: visible ring starts without focus; bilingual spacing, visibility and reduced motion')
+
+
+def pill_typography(page, theme):
+    fixture = '''{% import 'components/web/buttons.html' as b with context %}
+    <div id="cv">{{ b.cv_action() }}</div>
+    <div id="actions" style="font:700 20px Manrope;letter-spacing:.12em">
+      {{ b.radial_link(message('shared.action.learn'),'#contact') }}
+      {{ b.radial_button(message('shared.action.learn'),with_arrow=true) }}
+      {{ b.send_action() }}
+    </div>'''
+    html = ENV.from_string(fixture).render(cv_download={'en':'cv-en.pdf','pt-BR':'cv-pt.pdf'})
+    load_page(page, html, theme)
+    for language in ('en', 'pt-BR'):
+        page.evaluate('language=>UI.i18n.set(language)', language)
+        result = page.locator('.ui-action--pill').evaluate_all('''nodes=>{
+            const props=['fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing'];
+            const body=getComputedStyle(document.body);
+            return nodes.map(node=>{
+                const style=getComputedStyle(node);
+                return props.every(key=>style[key]===body[key]) && style.textTransform==='uppercase';
+            });
+        }''')
+        assert result == [True]*4, (theme, language, result)
+        assert page.locator('#cv a[download]').count()==1
+        assert page.locator('#actions a').get_attribute('href')=='#contact'
+    print(f'PASS: {theme} shared pill typography, localized native actions')
+
+
 def desktop(page, theme):
     load(page, theme)
     link = page.get_by_role('link',name='Learn More')
@@ -54,8 +108,8 @@ def desktop(page, theme):
     assert orbit.locator('.ui-action__ring').evaluate('e=>getComputedStyle(e).animationDuration') == '20s'
     assert orbit.locator('.ui-action__moving').evaluate('e=>getComputedStyle(e).animationDuration') == '3.37s'
     page.evaluate("window.savedHasFocus=document.hasFocus;document.hasFocus=()=>false;window.dispatchEvent(new Event('blur'))")
-    assert orbit.get_attribute('data-ui-orbit-paused') is not None
-    assert orbit.locator('.ui-action__ring').evaluate('e=>getComputedStyle(e).animationPlayState')=='paused'
+    assert orbit.get_attribute('data-ui-orbit-paused') is None
+    assert orbit.locator('.ui-action__ring').evaluate('e=>getComputedStyle(e).animationPlayState')=='running'
     assert orbit.evaluate('e=>!e.style.getPropertyValue("--ui-magnet-x")&&!e.style.getPropertyValue("--ui-magnet-y")')
     page.evaluate("document.hasFocus=window.savedHasFocus;window.dispatchEvent(new Event('focus'))")
     page.wait_for_function("!document.querySelector('[data-ui-orbit]').hasAttribute('data-ui-orbit-paused')")
@@ -113,10 +167,15 @@ if __name__ == '__main__':
 
         browser = launch_browser(pw)
 
+        page = new_page(browser, viewport={'width':1200,'height':800})
+        orbit_startup(page)
+        page.close()
+
         for theme in ['dark','light']:
             page = new_page(browser, viewport={'width':1200,'height':800}); page.set_default_timeout(5000)
 
             desktop(page,theme)
+            pill_typography(page,theme)
         page = new_page(browser, viewport={'width':1200,'height':800}); page.set_default_timeout(5000)
 
         send(page)

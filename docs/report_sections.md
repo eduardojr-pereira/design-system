@@ -36,9 +36,9 @@ Load resources from `config/ui.json` in canonical order; use `tools/presentation
 
 Both columns share the canonical grid and stack when narrow. Neither column uses disclosure controls. Omit empty blocks.
 
-Reusable indexed rows, Search-to-X and search controls are documented in [disclosure](disclosure.md#english). The report composes these primitives; it does not own their state, event handling or styles.
+Reusable indexed rows, Search-to-X and search controls are documented in [disclosure](interactive.md#disclosure-and-search). The report composes these primitives; it does not own their state, event handling or styles.
 
-Report-specific conclusion disclosure layout and heading separators belong to `styles/report_sections.css`; generic disclosure state, search and animation remain in `styles/disclosure.css`.
+Report-specific conclusion disclosure layout and heading separators belong to `styles/report_sections.css`; generic disclosure state, search and animation remain in `styles/interactive.css`.
 
 ---
 
@@ -108,9 +108,9 @@ Carregue recursos de `config/ui.json` na ordem canônica; use `tools/presentatio
 
 Ambas as colunas compartilham a grade canônica e se empilham quando estreitas. Nenhuma coluna usa controles expansíveis. Omita blocos vazios.
 
-Linhas indexadas reutilizáveis, Search-to-X e controles de busca são documentados em [expansíveis](disclosure.md#portugues). O relatório compõe essas primitivas; não é responsável por seu estado, tratamento de eventos ou estilos.
+Linhas indexadas reutilizáveis, Search-to-X e controles de busca são documentados em [expansíveis](interactive.md#disclosure-and-search-pt-br). O relatório compõe essas primitivas; não é responsável por seu estado, tratamento de eventos ou estilos.
 
-O layout de expansíveis da conclusão e as divisórias de títulos específicos dos relatórios pertencem a `styles/report_sections.css`; estado, busca e animação genéricos permanecem em `styles/disclosure.css`.
+O layout de expansíveis da conclusão e as divisórias de títulos específicos dos relatórios pertencem a `styles/report_sections.css`; estado, busca e animação genéricos permanecem em `styles/interactive.css`.
 
 ---
 

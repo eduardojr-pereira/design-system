@@ -52,5 +52,62 @@ def persistent_editorial_search_checks():
         finally: close_browser(browser)
     print('PASS: persistent editorial search independent of catalogue wrapper',flush=True)
 
+def disclosure_timing(page):
+    local={'en':{'content.row':'Panel','content.search':'Search','content.close':'Close','content.placeholder':'Query'},
+           'pt-BR':{'content.row':'Painel','content.search':'Busca','content.close':'Fechar','content.placeholder':'Consulta'}}
+    html=environment(local).from_string("""{% import 'components/web/disclosure.html' as d %}
+    <div data-ui-disclosure-required>{% for n in range(3) %}
+    {% call d.indexed_item(n+1,message('content.row'),opened=loop.first,group='timing',required_selection=true,color_token='--ui-color-accent',inactive_color_token='--ui-color-text') %}<p>Content</p>{% endcall %}
+    {% endfor %}</div>
+    {{ d.search_control('timing-search',message('content.search'),message('content.close'),message('content.placeholder')) }}""").render()
+    load_page(page,html,local=local,lottie=True)
+    page.wait_for_function("document.querySelectorAll('[data-ui-toggle-player][data-ui-lottie-ready]').length===4",timeout=15000)
+    page.evaluate("""() => {
+        window.timingPlayers=[...document.querySelectorAll('[data-ui-toggle-player]')].map(h=>UI.assets.get(h));
+        window.timingEnd=p=>Math.ceil(p.totalFrames)-1;
+    }""")
+    rows=page.locator('.ui-indexed-item')
+    assert rows.first.locator('.ui-indexed-item__body').evaluate("e=>getComputedStyle(e).transitionDuration")=='1.5s, 1.5s'
+    rows.nth(1).locator('summary').click()
+    page.wait_for_function("""() => {
+        const [a,b]=timingPlayers;
+        return a.currentFrame<timingEnd(a)*.85 && a.currentFrame>0 &&
+               b.currentFrame>timingEnd(b)*.3 && b.currentFrame<timingEnd(b)*.75;
+    }""")
+    # Interrupt the opening row and change theme: the same player must reverse in place.
+    page.evaluate("""() => {
+        const outgoing=timingPlayers[1], stop=outgoing.goToAndStop.bind(outgoing);
+        window.interruptedFrame=outgoing.currentFrame;
+        window.outgoingStops=[];
+        outgoing.goToAndStop=(...args)=>{outgoingStops.push(args);return stop(...args);};
+        document.querySelectorAll('.ui-indexed-item > summary')[2].click();
+        UI.theme.set('light');
+    }""")
+    page.wait_for_function("""() => {
+        const [,b,c]=timingPlayers;
+        return b.playDirection===-1 && b.currentFrame<interruptedFrame &&
+               b.currentFrame>0 && c.currentFrame>0;
+    }""")
+    assert page.evaluate("outgoingStops.length===0")
+    assert page.evaluate("""() => timingPlayers.every((p,i)=>p===UI.assets.get(document.querySelectorAll('[data-ui-toggle-player]')[i]))""")
+    assert page.evaluate("""() => timingPlayers.slice(0,3).every(p=>Math.abs(p.playSpeed-timingEnd(p)/p.frameRate/1.5)<.001)""")
+    page.wait_for_function("timingPlayers[0].currentFrame<1 && timingPlayers[1].currentFrame<1 && timingPlayers[2].currentFrame>=timingEnd(timingPlayers[2])-1")
+    assert rows.nth(2).get_attribute('open') is not None and page.locator('.ui-indexed-item[open]').count()==1
+    page.locator('[data-ui-search-toggle]').click()
+    page.wait_for_function("timingPlayers[3].currentFrame>0 && timingPlayers[3].currentFrame<timingEnd(timingPlayers[3])")
+    assert page.evaluate("Math.abs(timingPlayers[3].playSpeed-timingEnd(timingPlayers[3])/timingPlayers[3].frameRate/1.5)<.001")
+    page.emulate_media(reduced_motion='reduce')
+    page.wait_for_function("timingPlayers[3].currentFrame>=timingEnd(timingPlayers[3])-1")
+    assert rows.first.locator('.ui-indexed-item__body').evaluate("e=>getComputedStyle(e).transitionDuration")=='0s'
+    print('PASS: shared 1500ms disclosure/search timing, reversal, theme continuity and reduced motion',flush=True)
+
+
 if __name__=='__main__':
     shared_search_checks();persistent_editorial_search_checks()
+    with sync_playwright() as pw:
+        browser=launch_browser(pw)
+        try:
+            page=new_page(browser,viewport={'width':1000,'height':900})
+            disclosure_timing(page)
+            page.close()
+        finally: close_browser(browser)

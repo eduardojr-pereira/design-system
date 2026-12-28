@@ -1,6 +1,6 @@
 /*
- * Responsibility: Style links, navigation, disclosure and filter controls.
- * Boundaries: Consume foundation and motion tokens; no shared token value ownership.
+ * Responsibility: Style shared links, fields, navigation controls and button actions.
+ * Boundaries: Consume foundation and motion tokens; no state, preference or form transport.
  */
 
 .ui-link {
@@ -52,13 +52,13 @@
 }
 .ui-link__move {
     min-width: 0;
-    transition: transform var(--ui-duration-link) var(--ui-ease-smooth);
+    transition: transform var(--ui-duration-action) var(--ui-ease-smooth);
 }
 .ui-link__arrow {
     width: var(--ui-link-arrow-size, 1.25em);
     height: var(--ui-link-arrow-size, 1.25em);
     flex: none;
-    transition: transform var(--ui-duration-link) var(--ui-ease-smooth);
+    transition: transform var(--ui-duration-action) var(--ui-ease-smooth);
 }
 @media (prefers-reduced-motion: no-preference) {
     :is(a,button):not(:disabled):is(:hover:where(:root[data-ui-hover] *),:focus-visible) .ui-link__arrow--download { transform:translateY(var(--ui-distance-arrow)); }
@@ -181,3 +181,131 @@
 .ui-field:has([aria-invalid="true"]) .ui-field__control,.ui-field:has([aria-invalid="true"]) label { color:var(--ui-field-danger,var(--ui-color-danger)); }
 .ui-field [aria-invalid="true"] { border-color:var(--ui-field-danger,var(--ui-color-danger)); }
 @media(forced-colors:active) { .ui-field__control :is(input,textarea):focus { outline:2px solid Highlight; outline-offset:2px; } }
+
+/* Button actions */
+.ui-action, .ui-action.ui-link {
+    --ui-action-fill-size: 150%;
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    justify-content: center;
+    flex: none;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ui-color-ink);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: color var(--ui-duration-feedback) var(--ui-ease-smooth), border-color var(--ui-duration-feedback) var(--ui-ease-smooth);
+}
+.ui-action__body {
+    display: flex;
+    position: relative;
+    isolation: isolate;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+    width: 100%;
+    overflow: hidden;
+    gap: var(--ui-action-gap, 12px);
+}
+.ui-action__fill {
+    position: absolute;
+    z-index: -1;
+    width: var(--ui-action-fill-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    inset: 50% auto auto 50%;
+    background: var(--ui-color-ink);
+    transform: translate(-50%, -50%) scale(0);
+    transform-origin: center;
+    transition: transform var(--ui-duration-fill) var(--ui-ease-out-circ);
+    pointer-events: none;
+}
+.ui-action:not(:disabled):is(:hover:where(:root[data-ui-hover] *), :focus-visible) { color: var(--ui-color-on-ink); border-color: var(--ui-color-ink); }
+.ui-action:not(:disabled):is(:hover:where(:root[data-ui-hover] *), :focus-visible) .ui-action__fill { transform: translate(-50%, -50%) scale(1); }
+.ui-action:disabled { opacity: .28; cursor: default; }
+.ui-send[data-state="pending"] .ui-action--send:disabled { opacity:1; cursor:progress; }
+.ui-action--pill .ui-action__body { padding: var(--ui-action-padding, 12px 22px); }
+.ui-action.ui-action--pill {
+    --ui-link-arrow-size: 24px;
+    font: var(--ui-weight-regular) var(--ui-text-base) var(--ui-font-body);
+    letter-spacing: normal;
+    text-transform: uppercase;
+}
+.ui-action--carousel { width: var(--ui-carousel-size, 45px); aspect-ratio: 1; border-color: var(--ui-color-border); }
+.ui-action--carousel svg { width: 21px; height: 21px; flex: none; pointer-events: none; }
+.ui-action--orbit {
+    --ui-action-fill-size:100%;
+    width: var(--ui-orbit-size, clamp(156px, 16vw, 200px));
+    aspect-ratio: 1;
+    border: 0;
+}
+.ui-action--orbit .ui-action__body {
+    overflow: visible;
+    transform: translate(var(--ui-magnet-x, 0px), var(--ui-magnet-y, 0px));
+    transition: transform var(--ui-duration-fill) var(--ui-ease-smooth);
+    pointer-events: none;
+}
+.ui-action__orbit { display: block; width: 100%; height: 100%; overflow: visible; }
+.ui-action__ring {
+    transform-origin: 72px 72px;
+    fill: currentColor;
+    font-family: var(--ui-font-body);
+    font-size: 9.1px;
+    font-weight: var(--ui-weight-medium);
+    letter-spacing: 1.2px;
+    animation: ui-orbit-turn var(--ui-duration-orbit) linear infinite;
+}
+.ui-action__ring textPath { white-space: pre; }
+.ui-action__down { fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.ui-action__moving, .ui-action__trail { opacity: 0; }
+.ui-action--orbit:is(:hover:where(:root[data-ui-hover] *), :focus-visible) .ui-action__idle { opacity: 0; }
+.ui-action--orbit:is(:hover:where(:root[data-ui-hover] *), :focus-visible) .ui-action__moving { animation: ui-orbit-arrow var(--ui-duration-arrow-cycle) linear infinite; }
+.ui-action--orbit:is(:hover:where(:root[data-ui-hover] *), :focus-visible) .ui-action__trail { animation: ui-orbit-trail var(--ui-duration-arrow-cycle) linear infinite; }
+.ui-action__trail--1 { animation-delay: var(--ui-delay-arrow-trail-first) !important; }
+.ui-action__trail--2 { animation-delay: var(--ui-delay-arrow-trail-second) !important; }
+.ui-action__trail--3 { animation-delay: var(--ui-delay-arrow-trail-third) !important; }
+@keyframes ui-orbit-turn { to { transform: rotate(360deg); } }
+@keyframes ui-orbit-arrow {
+    0%, 4% { opacity: 0; transform: translateY(-13px); }
+    14%, 85% { opacity: 1; transform: translateY(0); }
+    97%, 100% { opacity: 0; transform: translateY(17px); }
+}
+@keyframes ui-orbit-trail { 0% { opacity: .8; transform: translateY(0); } 23%, 100% { opacity: 0; transform: translateY(8px); } }
+.ui-action--orbit[data-ui-orbit-paused] :is(.ui-action__ring, .ui-action__moving, .ui-action__trail) { animation-play-state: paused; }
+/* Form presentation only: success is driven by the confirmed transport response. */
+.ui-send { display: grid; justify-items: start; gap: var(--ui-space-2); max-width: 100%; }
+.ui-send__labels, .ui-send__icons { display: inline-grid; align-items: center; }
+.ui-send__labels > span, .ui-send__icons > svg { grid-area: 1 / 1; }
+.ui-send__labels > span { visibility: hidden; }
+.ui-send[data-state="idle"] [data-ui-send-label="idle"], .ui-send[data-state="error"] [data-ui-send-label="idle"],
+.ui-send[data-state="pending"] [data-ui-send-label="pending"], .ui-send[data-state="success"] [data-ui-send-label="success"] { visibility: visible; }
+.ui-send__check { width: var(--ui-link-arrow-size); height: var(--ui-link-arrow-size); visibility: hidden; }
+.ui-send[data-state="success"] .ui-action--send { color: var(--ui-color-bg); background: var(--ui-color-success); border-color: var(--ui-color-success); opacity: 1; }
+.ui-send[data-state="success"] :is(.ui-link__move, .ui-link__arrow) { transform: none; }
+.ui-send[data-state="success"] :is(.ui-link__arrow, .ui-action__fill) { visibility: hidden; }
+.ui-send[data-state="success"] .ui-send__check { visibility: visible; }
+.ui-send__feedback { display: grid; font-size: var(--ui-text-sm); line-height: 1.5; max-width: 100%; }
+.ui-send__feedback > span { grid-area: 1 / 1; }
+.ui-send__reserve { visibility: hidden; }
+.ui-send__status { color: var(--ui-color-success); opacity: 0; transition: opacity var(--ui-duration-feedback) var(--ui-ease-smooth); }
+.ui-send:is([data-state="success"], [data-state="error"]) .ui-send__status { opacity: 1; }
+.ui-send[data-state="error"] .ui-send__status { color: var(--ui-color-text); }
+@media (max-width: 720px) {
+    .ui-action--orbit { --ui-orbit-size: clamp(148px,46vw,180px); }
+    .ui-action--carousel { --ui-carousel-size: 40px; }
+}
+@media (max-width: 420px) { .ui-action--carousel { --ui-carousel-size: 36px; } }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .ui-action--orbit .ui-action__body { transform: none; }
+    .ui-action--orbit:is(:hover:where(:root[data-ui-hover] *), :focus-visible) .ui-action__idle { opacity: 1; }
+    .ui-action--orbit :is(.ui-action__moving, .ui-action__trail) { animation: none !important; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ui-action__ring { animation: none; } }
+.ui-action:disabled :is(.ui-link__move, .ui-link__arrow) { transform: none; }

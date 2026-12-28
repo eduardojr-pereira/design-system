@@ -31,8 +31,23 @@ class ResourceTests(unittest.TestCase):
         for name in DEPENDENCIES['styles'] + DEPENDENCIES['head_scripts'] + DEPENDENCIES['defer_scripts']:
             self.assertIn(name, paths)
         self.assertIn('LICENSE.md', paths)
+        fonts = {
+            'assets/fonts/IBMPlexMono-Regular.ttf',
+            'assets/fonts/Inter-Italic.ttf',
+            'assets/fonts/Inter.ttf',
+            'assets/fonts/Manrope.ttf',
+            'assets/fonts/SourceSerif4.ttf',
+        }
+        self.assertEqual({p for p in paths if p.startswith('assets/fonts/')}, fonts)
+        self.assertEqual({p.relative_to(ROOT).as_posix() for p in (ROOT / 'assets/fonts').iterdir()}, fonts)
+        notices = (ROOT / 'LICENSE.md').read_text(encoding='utf-8')
+        for notice in (
+            'Copyright 2014 The Source Serif 4 Project Authors',
+            'Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"',
+        ):
+            self.assertIn(notice, notices)
         self.assertNotIn('LICENSE.pt-BR.md', paths)
-        for name in ('assets/fonts/manrope/OFL.txt', 'assets/fonts/inter/OFL.txt', 'assets/vendor/lottie/LICENSE.md', 'assets/vendor/plotly/LICENSE', 'LICENSE-BRAND.md', 'LICENSE-CODE.txt', 'LICENSE-CONTENT.md', 'THIRD-PARTY-NOTICES.md', 'docs/LICENSE-SCIENTIFIC-COLOUR-MAPS.txt'):
+        for name in ('assets/vendor/lottie/LICENSE.md', 'assets/vendor/plotly/LICENSE', 'LICENSE-BRAND.md', 'LICENSE-CODE.txt', 'LICENSE-CONTENT.md', 'THIRD-PARTY-NOTICES.md', 'docs/LICENSE-SCIENTIFIC-COLOUR-MAPS.txt'):
             self.assertNotIn(name, paths)
         self.assertFalse(any(p.startswith(('tools/', 'tests/', 'components/', 'config/')) for p in paths))
         self.assertFalse(any('/originals/' in p for p in paths))

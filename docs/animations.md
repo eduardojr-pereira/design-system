@@ -20,7 +20,7 @@
 
 ### Source evidence
 
-EP animation integration and adaptations: Eduardo Junior Pereira. The reported source of third-party animations is LottieFiles; Award and Search-to-X retain the verified useAnimations MIT source. Other individual source pages have not been verified. The canonical runtime registry is [config/ui.json](../config/ui.json); it declares 13 identities and 13 JSON files. Ten use runtime graphite, white and copper recolouring; Checkbox, Initials and Hamburger do not use theme recolouring.
+EP animation integration and adaptations: Eduardo Junior Pereira. The reported source of third-party animations is LottieFiles; Award and Search-to-X retain the verified useAnimations MIT source. Other individual source pages have not been verified. The canonical runtime registry is [config/ui.json](../config/ui.json); it declares 13 identities and 13 JSON files. Nine identities declare graphite/white/copper runtime variants; Checkbox and Initials can use explicit colour tokens. Search-to-X uses CSS currentColor without remounting. Hamburger retains a fixed three-colour palette (#C5BEB5, #C98D62, #ED8C7E) in both themes.
 
 <details>
 <summary><strong>Animation authorship and source evidence</strong></summary>
@@ -51,7 +51,7 @@ EP animation integration and adaptations: Eduardo Junior Pereira. The reported s
 
 Lottie-web is an MIT-licensed runtime, not a license for the animation artwork. Do not infer artwork rights from an exporter or player. The two useAnimations assets preserve the upstream notice in [global third-party notices](../LICENSE.md#third-party-notices). The registry and consuming components define the JSON assets, timing, scale, geometry and colour.
 
-Animated icons and interactive state integration use [animated_icons.html](../components/web/animated_icons.html), [animated_icons.css](../styles/animated_icons.css) and [animated_icons.js](../scripts/animated_icons.js). The [presentation contract](presentation.md#english) documents shared loading.
+Animated icons and interactive state integration use [animated_icons.html](../components/web/animated_icons.html), [shell.css](../styles/shell.css) and [animated_icons.js](../scripts/animated_icons.js). The [presentation contract](presentation.md#english) documents shared loading.
 
 ---
 
@@ -77,7 +77,7 @@ Animated icons and interactive state integration use [animated_icons.html](../co
 
 ### Evidências das fontes
 
-Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem informada das animações de terceiros é LottieFiles; Award e Search-to-X conservam a fonte MIT comprovada de useAnimations. As demais páginas individuais de origem não foram verificadas. O registro canônico de execução é [config/ui.json](../config/ui.json); ele declara 13 identidades e 13 arquivos JSON. Dez usam recoloração grafite, branco e cobre em runtime; Checkbox, Initials e Hamburger não usam recoloração por tema.
+Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem informada das animações de terceiros é LottieFiles; Award e Search-to-X conservam a fonte MIT comprovada de useAnimations. As demais páginas individuais de origem não foram verificadas. O registro canônico de execução é [config/ui.json](../config/ui.json); ele declara 13 identidades e 13 arquivos JSON. Nove identidades declaram variantes grafite/branco/cobre em runtime; Checkbox e Initials podem usar tokens explícitos de cor. Search-to-X usa currentColor do CSS sem remontagem. Hamburger mantém uma paleta fixa de três cores (#C5BEB5, #C98D62, #ED8C7E) nos dois temas.
 
 <details>
 <summary><strong>Autoria das animações e evidências das fontes</strong></summary>
@@ -108,4 +108,4 @@ Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem i
 
 Lottie-web é um runtime sob licença MIT, não uma licença para as artes das animações. Não deduza os direitos sobre a arte a partir do exportador ou do player. Os dois recursos de useAnimations preservam o aviso da fonte original nos [avisos globais de terceiros](../LICENSE.md#third-party-notices-pt-br). O registro e os componentes consumidores definem os recursos JSON, temporização, escala, geometria e cor.
 
-A integração dos ícones animados e dos estados interativos utiliza [animated_icons.html](../components/web/animated_icons.html), [animated_icons.css](../styles/animated_icons.css) e [animated_icons.js](../scripts/animated_icons.js). O [contrato de apresentação](presentation.md#portugues) documenta o carregamento compartilhado.
+A integração dos ícones animados e dos estados interativos utiliza [animated_icons.html](../components/web/animated_icons.html), [shell.css](../styles/shell.css) e [animated_icons.js](../scripts/animated_icons.js). O [contrato de apresentação](presentation.md#portugues) documenta o carregamento compartilhado.

@@ -3,7 +3,7 @@ Boundaries: No preference state, analytical execution, URL discovery, generic bu
 """
 from pathlib import Path
 from validation import fields, localized, require
-from routing import relative_href
+from routing import relative_href, report_public_root
 from badge_catalog import active_entry
 from presentation import inert_json, dictionaries, register_message
 from institutional import institutional_data, institutional_media_paths
@@ -44,10 +44,10 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
     hero_specialties=[copy['hero.specialty.'+str(i)] for i in range(5)]
     collection_labels = {item['id']: ref('collection.' + item['id'] + '.label', item['label']) for item in collections}
     filters = [{'value': item['id'], 'label': ref('collection.' + item['id'] + '.filter_label', item['filter_label'])} for item in collections]
-    projects=[]; selected=[]; areas={}; topic_labels={}
+    showcase_media={}; projects=[]; selected=[]; areas={}; topic_labels={}
     explore=ref('catalog.explore',{'en':'Explore Project','pt-BR':'Explorar Projeto'})
     copy['marquee.ring']=ref('marquee.ring',{'en':'GET IN TOUCH ✳ GET IN TOUCH ✳ ','pt-BR':'ENTRE EM CONTATO ✳ ENTRE EM CONTATO ✳ '})
-    for index,record in enumerate(records):
+    for record in records:
         project_id=record['id']; prefix=f'project.{project_id}'; kind=record['collection_id']
         editorial=record.get('landing_card',{'title':record['name'],'subtitle':record['description']})
         title=ref(prefix+'.title',editorial['title']); subtitle=ref(prefix+'.subtitle',editorial['subtitle'])
@@ -75,28 +75,19 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
             inputs=evidence[project_id]
             inputs.merge(local)
             messages=dictionaries(local, shared=shared_copy)
-            def message(key):
-                return inputs.project_message(messages,key)
             # Share the same metadata-derived title hierarchy with reports.
             display_title, display_subtitle = (record['title'], record['subtitle'])
             title = ref(prefix+'.feature.title', display_title)
             subtitle = ref(prefix+'.feature.subtitle', display_subtitle) if display_subtitle else None
-            frames=[]; metrics=[]; chart_ids=set()
-            require(isinstance(entry['frames'],list) and entry['frames'], 'Featured project needs evidence frames')
-            require(isinstance(entry['metrics'],list) and entry['metrics'], 'Featured project needs metrics')
-            for i,frame in enumerate(entry['frames']):
-                fields(frame,{'chart','caption'},'showcase frame')
-                ident=frame['chart']
-                require(isinstance(ident,str) and ident not in chart_ids,'Duplicate or invalid showcase chart')
-                chart_ids.add(ident)
-                frames.append({'chart':inputs.chart(ident,local,mount=f'selected-{index}-{i}',messages=messages), 'caption':message(frame['caption'])})
-            metric_refs={}
-            for m in entry['metrics']:
-                key=m['metric']
-                if key not in metric_refs:
-                    metric_refs[key]=ref(f"{prefix}.metric_value.{key.removeprefix(inputs.prefix)}",inputs.metric_value(key))
-                metrics.append({'label':message(m['label']),'value':metric_refs[key]})
-            selected.append((record['featured_order'], {**p,'title':title,'subtitle':subtitle,'frames':frames,'metrics':metrics}))
+            figure = inputs.showcase(entry['chart'], messages)
+            public_root = report_public_root(report_routes[project_id], record['source_path'])
+            paths = {}
+            for locale, path in figure['paths'].items():
+                destination = public_root + '/' + path
+                showcase_media[destination] = record['source_path'] + '/' + path
+                paths[locale] = relative_href('index.html', destination)
+            selected.append((record['featured_order'], {**p,'title':title,'subtitle':subtitle,
+                'figure':{'paths':paths,'label':figure['label']}}))
     selected = [project for _, project in sorted(selected, key=lambda entry: entry[0])]
     panels=[]
     for i,panel in enumerate(data['about']):
@@ -129,4 +120,4 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
     for label,shape in outlines.items():
         fields(shape,{'d','width','focus'},'CTA outline')
         require(isinstance(shape['d'],str) and all(isinstance(shape[k],(int,float)) and shape[k]>0 for k in ('width','focus')),'Invalid CTA geometry')
-    return {'landing':{'copy':copy,'hero_specialties':hero_specialties,'projects':projects,'selected':selected,'collections':filters,'areas':[{'value':domain['id'],'label':areas[domain['id']]} for domain in domains if domain['id'] in areas],'about':panels,'media':media,'contact':data['contact'],'outlines':Markup(inert_json(outlines))}}
+    return {'showcase_media':showcase_media,'landing':{'copy':copy,'hero_specialties':hero_specialties,'projects':projects,'selected':selected,'collections':filters,'areas':[{'value':domain['id'],'label':areas[domain['id']]} for domain in domains if domain['id'] in areas],'about':panels,'media':media,'contact':data['contact'],'outlines':Markup(inert_json(outlines))}}

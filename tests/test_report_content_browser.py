@@ -157,6 +157,71 @@ def assert_editorial_reentry(page):
         raise
 
 
+def assert_landing_headings(page):
+    headings = page.locator('.ui-landing-section .ui-section-heading__title,#landing-contact-title')
+    assert headings.count() > 0
+    assert headings.evaluate_all('''nodes=>nodes.every(node=>{
+        const ornament=getComputedStyle(node,'::before');
+        return ornament.content==='none' || ornament.content==='normal';
+    })''')
+    assert page.locator('.ui-landing-hero__bottom').evaluate(
+        "e=>parseFloat(getComputedStyle(e).borderTopWidth)>0")
+
+
+def assert_hero_layout(page):
+    """Check the settled Hero typography and orbit geometry on a built landing."""
+    page.evaluate("""async () => {
+        await document.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }""")
+    result = page.locator('.ui-landing-hero').evaluate("""hero => {
+        const query = selector => hero.querySelector(selector);
+        const box = selector => query(selector).getBoundingClientRect();
+        const style = selector => getComputedStyle(query(selector));
+        const headline = box('.ui-landing-hero__headline');
+        const main = box('.ui-landing-hero__main');
+        const third = box('.ui-landing-hero__third');
+        const orbit = box('.ui-landing-hero__orbit a');
+        const divider = box('.ui-landing-hero__bottom');
+        const specialty = style('.ui-landing-hero__specialties');
+        const fits = (selector, bounds) => [...hero.querySelectorAll(selector)].every(node => {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            const rect = range.getBoundingClientRect();
+            return rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;
+        });
+        return {
+            width: innerWidth,
+            height: innerHeight,
+            locale: document.documentElement.lang,
+            theme: document.documentElement.dataset.theme,
+            typography: style('.ui-landing-hero__fixed > span:first-child').fontFamily.includes('Manrope')
+                && style('.ui-landing-hero__fixed > span:nth-child(2)').fontFamily.includes('Manrope')
+                && style('.ui-landing-hero__fixed').textTransform === 'capitalize'
+                && specialty.fontFamily.includes('IBM Plex Mono')
+                && specialty.fontStyle === 'normal' && specialty.textTransform === 'lowercase'
+                && Math.abs(parseFloat(specialty.fontSize) - .75 * parseFloat(style('.ui-landing-hero__third').fontSize)) < .02
+                && style('.ui-landing-hero__cv .ui-action--pill').textTransform === 'uppercase'
+                && style('.ui-landing-hero__bottom p').fontFamily.includes('Inter'),
+            fits: fits('.ui-landing-hero__fixed > span', headline)
+                && fits('.ui-landing-hero__specialty', box('.ui-landing-hero__specialties')),
+            minHeight: hero.getBoundingClientRect().height >= parseFloat(getComputedStyle(hero).minHeight) - 1,
+            topGap: orbit.top - third.bottom,
+            bottomGap: divider.top - orbit.bottom,
+            centered: Math.abs((orbit.left + orbit.right) / 2 - (main.left + main.right) / 2) <= 2,
+            side: orbit.left >= headline.right - 1
+        };
+    }""")
+    assert result['typography'] and result['fits'] and result['minHeight'], result
+    assert result['bottomGap'] >= -1, result
+    if result['width'] <= 850:
+        assert result['centered'] and result['topGap'] >= -1, result
+        assert abs(result['topGap'] - result['bottomGap']) <= 2, result
+    else:
+        assert result['side'], result
+    return result
+
+
 def validate_existing_site(site, report_route, selected_count=None, *,
                            expected_chart_count=None, check_shared=True,
                            legal_routes=('legal/terms.html', 'legal/privacy.html')):
@@ -224,9 +289,9 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                 assert not errors, errors
                 page.close()
                 return header_heights
-            # Landing compact evidence shares the adapter; reveal each frame through the existing control.
+            # Landing uses localized static figures; verify each featured slide.
             page.goto(origin + '/index.html',wait_until='load')
-            expected=set(page.locator('[data-ui-plotly-compact]').evaluate_all('nodes=>nodes.map(n=>n.id)'))
+            assert page.locator('script[src*="plotly"]').count()==0
             selected_section = page.locator('#selected-works')
             assert selected_section.count() == 1
             destination = '#selected-works' if selected_section.locator('[data-ui-slide]').count() else '#all-projects'
@@ -234,13 +299,10 @@ def validate_existing_site(site, report_route, selected_count=None, *,
             if selected_count is not None:
                 assert selected_section.locator('[data-ui-slide]').count() == selected_count
             if selected_count == 0:
-                assert not expected
                 assert selected_section.locator('[data-ui-carousel]').count() == 0
-            else:
-                assert expected
             for theme in ['dark','light']:
                 for locale in ['en','pt-BR']:
-                    page.evaluate('([t,l])=>{UI.theme.set(t);UI.i18n.set(l);return UI.plotly.refresh()}',[theme,locale])
+                    page.evaluate('([t,l])=>{UI.theme.set(t);UI.i18n.set(l)}',[theme,locale])
                     for width in widths:
                         page.set_viewport_size({'width':width,'height':844})
                         if selected_count == 0:
@@ -248,7 +310,8 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                             assert selected_section.locator('.ui-section-heading__description').inner_text().strip() == empty_label
                         height=header_height()
                         assert abs(height-header_heights[(theme,locale,width)])<=1,(theme,locale,width,'Universal header heights differ')
-                        seen=set()
+                        assert_hero_layout(page)
+                        assert_landing_headings(page)
                         carousel=selected_section.locator('[data-ui-carousel]')
                         slides=carousel.locator('[data-ui-slide]')
                         if slides.count():
@@ -257,21 +320,16 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                             for index in range(slides.count()):
                                 slide=slides.nth(index)
                                 page.wait_for_function('i=>{const s=[...document.querySelectorAll("#selected-works [data-ui-slide]")];return s[i].hasAttribute("data-ui-current") && !s[i].inert && s.every((e,j)=>j===i||e.inert)}',arg=index)
-                                for evidence in slide.locator('[data-ui-evidence]').all():
-                                    if not evidence.is_visible(): continue
-                                    for dot in evidence.locator('[data-ui-frame-index]').all() or [None]:
-                                        if dot is not None: dot.click()
-                                        page.evaluate('UI.plotly.refresh()')
-                                        graph=evidence.locator('[data-ui-frame]:not([hidden]) [data-ui-plotly-compact]')
-                                        if graph.count():
-                                            ident=graph.get_attribute('id')
-                                            page.wait_for_function('id=>document.getElementById(id).hasAttribute("data-ui-plotly-ready")',arg=ident,timeout=30000)
-                                            assert graph.evaluate('g=>g.clientWidth>0&&g.parentElement.scrollWidth<=g.parentElement.clientWidth+1')
-                                            seen.add(ident)
+                                img=slide.locator(f'[data-figure-locale="{locale}"]')
+                                assert img.is_visible()
+                                img.scroll_into_view_if_needed()
+                                page.wait_for_function('img=>img.complete&&img.naturalWidth>0',arg=img.element_handle())
+                                assert slide.locator('[data-figure-locale]:visible').count()==1
+                                heights=slides.evaluate_all('nodes=>nodes.map(n=>n.getBoundingClientRect().height)')
+                                assert max(heights)-min(heights)<=1
                                 if index+1<slides.count():
                                     carousel.locator('[data-ui-carousel-action="next"]').click()
-                        assert seen==expected,(theme,locale,width,seen,expected)
-                        print(f'PASS: {len(seen)} compact Landing charts and shared header at {width}px, {locale}, {theme}',flush=True)
+                        print(f'PASS: {slides.count()} static Landing figures and shared header at {width}px, {locale}, {theme}',flush=True)
             for legal_route in legal_routes:
                 page.goto(origin+'/'+legal_route,wait_until='load')
                 for theme in ['dark','light']:

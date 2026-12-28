@@ -18,7 +18,7 @@
 
 ### Identidade Visual
 
-A identidade institucional reúne o logotipo EP, grafite e cobre, tipografia Manrope e Inter, ícones e animações. O sistema cromático analítico é independente da marca.
+A identidade institucional reúne o logotipo EP, grafite e cobre, tipografia Manrope, Inter, Source Serif 4 e IBM Plex Mono, ícones e animações. O sistema cromático analítico é independente da marca.
 
 <div align="center">
 
@@ -52,8 +52,7 @@ Consulte os guias para integrar componentes e validar seus contratos.
 | **Layout**<br>Grades e contêineres responsivos. | [Consultar](./docs/layout.md#portugues) |
 | **Editorial**<br>Tipografia, hierarquia e introdução de projetos. | [Consultar](./docs/editorial.md#portugues) |
 | **Botões e Ações**<br>Controles de ação e avisos localizados. | [Consultar](./docs/buttons.md#portugues) |
-| **Cards e Interações**<br>Cards, filtros e interação do catálogo. | [Consultar](./docs/interactive.md#portugues) |
-| **Expansão e Busca**<br>Controles reutilizáveis de expansão e busca. | [Consultar](./docs/disclosure.md#portugues) |
+| **Cards e Interações**<br>Cards, filtros, catálogo, expansão e busca. | [Consultar](./docs/interactive.md#portugues) |
 | **Navegação**<br>Links, menus e estados de navegação. | [Consultar](./docs/navigation.md#portugues) |
 | **Cabeçalho e Rodapé**<br>Estrutura compartilhada e navegação social. | [Consultar](./docs/shell.md#portugues) |
 | **Apresentação**<br>Serviços compartilhados de tema, idioma e recursos. | [Consultar](./docs/presentation.md#portugues) |

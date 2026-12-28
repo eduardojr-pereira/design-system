@@ -73,7 +73,7 @@ def report_fixture(source, ident):
     prefix = 'content.' + namespace + '.metadata.'
     title = bilingual('Fixture report', 'Relatório de teste')
     description = bilingual('Test <text>', 'Teste <texto>')
-    meta = {'schema_version': 4, 'translation_namespace': namespace,
+    meta = {'schema_version': 5, 'translation_namespace': namespace,
             'title': prefix+'title', 'subtitle': None, 'description': prefix+'description',
             'topic_ids': [], 'technologies': ['python'],
             'documentation': {'en': 'README.md', 'pt-BR': 'README.pt-BR.md'}, 'notebooks': []}

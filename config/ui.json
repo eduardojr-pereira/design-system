@@ -3,16 +3,12 @@
     "styles/foundations.css",
     "styles/layout.css",
     "styles/motion.css",
-    "styles/links.css",
-    "styles/buttons.css",
+    "styles/actions.css",
     "styles/editorial.css",
     "styles/badges.css",
     "styles/analytical.css",
     "styles/interactive.css",
-    "styles/header.css",
-    "styles/animated_icons.css",
-    "styles/footer.css",
-    "styles/disclosure.css",
+    "styles/shell.css",
     "styles/report_sections.css",
     "styles/plotly.css"
   ],
@@ -25,7 +21,6 @@
     "scripts/assets.js",
     "scripts/navigation.js",
     "scripts/buttons.js",
-    "scripts/disclosure.js",
     "scripts/interactive.js",
     "scripts/animated_icons.js",
     "scripts/plotly.js"
@@ -87,8 +82,7 @@
         "themed": false
       },
       "search_to_x": {
-        "file": "animations/lottie_search_to_x_graphite.json",
-        "themed": true
+        "file": "animations/lottie_search_to_x_graphite.json"
       }
     }
   },

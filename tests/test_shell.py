@@ -28,9 +28,10 @@ def desktop(page,theme):
     page.evaluate("document.querySelector('#all-projects').scrollIntoView()")
     page.wait_for_function("document.querySelector('.ui-header__links > a[href=\"#all-projects\"]').getAttribute('aria-current')==='location'")
     github=header.locator('[data-ui-header-menu]')
-    # The sticky header must stay accessible without a focus-driven reveal.
+    # Keyboard focus reveals the hidden header without changing section position.
     section_scroll=page.evaluate('window.scrollY')
-    assert abs(header.bounding_box()['y'])<=1
+    github.locator('summary').evaluate('e=>e.focus({preventScroll:true})')
+    page.wait_for_function("Math.abs(document.querySelector('[data-ui-header]').getBoundingClientRect().top)<=1")
     assert abs(page.evaluate('window.scrollY')-section_scroll)<=1
     github.locator('summary').click();assert github.get_attribute('open') is not None
     assert abs(page.evaluate('window.scrollY')-section_scroll)<=1
@@ -83,6 +84,9 @@ def compact(page,report=False):
     last.click()
     assert menu.get_attribute('open') is None
     page.wait_for_function("document.querySelector('.ui-header__links > a:last-child').getAttribute('aria-current')==='location'")
+    # Reopen after anchor navigation, including when downward scrolling hid the header.
+    summary.evaluate('e=>{document.activeElement?.blur();e.focus({preventScroll:true})}')
+    page.wait_for_function("Math.abs(document.querySelector('[data-ui-header]').getBoundingClientRect().top)<=1")
     summary.click()
     assert last.get_attribute('aria-current')=='location'
     if report: assert header.locator('.ui-header__back a').get_attribute('href')=='/portfolio/index.html#all-projects'
@@ -154,6 +158,22 @@ def compact_geometry(browser):
                         heights[key]=boxes['height']; logos[key]=boxes['logo']
             page.close()
     print('PASS: shared logo, persistent controls and responsive back-link geometry at 320–1440px, both locales and themes',flush=True)
+
+def menu_animation(page):
+    header,_=fixture(page,lottie=True)
+    player="UI.assets.get(document.querySelector('[data-ui-header-player]'))"
+    page.wait_for_function(f"!!{player}")
+    summary=header.locator('[data-ui-header-menu] summary')
+    summary.click()
+    page.wait_for_function(f"{player}.currentFrame>0")
+    assert abs(page.evaluate(f"{player}.playSpeed")-230/60/1.5)<0.001
+    page.wait_for_function(f"{player}.isPaused && Math.abs({player}.currentFrame-230)<1")
+    page.evaluate(f"window.menuPlayer={player}; UI.theme.set('light')")
+    assert page.evaluate(f"{player}===window.menuPlayer")
+    summary.click()
+    page.wait_for_function(f"{player}.isPaused && Math.abs({player}.currentFrame)<1")
+    print('PASS: menu animation speed, endpoints and theme-independent player',flush=True)
+
 
 def animations(page):
     header,footer=fixture(page,lottie=True)
@@ -232,14 +252,60 @@ def pending_animations(page):
     assert art.evaluate("e=>[...e.querySelectorAll('[data-ui-icon-rest],[data-ui-icon-hover]')].every(h=>h.querySelectorAll('svg').length===1)")
     print('PASS: pending footer mount survives repeated hover and keyboard focus',flush=True)
 
-def sticky_theme(page):
-    header,footer=fixture(page)
-    def move(y):
-        page.evaluate("""async y=>{scrollTo({top:y,behavior:'instant'});await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));} """,y)
+def smart_header_theme(page):
+    header,_=fixture(page)
+    offset=page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ui-sticky-offset')")
+    height=header.evaluate('e=>e.offsetHeight')
+    def expect_solid_surface():
+        page.wait_for_function("""()=>{
+            const header=document.querySelector('[data-ui-header]');
+            const menu=header.querySelector('.ui-dropdown__panel');
+            const h=getComputedStyle(header),m=getComputedStyle(menu);
+            return h.backgroundImage==='none' && m.backgroundImage==='none' &&
+                h.borderBottomStyle==='solid' && h.borderBottomWidth==='1px' &&
+                h.borderBottomColor===m.borderTopColor &&
+                h.backgroundColor===getComputedStyle(document.documentElement).backgroundColor;
+        }""")
+    expect_solid_surface()
+    assert float(offset.strip().removesuffix('px'))==height
+    def expect(hidden):
+        page.wait_for_function("""hidden=>{
+            const h=document.querySelector('[data-ui-header]'), r=h.getBoundingClientRect();
+            return h.hasAttribute('data-ui-header-hidden')===hidden &&
+                (hidden ? Math.abs(r.bottom)<=1 : Math.abs(r.top)<=1);
+        }""",arg=hidden)
+        assert header.evaluate('e=>e.offsetHeight')==height
+        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ui-sticky-offset')")==offset
+    def move(y,hidden=False):
+        page.evaluate("""async y=>{scrollTo({top:y,behavior:'instant'});await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));}""",y)
         assert page.evaluate('scrollY')==y
-        assert abs(header.bounding_box()['y'])<=1
-        assert header.evaluate('e=>getComputedStyle(e).transform')=='none'
-    for y in (22,30,24,17,100,94,87,800,0): move(y)
+        expect(hidden)
+    for y in (22,30,24,17): move(y)
+    move(200,True)
+    move(195,True)
+    move(199,True)
+    move(186)
+    move(193)
+    move(220,True)
+    # A real Tab must reveal the first header control without hiding focus.
+    page.keyboard.press('Tab')
+    expect(False)
+    assert header.evaluate('e=>e.contains(document.activeElement)')
+    move(400)
+    page.evaluate('document.activeElement.blur()')
+    move(500,True)
+    # Programmatic focus and the open native disclosure also protect visibility.
+    summary=header.locator('[data-ui-header-menu] summary')
+    summary.evaluate('e=>e.focus({preventScroll:true})')
+    expect(False)
+    summary.click()
+    assert header.locator('[data-ui-header-menu]').get_attribute('open') is not None
+    move(650)
+    summary.press('Escape')
+    assert header.locator('[data-ui-header-menu]').get_attribute('open') is None
+    page.evaluate('document.activeElement.blur()')
+    move(800,True)
+    move(0)
     # Check the actual CSS transition, not a synthetic theme event.
     result=page.evaluate("""()=>{
         const root=document.documentElement, header=document.querySelector('[data-ui-header]');
@@ -252,12 +318,13 @@ def sticky_theme(page):
     }""")
     assert result['theme']=='light' and all(result['transitions']),result
     page.wait_for_function("getComputedStyle(document.documentElement).backgroundColor==='rgb(244, 240, 233)'")
+    expect_solid_surface()
     page.emulate_media(reduced_motion='reduce')
     page.wait_for_function("getComputedStyle(document.documentElement).transitionDuration.split(',').every(s=>parseFloat(s)===0)")
     move(100)
     page.evaluate("UI.theme.set('dark')")
     assert page.evaluate("getComputedStyle(document.documentElement).backgroundColor")=='rgb(36, 36, 36)'
-    print('PASS: always-visible sticky header, shared shell color transitions and reduced motion',flush=True)
+    print('PASS: Smart Header, stable offset, direction hysteresis, keyboard/menu protection, shared color transitions and reduced motion',flush=True)
 
 def footer_return(browser):
     for width in (320,390,768,1440):
@@ -304,7 +371,8 @@ if __name__=='__main__':
         compact_geometry(browser)
         footer_return(browser)
         for width in (390,1440):
-            page=new_page(browser,viewport={'width':width,'height':900});sticky_theme(page);page.close()
+            page=new_page(browser,viewport={'width':width,'height':900});smart_header_theme(page);page.close()
+        page=new_page(browser,viewport={'width':1440,'height':900});menu_animation(page);page.close()
         page=new_page(browser,viewport={'width':1440,'height':900});animations(page);page.close()
         page=new_page(browser,viewport={'width':1440,'height':900},reduced_motion='reduce');pending_animations(page);page.close()
         page=new_page(browser,viewport={'width':360,'height':740},java_script_enabled=False);fallback(page);page.close()

@@ -18,7 +18,7 @@ def render(full=True):
     project={key:m('content.'+key) for key in ('title','category','description')}
     if full:
         project.update(subtitle=m('content.subtitle'),licenses=[dict(src=PIXEL,label=m('content.license'),href='/license.txt')],business_context=m('content.context'),objectives=[m('content.objective')],notebooks=[{'href':'/notebook/','label':'Notebook'}],documentation_href='https://github.com/eduardojr-pereira/data-science-portfolio/blob/main/projects/bike_sharing/README.md',documentation_href_pt='https://github.com/eduardojr-pereira/data-science-portfolio/blob/main/projects/bike_sharing/README.pt-BR.md',technologies=[dict(label='Python')])
-    slide=dict(title=project['title'],subtitle=project.get('subtitle'),description=project['description'],badges=[],frames=[],metrics=[],href='#overview')
+    slide=dict(title=project['title'],subtitle=project.get('subtitle'),description=project['description'],badges=[],figure=dict(paths={'en':'data:,','pt-BR':'data:,'},label=project['title']),href='#overview')
     body=env.from_string(FIXTURE).render(project=project,slide=slide)
     validate_bindings(body,LOCAL)
     return body
@@ -50,7 +50,7 @@ def desktop(page,theme):
     assert hero.locator('[role=tablist]').count()==0
     def style(loc): return loc.evaluate('e=>[getComputedStyle(e).fontFamily,getComputedStyle(e).fontSize,getComputedStyle(e).fontWeight,getComputedStyle(e).lineHeight]')
     hero_style = style(hero.locator('.ui-project-title')); card_style = style(page.locator('.ui-feature .ui-project-title'))
-    assert hero_style[0] == card_style[0] and hero_style[2] == card_style[2]
+    assert hero_style[0] == card_style[0] and card_style[2] == '600'
     assert float(hero_style[1][:-2]) > float(card_style[1][:-2])
     assert hero.locator('.ui-project-hero__details .ui-project-hero__technologies').count()==1
     assert hero.locator('.ui-project-hero__details .ui-project-hero__links').count()==1

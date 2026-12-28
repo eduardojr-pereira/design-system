@@ -4,7 +4,7 @@
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": 4
+      "const": 5
     },
     "description": {
       "$ref": "#/$defs/editorial_reference"
@@ -303,54 +303,13 @@
     "showcase": {
       "type": "object",
       "properties": {
-        "frames": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "chart": {
-                "type": "string",
-                "minLength": 1
-              },
-              "caption": {
-                "type": "string",
-                "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
-              }
-            },
-            "required": [
-              "chart",
-              "caption"
-            ],
-            "additionalProperties": false
-          },
-          "minItems": 1
-        },
-        "metrics": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "label": {
-                "type": "string",
-                "pattern": "^(shared|content)\\.[A-Za-z0-9_.-]+$"
-              },
-              "metric": {
-                "type": "string",
-                "pattern": "^content\\.[a-z0-9]+(?:_[a-z0-9]+)*(?:\\.[a-z][a-z0-9]*(?:_[a-z0-9]+)*)+$"
-              }
-            },
-            "required": [
-              "label",
-              "metric"
-            ],
-            "additionalProperties": false
-          },
-          "minItems": 1
+        "chart": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": [
-        "frames",
-        "metrics"
+        "chart"
       ],
       "additionalProperties": false
     },

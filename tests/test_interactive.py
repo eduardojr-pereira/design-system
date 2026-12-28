@@ -8,7 +8,7 @@ from test_builder import registry_collections
 
 COLLECTION_FILTERS = [{"value": item["id"], "label": item["filter_label"]["en"]} for item in registry_collections()]
 PIXEL = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"%3E%3Crect width="200" height="100" fill="gray"/%3E%3C/svg%3E'
-PROJECTS = [dict(title='Bike Sharing', description='Demanda histórica', collection='selected', collection_label='Selected', areas=['analytics','forecasting'], domains=['Analytics','Predictive Modeling'], topics=['Analytics','Machine Learning'], badges=[dict(label='Pandas')], search='regression', links=[dict(label=ENV.globals['message']('shared.project.notebook'),href='#notebook',primary=False),dict(label=ENV.globals['message']('shared.project.view'),href='#bike',primary=True)], subtitle='Demand insights', href='#bike',frames=[dict(src=PIXEL,alt='Figure one',caption='Figure one'),dict(src=PIXEL,alt='Figure two',caption='Figure two')],metrics=[dict(value='100',label='Example metric'),dict(value='200',label='Another metric')]),dict(title='Hangman', description='Jogo da Forca', collection='learning', collection_label='Learning', areas=['python'], topics=['Python'], badges=[], search='game', links=[dict(label=ENV.globals['message']('shared.project.view'),href='#hangman',primary=True)],href='#hangman',frames=[],metrics=[])]
+PROJECTS = [dict(title='Bike Sharing', description='Demanda histórica', collection='selected', collection_label='Selected', areas=['analytics','forecasting'], domains=['Analytics','Predictive Modeling'], topics=['Analytics','Machine Learning'], badges=[dict(label='Pandas')], search='regression', links=[dict(label=ENV.globals['message']('shared.project.notebook'),href='#notebook',primary=False),dict(label=ENV.globals['message']('shared.project.view'),href='#bike',primary=True)], subtitle='Demand insights', href='#bike',figure=dict(paths={'en':PIXEL,'pt-BR':PIXEL},label='Figure one')),dict(title='Hangman', description='Jogo da Forca', collection='learning', collection_label='Learning', areas=['python'], topics=['Python'], badges=[], search='game', links=[dict(label=ENV.globals['message']('shared.project.view'),href='#hangman',primary=True)],href='#hangman',figure=dict(paths={'en':PIXEL,'pt-BR':PIXEL},label='Figure one'))]
 FIXTURE = '''{% import 'components/web/interactive.html' as i %}<section id="catalog">{{ i.catalog('catalog', projects, areas, collections) }}</section><section id="selected">{{ i.selected_projects(projects) }}</section><section id="marquee">{{ i.marquee('example@example.org','#contact') }}</section><section id="contact">Contact</section>'''
 
 def load(page, theme='dark', scripts=True):
@@ -53,6 +53,11 @@ def selected_action(page, hover=False):
     assert link.get_attribute('href')=='#bike'
     assert link.evaluate('e=>e.classList.contains("ui-link--diagonal") && e.classList.contains("ui-action--pill")')
     assert link.locator('.ui-link__arrow').count()==1
+    assert link.evaluate('''e=>{
+        const style=getComputedStyle(e),body=getComputedStyle(document.body);
+        return style.fontFamily===body.fontFamily && style.fontSize===body.fontSize &&
+            style.fontWeight===body.fontWeight && style.textTransform==='uppercase';
+    }''')
     assert link.evaluate('e=>e.getBoundingClientRect().width<=e.closest(".ui-feature__copy").getBoundingClientRect().width')
     if hover:
         link.hover()
@@ -64,8 +69,9 @@ def marquee_spacing(page):
     marquee = page.locator('[data-ui-marquee]')
     assert marquee.evaluate("e=>{const s=getComputedStyle(e);return s.borderBlockStartWidth==='0px'&&s.borderBlockEndWidth==='0px'}")
     lanes = marquee.locator('.ui-marquee__lanes').first
-    # F02: the marquee uses the common section rhythm, not its former private minimum.
-    assert lanes.evaluate("""e=>{const probe=document.createElement('div');probe.style.cssText='position:absolute;visibility:hidden;padding-block:var(--ui-section-padding)';e.append(probe);const expected=parseFloat(getComputedStyle(probe).paddingBlockStart);probe.remove();const s=getComputedStyle(e);return expected>0&&Math.abs(parseFloat(s.paddingBlockStart)-expected)<=.1&&Math.abs(parseFloat(s.paddingBlockEnd)-expected)<=.1}""")
+    # The outer band owns the common section rhythm; lanes add no padding.
+    assert lanes.evaluate("e=>getComputedStyle(e).paddingBlockStart==='0px'&&getComputedStyle(e).paddingBlockEnd==='0px'")
+    assert marquee.evaluate("""e=>{const probe=document.createElement('div');probe.style.cssText='position:absolute;visibility:hidden;padding-block:var(--ui-section-padding)';e.append(probe);const expected=parseFloat(getComputedStyle(probe).paddingBlockStart);probe.remove();const s=getComputedStyle(e);return expected>0&&Math.abs(parseFloat(s.paddingBlockStart)-expected)<=.1&&Math.abs(parseFloat(s.paddingBlockEnd)-expected)<=.1}""")
     assert lanes.locator('.ui-marquee__unit').first.evaluate("e=>parseFloat(getComputedStyle(e).columnGap)>=40")
 
 
@@ -91,12 +97,17 @@ def desktop(page, theme):
     matrix=lambda loc: loc.evaluate('(e)=>{const m=new DOMMatrix(getComputedStyle(e).transform);return [m.m41,m.m42]}')
     assert matrix(link.locator('.ui-link__move'))==[8,0] and matrix(link.locator('.ui-link__arrow'))==[3,-3]
     selected_action(page,hover=True)
-    sel=page.locator('[data-ui-carousel]');assert sel.get_by_role('button',name='Previous project').is_disabled()
-    sel.get_by_role('button',name='Next project').click();page.wait_for_timeout(800);assert sel.locator('[data-ui-carousel-count]').inner_text()=='02 / 02';assert sel.get_by_role('button',name='Next project').is_disabled()
-    sel.get_by_role('button',name='Previous project').click();page.wait_for_timeout(800);assert sel.locator('[data-ui-carousel-count]').inner_text()=='01 / 02'
-    sel.get_by_role('button',name='Figure two').click();assert sel.locator('[data-ui-frame]:visible').get_attribute('alt')=='Figure two'
-    assert sel.get_by_role('button',name='Figure two').get_attribute('aria-current')=='true'
-    sel.get_by_role('button',name='Pause results').click();assert sel.get_by_role('button',name='Play results').is_visible()
+    sel=page.locator('[data-ui-carousel]')
+    for action, expected in (('Previous project','02 / 02'),('Next project','01 / 02'),('Next project','02 / 02'),('Previous project','01 / 02')):
+        assert sel.get_by_role('button',name=action).is_enabled()
+        sel.get_by_role('button',name=action).click()
+        page.wait_for_function("expected=>document.querySelector('[data-ui-carousel-count]').textContent===expected",arg=expected)
+    assert sel.get_by_role('button',name='Previous project').is_enabled()
+    assert sel.get_by_role('button',name='Next project').is_enabled()
+    assert sel.locator('[data-ui-slide]').count()==2
+    assert sel.locator('[data-figure-locale="en"]:visible').count()==2
+    heights=sel.locator('[data-ui-slide]').evaluate_all('nodes=>nodes.map(n=>n.getBoundingClientRect().height)')
+    assert max(heights)-min(heights)<=1
     m=page.locator('[data-ui-marquee]')
     marquee_spacing(page)
     m.scroll_into_view_if_needed();page.mouse.move(0,0);page.wait_for_timeout(400)
@@ -112,11 +123,56 @@ def desktop(page, theme):
     m.get_by_role('button',name='Pause marquee').click();page.mouse.move(0,0);before=t.evaluate('e=>e.style.transform');page.wait_for_timeout(250);assert t.evaluate('e=>e.style.transform')==before
     m.get_by_role('button',name='Play marquee').click();page.mouse.move(0,0);m.scroll_into_view_if_needed();page.wait_for_function('(before)=>document.querySelector(".ui-marquee__lanes .ui-marquee__track").style.transform!==before',arg=before,timeout=3000)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    print(f'PASS: {theme} catalogue, shared diagonal, carousel, evidence, single slate band, transparent orbit and pause')
+    print(f'PASS: {theme} catalogue, shared diagonal, carousel, figures, single slate band, transparent orbit and pause')
+
+def carousel_scroll_motion(page):
+    html=ENV.from_string("""{% import 'components/web/interactive.html' as i %}
+        <div class="spacer"></div>{{ i.selected_projects(projects, section_motion=true) }}<div class="spacer"></div>""").render(projects=PROJECTS)
+    load_page(page,html,css='.spacer{height:120vh}')
+    carousel=page.locator('[data-ui-carousel]')
+    track=carousel.locator('[data-ui-carousel-track]')
+    page.wait_for_selector('[data-ui-carousel-outside]',state='attached')
+    page.evaluate("""() => {
+        window.slideEvents=[];
+        document.addEventListener('animationstart',event=>{
+            const slide=event.target.closest('[data-ui-current]');
+            if(slide && event.target.matches('.ui-project-title'))
+                slideEvents.push([slide.getAttribute('data-ui-slide-enter'),slide.getAttribute('data-ui-slide-exit')]);
+        });
+    }""")
+    top,height=track.evaluate('e=>[e.getBoundingClientRect().top+scrollY,e.getBoundingClientRect().height]')
+    viewport=page.evaluate('innerHeight')
+    reachable=min(height,viewport)
+    def scroll(y):
+        page.evaluate('y=>scrollTo({top:y,behavior:"instant"})',y)
+    def event(enter,exit,count=1):
+        page.wait_for_function('v=>slideEvents.filter(e=>e[0]===v[0]&&e[1]===v[1]).length>=v[2]',arg=[enter,exit,count])
+    scroll(top-viewport+.35*reachable);event('scroll-down',None)
+    scroll(top+height-.14*reachable);event(None,'scroll-down')
+    title=carousel.locator('[data-ui-current] .ui-project-title')
+    page.wait_for_function("getComputedStyle(document.querySelector('[data-ui-current] .ui-project-title')).opacity==='0'")
+    scroll(top+height-.38*reachable);event('scroll-up',None)
+    scroll(top-viewport+.12*reachable);event(None,'scroll-up')
+    scroll(top-viewport+.35*reachable);event('scroll-down',None,2)
+    for action,expected in (('previous','02 / 02'),('next','01 / 02')):
+        carousel.locator(f'[data-ui-carousel-action="{action}"]').evaluate('e=>e.click()')
+        page.wait_for_function("v=>document.querySelector('[data-ui-carousel-count]').textContent===v",arg=expected)
+    scroll(0)
+    page.wait_for_selector('[data-ui-carousel-outside]',state='attached')
+    link=carousel.locator('[data-ui-current] a')
+    link.evaluate('e=>e.focus({preventScroll:true})')
+    assert title.evaluate('e=>getComputedStyle(e).opacity')=='1'
+    link.blur()
+    page.emulate_media(reduced_motion='reduce')
+    assert title.evaluate('e=>getComputedStyle(e).opacity')=='1'
+    print('PASS: repeated directional slide entry/exit, circular controls, focus and reduced motion')
+
 
 def main():
     with sync_playwright() as p:
         browser=launch_browser(p)
+        page=new_page(browser, viewport={'width':1280,'height':900})
+        carousel_scroll_motion(page);page.close()
         page=new_page(browser, viewport={'width':1280,'height':900})
         desktop(page,'dark');page.close()
         page=new_page(browser, viewport={'width':1280,'height':900});desktop(page,'light');page.close()
@@ -151,7 +207,7 @@ def main():
         direct.close()
         marquee_spacing(mobile)
         assert mobile.locator('[data-ui-marquee]').get_attribute('data-ui-running') is None
-        assert mobile.locator('[data-ui-evidence-toggle]').is_disabled()
+        assert mobile.locator('[data-figure-locale="en"]:visible').count()==2
         assert mobile.evaluate('document.documentElement.scrollWidth<=innerWidth')
         mobile.locator('[data-ui-carousel] [data-ui-carousel-action="next"]').click();assert mobile.locator('[data-ui-carousel-count]').inner_text()=='02 / 02'
         print('PASS: mobile layout, reduced motion and carousel controls')
@@ -159,7 +215,7 @@ def main():
         assert static.locator('[data-ui-project]:visible').count()==2
         marquee_spacing(static)
         assert static.get_by_role('link',name='Contact invitation').is_visible()
-        assert static.locator('[data-ui-frame]:visible').count()==1
+        assert static.locator('[data-figure-locale="en"]:visible').count()==2
         assert not static.locator('.ui-catalog__controls').is_visible()
         print('PASS: static content and links without JavaScript')
         close_browser(browser)

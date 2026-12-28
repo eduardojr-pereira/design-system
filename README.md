@@ -18,7 +18,7 @@
 
 ### Visual Identity
 
-The institutional identity combines the EP logo, graphite and copper, Manrope and Inter typography, icons and animation. Analytical colour encoding is independent of branding.
+The institutional identity combines the EP logo, graphite and copper, Manrope, Inter, Source Serif 4 and IBM Plex Mono typography, icons and animation. Analytical colour encoding is independent of branding.
 
 <div align="center">
 
@@ -52,8 +52,7 @@ Use these guides to integrate components and validate their contracts.
 | **Layout**<br>Responsive grid and containers. | [Read](./docs/layout.md#english) |
 | **Editorial**<br>Typography, hierarchy and project introduction. | [Read](./docs/editorial.md#english) |
 | **Buttons & Actions**<br>Action controls and localized notices. | [Read](./docs/buttons.md#english) |
-| **Cards & Interactive**<br>Cards, filters and catalogue interaction. | [Read](./docs/interactive.md#english) |
-| **Disclosure & Search**<br>Reusable disclosure and search controls. | [Read](./docs/disclosure.md#english) |
+| **Cards & Interactive**<br>Cards, filters, catalogue, disclosure and search. | [Read](./docs/interactive.md#english) |
 | **Navigation**<br>Links, menus and navigation states. | [Read](./docs/navigation.md#english) |
 | **Header & Footer**<br>Shared shell, social navigation. | [Read](./docs/shell.md#english) |
 | **Presentation**<br>Shared theme, locale and resource services. | [Read](./docs/presentation.md#english) |

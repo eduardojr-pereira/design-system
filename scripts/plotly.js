@@ -58,8 +58,8 @@
         } else out[path]=clone(b);
         return out;
     }
-    function config(locale,compact) {return {responsive:true,displaylogo:false,locale,...(compact?{staticPlot:true,displayModeBar:false}:{})};}
-    // R1/R2 identified these editorial mounts; leave compact and unaffected figures on the original path.
+    function config(locale) {return {responsive:true,displaylogo:false,locale};}
+    // R1/R2 identified these editorial mounts; leave unaffected figures on the original path.
     const narrowMounts = new Set(["plot-benchmark", "plot-calibration-curves", "plot-center-coverage", "plot-composition", "plot-correlation-matrix", "plot-cultivar-centroids", "plot-cv", "plot-dbscan-noise", "plot-decomposition", "plot-fasting-age-performance", "plot-fasting-ap", "plot-fasting-calibration", "plot-fasting-pr", "plot-fasting-roc", "plot-fold-comparison", "plot-hourly-cv", "plot-hourly-heatmap", "plot-hourly-profile", "plot-hourly-workday", "plot-importance", "plot-initial-benchmark", "plot-mec-ap", "plot-median-ari-gower", "plot-permutation-importance", "plot-precision-recall-curves", "plot-prevalence-age", "plot-prevalence-bmi", "plot-quantiles", "plot-retail-specifications", "plot-roc-curves", "plot-sensitivity", "plot-silhouette-gower"]);
     const horizontalLegends = new Set(["plot-benchmark", "plot-calibration-curves", "plot-composition", "plot-cultivar-centroids", "plot-dbscan-noise", "plot-decomposition", "plot-fasting-age-performance", "plot-fasting-ap", "plot-fasting-calibration", "plot-fasting-pr", "plot-fasting-roc", "plot-fold-comparison", "plot-hourly-profile", "plot-hourly-workday", "plot-mec-ap", "plot-median-ari-gower", "plot-precision-recall-curves", "plot-prevalence-age", "plot-prevalence-bmi", "plot-quantiles", "plot-retail-specifications", "plot-roc-curves", "plot-silhouette-gower"]);
     // Scope the shared odds-ratios ID by its existing localized accessible-label key.
@@ -67,7 +67,7 @@
         return node.id==='plot-odds-ratios' && node.getAttribute('data-i18n-aria-label')==='content.diabetes.chart.odds_ratios.title';
     }
     function adaptedMount(node) {
-        return !node.hasAttribute('data-ui-plotly-compact') && node.hasAttribute('data-ui-plotly-editorial') && (narrowMounts.has(node.id)||diabetesOdds(node));
+        return node.hasAttribute('data-ui-plotly-editorial') && (narrowMounts.has(node.id)||diabetesOdds(node));
     }
     // Break only existing words for narrow categorical labels; do not replace translations.
     function wrapTick(text, limit) {
@@ -151,12 +151,12 @@
             await runtime.newPlot(node,data,layout,{...config(locale,false),responsive:false});
             state.ready=true;
         }
-        state.width=width;state.height=node.clientHeight;
+        state.width=width;
     }
     async function apply(node,state) {
         if (!node.isConnected || node.closest('[hidden],[inert]') || !node.clientWidth) return;
         const runtime=window.Plotly, locale=UI.i18n.current(), theme=UI.theme.current();
-        const compact=node.hasAttribute('data-ui-plotly-compact'), fig=state.figures[locale];
+        const fig=state.figures[locale];
         localeRegistration ??= UI.assets.json(JSON.parse(document.getElementById('ui-config').textContent).plotly.locale).then(module=>runtime.register(module)).catch(error=>{localeRegistration=undefined;throw error;});
         await localeRegistration;
         const adapted=adaptedMount(node);
@@ -165,13 +165,12 @@
             const layout=clone(fig.layout);delete layout.width;layout.autosize=true;
             // The existing localized section heading is the accessible title, not a duplicate inside the graph.
             layout.title={...layout.title,text:''};
-            if (compact) {delete layout.height;layout.margin={l:45,r:12,t:18,b:40,autoexpand:true};}
-            await runtime.newPlot(node,clone(fig.data),layout,config(locale,compact));
+            await runtime.newPlot(node,clone(fig.data),layout,config(locale));
             state.ready=true;
         } else if (state.locale!==locale || state.invalid) {
             // Keep current native interaction state (ranges, trace visibility, active controls).
             const from=state.figures[locale==='en'?'pt-BR':'en'];
-            await runtime.react(node,node.data,node.layout,config(locale,compact));
+            await runtime.react(node,node.data,node.layout,config(locale));
             const patch=localized(from.layout,fig.layout);delete patch['title.text'];
             if(Object.keys(patch).length)await runtime.relayout(node,patch);
             for(let i=0;i<fig.data.length;i++) {
@@ -184,8 +183,8 @@
         node.setAttribute('data-ui-plotly-ready','');
         const fallback=node.closest('[data-ui-plotly-container]')?.querySelector('[data-ui-plotly-fallback]');if(fallback)fallback.hidden=true;
         if(!adapted) {
-            if(state.width!==node.clientWidth || (compact && state.height!==node.clientHeight)) await runtime.Plots.resize(node);
-            state.width=node.clientWidth;state.height=node.clientHeight;
+            if(state.width!==node.clientWidth) await runtime.Plots.resize(node);
+            state.width=node.clientWidth;
         }
     }
     function schedule(node,state) {
@@ -202,7 +201,7 @@
                         const fallback=node.closest('[data-ui-plotly-container]')?.querySelector('[data-ui-plotly-fallback]');
                         if(fallback)fallback.hidden=false;
                         try { window.Plotly.purge(node); } catch(cleanupError) { report(node,cleanupError); }
-                        state.width=node.clientWidth;state.height=node.clientHeight;
+                        state.width=node.clientWidth;
                     }
                     report(node,error);
                 }
@@ -210,7 +209,7 @@
         })().finally(()=>{state.pending=null;if(state.dirty)schedule(node,state);});
         return state.pending;
     }
-    const observer=new ResizeObserver(entries=>{for(const {target:node} of entries){const s=graphs.get(node);if(s && node.clientWidth && (s.width!==node.clientWidth || (node.hasAttribute('data-ui-plotly-compact')&&s.height!==node.clientHeight))) {
+    const observer=new ResizeObserver(entries=>{for(const {target:node} of entries){const s=graphs.get(node);if(s && node.clientWidth && (s.width!==node.clientWidth)) {
         if(adaptedMount(node)) {
             clearTimeout(s.resizeTimer);s.resizeTimer=setTimeout(()=>schedule(node,s),120);
         } else schedule(node,s);
@@ -228,7 +227,6 @@
     window.UI.plotly=Object.freeze({refresh});
     document.addEventListener('ui:themechange',refresh);
     document.addEventListener('ui:languagechange',refresh);
-    document.addEventListener('ui:evidencechange',()=>requestAnimationFrame(refresh));
     window.addEventListener('load',refresh,{once:true});
     if(UI.i18n?.isReady())refresh();
 })();
