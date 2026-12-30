@@ -38,23 +38,12 @@ def load_registry(source):
     """Validate every declared identity, route and source, including draft entries."""
     root = Path(source).resolve(strict=True)
     registry = read_json(local_file(root, 'config/registry.json'))
-    fields(registry, {'schema_version', 'legal', 'collections', 'topics', 'domains', 'projects'}, 'registry')
-    require(type(registry['schema_version']) is int and registry['schema_version'] == 3,
+    fields(registry, {'schema_version', 'legal', 'topics', 'domains', 'projects'}, 'registry')
+    require(type(registry['schema_version']) is int and registry['schema_version'] == 4,
             'Unsupported registry schema')
     fields(registry['legal'], {'privacy', 'terms'}, 'legal routes')
     legal_routes = [page_path(value) for value in registry['legal'].values()]
     require(isinstance(registry['projects'], list), 'Projects must be an ordered list')
-    require(isinstance(registry['collections'], list) and registry['collections'],
-            'Collections must be an ordered nonempty list')
-    collections = set()
-    for collection in registry['collections']:
-        fields(collection, {'id', 'label', 'filter_label'}, 'collection')
-        ident = collection['id']
-        require(isinstance(ident, str) and SLUG.fullmatch(ident) and ident != 'all' and ident not in collections,
-                'Invalid or duplicate collection ID')
-        localized(collection['label'], ident + '/label')
-        localized(collection['filter_label'], ident + '/filter_label')
-        collections.add(ident)
     require(isinstance(registry['topics'], list), 'Topics must be an ordered list')
     topic_ids = set()
     for topic in registry['topics']:
@@ -77,7 +66,7 @@ def load_registry(source):
     routes = ['index.html', *legal_routes]
     for entry in registry['projects']:
         require(isinstance(entry, dict), 'Invalid registry entry')
-        fields(entry, {'id', 'source_path', 'collection_id', 'published'}, 'registry entry',
+        fields(entry, {'id', 'source_path', 'published'}, 'registry entry',
                optional={'route', 'featured_order', 'primary_domain_id', 'secondary_domain_ids', 'landing_card'})
         if 'landing_card' in entry:
             fields(entry['landing_card'], {'title', 'subtitle'}, 'landing card')
@@ -107,8 +96,6 @@ def load_registry(source):
             cursor = cursor / part
             require(not cursor.is_symlink(), 'Symlink is not allowed in a project source path')
             require(not cursor.exists() or cursor.is_dir(), 'Project source path must be a directory')
-        require(isinstance(entry['collection_id'], str) and entry['collection_id'] in collections,
-                'Unknown project collection')
         require(type(entry['published']) is bool, 'Invalid publication selection')
         order = entry['featured_order']
         if order is not None:
@@ -131,7 +118,6 @@ def load_projects(source, badge_data=None, *, registry=None):
     root = Path(source).resolve(strict=True)
     registry = load_registry(root) if registry is None else registry
     badge_data = load_catalog() if badge_data is None else badge_data
-    collection_labels = {item['id']: item['label'] for item in registry['collections']}
     topics = {item['id']: item for item in registry['topics']}
     domains = {item['id']: item for item in registry['domains']}
     records, namespaces = [], set()
@@ -203,5 +189,5 @@ def load_projects(source, badge_data=None, *, registry=None):
                     'Featured project requires v5 showcase metadata')
         if 'showcase' in data:
             require(isinstance(data['showcase']['chart'], str) and data['showcase']['chart'], 'Invalid showcase chart')
-        records.append({**data, **entry, 'collection_label': collection_labels[entry['collection_id']], 'topics': project_topics, 'domains': [domains[ident] for ident in [entry['primary_domain_id'], *entry['secondary_domain_ids']] if ident is not None], 'technologies': ordered})
+        records.append({**data, **entry, 'primary_domain_label': domains[entry['primary_domain_id']]['label'] if entry['primary_domain_id'] is not None else None, 'topics': project_topics, 'domains': [domains[ident] for ident in [entry['primary_domain_id'], *entry['secondary_domain_ids']] if ident is not None], 'technologies': ordered})
     return records

@@ -35,6 +35,7 @@ def switches(page):
     assert page.locator('[data-ui-count]').inner_text()=='1 project'
     page.get_by_role('button',name='Next project').click()
     page.wait_for_function("document.querySelector('[data-ui-carousel-count]').textContent==='02 / 02'")
+    page.locator('[data-ui-marquee]').hover()
     page.get_by_role('button',name='Pause marquee').click()
     page.evaluate("UI.actions.setSendState(document.querySelector('[data-ui-send]'),'success',{confirmed:true})")
     page.evaluate("window.filterEvents=0; document.addEventListener('ui:filterchange',()=>filterEvents++); UI.i18n.set('pt-BR')")
@@ -52,6 +53,7 @@ def switches(page):
     assert page.locator('[data-ui-ring-label]').text_content().startswith('EXPLORE MEU TRABALHO')
     assert page.locator('[data-figure-locale="pt-BR"]').first.get_attribute('alt')=='Figura um'
     assert page.get_by_role('button',name='Reproduzir faixa').is_visible()
+    assert page.get_by_role('link',name='Explore possibilidades de colaboração').is_visible()
     assert page.locator('.ui-marquee__track [data-i18n-text]').count()==1
     assert page.evaluate('filterEvents')==0
     page.get_by_role('searchbox').fill('xyz')

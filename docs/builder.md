@@ -22,6 +22,23 @@
 
 The builder and resource service import `tools/validation.py` directly (see the [shared validation guide](validation.md#english)); the resource service does not depend on the project catalog or presentation engine. Domain schema and URL policies remain with their owners.
 
+```mermaid
+flowchart TD
+  R["Consumer registry.json (v4)"] --> C["catalog.py"]
+  C -->|Validated registry and project records| B["builder.py"]
+  B -->|Shared context and evidence| L["landing.py"]
+  B -->|Shared context and evidence| P["report_content.py"]
+  L --> T["Templates and presentation"]
+  P --> T
+  B --> V["routing.py / validation.py"]
+  B --> A["resources.py"]
+  T --> O["Validated static site"]
+  V --> O
+  A --> O
+```
+
+The builder owns orchestration and injects the validated records into the Landing and report services independently. The primary domain label is resolved by the catalog; neither consumer rereads or reclassifies the registry. The evidence cache is build-scoped. The diagram shows data and composition flow, not a Python import graph.
+
 ---
 
 <a id="input-and-output"></a>
@@ -127,6 +144,23 @@ Landing-only CSS and deferred scripts are declared in `config/ui.json` under `co
 `tools/builder.py` é o único orquestrador: consome o registro validado de [catalog.py](../tools/catalog.py), um plano de páginas derivado em memória e os [serviços de apresentação](presentation.md#portugues) canônicos. `tools/routing.py` resolve rotas relativas e valida IDs dos documentos gerados e destinos locais. `tools/resources.py` é responsável pela lista de runtimes permitidos, dependências de recursos CSS e cópia única dos recursos canônicos. Os templates em `templates/` estendem `base.html`; `landing.html` e `report.html` consomem as macros existentes da estrutura. O template base suporta documentos simples e uma composição bilíngue mínima de seções. O [contrato genérico de relatório](report_content.md#portugues) adiciona o slot confiável de conteúdo do projeto, gráficos declarados e recursos explícitos; não aprova layouts individuais dos consumidores.
 
 O builder e o serviço de recursos importam `tools/validation.py` diretamente (consulte o [guia de validação compartilhada](validation.md#portugues)); o serviço de recursos não depende do catálogo de projetos ou mecanismo de apresentação. Políticas de schema e URL do domínio permanecem sob responsabilidade de seus respectivos componentes.
+
+```mermaid
+flowchart TD
+  R["registry.json do consumidor (v4)"] --> C["catalog.py"]
+  C -->|Registro e projetos validados| B["builder.py"]
+  B -->|Contexto e evidências compartilhados| L["landing.py"]
+  B -->|Contexto e evidências compartilhados| P["report_content.py"]
+  L --> T["Templates e apresentação"]
+  P --> T
+  B --> V["routing.py / validation.py"]
+  B --> A["resources.py"]
+  T --> O["Site estático validado"]
+  V --> O
+  A --> O
+```
+
+O builder é responsável pela orquestração e injeta os registros validados nos serviços independentes de Landing e relatórios. O catálogo resolve o rótulo do domínio principal; nenhum consumidor relê ou reclassifica o registro. O cache de evidências é limitado ao build. O diagrama representa o fluxo de dados e composição, não um grafo de imports Python.
 
 ---
 

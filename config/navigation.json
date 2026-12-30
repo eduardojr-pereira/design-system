@@ -24,6 +24,11 @@
       "role": "about"
     },
     {
+      "id": "methodology",
+      "label": "shared.nav.methodology",
+      "animation": "knowledge"
+    },
+    {
       "id": "contact",
       "label": "shared.nav.contact",
       "animation": "gmail"

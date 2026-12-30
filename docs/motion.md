@@ -30,6 +30,8 @@ A native pointer press pauses entry along its target path until activation or re
 
 Locale commits replay only visible editorial targets, except focused or targeted content; theme updates do not replay entry. Avoid nested wrappers or motion on a component-owned transform.
 
+Shared entry, mask-line animation, pending opacity and smooth scrolling are enabled only under the normal-motion preference. Contact fields rely on the shared focus and pointer-held contract rather than overriding the wrapper transform during a native press.
+
 ---
 
 <a id="component-motion"></a>
@@ -87,6 +89,8 @@ Use `data-motion="fade|reveal-up|reveal-left|reveal-right|scale-in|mask-line"` e
 Durante um pressionamento nativo, a entrada no caminho do alvo é pausada até a ativação ou soltura, evitando perda do clique por deslocamento; cancelamento, teclado, saída de página e perda de foco da janela liberam a pausa.
 
 Mudanças efetivas de idioma repetem somente os alvos editoriais visíveis, exceto conteúdo com foco ou alvo de âncora; mudanças de tema não repetem a entrada. Evite contêineres de animação aninhados. Não anime transformações controladas por outro componente.
+
+A entrada compartilhada, a animação de máscara, a opacidade de espera e a rolagem suave são habilitadas apenas com a preferência normal de movimento. Os campos de Contact consomem o contrato compartilhado de foco e retenção do ponteiro, sem sobrescrever a transformação do envoltório durante uma pressão nativa.
 
 ---
 

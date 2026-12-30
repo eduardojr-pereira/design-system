@@ -7,7 +7,7 @@ from support import environment, load_page, launch_browser, new_page, close_brow
 def shared_search_checks():
     local={'en':{'content.search':'Search notes','content.close':'Close notes search','content.placeholder':'Note title'},'pt-BR':{'content.search':'Buscar notas','content.close':'Fechar busca de notas','content.placeholder':'Título da nota'}}
     image={'src':'/assets/badges/licenses/mit.svg','label':'Example','alt':'Example','caption':'Example'}
-    html=environment(local).from_string("{% import 'components/web/disclosure.html' as d %}{% import 'components/web/analytical.html' as a %}{% import 'components/web/interactive.html' as i %}{% import 'components/web/badges.html' as b %}{{ d.search_control('notes',message('content.search'),message('content.close'),message('content.placeholder')) }}{{ a.image_figure(image) }}{{ i.evidence([image]) }}{{ b.badges([image]) }}").render(image=image)
+    html=environment(local).from_string("{% import 'components/web/disclosure.html' as d %}{% import 'components/web/analytical.html' as a %}{% import 'components/web/badges.html' as b %}{{ d.search_control('notes',message('content.search'),message('content.close'),message('content.placeholder')) }}{{ a.image_figure(image) }}{{ b.badges([image]) }}").render(image=image)
     with sync_playwright() as pw:
         browser=launch_browser(pw)
         try:
@@ -18,7 +18,9 @@ def shared_search_checks():
             toggle.click();assert query.evaluate('e=>e===document.activeElement')
             query.fill('ação');assert page.evaluate('queries.at(-1)')=='ação'
             assert page.evaluate("UI.disclosure.matches('Acao em notas','ação')")
-            assert page.locator('img').count()==3
+            assert page.locator('img').count()==2
+            assert page.locator('img:not(.ui-badges img)').count()==1
+            assert page.locator('.ui-badges img').count()==1
             assert page.locator('img:not(.ui-badges img)').evaluate_all("els=>els.every(e=>e.getAttribute('src')==='/assets/badges/licenses/mit.svg')")
             assert page.locator('.ui-badges img').get_attribute('src')=='/assets/badges/licenses/mit.svg'
             page.evaluate("UI.i18n.set('en')");assert query.input_value()=='ação' and toggle.get_attribute('aria-label')=='Close notes search' and query.get_attribute('placeholder')=='Note title'

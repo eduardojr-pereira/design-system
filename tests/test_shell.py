@@ -3,11 +3,12 @@ Boundaries: No production shell implementation or integrated visual acceptance.
 """
 import json
 from playwright.sync_api import sync_playwright
-from support import ROOT, environment, load_page, launch_browser, new_page, close_browser, header_geometry
+from support import ROOT, environment, load_page, launch_browser, new_page, close_browser, header_geometry, wait_visual
 from presentation import validate_bindings
 
 BRAND=json.loads((ROOT/'config/brand.json').read_text())
 NAV=json.loads((ROOT/'config/navigation.json').read_text())
+LANDING_IDS=['home','selected-works','all-projects','about','methodology','contact']
 LOCAL={'en':{'content.overview':'Overview','content.results':'Results'},'pt-BR':{'content.overview':'Visão geral','content.results':'Resultados'}}
 FIXTURE='''{% import 'components/web/header.html' as h %}{% import 'components/web/footer.html' as f %}
 {% if report %}{{ h.report_header(brand,navigation,[{'label':'content.overview','href':'#overview'},{'label':'content.results','href':'#results'}],'/portfolio/index.html','/assets/logos/logo_initials.png') }}{% else %}{{ h.landing_header(brand,navigation,"/assets/logos/logo_initials.png") }}{% endif %}
@@ -23,7 +24,8 @@ def fixture(page, theme='dark', *,report=False,scripts=True,lottie=False):
 def desktop(page,theme):
     header,footer=fixture(page,theme)
     header.locator("[data-ui-header-menu] summary").wait_for(state="visible")
-    assert header.locator('.ui-header__links > a').count()==5
+    assert [item['id'] for item in NAV['sections']]==LANDING_IDS
+    assert header.locator('.ui-header__links > a').evaluate_all('es=>es.map(e=>e.getAttribute("href"))')==['#'+ident for ident in LANDING_IDS]
     assert header.locator('.ui-header__links a[href="#home"]').get_attribute('aria-current')=='location'
     page.evaluate("document.querySelector('#all-projects').scrollIntoView()")
     page.wait_for_function("document.querySelector('.ui-header__links > a[href=\"#all-projects\"]').getAttribute('aria-current')==='location'")
@@ -36,6 +38,7 @@ def desktop(page,theme):
     github.locator('summary').click();assert github.get_attribute('open') is not None
     assert abs(page.evaluate('window.scrollY')-section_scroll)<=1
     assert github.get_by_role('link',name='Knowledge Base').is_visible()
+    assert github.get_by_role('link',name='Methodology',exact=True).is_visible()
     github.locator('summary').press('Escape');assert github.get_attribute('open') is None
     header.get_by_role('button',name='Switch language').click()
     page.wait_for_function("document.documentElement.lang==='pt-BR'")
@@ -45,7 +48,27 @@ def desktop(page,theme):
     assert footer.get_by_role('link',name='Política de Privacidade').get_attribute('href')=='/privacy/'
     header.get_by_role('button',name='Alterar tema').click()
     assert page.locator('html').get_attribute('data-theme')==('light' if theme=='dark' else 'dark')
-    assert footer.locator('.ui-footer__navigation .ui-icon-link').count()==5
+    assert footer.locator('.ui-footer__navigation .ui-icon-link').evaluate_all('es=>es.map(e=>e.getAttribute("href"))')==['#'+ident for ident in LANDING_IDS]
+    # Translation in the closed native disclosure and rendered visibility are separate contracts.
+    methodology=header.locator('.ui-header__links a[href="#methodology"]')
+    assert github.get_attribute('open') is None
+    assert not methodology.is_visible()
+    for label in methodology.locator('[data-ui-label]').all():
+        assert label.get_attribute('data-i18n-text')=='shared.nav.methodology'
+        assert label.text_content().strip()=='Metodologia'
+    assert methodology.locator('[data-ui-label]').count()==2
+    github.locator('summary').press('Enter')
+    assert github.get_attribute('open') is not None
+    visible_methodology=github.get_by_role('link',name='Metodologia',exact=True)
+    visible_methodology.wait_for(state='visible')
+    assert visible_methodology.get_attribute('href')=='#methodology'
+    assert methodology.locator('.ui-link__regular').inner_text().strip()=='Metodologia'
+    assert header.locator('.ui-header__links a[href="#all-projects"]').get_attribute('aria-current')=='location'
+    github.locator('summary').press('Escape')
+    assert github.get_attribute('open') is None
+    assert github.locator('summary').evaluate('e=>e===document.activeElement')
+    assert not methodology.is_visible()
+    assert footer.locator('.ui-footer__navigation a[href="#methodology"] [data-i18n-text]').inner_text().strip()=='Metodologia'
     assert footer.locator('.ui-footer__resource').count()==3
     assert footer.locator('.ui-social').count()==1
     assert footer.locator('.ui-return--vertical').count()==0
@@ -61,7 +84,9 @@ def desktop(page,theme):
 def compact(page,report=False):
     header,footer=fixture(page,report=report)
     header.locator("[data-ui-header-menu] summary").wait_for(state="visible")
-    expected=2 if report else 5
+    expected=2 if report else len(LANDING_IDS)
+    base='/portfolio/index.html' if report else ''
+    assert footer.locator('.ui-footer__navigation .ui-icon-link').evaluate_all('es=>es.map(e=>e.getAttribute("href"))')==[base+'#'+ident for ident in LANDING_IDS]
     assert header.locator('.ui-header__links > a').count()==expected
     summary=header.locator('.ui-header__compact > details > summary')
     menu=header.locator('[data-ui-header-menu]')
@@ -74,7 +99,10 @@ def compact(page,report=False):
     assert panel.locator('[data-ui-dropdown]').count()==0
     assert panel.locator('.ui-header__github a').count()==3
     assert panel.locator('.ui-header__github a').first.is_visible()
-    page.wait_for_timeout(250)
+    # Wait for the real disclosure animation endpoint, not a fixed delay.
+    wait_visual(panel, """style(e).opacity === '1' && (style(e).transform === 'none' || matrix(e).isIdentity) &&
+        !e.getAnimations().some(a=>a instanceof CSSAnimation &&
+            a.animationName === 'ui-disclosure-in' && (a.pending || a.playState === 'running'))""")
     box=panel.bounding_box();assert box['x']>=-1 and box['x']+box['width']<=page.viewport_size['width']+1,box
     assert header.locator('.ui-header__links > a').first.locator('.ui-link__arrow').is_visible()
     summary.press('Escape');assert menu.get_attribute('open') is None
@@ -83,11 +111,35 @@ def compact(page,report=False):
     last=header.locator('.ui-header__links > a').last
     last.click()
     assert menu.get_attribute('open') is None
-    page.wait_for_function("document.querySelector('.ui-header__links > a:last-child').getAttribute('aria-current')==='location'")
+    # The click handler marks aria-current before native anchor navigation completes.
+    # Wait for the actual fragment destination, not just its optimistic active state.
+    destination=last.get_attribute('href')
+    page.wait_for_function("""href=>{
+        const target=document.getElementById(href.slice(1));
+        const link=document.querySelector('.ui-header__links > a:last-child');
+        return location.hash===href && target &&
+            Math.abs(target.getBoundingClientRect().top)<=2 &&
+            link.getAttribute('aria-current')==='location';
+    }""",arg=destination)
+    destination_scroll=page.evaluate('window.scrollY')
     # Reopen after anchor navigation, including when downward scrolling hid the header.
     summary.evaluate('e=>{document.activeElement?.blur();e.focus({preventScroll:true})}')
     page.wait_for_function("Math.abs(document.querySelector('[data-ui-header]').getBoundingClientRect().top)<=1")
-    summary.click()
+    assert abs(page.evaluate('window.scrollY')-destination_scroll)<=1
+    # Click the already visible control without Playwright's locator auto-scroll.
+    point = summary.evaluate("""e=>{
+        const r=e.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
+        return {x,y,hit:e.contains(document.elementFromPoint(x,y)),
+            visible:r.top>=0 && r.left>=0 && r.bottom<=innerHeight && r.right<=innerWidth};
+    }""")
+    assert point['visible'] and point['hit'],point
+    page.mouse.click(point['x'],point['y'])
+    assert menu.get_attribute('open') is not None
+    # On this 360x740 fixture the overlay fits; the separate geometry test covers flow.
+    page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+    assert menu.get_attribute('data-ui-menu-mode')=='normal'
+    assert page.evaluate('location.hash')==destination
+    assert abs(page.evaluate('window.scrollY')-destination_scroll)<=1
     assert last.get_attribute('aria-current')=='location'
     if report: assert header.locator('.ui-header__back a').get_attribute('href')=='/portfolio/index.html#all-projects'
     page.set_viewport_size({'width':1440,'height':900})
@@ -182,7 +234,7 @@ def animations(page):
     rest=art.locator('[data-ui-icon-rest]');hover=art.locator('[data-ui-icon-hover]')
     rest.locator('svg').wait_for(state='attached',timeout=15000);hover.locator('svg').wait_for(state='attached',timeout=15000)
     page.wait_for_function("[...document.querySelectorAll('.ui-footer__navigation [data-ui-icon-animation=home] :is([data-ui-icon-rest],[data-ui-icon-hover])')].every(e=>e.hasAttribute('data-ui-lottie-ready'))")
-    for id,scale in [('home','1.36'),('award','1'),('projects','.95'),('about','1.8'),('gmail','.8')]:
+    for id,scale in [('home','1.36'),('award','1'),('projects','.95'),('about','1.8'),('knowledge','1.18'),('gmail','.8')]:
         value=footer.locator(f'.ui-footer__navigation [data-ui-icon-animation="{id}"]').evaluate('e=>getComputedStyle(e).getPropertyValue("--ui-icon-optical-scale").trim()')
         assert float(value)==float(scale),(id,value)
     art.locator('..').locator('..').hover()
@@ -254,7 +306,6 @@ def pending_animations(page):
 
 def smart_header_theme(page):
     header,_=fixture(page)
-    offset=page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ui-sticky-offset')")
     height=header.evaluate('e=>e.offsetHeight')
     def expect_solid_surface():
         page.wait_for_function("""()=>{
@@ -267,7 +318,6 @@ def smart_header_theme(page):
                 h.backgroundColor===getComputedStyle(document.documentElement).backgroundColor;
         }""")
     expect_solid_surface()
-    assert float(offset.strip().removesuffix('px'))==height
     def expect(hidden):
         page.wait_for_function("""hidden=>{
             const h=document.querySelector('[data-ui-header]'), r=h.getBoundingClientRect();
@@ -275,7 +325,6 @@ def smart_header_theme(page):
                 (hidden ? Math.abs(r.bottom)<=1 : Math.abs(r.top)<=1);
         }""",arg=hidden)
         assert header.evaluate('e=>e.offsetHeight')==height
-        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--ui-sticky-offset')")==offset
     def move(y,hidden=False):
         page.evaluate("""async y=>{scrollTo({top:y,behavior:'instant'});await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));}""",y)
         assert page.evaluate('scrollY')==y
@@ -301,10 +350,30 @@ def smart_header_theme(page):
     summary.click()
     assert header.locator('[data-ui-header-menu]').get_attribute('open') is not None
     move(650)
+    menu=header.locator('[data-ui-header-menu]')
+    # Closing the native disclosure queues toggle; visibility resets its
+    # directional reference on that event. Test a new scroll after closure.
+    menu.evaluate("""e=>{
+        e.__shellCloseObserved=false;
+        e.addEventListener('toggle',function closed(){
+            if (e.open) return;
+            e.__shellCloseObserved=true;
+            e.removeEventListener('toggle',closed);
+        });
+    }""")
     summary.press('Escape')
-    assert header.locator('[data-ui-header-menu]').get_attribute('open') is None
+    assert menu.get_attribute('open') is None
+    page.wait_for_function("document.querySelector('[data-ui-header-menu]').__shellCloseObserved === true")
+    menu.evaluate('e=>{delete e.__shellCloseObserved;}')
+    assert summary.evaluate('e=>e===document.activeElement')
+    assert page.evaluate('scrollY')==650
+    expect(False)
     page.evaluate('document.activeElement.blur()')
     move(800,True)
+    # Replay the observed late-close ordering deterministically. The native
+    # close was tested above; an obsolete notification must not reveal again.
+    menu.evaluate("e=>e.dispatchEvent(new ToggleEvent('toggle',{oldState:'open',newState:'closed'}))")
+    expect(True)
     move(0)
     # Check the actual CSS transition, not a synthetic theme event.
     result=page.evaluate("""()=>{
@@ -324,7 +393,7 @@ def smart_header_theme(page):
     move(100)
     page.evaluate("UI.theme.set('dark')")
     assert page.evaluate("getComputedStyle(document.documentElement).backgroundColor")=='rgb(36, 36, 36)'
-    print('PASS: Smart Header, stable offset, direction hysteresis, keyboard/menu protection, shared color transitions and reduced motion',flush=True)
+    print('PASS: Smart Header, stable header height, direction hysteresis, keyboard/menu protection, shared color transitions and reduced motion',flush=True)
 
 def footer_return(browser):
     for width in (320,390,768,1440):
@@ -358,6 +427,7 @@ def fallback(page):
     assert not header.locator('[data-ui-language-control]').is_visible()
     assert footer.get_by_role('link',name='Privacy Policy').is_visible()
     assert footer.locator('.ui-icon-art__fallback').first.is_visible()
+    assert footer.locator('a[href="#methodology"] .ui-icon-art__fallback svg').is_visible()
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     print('PASS: readable native links and static footer without JavaScript',flush=True)
 

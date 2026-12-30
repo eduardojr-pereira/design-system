@@ -185,8 +185,30 @@ if __name__ == '__main__':
         page.wait_for_timeout(100)
         assert page.locator('#repeat').get_attribute('data-ui-motion-state')=='visible'
         assert page.locator('#once').get_attribute('data-ui-motion-state')=='visible'
-        page.locator('#repeat').scroll_into_view_if_needed()
-        page.wait_for_timeout(100)
+        # Observe a real, nonzero intersection before testing the next full exit.
+        # The probe is registered after motion resumes; the next frame lets the
+        # existing runtime observer finish the same delivery cycle.
+        page.evaluate("""() => {
+            window.__repeatEntryObserved = false;
+            window.__repeatEntryProbe = new IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting &&
+                    entry.intersectionRect.width > 0 && entry.intersectionRect.height > 0)) {
+                    window.__repeatEntryProbe.disconnect();
+                    requestAnimationFrame(() => {window.__repeatEntryObserved = true;});
+                }
+            });
+            window.__repeatEntryProbe.observe(document.querySelector('#repeat'));
+        }""")
+        try:
+            page.locator('#repeat').scroll_into_view_if_needed()
+            page.wait_for_function("window.__repeatEntryObserved === true")
+            assert page.locator('#repeat').get_attribute('data-ui-motion-state')=='visible'
+        finally:
+            page.evaluate("""() => {
+                window.__repeatEntryProbe.disconnect();
+                delete window.__repeatEntryProbe;
+                delete window.__repeatEntryObserved;
+            }""")
         page.evaluate('window.scrollTo(0,0)')
         page.wait_for_function("!document.querySelector('#repeat').hasAttribute('data-ui-motion-state')")
         page.locator('#repeat').scroll_into_view_if_needed()

@@ -7,8 +7,6 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const fine = matchMedia('(hover:hover) and (pointer:fine)');
     const clamp = value => Math.max(0, Math.min(1, value));
-    const header = document.querySelector('[data-ui-header]');
-    const headerOffset = () => Math.max(0, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ui-sticky-offset')) || header?.offsetHeight || 0);
     const hero = document.getElementById('home');
     function heroSpecialties(section) {
         const control = section.querySelector('[data-landing-specialties]');
@@ -55,7 +53,7 @@
             if (!geometry) return;
             const g = geometry;
             const travel = section.offsetHeight - sticky.offsetHeight;
-            const progress = animate() && travel > 0 ? clamp((headerOffset() - section.getBoundingClientRect().top) / travel) : 1;
+            const progress = animate() && travel > 0 ? clamp(-section.getBoundingClientRect().top / travel) : 1;
             const t = clamp((progress - .07) / .79);
             const center = t*t*(3-2*t), scale = Math.pow(g.max, t);
             const x = g.x + (g.cx-g.x)*center, y = g.y + (g.cy-g.y)*center;
@@ -82,7 +80,7 @@
                 const x=(w-shape.width*k)/2, y=h/2-fs*1.72/2+fs*.73+i*fs*.92;
                 vectors[i].setAttribute('d',shape.d);
                 vectors[i].setAttribute('transform',`translate(${x} ${y}) scale(${k} ${-k})`);
-                if (i===1) geometry={x:x+shape.focus*k,y:y-590.5*k,cx:w/2,cy:h/2,max:Math.max(2,Math.max(w/(295*k),h/(1181*k))*1.65)};
+                if (i===1) geometry={x:x+shape.focus*k,y:y-607.232000*k,cx:w/2,cy:h/2,max:Math.max(2,Math.max(w/(278.528000*k),h/(1214.464000*k))*1.65)};
             });
             schedule();
         }
@@ -122,14 +120,14 @@
         const core=section.querySelector('[data-landing-core]');
         const gradient=section.querySelector('#landing-beam-gradient');
         const title=section.querySelector('#landing-contact-title');
-        const touch=matchMedia('(max-width:760px)');
+        const compactViewport=matchMedia('(max-width:760px)');
         let progress=0,target=0,frame=0,last=0,geometry=null,hover=false,keyFocus=false,keyboard=false,touchLit=false;
         const smooth=x=>x*x*(3-2*x);
         function paint(value) {
             progress=clamp(value); if(!geometry)return;
             const g=geometry, lamp=smooth(clamp(progress/.18)), emerge=smooth(clamp((progress-.18)/.11)), growth=smooth(clamp((progress-.29)/.71));
             const travel=.075*emerge+.925*growth, start=g.x+6*g.scale, tip=start+(g.end-start)*travel, y=g.y+(g.ey-g.y)*travel;
-            const width=Math.max(2,Math.min(touch.matches?48:92,g.h*.15,(g.end-start)*.16)*travel);
+            const width=Math.max(2,Math.min(compactViewport.matches?48:92,g.h*.15,(g.end-start)*.16)*travel);
             const set=(name,value)=>section.style.setProperty('--ui-contact-'+name,value);
             set('cut-start',`${g.x+(35+45*growth)*g.scale}px`);set('cut-end',`${g.x+(49+45*growth)*g.scale}px`);
             set('lamp',lamp);set('beam',emerge);
@@ -140,10 +138,10 @@
         function measure() {
             const w=plate.clientWidth,h=plate.clientHeight;if(!w||!h)return;
             const scale=Math.max(w/1774,h/887), iw=1774*scale, ih=887*scale;
-            const x=(w-iw)*(touch.matches?0:.2)+iw*.154,y=(h-ih)*.5+ih*.202;
+            const x=(w-iw)*(compactViewport.matches?0:.2)+iw*.154,y=(h-ih)*.5+ih*.202;
             const box=section.getBoundingClientRect(),t=title.getBoundingClientRect();
-            const end=touch.matches?Math.min(w+5,x+w*.68):Math.min(w*.76,Math.max(x+140,t.left-box.left+t.width*.43));
-            geometry={w,h,scale,x,y,end,ey:y+Math.min(touch.matches?20:48,h*.058)};
+            const end=compactViewport.matches?Math.min(w+5,x+w*.68):Math.min(w*.76,Math.max(x+140,t.left-box.left+t.width*.43));
+            geometry={w,h,scale,x,y,end,ey:y+Math.min(compactViewport.matches?20:48,h*.058)};
             beam.setAttribute('viewBox',`0 0 ${w} ${h}`);
             for(const [key,value] of Object.entries({x,y,rx:iw*.052,ry:ih*.09})) section.style.setProperty('--ui-contact-'+key,value+'px');
             paint(progress);
@@ -154,9 +152,9 @@
             if(Math.abs(target-progress)>.0001)frame=requestAnimationFrame(tick);
         }
         function sync() {
-            const r=section.getBoundingClientRect(),offset=headerOffset();
-            const shown=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(offset,r.top));
-            const ratio=shown/Math.max(1,Math.min(r.height,innerHeight-offset));
+            const r=section.getBoundingClientRect();
+            const shown=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));
+            const ratio=shown/Math.max(1,Math.min(r.height,innerHeight));
             if(!shown){hover=false;keyFocus=false;touchLit=false;}else if(!fine.matches){if(ratio>=.42)touchLit=true;else if(ratio<.10)touchLit=false;}
             target=shown>0&&(fine.matches?(hover||keyFocus):touchLit)?1:0;
             if(reduced.matches){if(frame)cancelAnimationFrame(frame);frame=0;paint(1);return;}
@@ -175,7 +173,7 @@
         measure();sync();
     }
     function stabilizeAbout(panels) {
-        const wide=matchMedia('(min-width:761px)');
+        const wide=matchMedia('(width > 760px)');
         const railCount=panels.querySelectorAll(':scope > details').length;
         if(railCount)panels.style.setProperty('--ui-about-rail-count',String(railCount));
         let previousWidth=0, pending=0;
@@ -189,7 +187,9 @@
             clone.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
             clone.style.width=width+'px';
             clone.style.removeProperty('--ui-about-min-height');
-            clone.querySelectorAll('[data-scroll-trigger], [data-motion]').forEach(node=>{node.removeAttribute('data-scroll-trigger');node.removeAttribute('data-motion');});
+            for(const node of [clone,...clone.querySelectorAll('[data-scroll-trigger], [data-motion]')]){
+                node.removeAttribute('data-scroll-trigger');node.removeAttribute('data-motion');
+            }
             const items=[...clone.querySelectorAll(':scope > details')];
             items.forEach(item=>{item.removeAttribute('name');item.open=false;});
             panels.parentElement.append(clone);
@@ -204,83 +204,75 @@
         document.addEventListener('ui:languagechange',schedule);document.fonts?.ready.then(schedule);schedule();
     }
     document.querySelectorAll('.ui-landing-about__panels').forEach(stabilizeAbout);
+    function methodology(track) {
+        const svg = track.querySelector('svg');
+        const base = svg.querySelector('[data-methodology-base]');
+        const fill = svg.querySelector('[data-methodology-fill]');
+        const dot = svg.querySelector('[data-methodology-dot]');
+        const steps = [...track.querySelectorAll('.ui-methodology__step')];
+        let length = 0, current = 0, target = 0, frame = 0, last = 0;
+        let anchors = [], visible = true;
+        function geometry() {
+            const w = track.clientWidth, h = track.clientHeight;
+            if (!w || !h) return;
+            const left = Math.max(10, w * .06), right = w - left;
+            anchors = steps.map((step, i) => ({x:i % 2 ? right : left, y:step.offsetTop + 48}));
+            let d = `M${left} 0 L${left} ${anchors[0].y}`;
+            anchors.slice(1).forEach((p,i) => {
+                const prev = anchors[i], dy = p.y-prev.y;
+                d += ` C${prev.x} ${prev.y+dy*.85} ${p.x} ${prev.y+dy*.15} ${p.x} ${p.y}`;
+            });
+            d += ` L${right} ${h}`;
+            svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+            base.setAttribute('d',d); fill.setAttribute('d',d);
+            length = fill.getTotalLength();
+            measure(); paint();
+        }
+        function measure() {
+            if (!length) return;
+            const rect = track.getBoundingClientRect();
+            const y = clamp((innerHeight*.48-rect.top)/rect.height)*rect.height;
+            let lo=0, hi=length;
+            for(let i=0;i<24;i++) {
+                const mid=(lo+hi)/2;
+                if(fill.getPointAtLength(mid).y<y) lo=mid; else hi=mid;
+            }
+            target = y >= rect.height ? 1 : y <= 0 ? 0 : (lo+hi)/2/length;
+            if (reduced.matches) { current=target; paint(); return; }
+            if (!frame && visible && !document.hidden) { last=0; frame=requestAnimationFrame(animate); }
+        }
+        function paint() {
+            if (!length) return;
+            const distance=current*length, point=fill.getPointAtLength(distance);
+            fill.setAttribute('stroke-dasharray', `${distance} ${length+1}`);
+            fill.style.visibility=distance>0?'visible':'hidden';
+            dot.setAttribute('cx',point.x); dot.setAttribute('cy',point.y);
+            let active=-1;
+            steps.forEach((step,i)=>{const reached=point.y>=anchors[i].y-.5;step.toggleAttribute('data-reached',reached);if(reached)active=i;});
+            steps.forEach((step,i)=>step.toggleAttribute('data-active',i===active));
+        }
+        function animate(now) {
+            frame=0;
+            if (!visible || document.hidden) return;
+            const dt=last?Math.min(50,now-last):16.7; last=now;
+            current += (target-current)*(1-Math.exp(-dt/240));
+            if(Math.abs(target-current)*length<.1 || reduced.matches) current=target;
+            paint();
+            if(current!==target) frame=requestAnimationFrame(animate);
+        }
+        track.setAttribute('data-methodology-enhanced','');
+        UI.motion.observeVisibility(track,value=>{visible=value;if(value)measure();});
+        addEventListener('scroll',measure,{passive:true});
+        addEventListener('resize',geometry,{passive:true});
+        document.addEventListener('ui:languagechange',geometry);
+        document.addEventListener('visibilitychange',measure);
+        reduced.addEventListener('change',measure);
+        if ('ResizeObserver' in window) new ResizeObserver(geometry).observe(track);
+        document.fonts?.ready.then(geometry);
+        geometry(); current=target; paint();
+    }
+    document.querySelectorAll('[data-landing-methodology]').forEach(methodology);
     document.querySelectorAll('[data-landing-cta]').forEach(cta);
     document.querySelectorAll('[data-landing-contact]').forEach(contact);
 
-    /* Small, interruptible, wheel-only alignment of primary Landing sections. */
-    function alignSections() {
-        const targets = ['selected-works', 'all-projects', 'about', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
-        if (!header || targets.length !== 4) return;
-        const MAX = 32, DURATION = 180, QUIET = 150;
-        let armed = false, direction = 0, timer = 0, frame = 0, lastWheel = 0, moved = false;
-        const excluded = 'input, textarea, select, button, [contenteditable], .js-plotly-plot, [data-ui-scroll-root], [data-ui-header], [role="dialog"], video';
-        function cancel() {
-            armed = false; moved = false; clearTimeout(timer); timer = 0;
-            if (frame) cancelAnimationFrame(frame);
-            frame = 0;
-        }
-        function blocked(target, delta) {
-            if (!(target instanceof Element)) return true;
-            if (target.closest(excluded)) return true;
-            if (document.activeElement?.matches('input,textarea,select,[contenteditable]')) return true;
-            for (let el = target; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
-                const style = getComputedStyle(el);
-                if (/auto|scroll/.test(style.overflowY) && el.scrollHeight - el.clientHeight > 1) {
-                    // Never adjust while the nested scroller can consume the gesture.
-                    if (delta > 0 ? el.scrollTop < el.scrollHeight - el.clientHeight - 1 : el.scrollTop > 1) return true;
-                }
-            }
-            return false;
-        }
-        function finish() {
-            clearTimeout(timer); timer = 0;
-            if (!armed || frame) return;
-            if (!moved) { cancel(); return; }
-            const remaining = QUIET - (performance.now() - lastWheel);
-            if (remaining > 0) { timer = setTimeout(finish, remaining); return; }
-            armed = false; moved = false;
-            if (reduced.matches || !fine.matches || document.hidden) return;
-            if (header.querySelector('[data-ui-header-menu][open]')) return;
-            const offset = headerOffset();
-            if (offset >= innerHeight) return;
-            const cta = document.getElementById('cta')?.getBoundingClientRect();
-            // Do not intervene during the cinematic sequence. Permit only the final
-            // 32px of its trailing edge when approaching Contact from above.
-            if (cta && cta.top <= offset && cta.bottom > offset + MAX) return;
-            const candidates = targets.map(el => ({el, delta:el.getBoundingClientRect().top - offset}))
-                .filter(({delta}) => Math.abs(delta) > 1 && Math.abs(delta) <= MAX && Math.sign(delta) === direction)
-                .sort((a,b) => Math.abs(a.delta) - Math.abs(b.delta));
-            const candidate = candidates[0];
-            if (!candidate) return;
-            const from = scrollY, max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-            const to = Math.max(0, Math.min(max, from + candidate.delta));
-            if (Math.abs(to - from) <= 1) return;
-            const start = performance.now();
-            function step(now) {
-                if (reduced.matches || document.hidden || header.querySelector('[data-ui-header-menu][open]')) { cancel(); return; }
-                const t = Math.min(1, Math.max(0, (now - start) / DURATION));
-                window.scrollTo({top:from + (to-from)*(1-Math.pow(1-t,3)), behavior:'instant'});
-                frame = t < 1 ? requestAnimationFrame(step) : 0;
-            }
-            frame = requestAnimationFrame(step);
-        }
-        window.addEventListener('wheel', event => {
-            cancel();
-            if (reduced.matches || !fine.matches || !event.isTrusted || event.ctrlKey || event.shiftKey || event.metaKey || !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY) || blocked(event.target,event.deltaY)) return;
-            direction = Math.sign(event.deltaY); lastWheel = performance.now(); armed = true;
-            timer = setTimeout(finish, QUIET);
-        }, {passive:true});
-        window.addEventListener('scroll', () => {
-            if (!armed || frame) return;
-            moved = true; clearTimeout(timer); timer = setTimeout(finish, QUIET);
-        }, {passive:true});
-        window.addEventListener('scrollend', finish, {passive:true});
-        for (const event of ['pointerdown','touchstart','keydown','resize','hashchange','pagehide','blur']) window.addEventListener(event,cancel,{passive:true});
-        document.addEventListener('visibilitychange',cancel);
-        document.addEventListener('ui:languagechange',cancel);
-        document.addEventListener('ui:themechange',cancel);
-        reduced.addEventListener('change',cancel);
-        fine.addEventListener('change',cancel);
-    }
-    alignSections();
 })();

@@ -23,23 +23,10 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
 
 
-def registry_collections():
-    """Synthetic collection descriptors shared by the contract fixtures."""
-    return [
-        {'id': 'selected', 'label': bilingual('Selected Project', 'Projeto Selecionado'),
-         'filter_label': bilingual('Selected', 'Selecionados')},
-        {'id': 'learning', 'label': bilingual('Learning Lab', 'Laboratório'),
-         'filter_label': bilingual('Learning Labs', 'Laboratórios')},
-        {'id': 'independent', 'label': bilingual('Independent Experiment', 'Experimento Independente'),
-         'filter_label': bilingual('Independent', 'Independentes')},
-    ]
-
-
 def registry_entry(source_path, featured_order=None, *, published=True):
     """Provide one synthetic entry; production identities are explicitly authored."""
-    collections = {'selected_projects': 'selected', 'learning_labs': 'learning', 'independent_experiments': 'independent'}
     return {'id': source_path.rsplit('/', 1)[-1], 'source_path': source_path,
-            'collection_id': collections[source_path.split('/')[0]], 'published': published,
+            'published': published,
             'featured_order': featured_order, 'route': source_path + '/reports/index.html',
             'primary_domain_id': None, 'secondary_domain_ids': []}
 
@@ -52,7 +39,7 @@ def fixture(source):
     (project / 'README.md').write_text('Fixture only', encoding='utf-8')
     (project / 'README.pt-BR.md').write_text('Apenas teste', encoding='utf-8')
     (project / 'unpublished.csv').write_text('not,published', encoding='utf-8')
-    write_json(source / 'config/registry.json', {'schema_version': 3, 'legal': {'privacy': 'legal/privacy.html', 'terms': 'legal/terms.html'}, 'collections': registry_collections(), 'topics': [], 'domains': [], 'projects': [registry_entry(ident)]})
+    write_json(source / 'config/registry.json', {'schema_version': 4, 'legal': {'privacy': 'legal/privacy.html', 'terms': 'legal/terms.html'}, 'topics': [], 'domains': [], 'projects': [registry_entry(ident)]})
     report_fixture(source, ident)
     def section(id, title):
         return {'id': id, 'title': title, 'paragraphs': [bilingual('Test <text>', 'Teste <texto>')]}
@@ -118,7 +105,7 @@ class BuilderTests(unittest.TestCase):
         shared = dictionaries()
         def render_landing(candidate, messages):
             return landing_context(candidate, 'shared/', {'en': {}, 'pt-BR': {}}, {}, {}, [], {}, {},
-                                   collections=[], domains=[], shared_messages=messages)['landing']
+                                   domains=[], shared_messages=messages)['landing']
         self.assertEqual(render_landing(data, shared)['copy']['hero.one']['text'], shared['en']['shared.brand.tagline'].split(' · ')[0].lower())
         for invalid in ('Economics · Data Science', 'Economics ·  · Business Intelligence', None):
             messages = copy.deepcopy(shared)
@@ -317,6 +304,52 @@ class BuilderTests(unittest.TestCase):
             build(self.source, self.plan, self.output)
         self.assertFalse(self.output.exists())
 
+
+
+class LandingGradientTests(unittest.TestCase):
+    def test_palette_contrast_throughout_catalog_gradient(self):
+        import re
+        foundations = (ROOT / 'styles/foundations.css').read_text()
+        landing = (ROOT / 'styles/landing.css').read_text()
+        interactive = (ROOT / 'styles/interactive.css').read_text()
+        self.assertIn('background:var(--ui-color-marquee-bg)', interactive)
+        self.assertIn('linear-gradient(to bottom,var(--ui-color-bg),var(--ui-color-marquee-bg))', landing)
+        self.assertIn('color-mix(in srgb,var(--ui-color-bg) var(--ui-catalog-backing-strength),transparent)', landing)
+        self.assertIn(':root[data-theme="light"] .ui-landing-catalog [data-ui-search-query]::placeholder { opacity:1; }', landing)
+        self.assertIn('gap:0;', landing)
+        self.assertIn('grid-area:2 / 1 / 3 / 2;', landing)
+        self.assertIn('[data-ui-catalog-view="list"] .ui-catalog__grid:has(> [data-ui-project]:not([hidden])) { padding-block:var(--ui-space-2); }', landing)
+        stops = re.findall(r'--ui-catalog-backing-strength:(\d+)%', landing)
+        self.assertEqual(len(stops), 2)
+        themes = foundations.split(':root[data-theme="light"] {', 1)
+        def palette(css):
+            return {name: tuple(int(value[i:i+2], 16)/255 for i in (0,2,4))
+                    for name,value in re.findall(r'--ui-color-([\w-]+):\s*#([0-9a-fA-F]{6});', css)}
+        def mix(a, b, opacity):
+            return tuple(x*opacity+y*(1-opacity) for x,y in zip(a,b))
+        def luminance(rgb):
+            return sum(weight*(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4)
+                       for weight,x in zip((.2126,.7152,.0722),rgb))
+        def contrast(a,b):
+            lo,hi=sorted((luminance(a),luminance(b)))
+            return (hi+.05)/(lo+.05)
+        dark=palette(themes[0])
+        for name, colors, strength in [('dark',dark,int(stops[0])/100),
+                                       ('light',{**dark,**palette(themes[1])},int(stops[1])/100)]:
+            worst=100
+            for step in range(101):
+                gradient=mix(colors['marquee-bg'],colors['bg'],step/100)
+                backing=mix(colors['bg'],gradient,strength)
+                for region in (backing, colors['bg'], colors['surface']):
+                    for foreground in ('text','muted','caption','accent','link-hover'):
+                        with self.subTest(theme=name,position=step,foreground=foreground):
+                            ratio=contrast(colors[foreground],region)
+                            self.assertGreaterEqual(ratio,4.5)
+                            worst=min(worst,ratio)
+                    self.assertGreaterEqual(contrast(colors['focus'],region),3)
+                placeholder=mix(colors['muted'],colors['bg'],1 if name=='light' else .85)
+                self.assertGreaterEqual(contrast(placeholder,colors['bg']),4.5)
+            print(f'{name}: minimum text contrast {worst:.2f}:1 (101 gradient positions and card surface)')
 
 if __name__ == '__main__':
     unittest.main()

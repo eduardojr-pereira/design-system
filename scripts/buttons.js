@@ -58,6 +58,7 @@
     function updateFeedback(node) {
         const state = node.dataset.state;
         const status = node.querySelector('[role="status"]');
+        if (!status) return;
         const source = node.querySelector(`[data-ui-send-copy="${state}"]`);
         if (source) UI.i18n.bindFrom(status, source);
         else UI.i18n.clear(status);

@@ -66,6 +66,9 @@
     --ui-text-3xl: 2rem;
     --ui-text-4xl: 3rem;
 
+    --ui-text-control-compact: .8125rem;
+    --ui-text-summary: clamp(var(--ui-text-sm), 1.1vw, var(--ui-text-base));
+
     --ui-text-eyebrow: .625rem;
     --ui-text-section-description: clamp(.75rem, .65rem + .15vw, .875rem);
     --ui-text-section-heading: clamp(2.25rem, 1.588235rem + 2.941176vw, 3rem);
@@ -124,6 +127,7 @@
 :root[data-theme="dark"] {
     color-scheme: dark;
 
+    --ui-color-marquee-bg: #46566B;
     --ui-color-bg: #242424;
     --ui-color-surface: #333230;
     --ui-color-border: #4C4945;
@@ -165,6 +169,20 @@
 *::before,
 *::after {
     box-sizing: border-box;
+}
+
+/* Author layouts must not render hidden content or expose its focus targets.
+   Preserve the browser's find-in-page behavior for hidden="until-found". */
+[hidden]:not([hidden="until-found" i]) { display: none !important; }
+
+/* Accessible text remains in the accessibility tree without taking layout space. */
+.ui-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 html {

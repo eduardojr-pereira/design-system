@@ -43,6 +43,23 @@ def close_browser(browser):
         browser.close()
 
 
+def wait_visual(locator, condition):
+    """Wait for an observable computed state without modifying browser timing."""
+    handle = locator.element_handle()
+    try:
+        locator.page.wait_for_function(
+            """element => {
+                const matrix = node => new DOMMatrix(getComputedStyle(node).transform);
+                const style = (node, pseudo = null) => getComputedStyle(node, pseudo);
+                const e = element;
+                return e.isConnected && (""" + condition + """);
+            }""",
+            arg=handle,
+        )
+    finally:
+        handle.dispose()
+
+
 def header_geometry(header):
     """Shared single-row geometry and viewport containment."""
     return header.evaluate("""h=>{
@@ -209,8 +226,8 @@ def validate_contract():
         text=path.read_text()
         assert not re.search(r'data-(?:light|dark|en|pt-br)-src=',text),path.name
         assert 'data-ui-artifact-query' not in text,path.name
-    for folder,ext in [('scripts','js'),('components/web','html'),('styles','css')]:
-        path=ROOT/folder/f'disclosure.{ext}'
+    for name in ('scripts/interactive.js', 'components/web/disclosure.html', 'styles/interactive.css'):
+        path=ROOT/name
         assert not re.search(r'shared\.artifacts\.|data-ui-artifact-|ui-file-search',path.read_text()),path.name
     css=(ROOT/'styles/report_sections.css').read_text()
     # Report-specific disclosure composition is allowed; reusable state and search remain canonical.

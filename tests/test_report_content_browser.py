@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlparse
 
 from playwright.sync_api import sync_playwright
-from support import launch_browser, ORIGIN, header_geometry
+from support import launch_browser, ORIGIN, header_geometry, wait_visual
 from test_builder import fixture, write_json, registry_entry
 from test_report_content import upgrade
 from builder import build
@@ -136,8 +136,16 @@ def assert_editorial_reentry(page):
         page.wait_for_function("document.documentElement.dataset.uiMotion==='active'",timeout=15000)
         record('motion_enabled')
         center()
-        page.wait_for_function("s=>[...document.querySelectorAll(s)].at(-1).dataset.uiMotionState==='visible'",arg=selector,timeout=15000)
-        page.wait_for_timeout(350)
+        # The state alone can already be visible when motion resumes. Center()
+        # confirms intersection and lets observation settle; require actual
+        # paint at the final endpoint before testing the next exit.
+        page.wait_for_function("""s=>{
+            const e=[...document.querySelectorAll(s)].at(-1);
+            const r=e.getBoundingClientRect(), css=getComputedStyle(e);
+            return e.dataset.uiMotionState==='visible' && css.opacity==='1' &&
+                css.transform==='none' && css.animationName==='none' &&
+                Math.min(r.bottom,innerHeight)-Math.max(r.top,0)>=Math.min(r.height,innerHeight)*.25;
+        }""",arg=selector,timeout=15000)
         record('initial_entry_confirmed')
         assert not wrapper.evaluate("e=>e.matches(':focus-within,:target')"), 'Focused or targeted wrapper is deliberately exempt from repeat rearm'
         page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
@@ -166,6 +174,62 @@ def assert_landing_headings(page):
     })''')
     assert page.locator('.ui-landing-hero__bottom').evaluate(
         "e=>parseFloat(getComputedStyle(e).borderTopWidth)>0")
+
+
+
+def assert_catalog_gradient(page):
+    """Verify computed paint, backing and geometry in the actual built landing."""
+    result = page.locator('#all-projects').evaluate("""section=>{
+        const style=getComputedStyle(section), root=getComputedStyle(document.documentElement);
+        const marquee=getComputedStyle(document.querySelector('.ui-marquee'));
+        const canvas=document.createElement('canvas');canvas.width=canvas.height=1;
+        const ctx=canvas.getContext('2d');
+        const rgba=color=>{ctx.clearRect(0,0,1,1);ctx.fillStyle=color;ctx.fillRect(0,0,1,1);return [...ctx.getImageData(0,0,1,1).data];};
+        const rgb=color=>'rgb('+rgba(color).slice(0,3).join(', ')+')';
+        const background=root.getPropertyValue('--ui-color-bg').trim();
+        const endpoint=root.getPropertyValue('--ui-color-marquee-bg').trim();
+        const width=document.documentElement.clientWidth, bounds=section.getBoundingClientRect();
+        const probe=document.createElement('div');
+        probe.style.cssText='position:absolute;visibility:hidden;width:var(--ui-page-gutter);height:var(--ui-wide-width)';
+        section.append(probe);
+        const gutter=parseFloat(getComputedStyle(probe).width), limit=parseFloat(getComputedStyle(probe).height);
+        probe.remove();
+        const expectedPadding=Math.max(gutter,(width-limit)/2);
+        const strength=document.documentElement.dataset.theme==='light'?.98:.8;
+        const backing=element=>{
+            const color=rgba(getComputedStyle(element).backgroundColor), base=rgba(background);
+            return Math.abs(color[3]/255-strength)<.015&&color.slice(0,3).every((v,i)=>Math.abs(v-base[i])<=2);
+        };
+        const catalog=section.querySelector('[data-ui-catalog]'), cards=[...catalog.querySelectorAll('[data-ui-project]')];
+        const button=mode=>catalog.querySelector('[data-ui-catalog-mode="'+mode+'"]');
+        const original=catalog.dataset.uiCatalogView;
+        button('cards').click();
+        const cardSurfaces=cards.every(card=>getComputedStyle(card).backgroundColor===rgb(root.getPropertyValue('--ui-color-surface').trim()));
+        button('list').click();
+        const grid=catalog.querySelector('.ui-catalog__grid');
+        const transparent=e=>rgba(getComputedStyle(e).backgroundColor)[3]===0;
+        const hasResults=cards.some(card=>!card.hidden);
+        const listSurfaces=cards.every(transparent)&&(hasResults?(backing(grid)&&parseFloat(getComputedStyle(grid).paddingInlineStart)>0):transparent(grid));
+        const heading=section.querySelector('.ui-section-heading'), controls=catalog.querySelector('.ui-catalog__controls');
+        const contiguous=Math.abs(heading.getBoundingClientRect().bottom-controls.getBoundingClientRect().top)<1;
+        const toolbarStyle=getComputedStyle(controls);
+        const balanced=toolbarStyle.alignItems==='center'&&parseFloat(toolbarStyle.paddingBlockStart)===8&&parseFloat(toolbarStyle.paddingBlockEnd)===8;
+        const symmetric=e=>{const s=getComputedStyle(e);return s.paddingBlockStart===s.paddingBlockEnd;};
+        const gradient=getComputedStyle(catalog,'::before').backgroundImage;
+
+        button(original).click();
+        return {
+            gradient:gradient.startsWith('linear-gradient(')&&gradient.includes(rgb(background))&&gradient.endsWith(rgb(endpoint)+')'),
+            endpoint:marquee.backgroundColor===rgb(endpoint),
+            geometry:Math.abs(bounds.left)<1&&Math.abs(bounds.width-width)<1&&Math.abs(parseFloat(style.paddingInlineStart)-expectedPadding)<1&&Math.abs(parseFloat(style.paddingInlineEnd)-expectedPadding)<1&&bounds.height>=innerHeight-1,
+            noOverflow:document.documentElement.scrollWidth<=width+1,
+            transparentHeader:transparent(heading)&&transparent(controls)&&contiguous,
+            centeredToolbar:balanced&&symmetric(catalog.querySelector(".ui-catalog__area summary"))&&symmetric(catalog.querySelector(".ui-catalog__info > [data-ui-reset]")),
+            backing:backing(catalog.querySelector('.ui-catalog__empty')),
+            cardSurfaces,listSurfaces
+        };
+    }""")
+    assert all(result.values()), result
 
 
 def assert_hero_layout(page):
@@ -222,13 +286,8 @@ def assert_hero_layout(page):
     return result
 
 
-def validate_existing_site(site, report_route, selected_count=None, *,
-                           expected_chart_count=None, check_shared=True,
-                           legal_routes=('legal/terms.html', 'legal/privacy.html')):
-    """Verify an isolated built site against its own immutable chart payloads."""
+def site_router(site):
     site = site.resolve()
-    report = (site / report_route).resolve()
-    assert report.is_relative_to(site) and report.is_file()
     origin = ORIGIN
     def serve(route):
         url = route.request.url
@@ -238,6 +297,161 @@ def validate_existing_site(site, report_route, selected_count=None, *,
         if not file.is_relative_to(site) or not file.is_file():
             route.fulfill(status=404, body='Not found'); return
         route.fulfill(status=200, content_type=mimetypes.guess_type(file.name)[0] or 'application/octet-stream', body=file.read_bytes())
+
+    return serve
+
+
+def validate_about(site):
+    serve = site_router(site)
+    with sync_playwright() as playwright:
+        browser = launch_browser(playwright)
+        try:
+            for width in (390, 760, 761, 1000, 1001, 1366, 1440, 1920):
+                theme, locale = ('light', 'pt-BR') if width % 3 else ('dark', 'en')
+                motion = 'no-preference' if width == 1366 else 'reduce'
+                page = browser.new_page(viewport={'width': width, 'height': 900}, reduced_motion=motion)
+                page.route('**/*', serve)
+                page.goto(ORIGIN + '/index.html')
+                page.evaluate('([t,l])=>{UI.theme.set(t); UI.i18n.set(l)}', [theme, locale])
+                panels = page.locator('#about .ui-landing-about__panels:not([data-ui-measure])')
+                panels.scroll_into_view_if_needed()
+                page.evaluate('async()=>{await document.fonts.ready; await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}')
+                if width > 760:
+                    page.wait_for_selector('#about [data-ui-about-measured]:not([data-ui-measure])', timeout=5000)
+                items = panels.locator(':scope > details')
+                assert items.count() == 4
+                assert items.first.get_attribute('open') is not None
+                for item in items.all():
+                    label=item.locator('.ui-indexed-item__label')
+                    expected=min(32,max(20,width*.021)) if width<=760 else min(18,max(13,width*.0118))
+                    assert label.evaluate("""(e,args)=>{
+                        const s=getComputedStyle(e);
+                        return Math.abs(parseFloat(s.fontSize)-args[0])<.05
+                            && s.fontFamily.includes('Manrope') && s.fontWeight==='600'
+                            && s.writingMode===args[1];
+                    }""",[expected,'horizontal-tb' if width<=760 else 'vertical-rl']), (width,theme,locale,expected)
+                credentials=items.first.locator('.ui-landing-about__credential p')
+                assert credentials.count()>0
+                assert credentials.evaluate_all("""els=>els.every(e=>{
+                    const s=getComputedStyle(e);
+                    return s.fontSize==='14px' && Math.abs(parseFloat(s.lineHeight)-21)<.05;
+                })"""), (width,theme,locale)
+                years=items.first.locator('.ui-landing-about__credential p strong')
+                assert years.count()>0
+                assert years.evaluate_all("""els=>els.every(e=>{
+                    const s=getComputedStyle(e);
+                    return s.fontFamily.includes('IBM Plex Mono') && s.fontWeight==='400';
+                })"""), (width,theme,locale)
+                for index in (0, 1, 2, 3, 0):
+                    item = items.nth(index)
+                    if item.get_attribute('open') is None:
+                        item.locator('summary').press('Enter')
+                    if motion == 'no-preference':
+                        # Flush the opening style and wait only for transitions
+                        # in the real accordion (including closing siblings).
+                        page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+                        art_opacity=.25 if theme == 'dark' else .5
+                        wait_visual(panels, f"""e.getBoundingClientRect().width > 0 &&
+                            e.children[{index}].open &&
+                            Array.from(e.querySelectorAll('details[open] .ui-landing-about__background')).every(img=>
+                                Number(style(img).opacity) === {art_opacity} &&
+                                matrix(img).m11 === 1 && matrix(img).m22 === 1) &&
+                            !e.getAnimations({{subtree:true}}).some(a=>
+                                a instanceof CSSTransition && (a.pending || a.playState === 'running'))""")
+                    assert panels.locator('details[open]').count() == 1
+                    assert item.get_attribute('open') is not None
+                    copy=item.locator('.ui-landing-about__paragraphs p')
+                    if copy.count():
+                        expected=min(16,max(14,width*.011))
+                        assert copy.evaluate_all("""(els,size)=>els.every(e=>{
+                            const s=getComputedStyle(e);
+                            return s.fontFamily.includes('Inter') && s.fontWeight==='400'
+                                && Math.abs(parseFloat(s.fontSize)-size)<.05
+                                && Math.abs(parseFloat(s.lineHeight)-size*1.65)<.05;
+                        })""",expected), (width,theme,locale,index)
+                    image = item.locator('.ui-landing-about__background')
+                    assert image.count() == int(index != 0)
+                    if index:
+                        image.evaluate('img=>img.decode()')
+                        gap, opacity = image.evaluate("""img=>[
+                            img.closest('details').getBoundingClientRect().right -
+                            img.parentElement.getBoundingClientRect().right,
+                            Number(getComputedStyle(img).opacity)
+                        ]""")
+                        assert abs(gap) <= 1, (width, index, gap)
+                        assert opacity == (.25 if theme == 'dark' else .5), (width, index, opacity)
+                page.close()
+                print(f'PASS About {width}px {theme} {locale}')
+        finally:
+            browser.close()
+
+
+def validate_cta(site):
+    """Validate CTA typography, geometric zoom focus and reversible reveal."""
+    serve = site_router(site)
+    with sync_playwright() as playwright:
+        browser = launch_browser(playwright)
+        try:
+            for width, height in ((390, 844), (1366, 900), (1920, 1080)):
+                for theme in ('dark', 'light'):
+                    for locale in ('en', 'pt-BR'):
+                        page = browser.new_page(viewport={'width': width, 'height': height},
+                                                reduced_motion='no-preference')
+                        page.route('**/*', serve)
+                        page.goto(ORIGIN + '/index.html')
+                        page.evaluate('([t,l])=>{UI.theme.set(t); UI.i18n.set(l)}', [theme, locale])
+                        page.evaluate('async()=>{await document.fonts.ready; await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}')
+                        cta = page.locator('#cta')
+                        assert cta.evaluate("""e=>{
+                            const s=getComputedStyle(e.querySelector('h2'));
+                            return s.fontFamily.includes('Manrope') && s.fontWeight==='800' && ['0px','normal'].includes(s.letterSpacing);
+                        }""")
+                        assert page.evaluate("""()=>document.querySelector('#cta').hasAttribute('data-landing-enhanced')""")
+                        def seek(fraction):
+                            cta.evaluate("""async(e,f)=>{
+                                const travel=e.offsetHeight-e.querySelector('.ui-landing-cta__sticky').offsetHeight;
+                                window.scrollTo({top:scrollY+e.getBoundingClientRect().top+travel*f,behavior:'instant'});
+                                await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+                            }""", fraction)
+                        seek(0)
+                        assert cta.get_attribute('data-landing-revealed') is None
+                        seek(.45)
+                        assert cta.evaluate("""e=>{
+                            const vectors=[...e.querySelectorAll('[data-landing-vector]')];
+                            const lines=[...e.querySelectorAll('[data-landing-line]')];
+                            const shapes=JSON.parse(e.querySelector('#landing-cta-outlines').textContent);
+                            if (!vectors.every((v,i)=>v.getAttribute('d')===shapes[lines[i].textContent].d)) return false;
+                            const zoom=e.querySelector('[data-landing-zoom]').getAttribute('transform');
+                            const values=zoom.match(/-?(?:[0-9]*[.])?[0-9]+(?:e[+-]?[0-9]+)?/gi).map(Number);
+                            if(values.length!==5 || values[2]<=1) return false;
+                            const inverse=vectors[1].transform.baseVal.consolidate().matrix.inverse();
+                            const focus=new DOMPoint(-values[3],-values[4]).matrixTransform(inverse);
+                            return vectors[1].isPointInFill(focus)
+                                && Math.abs(focus.x-shapes[lines[1].textContent].focus)<.01;
+                        }"""), (width, theme, locale, 'zoom focus')
+                        seek(1)
+                        assert cta.get_attribute('data-landing-revealed') is not None
+                        assert cta.locator('[data-landing-reveal]').evaluate('e=>!e.inert')
+                        seek(0)
+                        assert cta.get_attribute('data-landing-revealed') is None
+                        page.emulate_media(reduced_motion='reduce')
+                        page.wait_for_function("!document.querySelector('#cta').hasAttribute('data-landing-enhanced')")
+                        assert cta.locator('h2').evaluate('e=>e.getBoundingClientRect().width>1 && getComputedStyle(e).clipPath==="none"')
+                        page.close()
+                        print(f'PASS CTA {width}x{height} {theme} {locale}', flush=True)
+        finally:
+            browser.close()
+
+
+def validate_existing_site(site, report_route, selected_count=None, *,
+                           expected_chart_count=None, check_shared=True,
+                           legal_routes=('legal/terms.html', 'legal/privacy.html')):
+    """Verify an isolated built site against its own immutable chart payloads."""
+    site = site.resolve()
+    report = (site / report_route).resolve()
+    assert report.is_relative_to(site) and report.is_file()
+    origin = ORIGIN
+    serve = site_router(site)
 
     with sync_playwright() as playwright:
         browser = launch_browser(playwright)
@@ -312,6 +526,7 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                         assert abs(height-header_heights[(theme,locale,width)])<=1,(theme,locale,width,'Universal header heights differ')
                         assert_hero_layout(page)
                         assert_landing_headings(page)
+                        assert_catalog_gradient(page)
                         carousel=selected_section.locator('[data-ui-carousel]')
                         slides=carousel.locator('[data-ui-slide]')
                         if slides.count():
@@ -330,6 +545,13 @@ def validate_existing_site(site, report_route, selected_count=None, *,
                                 if index+1<slides.count():
                                     carousel.locator('[data-ui-carousel-action="next"]').click()
                         print(f'PASS: {slides.count()} static Landing figures and shared header at {width}px, {locale}, {theme}',flush=True)
+            page.set_viewport_size({'width':2560,'height':1000})
+            for theme in ['dark','light']:
+                page.evaluate('t=>UI.theme.set(t)',theme)
+                assert_catalog_gradient(page)
+            page.emulate_media(forced_colors='active')
+            assert page.locator('#all-projects > .ui-catalog').evaluate("e=>getComputedStyle(e,'::before').backgroundImage==='none'")
+            page.emulate_media(forced_colors='none')
             for legal_route in legal_routes:
                 page.goto(origin+'/'+legal_route,wait_until='load')
                 for theme in ['dark','light']:
@@ -390,18 +612,24 @@ if __name__=='__main__':
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument('--source', type=Path, help='Portfolio source with the canonical registry')
     selection.add_argument('--report-route')
+    selection.add_argument('--about-only', action='store_true')
+    selection.add_argument('--cta-only', action='store_true')
     parser.add_argument('--selected-count', type=int)
     args=parser.parse_args()
     if args.site:
-        if args.source:
+        if args.cta_only:
+            validate_cta(args.site)
+        elif args.about_only:
+            validate_about(args.site)
+        elif args.source:
             if args.selected_count is not None:
                 parser.error('--selected-count is derived from --source')
             validate_registered_site(args.site, args.source)
         elif args.report_route:
             validate_existing_site(args.site, args.report_route, args.selected_count)
         else:
-            parser.error('--source or --report-route is required with --site')
+            parser.error('--source, --report-route, --about-only or --cta-only is required with --site')
     else:
-        if args.source or args.report_route or args.selected_count is not None:
+        if args.cta_only or args.about_only or args.source or args.report_route or args.selected_count is not None:
             parser.error('Site selection requires --site')
         main()

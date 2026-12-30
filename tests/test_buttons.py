@@ -3,7 +3,7 @@ Boundaries: No production behavior or visual preview.
 """
 from playwright.sync_api import sync_playwright
 
-from support import ENV, load_page, launch_browser, new_page, close_browser
+from support import ENV, load_page, launch_browser, new_page, close_browser, wait_visual
 FIXTURE = '''{% import 'components/web/buttons.html' as b %}
 <div class="row" id="learn">{{ b.radial_link(message('shared.action.learn'),'#contact') }}</div>
 <div class="row" id="arrows">{{ b.carousel_arrow('Previous project','previous',true) }}{{ b.carousel_arrow('Next project') }}</div>
@@ -78,17 +78,22 @@ def desktop(page, theme):
     load(page, theme)
     link = page.get_by_role('link',name='Learn More')
     assert matrix(link.locator('.ui-action__fill'))[:2] == [0,0]
-    link.hover(); page.wait_for_timeout(650)
+    link.hover()
+    ink = 'rgb(0, 0, 0)' if theme == 'dark' else 'rgb(255, 255, 255)'
+    wait_visual(link, f"matrix(e.querySelector('.ui-action__fill')).m11 === 1 && matrix(e.querySelector('.ui-action__fill')).m22 === 1 && matrix(e.querySelector('.ui-link__move')).m41 === 8 && matrix(e.querySelector('.ui-link__move')).m42 === 0 && matrix(e.querySelector('.ui-link__arrow')).m41 === 3 && matrix(e.querySelector('.ui-link__arrow')).m42 === -3 && style(e).color === '{ink}'")
     assert matrix(link.locator('.ui-action__fill'))[:2] == [1,1]
     assert matrix(link.locator('.ui-link__move'))[2:] == [8,0]
     assert matrix(link.locator('.ui-link__arrow'))[2:] == [3,-3]
     assert link.evaluate('e=>getComputedStyle(e).color') == ('rgb(0, 0, 0)' if theme == 'dark' else 'rgb(255, 255, 255)')
     previous = page.get_by_role('button',name='Previous project')
-    previous.hover(); page.wait_for_timeout(600)
+    previous.hover()
+    # Negative observation: allow the hover transition window to elapse.
+    page.wait_for_timeout(600)
     assert previous.is_disabled()
     assert matrix(previous.locator('.ui-action__fill'))[:2] == [0,0]
     next_button = page.get_by_role('button',name='Next project')
-    next_button.hover(); page.wait_for_timeout(600)
+    next_button.hover()
+    wait_visual(next_button, "matrix(e.querySelector('.ui-action__fill')).m11 === 1 && matrix(e.querySelector('.ui-action__fill')).m22 === 1 && matrix(e.querySelector('svg')).m41 === 0 && matrix(e.querySelector('svg')).m42 === 0")
     assert matrix(next_button.locator('.ui-action__fill'))[:2] == [1,1]
     assert matrix(next_button.locator('svg'))[2:] == [0,0]
     assert next_button.evaluate('e=>!e.hasAttribute("data-ui-orbit")')
@@ -102,7 +107,7 @@ def desktop(page, theme):
     assert matrix(cta.locator('.ui-action__fill'))[:2] == [0,0]
     box = orbit.bounding_box()
     page.mouse.move(box['x']+box['width']-5, box['y']+box['height']/2)
-    page.wait_for_timeout(650)
+    wait_visual(orbit, "matrix(e.querySelector('.ui-action__fill')).m11 === 1 && matrix(e.querySelector('.ui-action__fill')).m22 === 1 && matrix(e.querySelector('.ui-action__body')).m41 > 0")
     assert matrix(orbit.locator('.ui-action__body'))[2] > 0
     assert matrix(orbit.locator('.ui-action__fill'))[:2] == [1,1]
     assert orbit.locator('.ui-action__ring').evaluate('e=>getComputedStyle(e).animationDuration') == '20s'
@@ -113,13 +118,16 @@ def desktop(page, theme):
     assert orbit.evaluate('e=>!e.style.getPropertyValue("--ui-magnet-x")&&!e.style.getPropertyValue("--ui-magnet-y")')
     page.evaluate("document.hasFocus=window.savedHasFocus;window.dispatchEvent(new Event('focus'))")
     page.wait_for_function("!document.querySelector('[data-ui-orbit]').hasAttribute('data-ui-orbit-paused')")
-    page.mouse.move(0,0); page.wait_for_timeout(900)
+    page.mouse.move(0,0)
+    wait_visual(orbit, "matrix(e.querySelector('.ui-action__fill')).m11 === 0 && matrix(e.querySelector('.ui-action__fill')).m22 === 0 && Math.abs(matrix(e.querySelector('.ui-action__body')).m41) < .05 && Math.abs(matrix(e.querySelector('.ui-action__body')).m42) < .05")
     assert all(abs(v) < .05 for v in matrix(orbit.locator('.ui-action__body'))[2:])
     assert matrix(orbit.locator('.ui-action__fill'))[:2] == [0,0]
-    cta.hover(); page.wait_for_timeout(650)
+    cta.hover()
+    wait_visual(cta, f"matrix(e.querySelector('.ui-action__fill')).m11 === 1 && matrix(e.querySelector('.ui-action__fill')).m22 === 1 && style(e).color === '{ink}'")
     assert matrix(cta.locator('.ui-action__fill'))[:2] == [1,1]
     assert cta.evaluate('e=>getComputedStyle(e).color') == ('rgb(0, 0, 0)' if theme == 'dark' else 'rgb(255, 255, 255)')
-    page.mouse.move(0,0); page.wait_for_timeout(900)
+    page.mouse.move(0,0)
+    wait_visual(cta, "matrix(e.querySelector('.ui-action__fill')).m11 === 0 && matrix(e.querySelector('.ui-action__fill')).m22 === 0")
     assert matrix(cta.locator('.ui-action__fill'))[:2] == [0,0]
     page.evaluate("UI.i18n.set('pt-BR')")
     assert page.get_by_role('link',name='Explore meu trabalho').count() == 1

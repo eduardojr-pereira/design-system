@@ -28,7 +28,6 @@
     --ui-delay-arrow-trail-third: calc(var(--ui-duration-arrow-cycle) * 2034 / 3370);
     --ui-speed-marquee-compact: 42;
     --ui-speed-marquee: 66;
-    --ui-speed-marquee-secondary: .65;
     --ui-speed-marquee-hover: .35;
     --ui-marquee-ramp: .11;
     --ui-marquee-scroll-boost: .55;
@@ -65,7 +64,9 @@
     }
 }
 
-:root[data-ui-smooth-scroll] { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: no-preference) {
+    :root[data-ui-smooth-scroll] { scroll-behavior: smooth; }
+}
 
 /* Motion targets are dedicated wrappers, not interactive components. */
 [data-motion] {
@@ -102,15 +103,17 @@
 [data-motion-order="4"] { --ui-motion-delay:calc(var(--ui-delay-editorial-step)*4); }
 [data-motion="reveal-up"][data-ui-motion-reverse] { --ui-motion-from-y:calc(-1 * var(--ui-motion-distance)); }
 
-/* Progressive enhancement: without the head bootstrap, content stays visible. */
-:root[data-ui-motion="active"] [data-motion]:is([data-scroll-trigger="load"], [data-scroll-trigger="once"], [data-scroll-trigger="repeat"]):not([data-ui-motion-state]) {
-    opacity: var(--ui-motion-opacity, var(--ui-motion-from-opacity));
-    /* Keep pending geometry stable for the observer. */
-}
+@media (prefers-reduced-motion: no-preference) {
+    /* Progressive enhancement: without the head bootstrap, content stays visible. */
+    :root[data-ui-motion="active"] [data-motion]:is([data-scroll-trigger="load"], [data-scroll-trigger="once"], [data-scroll-trigger="repeat"]):not([data-ui-motion-state]) {
+        opacity: var(--ui-motion-opacity, var(--ui-motion-from-opacity));
+        /* Keep pending geometry stable for the observer. */
+    }
 
-:root[data-ui-motion="active"] [data-motion][data-ui-motion-state="entering"] {
-    animation: ui-motion-enter var(--ui-motion-duration, var(--ui-duration-reveal))
-        var(--ui-motion-ease, var(--ui-ease-smooth)) var(--ui-motion-delay, 0ms) backwards;
+    :root[data-ui-motion="active"] [data-motion][data-ui-motion-state="entering"] {
+        animation: ui-motion-enter var(--ui-motion-duration, var(--ui-duration-reveal))
+            var(--ui-motion-ease, var(--ui-ease-smooth)) var(--ui-motion-delay, 0ms) backwards;
+    }
 }
 
 @keyframes ui-motion-enter {
@@ -135,27 +138,30 @@
 /* Shell colors settle independently of editorial entry. */
 :is(html,.ui-footer) { transition:var(--ui-transition-theme); }
 
-/* A native pointer press must keep its hit target stable through activation. */
-:root[data-ui-motion="active"] [data-motion][data-ui-motion-pointer-held] { animation-play-state:paused; }
+@media (prefers-reduced-motion: no-preference) {
+    /* A native pointer press must keep its hit target stable through activation. */
+    :root[data-ui-motion="active"] [data-motion][data-ui-motion-pointer-held] { animation-play-state:paused; }
 
-/* Keyboard navigation must never leave focus inside invisible content. */
-:root[data-ui-motion="active"] [data-motion]:is([data-scroll-trigger="load"], [data-scroll-trigger="once"], [data-scroll-trigger="repeat"]):is(:focus-within:not([data-ui-motion-pointer-held]), :target) {
-    opacity: 1;
-    transform: none;
-    animation: none;
+    /* Keyboard navigation must never leave focus inside invisible content. */
+    :root[data-ui-motion="active"] [data-motion]:is([data-scroll-trigger="load"], [data-scroll-trigger="once"], [data-scroll-trigger="repeat"]):is(:focus-within:not([data-ui-motion-pointer-held]), :target) {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
+    /* Line wipe without changing the text node or line geometry. */
+    :root[data-ui-motion="active"] [data-motion="mask-line"][data-ui-motion-state="entering"] { animation-name:ui-motion-mask; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     :root[data-ui-motion="active"] [data-motion] {
-        opacity: 1 !important;
-        transform: none !important;
-        animation: none !important;
+        opacity: 1;
+        transform: none;
+        animation: none;
     }
-    html { scroll-behavior: auto !important; }
+    html { scroll-behavior: auto; }
 }
 
-/* Line wipe without changing the text node or line geometry. */
-:root[data-ui-motion="active"] [data-motion="mask-line"][data-ui-motion-state="entering"] { animation-name:ui-motion-mask; }
 @keyframes ui-motion-mask {
     from { clip-path:inset(100% 0 0); transform:translateY(var(--ui-motion-mask-offset,min(.4em,var(--ui-distance-editorial-reveal)))); opacity:1; }
     to { clip-path:inset(0); transform:none; opacity:1; }

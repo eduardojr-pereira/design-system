@@ -148,7 +148,7 @@ def _render(source, plan=None, *, complete_site=False, build_date=None):
     cv_paths = institutional_cv_paths(ROOT, landing) if landing is not None else {}
     for route, (kind, local, title_key, sections) in pages.items():
         base = resource_base(route)
-        extra = landing_context(landing, base, local, brand, report_routes, selected_records, catalog, evidence, collections=registry['collections'], domains=registry['domains'], shared_messages=shared) if kind == 'landing' else {}
+        extra = landing_context(landing, base, local, brand, report_routes, selected_records, catalog, evidence, domains=registry['domains'], shared_messages=shared) if kind == 'landing' else {}
         if kind == 'landing' and landing is not None:
             showcase_media = extra.pop('showcase_media')
         is_legal = landing is not None and route in legal.values()

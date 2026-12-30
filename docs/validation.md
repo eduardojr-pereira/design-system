@@ -57,7 +57,7 @@ python -m pip install -r .github/validation/requirements.txt
 python -m pip check
 ```
 
-The runner verifies package versions declared in both manifests. Running `tests/support.py` without the integrated site may skip tests. Treat the following commands as partial checks, not full acceptance.
+The runner verifies package versions declared in both manifests. Running `tests/support.py` without the integrated site may skip tests. Treat the following commands as partial checks, not full acceptance. Browser tests synchronize on the relevant observable state, such as the native disclosure event, geometry or animation endpoint. A bounded observation interval is appropriate when checking movement or sustained stability, not as a substitute for a state transition.
 
 ```bash
 python -B tests/support.py
@@ -151,7 +151,7 @@ python -m pip install -r .github/validation/requirements.txt
 python -m pip check
 ```
 
-O executor verifica as versões dos pacotes declarados nos dois manifestos. Executar `tests/support.py` sem o site integrado pode indicar testes ignorados. Os comandos a seguir são verificações parciais, não comprovam o aceite integral.
+O executor verifica as versões dos pacotes declarados nos dois manifestos. Executar `tests/support.py` sem o site integrado pode indicar testes ignorados. Os comandos a seguir são verificações parciais, não comprovam o aceite integral. Os testes de navegador sincronizam-se com estados observáveis, como o evento do expansível nativo, a geometria ou o fim da animação. Um intervalo de observação delimitado é adequado para verificar movimento ou estabilidade mantida, não para substituir uma transição de estado.
 
 ```bash
 python -B tests/support.py

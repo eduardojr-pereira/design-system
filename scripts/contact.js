@@ -49,6 +49,7 @@
         }
         async function verify() {
             const api = await loadTurnstile();
+            send.inert = true;
             challenge.hidden = false;
             feedback('verify');
             let widget, timer;
@@ -68,7 +69,7 @@
                 clearTimeout(timer);
                 try { if (widget !== undefined) api.remove(widget); }
                 catch (_) { challenge.replaceChildren(); throw new Error('Verification cleanup failed'); }
-                finally { challenge.hidden = true; UI.i18n.clear(status); }
+                finally { challenge.hidden = true; send.inert = false; UI.i18n.clear(status); }
             }
         }
         form.addEventListener('submit', async event => {
@@ -107,6 +108,7 @@
                 form.reset(); attempted = false;
                 inputs.forEach(input => { input.removeAttribute('aria-invalid'); UI.i18n.clear(document.getElementById(input.id+'-error')); });
                 state('success', {confirmed: true});
+                UI.i18n.bind(status, 'text', 'shared.send.feedback');
             } catch (_) {
                 state('error');
                 feedback(failure);

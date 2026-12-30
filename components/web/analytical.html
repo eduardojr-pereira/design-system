@@ -37,7 +37,7 @@
 {% if editorial %}{{ e.content_heading(caption, analytical=true) }}{% endif %}
 <div class="ui-table-scroll" role="region" tabindex="0" aria-label="{{ t.value(caption) }}"{{ t.binding(caption,'aria-label') }}>
 <table class="ui-table">
-<caption{% if editorial %} class="ui-table__accessible-caption"{% endif %}{{ t.binding(caption) }}>{{ t.value(caption) }}</caption>
+<caption{% if editorial %} class="ui-table__accessible-caption ui-visually-hidden"{% endif %}{{ t.binding(caption) }}>{{ t.value(caption) }}</caption>
 <thead>
 <tr>
 {% for column in columns %}

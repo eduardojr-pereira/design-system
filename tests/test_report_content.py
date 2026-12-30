@@ -92,7 +92,7 @@ class ReportContentTests(unittest.TestCase):
                  (('en', 'Example <text>'), ('pt-BR', 'Exemplo <texto>'))}
         env = environment(local)
         message = env.globals['message']('content.fixture.text')
-        report = dict(collection_label=message, licenses=[], intro_title=message,
+        report = dict(primary_domain_label=message, licenses=[], intro_title=message,
                       intro_subtitle=None, description=message, technologies=[],
                       links={'notebooks': [{'href': '/notebook', 'label': 'Notebook'}], 'documentation': {'en': '/en', 'pt-BR': '/pt'}})
         hero = dict(category=message, licenses=[], title=message, subtitle=None,
@@ -203,9 +203,28 @@ class ReportContentTests(unittest.TestCase):
         self.assertEqual(pages,6)
         html=(self.output/'index.html').read_text(encoding='utf-8')
         about = html.split('id="about"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('class="ui-marquee__mask" aria-hidden="true"', html)
+        self.assertIn('data-ui-marquee-link', html)
+        self.assertNotIn('marquee-contact-ring', html)
+        self.assertNotIn('content.landing.marquee.ring', html)
         self.assertIn('data-ui-disclosure-required', about)
         panels = re.findall(r'<details\b[^>]*>', about)
-        self.assertEqual(len(panels), len(read_json(ROOT / 'config/institutional.json')['about']))
+        records = read_json(ROOT / 'config/institutional.json')['about']
+        self.assertEqual(len(records), 4)
+        self.assertEqual(len(panels), len(records))
+        sections = re.findall(r'<details\b[^>]*>(.*?)</details>', about, re.S)
+        self.assertEqual(len(sections), len(records))
+        for index, (record, section) in enumerate(zip(records, sections)):
+            self.assertFalse({'title', 'detail'} & record.keys())
+            self.assertNotRegex(section, r'<(?:h3|small)\b')
+            self.assertEqual(section.count('class="ui-landing-about__credential"'), 0 if index else 2)
+            self.assertEqual(section.count('class="ui-landing-about__background"'), int(index > 0))
+            self.assertEqual(section.count('class="ui-landing-about__identifier"'), 1)
+            for field in (record['label'], record['eyebrow'], *record['body']):
+                self.assertEqual(set(field), {'en', 'pt-BR'})
+                self.assertTrue(all(value.strip() for value in field.values()))
+        kb = read_json(ROOT / 'config/brand.json')['knowledge_base']
+        self.assertIn(f'href="{kb}"', sections[-1])
         self.assertTrue(all('name="landing-about"' in tag for tag in panels))
         self.assertEqual([i for i, tag in enumerate(panels) if re.search(r'\sopen(?=[\s=>])', tag)], [0])
         for namespace in ('demo','second_example','third_example'):
@@ -217,15 +236,15 @@ class ReportContentTests(unittest.TestCase):
             self.assertIn('content.landing.project.'+ident+'.title', html)
         self.assertNotIn('content.landing.project.0.title', html)
         self.assertIn('class="ui-catalog__area" hidden', html)
-        for collection_id in ('selected', 'learning', 'independent'):
-            self.assertIn('content.landing.collection.' + collection_id + '.filter_label', html)
+        self.assertNotIn('data-ui-filter="collection"', html)
+        self.assertNotIn('data-collection=', html)
         mounts = [html.index(f'src="{route}/outputs/figures/line.svg"') for route in ('independent_experiments/third_example','selected_projects/second_example','learning_labs/demo')]
         self.assertEqual(mounts, sorted(mounts))
         card_start = html.index('id="all-projects"')
         cards = [html.index(f'href="{route}"', card_start) for route in ('learning_labs/demo/reports/index.html', 'selected_projects/second_example/reports/index.html', 'independent_experiments/third_example/reports/index.html')]
         self.assertEqual(cards, sorted(cards))
 
-        # Null feature order excludes projects without changing their collections.
+        # Null feature order excludes projects without removing them from the catalog.
         registry['projects'][0]['featured_order'] = None
         registry['projects'][1]['featured_order'] = None
         write_json(self.source/'config/registry.json', registry)
@@ -236,8 +255,8 @@ class ReportContentTests(unittest.TestCase):
         self.assertIn('src="independent_experiments/third_example/outputs/figures/line.svg"', html)
         self.assertNotIn('src="learning_labs/demo/outputs/figures/line.svg"', html)
         self.assertNotIn('src="selected_projects/second_example/outputs/figures/line.svg"', html)
-        for collection_id in ('selected', 'learning', 'independent'):
-            self.assertIn(f'data-collection="{collection_id}"', html)
+        self.assertEqual(html.count('data-ui-project '), 3)
+        self.assertNotIn('data-collection=', html)
 
     def test_featured_project_requires_showcase(self):
         registry = read_json(self.source/'config/registry.json')

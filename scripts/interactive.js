@@ -119,7 +119,6 @@
     window.UI.disclosure=Object.freeze({matches,toggleArt});
 
     function catalog(root) {
-        const collection=root.querySelector('[data-ui-filter="collection"]');
         const area=root.querySelector('[data-ui-filter="area"]');
         const input=root.querySelector('[data-ui-search-query]');
         const toggle=root.querySelector('[data-ui-search-toggle]');
@@ -129,9 +128,17 @@
         const empty=root.querySelector('[data-ui-empty]');
         const cards=all(root,'[data-ui-project]');
         const animations=new WeakMap();
+        const modeButtons=all(root,'[data-ui-catalog-mode]');
+        modeButtons.forEach(button=>button.addEventListener('click',()=>{
+            const mode=button.dataset.uiCatalogMode;
+            if(mode!=='cards'&&mode!=='list')return;
+            for(const card of cards)animations.get(card)?.cancel();
+            root.dataset.uiCatalogView=mode;
+            for(const item of modeButtons)item.setAttribute('aria-pressed',String(item===button));
+        }));
         const selectedAreas=()=>JSON.parse(area.dataset.uiValue||'[]');
         function update(animate=true) {
-            const chosen=selectedAreas(), selected=collection.dataset.uiValue||'all';
+            const chosen=selectedAreas();
             const before=new Map();
             if(animate&&!reduced.matches&&typeof Element.prototype.animate==='function') for(const card of cards){
                 animations.get(card)?.cancel();
@@ -140,8 +147,7 @@
             const focused=document.activeElement;
             let total=0;
             cards.forEach(card=>{
-                card.hidden=!((selected==='all'||selected===card.dataset.collection) &&
-                    (!chosen.length||chosen.some(value=>card.dataset.areas.split(/\s+/).includes(value))) && matches(card.dataset.search,input.value));
+                card.hidden=!((!chosen.length||chosen.some(value=>card.dataset.areas.split(/\s+/).includes(value))) && matches(card.dataset.search,input.value));
                 if(!card.hidden)total++;
             });
             for(const chip of chipButtons)chip.hidden=!chosen.includes(chip.dataset.uiAreaChip);
@@ -149,7 +155,7 @@
             if(chipButtons.includes(focused)&&focused.hidden)area.querySelector('summary').focus({preventScroll:true});
             UI.i18n.bind(count,'text','shared.catalog.count',{count:total});
             empty.hidden=total!==0;
-            root.querySelector('.ui-catalog__info [data-ui-reset]').hidden=!input.value&&!chosen.length&&selected==='all';
+            root.querySelector('.ui-catalog__info [data-ui-reset]').hidden=!input.value&&!chosen.length;
             if(animate&&!reduced.matches&&typeof Element.prototype.animate==='function'){
                 const style=getComputedStyle(root), time=style.getPropertyValue('--ui-duration-nav').trim();
                 const duration=parseFloat(time)*(time.endsWith('ms')?1:1000);
@@ -168,7 +174,7 @@
             UI.navigation.select(area,selectedAreas().filter(value=>value!==chip.dataset.uiAreaChip));
         }));
         all(root,'[data-ui-reset]').forEach(button=>button.addEventListener('click',()=>{
-            input.value='';UI.navigation.select(collection,'all',false);UI.navigation.select(area,[],false);update();
+            input.value='';UI.navigation.select(area,[],false);update();
             (input.closest('[hidden]')?toggle:input).focus({preventScroll:true});
         }));
         reduced.addEventListener('change',()=>{if(reduced.matches)for(const card of cards)animations.get(card)?.cancel();});
@@ -277,13 +283,16 @@
         }
     }
     function marquee(root) {
-        const link=root.querySelector('[data-ui-marquee-link]'), lanes=root.querySelector('.ui-marquee__lanes'), toggle=root.querySelector('[data-ui-marquee-toggle]');
-        const tracks=all(lanes,'.ui-marquee__track');
-        let widths=tracks.map(()=>1), offsets=tracks.map(()=>0), paused=false, hover=false, focused=false, visible=!('IntersectionObserver' in window), raf=0,last=0,velocity=1,boost=0,scroll=window.scrollY;
+        const link=root.querySelector('[data-ui-marquee-link]'), track=link.querySelector('.ui-marquee__lane .ui-marquee__track');
+        const mask=link.querySelector('.ui-marquee__mask'), toggle=root.querySelector('[data-ui-marquee-toggle]');
+        const maskSupported=CSS.supports('clip-path','circle(90px at 50% 50%)')&&CSS.supports('-webkit-text-stroke','1px white');
+        let maskTrack=null, width=1, offset=0, paused=false, hover=false, focused=false, visible=!('IntersectionObserver' in window), raf=0,last=0,velocity=1,boost=0,scroll=window.scrollY;
         const motion = getComputedStyle(root);
-        const speeds = {compact:parseFloat(motion.getPropertyValue('--ui-speed-marquee-compact')), full:parseFloat(motion.getPropertyValue('--ui-speed-marquee')), secondary:parseFloat(motion.getPropertyValue('--ui-speed-marquee-secondary')), hover:parseFloat(motion.getPropertyValue('--ui-speed-marquee-hover'))};
+        const speeds = {compact:parseFloat(motion.getPropertyValue('--ui-speed-marquee-compact')), full:parseFloat(motion.getPropertyValue('--ui-speed-marquee')), hover:parseFloat(motion.getPropertyValue('--ui-speed-marquee-hover'))};
         const ramp=parseFloat(motion.getPropertyValue('--ui-marquee-ramp')), maxBoost=parseFloat(motion.getPropertyValue('--ui-marquee-scroll-boost')), scrollReference=parseFloat(motion.getPropertyValue('--ui-marquee-scroll-reference'));
-        function paint(){tracks.forEach((track,i)=>{const transform=`translate3d(${i===0?offsets[i]-widths[i]:-offsets[i]}px,0,0)`;track.style.transform=transform;});}
+        function paint(){
+            root.style.setProperty('--ui-marquee-transform',`translate3d(${offset-width}px,0,0)`);
+        }
         function stop(){cancelAnimationFrame(raf);raf=0;last=0;scroll=window.scrollY;}
         function eligible(){return !reduced.matches&&!paused&&visible&&!document.hidden;}
         function target(){return focused&&!hover?0:hover?speeds.hover:1;}
@@ -300,7 +309,7 @@
             velocity+=(wanted-velocity)*ease;
             if(Math.abs(wanted-velocity)<.015)velocity=wanted;
             const speed=(root.clientWidth<640?speeds.compact:speeds.full)*(1+boost)*velocity;
-            offsets=offsets.map((o,i)=>(o+dt*speed*(i===0?1:speeds.secondary))%widths[i]);
+            offset=(offset+dt*speed)%width;
             paint();
             if(wanted||velocity>0)raf=requestAnimationFrame(tick);else{last=0;boost=0;}
         }
@@ -308,19 +317,51 @@
             if(eligible()){
                 if(!raf&&(target()||velocity>0)){scroll=window.scrollY;last=0;raf=requestAnimationFrame(tick);}
             }else{stop();boost=0;velocity=paused?0:target();}
-            root.toggleAttribute('data-ui-marquee-paused',paused);toggle.textContent=paused?'▶':'Ⅱ';UI.i18n.bind(toggle,'aria-label',paused?'shared.marquee.play':'shared.marquee.pause');
+            toggle.textContent=paused?'▶':'Ⅱ';UI.i18n.bind(toggle,'aria-label',paused?'shared.marquee.play':'shared.marquee.pause');
         }
-        function decorativeCopy(node){const copy=node.cloneNode(true);for(const element of [copy,...copy.querySelectorAll("*")])for(const attr of [...element.attributes])if(attr.name.startsWith("data-i18n-"))element.removeAttribute(attr.name);return copy;}
-        function layout(){stop();link.removeAttribute('data-marquee-hover');root.toggleAttribute('data-ui-running',!reduced.matches);tracks.forEach((track,i)=>{const first=track.firstElementChild;track.replaceChildren(first);if(reduced.matches)return;const ratio=offsets[i]/widths[i];widths[i]=Math.max(1,first.getBoundingClientRect().width);offsets[i]=ratio*widths[i];const count=Math.ceil(root.clientWidth/widths[i])+2;for(let n=1;n<count;n++)track.append(decorativeCopy(first));});if(!reduced.matches)paint();schedule();}
-        link.addEventListener('pointerenter',e=>{if(fine.matches&&e.pointerType==='mouse'){hover=true;schedule();}});
-        link.addEventListener('pointermove',e=>{if(!fine.matches||reduced.matches||e.pointerType!=='mouse')return;const r=link.getBoundingClientRect();link.style.setProperty('--ui-marquee-x',`${e.clientX-r.left}px`);link.style.setProperty('--ui-marquee-y',`${e.clientY-r.top}px`);link.setAttribute('data-marquee-hover','');});
-        link.addEventListener('pointerleave',()=>{hover=false;link.removeAttribute('data-marquee-hover');schedule();});
-        link.addEventListener('focus',()=>{focused=true;schedule();});link.addEventListener('blur',()=>{focused=false;schedule();});
+        function decorativeCopy(node){
+            const copy=node.cloneNode(true);
+            for(const element of [copy,...copy.querySelectorAll('*')])for(const attr of [...element.attributes])if(attr.name.startsWith('data-i18n-'))element.removeAttribute(attr.name);
+            return copy;
+        }
+        function hideMask(){link.removeAttribute('data-ui-marquee-mask-active');}
+        function layout(){
+            stop();hideMask();mask.replaceChildren();maskTrack=null;
+            root.toggleAttribute('data-ui-running',!reduced.matches);
+            const first=track.firstElementChild;track.replaceChildren(first);
+            if(!reduced.matches){
+                const ratio=offset/width;
+                width=Math.max(1,first.getBoundingClientRect().width);offset=ratio*width;
+                const count=Math.ceil(root.clientWidth/width)+2;
+                for(let n=1;n<count;n++)track.append(decorativeCopy(first));
+                if(maskSupported&&fine.matches){
+                    maskTrack=decorativeCopy(track);mask.append(maskTrack);
+                }
+                paint();
+            }else root.style.removeProperty('--ui-marquee-transform');
+            schedule();
+        }
+        function follow(e){
+            if(!fine.matches||reduced.matches||e.pointerType!=='mouse'){if(hover)leave();else hideMask();return;}
+            if(!hover){hover=true;schedule();}
+            if(!maskTrack)return;
+            const r=link.getBoundingClientRect();
+            link.style.setProperty('--ui-marquee-x',`${e.clientX-r.left}px`);
+            link.style.setProperty('--ui-marquee-y',`${e.clientY-r.top}px`);
+            link.setAttribute('data-ui-marquee-mask-active','');
+        }
+        function leave(){hover=false;hideMask();schedule();}
+        link.addEventListener('pointerenter',follow);
+        link.addEventListener('pointermove',follow);
+        link.addEventListener('pointerleave',leave);
+        link.addEventListener('pointercancel',leave);
+        link.addEventListener('focus',()=>{focused=true;schedule();});
+        link.addEventListener('blur',()=>{focused=false;schedule();});
         toggle.addEventListener('click',()=>{paused=!paused;schedule();});
-        document.addEventListener('visibilitychange',schedule);
+        document.addEventListener('visibilitychange',()=>{if(document.hidden){hover=false;hideMask();}schedule();});
         document.addEventListener('ui:languagechange',layout);
-        reduced.addEventListener('change',layout);fine.addEventListener('change',()=>{hover=false;link.removeAttribute('data-marquee-hover');schedule();});
-        if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();}).observe(root);
+        reduced.addEventListener('change',()=>{hover=false;layout();});fine.addEventListener('change',()=>{hover=false;layout();});
+        if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(!visible){hover=false;hideMask();}schedule();}).observe(root);
         window.addEventListener('resize',layout);document.fonts?.ready.then(layout);layout();
     }
     function init(){initDisclosure();all(document,'[data-ui-catalog]').forEach(catalog);all(document,'[data-ui-carousel]').forEach(carousel);all(document,'[data-ui-marquee]').forEach(marquee);}

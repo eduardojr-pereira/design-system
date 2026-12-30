@@ -7,9 +7,9 @@
 {% from 'components/web/badges.html' import badges %}
 {% macro hero_projects(project, id='project-intro', navigable=true) -%}
 <section class="ui-project-hero ui-project-flow ui-container ui-container--wide" id="{{ id }}"{% if navigable %} data-ui-section{% endif %} aria-labelledby="{{ id }}-title">
-<div class="ui-project-hero__meta"{{ motion.section('fade',trigger='once') }}>
+{% if project.category %}<div class="ui-project-hero__meta"{{ motion.section('fade',trigger='once') }}>
 {{ e.eyebrow(project.category) }}
-</div>
+</div>{% endif %}
 <div class="ui-project-hero__title"{{ motion.section(order=1,trigger='once') }}>{{ e.project_title(project.title,1,id+'-title') }}<div class="ui-project-hero__subline">{{ e.project_subtitle(project.subtitle|default(none)) }}{{ badges(project.licenses|default([],true)) }}</div></div>
 <div class="ui-project-hero__details{% if not project.business_context and not project.objectives %} ui-project-hero__details--single{% endif %}">
 <div class="ui-project-hero__overview"{{ motion.section(order=2,trigger='once') }}>
@@ -30,7 +30,7 @@
 {%- endmacro %}
 
 {% macro report_hero(report, section, business_context=none, objectives=none) -%}
-{{ hero_projects({'category': report.collection_label, 'licenses': report.licenses,
+{{ hero_projects({'category': report.primary_domain_label, 'licenses': report.licenses,
     'title': report.intro_title, 'subtitle': report.intro_subtitle, 'description': report.description,
     'business_context': business_context, 'objectives': objectives,
     'notebooks': report.links.notebooks, 'documentation_href': report.links.documentation.en,

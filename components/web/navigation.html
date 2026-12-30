@@ -29,7 +29,7 @@
 {%- endmacro %}
 {% macro disclosure(label, filter_name='', align_end=false, default_value='all', chevron=false, multiple=false) -%}
 <details class="ui-dropdown{% if align_end %} ui-dropdown--end{% endif %}" data-ui-dropdown{% if filter_name %} data-ui-filter="{{ filter_name }}" data-ui-default="{{ default_value }}"{% if multiple %} data-ui-multiple{% endif %}{% endif %}>
-<summary class="ui-link ui-underline ui-nav-link">{{ weight(label) }}{% if filter_name %}<svg class="ui-dropdown__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>{% elif chevron %}<svg class="ui-dropdown__icon ui-dropdown__chevron" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg>{% endif %}</summary>
+<summary class="ui-link ui-underline ui-nav-link">{% if filter_name %}<svg class="ui-dropdown__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>{% endif %}{{ weight(label) }}{% if not filter_name and chevron %}<svg class="ui-dropdown__icon ui-dropdown__chevron" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg>{% endif %}</summary>
 <div class="ui-dropdown__panel">{{ caller() }}</div>
 </details>
 {%- endmacro %}
