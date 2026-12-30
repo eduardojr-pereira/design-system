@@ -43,8 +43,9 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
     meta = record['report']
     evidence.merge(local)
     display_title, display_subtitle = (record['title'], record['subtitle'])
-    intro_messages = {'content.project.intro.title': display_title,
-                      'content.page.collection': record['collection_label']}
+    intro_messages = {'content.project.intro.title': display_title}
+    if record['primary_domain_label'] is not None:
+        intro_messages['content.page.primary_domain'] = record['primary_domain_label']
     if display_subtitle:
         intro_messages['content.project.intro.subtitle'] = display_subtitle
 
@@ -121,7 +122,7 @@ def prepare_report(source, record, route, local, sections, brand, catalog, evide
             badges[ident]['href'] = license_base + 'LICENSE.md#' + section
             badges[ident]['href_pt'] = license_base + 'LICENSE.md#' + section + '-pt-br'
     context = {'title': message('content.page.title'), 'description': message('content.page.description'),
-               'collection_label': message('content.page.collection'),
+               'primary_domain_label': message('content.page.primary_domain') if record['primary_domain_label'] is not None else None,
                'intro_title': message('content.project.intro.title'),
                'intro_subtitle': message('content.project.intro.subtitle') if display_subtitle else None,
                'files': files, 'artifacts': artifacts, 'charts': charts, 'badges': badges,

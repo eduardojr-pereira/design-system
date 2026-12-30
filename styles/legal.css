@@ -10,7 +10,7 @@
 .ui-legal__article { min-width: 0; margin-inline: auto; width: 100%; }
 .ui-legal__references { list-style: none; margin: var(--ui-space-4) 0 0; padding: 0; }
 .ui-legal__number { color: var(--ui-color-accent); font-size: var(--ui-text-sm); font-variant-numeric: tabular-nums; }
-.ui-legal__section { padding-bottom: var(--ui-space-8); scroll-margin-top: var(--ui-sticky-offset, 0px); }
+.ui-legal__section { padding-bottom: var(--ui-space-8); }
 .ui-legal__section + .ui-legal__section { border-top: 1px solid var(--ui-color-border); padding-top: var(--ui-space-8); }
 .ui-legal__section h2 { margin: var(--ui-space-2) 0 var(--ui-space-4); color: var(--ui-color-text); font-size: var(--ui-text-editorial-heading); font-weight: var(--ui-weight-medium); line-height: 1.2; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .ui-legal__section p { margin: 0 0 var(--ui-space-4); color: var(--ui-color-muted); line-height: var(--ui-line-body); overflow-wrap: anywhere; }

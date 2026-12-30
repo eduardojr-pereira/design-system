@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from catalog import load_projects, load_registry
-from test_builder import registry_collections, report_fixture
+from test_builder import report_fixture
 
 
 class CatalogTests(unittest.TestCase):
@@ -22,7 +22,7 @@ class CatalogTests(unittest.TestCase):
         (self.root / 'config').mkdir()
         for name in ('README.md', 'README.pt-BR.md', 'analysis.ipynb'):
             (self.project / name).write_text('fixture', encoding='utf-8')
-        self.registry = {'schema_version': 3, 'legal': {'privacy': 'legal/privacy.html', 'terms': 'legal/terms.html'}, 'collections': registry_collections(), 'topics': [{'id':'analytics','label':{'en':'Analytics','pt-BR':'Análise'}}], 'domains': [{'id':'analytics','label':{'en':'Analytics','pt-BR':'Análise'}}, {'id':'forecasting','label':{'en':'Forecasting','pt-BR':'Previsão'}}], 'projects': [{'id': 'example', 'source_path': self.path, 'collection_id': 'selected', 'published': True, 'featured_order': None, 'route': self.path + '/reports/index.html', 'primary_domain_id': None, 'secondary_domain_ids': []}]}
+        self.registry = {'schema_version': 4, 'legal': {'privacy': 'legal/privacy.html', 'terms': 'legal/terms.html'}, 'topics': [{'id':'analytics','label':{'en':'Analytics','pt-BR':'Análise'}}], 'domains': [{'id':'analytics','label':{'en':'Analytics','pt-BR':'Análise'}}, {'id':'forecasting','label':{'en':'Forecasting','pt-BR':'Previsão'}}], 'projects': [{'id': 'example', 'source_path': self.path, 'published': True, 'featured_order': None, 'route': self.path + '/reports/index.html', 'primary_domain_id': None, 'secondary_domain_ids': []}]}
         self.metadata = report_fixture(self.root, self.path)
         self.metadata.update(topic_ids=['analytics'], notebooks=['analysis.ipynb'])
 
@@ -70,7 +70,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(original, derived)
         self.assertEqual(derive_plan(original), derive_plan(derived))
         self.assertEqual(records, load_projects(self.root))
-        entry.update(id='stable_id', collection_id='learning')
+        entry.update(id='stable_id', primary_domain_id='analytics')
         self.write()
         self.assertEqual(load_registry(self.root)['projects'][0]['route'], self.path + '/reports/index.html')
         entry['route'] = 'historical/example/reports/index.html'
@@ -303,7 +303,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_duplicate_json_key(self):
         self.write()
-        (self.root / 'config/registry.json').write_text('{"schema_version":3,"schema_version":3,"projects":[]}', encoding='utf-8')
+        (self.root / 'config/registry.json').write_text('{"schema_version":4,"schema_version":4,"projects":[]}', encoding='utf-8')
         with self.assertRaises(ValueError):
             load_projects(self.root)
 
@@ -315,15 +315,15 @@ class CatalogTests(unittest.TestCase):
         self.metadata['technologies'] = ['python','python']
         self.reject()
 
-    def test_independent_identity_collection_and_location(self):
+    def test_independent_identity_domain_and_location(self):
         entry = self.registry['projects'][0]
-        entry.update(id='stable_id', collection_id='learning', route='historical/example/reports/index.html')
+        entry.update(id='stable_id', primary_domain_id='analytics', route='historical/example/reports/index.html')
         self.write()
         record = load_projects(self.root)[0]
         self.assertEqual(record['id'], 'stable_id')
         self.assertEqual(record['source_path'], self.path)
-        self.assertEqual(record['collection_id'], 'learning')
-        self.assertEqual(record['collection_label'], {'en': 'Learning Lab', 'pt-BR': 'Laboratório'})
+        self.assertEqual(record['primary_domain_id'], 'analytics')
+        self.assertEqual(record['primary_domain_label'], {'en': 'Analytics', 'pt-BR': 'Análise'})
         self.assertEqual(record['route'], 'historical/example/reports/index.html')
 
     def test_invalid_featured_orders(self):
@@ -351,21 +351,30 @@ class CatalogTests(unittest.TestCase):
         self.write()
         self.assertEqual([record['id'] for record in load_projects(self.root)], ['example'])
 
-    def test_invalid_collection_descriptors(self):
+    def test_reject_retired_collection_fields_and_registry_v3(self):
         from copy import deepcopy
+        from jsonschema import Draft202012Validator
+        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/registry.schema.json').read_text()))
         valid = deepcopy(self.registry)
-        for kind in ('duplicate', 'reserved', 'missing_locale', 'unknown_reference'):
+        for kind in ('legacy_version', 'collections', 'collection_id'):
             self.registry = deepcopy(valid)
             with self.subTest(kind=kind):
-                if kind == 'duplicate':
-                    self.registry['collections'].append(self.registry['collections'][0])
-                elif kind == 'reserved':
-                    self.registry['collections'][0]['id'] = 'all'
-                elif kind == 'missing_locale':
-                    del self.registry['collections'][0]['label']['pt-BR']
+                if kind == 'legacy_version':
+                    self.registry['schema_version'] = 3
+                elif kind == 'collections':
+                    self.registry['collections'] = []
                 else:
-                    self.registry['projects'][0]['collection_id'] = 'unknown'
+                    self.registry['projects'][0]['collection_id'] = 'learning'
+                self.assertFalse(validator.is_valid(self.registry))
                 self.reject()
+
+    def test_primary_domain_label_never_inferred_from_secondary(self):
+        entry = self.registry['projects'][0]
+        entry.update(primary_domain_id=None, secondary_domain_ids=['forecasting'])
+        self.write()
+        record = load_projects(self.root)[0]
+        self.assertIsNone(record['primary_domain_label'])
+        self.assertEqual(record['domains'], [self.registry['domains'][1]])
 
     def test_topics_resolve_from_registry(self):
         self.write()

@@ -8,6 +8,86 @@
     }
   },
   "copy": {
+    "methodology.title": {
+      "en": "Methodology & Competencies",
+      "pt-BR": "Metodologia e Competências"
+    },
+    "methodology.description": {
+      "en": "From investigation to validation. An approach integrating scientific rigor, engineering and reproducibility.",
+      "pt-BR": "Da investigação à validação. Uma abordagem que integra rigor científico, engenharia e reprodutibilidade."
+    },
+    "methodology.1.label": {
+      "en": "Problem definition",
+      "pt-BR": "Definição do problema"
+    },
+    "methodology.1.title": {
+      "en": "Investigate.",
+      "pt-BR": "Investigar."
+    },
+    "methodology.1.body": {
+      "en": "Understand the context, formulate hypotheses and establish the questions that guide the analysis.",
+      "pt-BR": "Compreender o contexto, formular hipóteses e estabelecer as perguntas que orientam a análise."
+    },
+    "methodology.2.label": {
+      "en": "Data preparation",
+      "pt-BR": "Preparação dos dados"
+    },
+    "methodology.2.title": {
+      "en": "Prepare.",
+      "pt-BR": "Preparar."
+    },
+    "methodology.2.body": {
+      "en": "Assess data quality, address inconsistencies and build representations suited to the problem.",
+      "pt-BR": "Avaliar a qualidade dos dados, tratar inconsistências e construir representações adequadas ao problema."
+    },
+    "methodology.3.label": {
+      "en": "Exploratory analysis",
+      "pt-BR": "Análise exploratória"
+    },
+    "methodology.3.title": {
+      "en": "Understand.",
+      "pt-BR": "Compreender."
+    },
+    "methodology.3.body": {
+      "en": "Investigate distributions, relationships and patterns through statistics and visualization.",
+      "pt-BR": "Investigar distribuições, relações e padrões por meio da estatística e da visualização."
+    },
+    "methodology.4.label": {
+      "en": "Experimentation",
+      "pt-BR": "Experimentação"
+    },
+    "methodology.4.title": {
+      "en": "Experiment.",
+      "pt-BR": "Experimentar."
+    },
+    "methodology.4.body": {
+      "en": "Select methods, compare models and evaluate alternatives systematically.",
+      "pt-BR": "Selecionar métodos, comparar modelos e avaliar alternativas de forma sistemática."
+    },
+    "methodology.5.label": {
+      "en": "Scientific validation",
+      "pt-BR": "Validação científica"
+    },
+    "methodology.5.title": {
+      "en": "Validate.",
+      "pt-BR": "Validar."
+    },
+    "methodology.5.body": {
+      "en": "Interpret results, examine evidence and recognize the limits of the analysis.",
+      "pt-BR": "Interpretar resultados, confrontar evidências e reconhecer os limites da análise."
+    },
+    "methodology.6.label": {
+      "en": "Reproducibility",
+      "pt-BR": "Reprodutibilidade"
+    },
+    "methodology.6.title": {
+      "en": "Reproduce.",
+      "pt-BR": "Reproduzir."
+    },
+    "methodology.6.body": {
+      "en": "Integrate architecture, testing, version control and documentation to ensure continuity.",
+      "pt-BR": "Integrar arquitetura, testes, versionamento e documentação para garantir a continuidade do trabalho."
+    },
     "hero.description": {
       "en": "Making sense of complexity.",
       "pt-BR": "Compreender a complexidade."
@@ -45,12 +125,12 @@
       "pt-BR": "Ciência de dados aplicada, raciocínio analítico e evidências para apoiar decisões."
     },
     "catalog.description": {
-      "en": "Explore projects by area, technology or collection.",
-      "pt-BR": "Explore projetos por área, tecnologia ou coleção."
+      "en": "Explore projects by area, topic or technology.",
+      "pt-BR": "Explore projetos por área, tema ou tecnologia."
     },
     "about.description": {
-      "en": "Different experiences. A shared curiosity.",
-      "pt-BR": "Diferentes experiências. Uma curiosidade em comum."
+      "en": "How my education and professional experience shaped the way I work with data.",
+      "pt-BR": "Como minha formação e experiência profissional moldaram minha forma de trabalhar com dados."
     },
     "about.alt": {
       "en": "Editorial portrait of Eduardo Pereira",
@@ -152,9 +232,9 @@
       "en": "Complete the security verification to send your message.",
       "pt-BR": "Conclua a verificação de segurança para enviar sua mensagem."
     },
-    "contact.privacy": {
-      "en": "Privacy Policy",
-      "pt-BR": "Política de Privacidade"
+    "contact.privacyIntro": {
+      "en": "Your data will be processed in accordance with our",
+      "pt-BR": "Seus dados serão tratados conforme nossa"
     },
     "contact.unavailable": {
       "en": "Messaging is not enabled in this environment. No message was sent.",
@@ -183,24 +263,16 @@
         "en": "Economics × Data Science",
         "pt-BR": "Economia × Ciência de Dados"
       },
-      "title": {
-        "en": "Where curiosity meets method",
-        "pt-BR": "Onde a curiosidade encontra o método"
-      },
       "body": [
         {
-          "en": "Economics shaped the way I understand the world — through relationships, incentives, uncertainty and complex systems.",
-          "pt-BR": "A Economia moldou minha maneira de compreender o mundo — por meio de relações, incentivos, incertezas e sistemas complexos."
+          "en": "Economics taught me to observe how individuals, businesses and markets make decisions under resource constraints and uncertainty.",
+          "pt-BR": "A Economia me ensinou a observar como indivíduos, empresas e mercados tomam decisões diante de recursos limitados e cenários de incerteza."
         },
         {
-          "en": "Data Science expanded that perspective, connecting economic reasoning with statistics, computation and the exploration of evidence.",
-          "pt-BR": "A Ciência de Dados ampliou essa perspectiva, conectando o raciocínio econômico à estatística, à computação e à investigação de evidências."
+          "en": "My interest in investigating these relationships through data led me to Data Science, expanding my knowledge of statistics, programming and computational modeling.",
+          "pt-BR": "O interesse por investigar essas relações a partir de dados me levou à Ciência de Dados, ampliando minha formação em estatística, programação e modelagem computacional."
         }
       ],
-      "detail": {
-        "en": "Two disciplines. A broader perspective.",
-        "pt-BR": "Duas disciplinas. Uma perspectiva mais ampla."
-      },
       "credentials": [
         {
           "eyebrow": {
@@ -243,28 +315,20 @@
         "en": "Experience × Perspective",
         "pt-BR": "Experiência × Perspectiva"
       },
-      "title": {
-        "en": "Beyond a linear path",
-        "pt-BR": "Além de uma trajetória linear"
-      },
       "body": [
         {
-          "en": "My journey has not been defined by a single path, but by a curiosity to discover different realities. In 2008, I lived in Canada for a year, an experience that broadened my worldview, strengthened my independence and developed my adaptability.",
-          "pt-BR": "Minha trajetória não foi definida por um único caminho, mas pela curiosidade de conhecer diferentes realidades. Em 2008, vivi durante um ano no Canadá, uma experiência que ampliou minha visão de mundo, fortaleceu minha autonomia e desenvolveu minha capacidade de adaptação."
+          "en": "In 2008, I spent a year living in Canada. Adapting to another culture and building a routine in an unfamiliar environment helped me develop independence and broadened my worldview.",
+          "pt-BR": "Em 2008, vivi um ano no Canadá. A experiência de me adaptar a outra cultura e construir uma rotina em um ambiente desconhecido contribuiu para minha autonomia e ampliou minha visão de mundo."
         },
         {
-          "en": "Over the years, I gained experience in different sectors, including finance, construction, audiovisual production and commerce. This diversity taught me to interpret problems from different perspectives, balance creativity with pragmatism and recognize the importance of context.",
-          "pt-BR": "Ao longo dos anos, tive experiências em diferentes setores, passando pelo financeiro, pela construção civil, pela produção audiovisual e pelo comércio. Essa diversidade me ensinou a interpretar problemas sob diferentes perspectivas, equilibrar criatividade com pragmatismo e reconhecer a importância do contexto."
+          "en": "My professional experience spans finance, construction, audiovisual production and commerce. Working in these different sectors taught me to consider multiple perspectives before proposing a solution.",
+          "pt-BR": "Profissionalmente, transitei pelo mercado financeiro, pela construção civil, pela produção audiovisual e pelo comércio. Conviver com as particularidades de cada setor me ensinou a considerar diferentes perspectivas antes de propor uma solução."
         },
         {
-          "en": "Today, I find in Data Science a point of convergence between my professional journey, my background in Economics and my interest in understanding what lies beyond the obvious.",
-          "pt-BR": "Hoje, encontro na Ciência de Dados um ponto de convergência entre minha trajetória profissional, minha formação em Economia e meu interesse por compreender o que está além do evidente."
+          "en": "In Data Science, I found a way to bring together my academic background, professional experience and interest in investigation.",
+          "pt-BR": "Na Ciência de Dados, encontrei uma maneira de reunir minha formação acadêmica, minha experiência profissional e meu interesse pela investigação."
         }
       ],
-      "detail": {
-        "en": "Different paths. A continuous evolution.",
-        "pt-BR": "Diferentes caminhos. Uma evolução contínua."
-      },
       "background": "about_journey"
     },
     {
@@ -276,28 +340,20 @@
         "en": "Reasoning × Evidence",
         "pt-BR": "Raciocínio × Evidências"
       },
-      "title": {
-        "en": "Questions before answers",
-        "pt-BR": "Perguntas antes das respostas"
-      },
       "body": [
         {
-          "en": "Understanding comes before calculation. Data does not exist in isolation: it carries relationships, contexts and limitations that must be recognized before any interpretation.",
-          "pt-BR": "Compreender vem antes de calcular. Os dados não existem isoladamente: carregam relações, contextos e limitações que precisam ser reconhecidos antes de qualquer interpretação."
+          "en": "Before starting an analysis, I seek to understand the problem, identify the decisions involved and establish which questions the available data can answer.",
+          "pt-BR": "Antes de iniciar uma análise, procuro entender o problema, identificar as decisões envolvidas e estabelecer quais perguntas os dados disponíveis permitem responder."
         },
         {
-          "en": "At the intersection of Economics, Statistics and Data Science, I seek to turn questions into structured investigations, exploring patterns without losing sight of the reality they represent.",
-          "pt-BR": "Na interseção entre Economia, Estatística e Ciência de Dados, busco transformar perguntas em investigações estruturadas, explorando padrões sem perder de vista a realidade que representam."
+          "en": "I then assess data quality, explore relationships between variables and select methods suited to the problem. My interpretation considers both the evidence and the limitations of the analysis.",
+          "pt-BR": "A partir disso, investigo a qualidade dos dados, exploro relações entre variáveis e seleciono métodos adequados às características do problema. A interpretação dos resultados considera tanto as evidências encontradas quanto as limitações da análise."
         },
         {
-          "en": "I believe the value of an analysis lies not in the complexity of its methods, but in the clarity of the knowledge it produces.",
-          "pt-BR": "Acredito que o valor de uma análise não está na complexidade de seus métodos, mas na clareza do conhecimento que ela produz."
+          "en": "For me, a good model is one whose usefulness can be demonstrated, whose results can be interpreted and whose limitations are understood.",
+          "pt-BR": "Para mim, um bom modelo é aquele cuja utilidade pode ser demonstrada, cujos resultados podem ser interpretados e cujas limitações são conhecidas."
         }
       ],
-      "detail": {
-        "en": "Less assumption. More understanding.",
-        "pt-BR": "Menos suposições. Mais compreensão."
-      },
       "background": "about_approach"
     },
     {
@@ -306,31 +362,23 @@
         "pt-BR": "Base de Conhecimento"
       },
       "eyebrow": {
-        "en": "Learning × Discovery",
-        "pt-BR": "Aprendizado × Descoberta"
-      },
-      "title": {
-        "en": "Knowledge is a work in progress",
-        "pt-BR": "O conhecimento está em constante construção"
+        "en": "Learning × Sharing",
+        "pt-BR": "Aprendizado × Compartilhamento"
       },
       "body": [
         {
-          "en": "Knowledge is not a destination, but a continuous process of construction. Learning means making connections, revisiting concepts and turning new discoveries into understanding.",
-          "pt-BR": "O conhecimento não é um ponto de chegada, mas uma construção contínua. Aprender significa estabelecer conexões, revisitar conceitos e transformar novas descobertas em compreensão."
+          "en": "The Data Science Knowledge Base grew out of the need to organize and deepen my studies, connecting theoretical foundations with practical applications.",
+          "pt-BR": "A Data Science Knowledge Base nasceu da necessidade de organizar e aprofundar meus estudos, conectando fundamentos teóricos a aplicações práticas."
         },
         {
-          "en": "My knowledge base grew out of this process. It brings together studies, experiments, implementations and references in Data Science, organized in a structured and reproducible way.",
-          "pt-BR": "Minha base de conhecimento nasceu desse processo. Ela reúne estudos, experimentos, implementações e referências em Ciência de Dados, organizados de maneira estruturada e reproduzível."
+          "en": "The collection brings together technical guides, notebooks, exercises and bibliographic references, covering programming and statistics, machine learning, artificial intelligence and large-scale data processing.",
+          "pt-BR": "A coleção reúne guias técnicos, notebooks, exercícios e referências bibliográficas, abrangendo fundamentos de programação e estatística, aprendizado de máquina, inteligência artificial e processamento de grandes volumes de dados."
         },
         {
-          "en": "More than documenting what I learn, I seek to build an environment for reference, experimentation and sharing that evolves with me.",
-          "pt-BR": "Mais do que registrar o que aprendo, busco construir um ambiente de consulta, experimentação e compartilhamento que evolua junto comigo."
+          "en": "I maintain these materials as a reference for my projects and as an open contribution to anyone interested in studying, experimenting and deepening their knowledge of Data Science.",
+          "pt-BR": "Mantenho esse material como fonte de consulta para meus projetos e como uma contribuição aberta a quem deseja estudar, experimentar e aprofundar seus conhecimentos em Ciência de Dados."
         }
       ],
-      "detail": {
-        "en": "Knowledge grows when shared.",
-        "pt-BR": "O conhecimento cresce quando compartilhado."
-      },
       "link": {
         "en": "Explore the Knowledge Base",
         "pt-BR": "Explorar a Base de Conhecimento"
@@ -350,24 +398,24 @@
   },
   "outlines": {
     "LET'S GET": {
-      "d": "M137 0V1409H432V228H1188V0ZM1254.88 0V1409H2362.88V1181H1549.88V827H2301.88V599H1549.88V228H2403.88V0ZM3123.76 1181V0H2828.76V1181H2373.76V1409H3579.76V1181ZM3822.6400000000003 898H3603.6400000000003L3577.6400000000003 1409H3849.6400000000003ZM5108.52 406Q5108.52 199 4955.02 89.5Q4801.52 -20 4504.52 -20Q4233.52 -20 4079.5200000000004 76.0Q3925.5200000000004 172 3881.5200000000004 367L4166.52 414Q4195.52 302 4279.52 251.5Q4363.52 201 4512.52 201Q4821.52 201 4821.52 389Q4821.52 449 4786.02 488.0Q4750.52 527 4686.02 553.0Q4621.52 579 4438.52 616Q4280.52 653 4218.52 675.5Q4156.52 698 4106.52 728.5Q4056.5200000000004 759 4021.5200000000004 802.0Q3986.5200000000004 845 3967.0200000000004 903.0Q3947.5200000000004 961 3947.5200000000004 1036Q3947.5200000000004 1227 4091.0200000000004 1328.5Q4234.52 1430 4508.52 1430Q4770.52 1430 4902.02 1348.0Q5033.52 1266 5071.52 1077L4785.52 1038Q4763.52 1129 4696.02 1175.0Q4628.52 1221 4502.52 1221Q4234.52 1221 4234.52 1053Q4234.52 998 4263.02 963.0Q4291.52 928 4347.52 903.0Q4403.52 878 4574.52 842Q4777.52 799 4865.02 762.5Q4952.52 726 5003.52 677.5Q5054.52 629 5081.52 561.5Q5108.52 494 5108.52 406ZM6297.280000000001 211Q6412.280000000001 211 6520.280000000001 244.5Q6628.280000000001 278 6687.280000000001 330V525H6343.280000000001V743H6957.280000000001V225Q6845.280000000001 110 6665.780000000001 45.0Q6486.280000000001 -20 6289.280000000001 -20Q5945.280000000001 -20 5760.280000000001 170.5Q5575.280000000001 361 5575.280000000001 711Q5575.280000000001 1059 5761.280000000001 1244.5Q5947.280000000001 1430 6296.280000000001 1430Q6792.280000000001 1430 6927.280000000001 1063L6655.280000000001 981Q6611.280000000001 1088 6517.280000000001 1143.0Q6423.280000000001 1198 6296.280000000001 1198Q6088.280000000001 1198 5980.280000000001 1072.0Q5872.280000000001 946 5872.280000000001 711Q5872.280000000001 472 5983.780000000001 341.5Q6095.280000000001 211 6297.280000000001 211ZM7088.160000000001 0V1409H8196.16V1181H7383.160000000001V827H8135.160000000001V599H7383.160000000001V228H8237.16V0ZM8957.04 1181V0H8662.04V1181H8207.04V1409H9413.04V1181Z",
-      "width": 9435.040000000003,
-      "focus": 2976.26
+      "d": "M163.84 0.0V1474.56H442.368V260.096H1077.248V0.0ZM1251.328 0.0V1474.56H2213.888V1214.464H1529.8560000000002V899.072H2091.008V638.976H1529.8560000000002V260.096H2213.888V0.0ZM2801.664 0.0V1214.464H2336.768V1474.56H3545.0879999999997V1214.464H3080.192V0.0ZM3688.4480000000003 1105.92V1474.56H3966.976V1105.92ZM4831.232000000001 -30.72Q4667.392000000001 -30.72 4535.808000000001 27.136000000000003Q4404.224000000001 84.992 4319.744000000001 193.024Q4235.264000000001 301.056 4212.736000000001 450.56L4503.552000000001 493.568Q4534.272000000001 366.592 4630.528 297.984Q4726.784000000001 229.376 4849.664000000001 229.376Q4918.272000000001 229.376 4982.784000000001 250.88Q5047.296 272.384 5088.768 314.36800000000005Q5130.240000000001 356.35200000000003 5130.240000000001 417.79200000000003Q5130.240000000001 440.32 5123.584000000001 461.312Q5116.928000000001 482.30400000000003 5101.568000000001 500.736Q5086.2080000000005 519.168 5058.048000000001 535.552Q5029.888000000001 551.936 4986.880000000001 565.248L4603.904 677.888Q4560.896000000001 690.176 4504.064 712.704Q4447.232000000001 735.232 4393.984 777.216Q4340.736000000001 819.2 4305.408000000001 888.32Q4270.080000000001 957.44 4270.080000000001 1062.912Q4270.080000000001 1211.392 4344.832 1309.696Q4419.584000000001 1408.0 4544.512000000001 1456.1280000000002Q4669.4400000000005 1504.256 4820.992000000001 1503.232Q4973.568000000001 1501.184 5093.376000000001 1451.008Q5213.184000000001 1400.832 5294.080000000001 1305.0880000000002Q5374.976000000001 1209.344 5410.816000000001 1071.104L5109.760000000001 1019.904Q5093.376000000001 1091.584 5049.344000000001 1140.7359999999999Q5005.312000000001 1189.888 4944.384000000001 1215.4879999999998Q4883.456000000001 1241.088 4816.896000000001 1243.136Q4751.360000000001 1245.184 4693.504000000001 1225.216Q4635.648000000001 1205.248 4599.296 1167.3600000000001Q4562.944 1129.472 4562.944 1077.248Q4562.944 1029.1200000000001 4592.640000000001 998.912Q4622.336000000001 968.7040000000001 4667.392000000001 950.272Q4712.448 931.84 4759.552000000001 919.552L5015.552000000001 849.9200000000001Q5072.896000000001 834.5600000000001 5142.528 809.472Q5212.160000000001 784.384 5276.160000000001 739.84Q5340.160000000001 695.296 5381.632000000001 622.5920000000001Q5423.104000000001 549.888 5423.104000000001 438.272Q5423.104000000001 319.488 5373.4400000000005 230.912Q5323.776000000001 142.336 5239.808000000001 84.48Q5155.840000000001 26.624000000000002 5049.856000000002 -2.0479999999999983Q4943.872000000001 -30.72 4831.232000000001 -30.72ZM6672.384000000002 -30.72Q6533.120000000002 -30.72 6407.1680000000015 18.944000000000003Q6281.216000000001 68.608 6184.448000000001 165.888Q6087.680000000001 263.168 6031.872000000001 406.528Q5976.064000000001 549.888 5976.064000000001 737.28Q5976.064000000001 982.0160000000001 6069.760000000002 1153.536Q6163.456000000002 1325.056 6321.664000000002 1415.1680000000001Q6479.872000000001 1505.28 6672.384000000002 1505.28Q6957.056000000001 1505.28 7119.872000000001 1373.184Q7282.688000000002 1241.088 7337.984000000002 999.424L7053.312000000002 958.464Q7013.376000000002 1087.488 6922.752000000002 1164.8000000000002Q6832.1280000000015 1242.112 6690.816000000002 1243.136Q6550.528000000002 1245.184 6457.344000000002 1182.72Q6364.160000000002 1120.256 6317.568000000001 1005.568Q6270.9760000000015 890.88 6270.9760000000015 737.28Q6270.9760000000015 583.6800000000001 6317.568000000001 471.0400000000001Q6364.160000000002 358.40000000000003 6457.344000000002 295.93600000000004Q6550.528000000002 233.472 6690.816000000002 231.424Q6786.048000000002 229.376 6863.3600000000015 264.192Q6940.672000000001 299.008 6993.920000000002 373.76Q7047.1680000000015 448.512 7069.696000000002 565.248H6836.224000000002V780.288H7366.656000000002Q7368.7040000000015 766.976 7369.728000000001 733.184Q7370.752000000001 699.392 7370.752000000001 694.272Q7370.752000000001 482.30400000000003 7284.736000000001 318.464Q7198.720000000001 154.624 7042.048000000002 61.952Q6885.376000000002 -30.72 6672.384000000002 -30.72ZM7575.5520000000015 0.0V1474.56H8538.112000000001V1214.464H7854.080000000002V899.072H8415.232000000002V638.976H7854.080000000002V260.096H8538.112000000001V0.0ZM9125.888000000003 0.0V1214.464H8660.992000000002V1474.56H9869.312000000002V1214.464H9404.416000000003V0.0Z",
+      "width": 9889.792,
+      "focus": 2940.928
     },
     "IN TOUCH": {
-      "d": "M137 0V1409H432V0ZM1430.88 0 816.88 1085Q834.88 927 834.88 831V0H572.88V1409H909.88L1532.88 315Q1514.88 466 1514.88 590V1409H1776.88V0ZM2990.6400000000003 1181V0H2695.6400000000003V1181H2240.6400000000003V1409H3446.6400000000003V1181ZM4842.52 711Q4842.52 491 4755.52 324.0Q4668.52 157 4506.52 68.5Q4344.52 -20 4128.52 -20Q3796.5200000000004 -20 3608.0200000000004 175.5Q3419.5200000000004 371 3419.5200000000004 711Q3419.5200000000004 1050 3607.5200000000004 1240.0Q3795.5200000000004 1430 4130.52 1430.0Q4465.52 1430 4654.02 1238.0Q4842.52 1046 4842.52 711ZM4541.52 711Q4541.52 939 4433.52 1068.5Q4325.52 1198 4130.52 1198Q3932.5200000000004 1198 3824.5200000000004 1069.5Q3716.5200000000004 941 3716.5200000000004 711Q3716.5200000000004 479 3827.0200000000004 345.5Q3937.5200000000004 212 4128.52 212Q4326.52 212 4434.02 342.0Q4541.52 472 4541.52 711ZM5518.400000000001 -20Q5227.400000000001 -20 5072.900000000001 122.0Q4918.400000000001 264 4918.400000000001 528V1409H5213.400000000001V551Q5213.400000000001 384 5292.900000000001 297.5Q5372.400000000001 211 5526.400000000001 211Q5684.400000000001 211 5769.400000000001 301.5Q5854.400000000001 392 5854.400000000001 561V1409H6149.400000000001V543Q6149.400000000001 275 5983.900000000001 127.5Q5818.400000000001 -20 5518.400000000001 -20ZM6936.280000000001 212Q7203.280000000001 212 7307.280000000001 480L7564.280000000001 383Q7481.280000000001 179 7320.780000000001 79.5Q7160.280000000001 -20 6936.280000000001 -20Q6596.280000000001 -20 6410.780000000001 172.5Q6225.280000000001 365 6225.280000000001 711Q6225.280000000001 1058 6404.280000000001 1244.0Q6583.280000000001 1430 6923.280000000001 1430Q7171.280000000001 1430 7327.280000000001 1330.5Q7483.280000000001 1231 7546.280000000001 1038L7286.280000000001 967Q7253.280000000001 1073 7156.780000000001 1135.5Q7060.280000000001 1198 6929.280000000001 1198Q6729.280000000001 1198 6625.780000000001 1074.0Q6522.280000000001 950 6522.280000000001 711Q6522.280000000001 468 6628.780000000001 340.0Q6735.280000000001 212 6936.280000000001 212ZM8533.16 0V604H7919.160000000001V0H7624.160000000001V1409H7919.160000000001V848H8533.16V1409H8828.16V0Z",
-      "width": 8966.160000000002,
-      "focus": 2843.1400000000003
+      "d": "M163.84 0.0V1474.56H442.368V0.0ZM749.568 0.0V1474.56H1032.192L1673.216 491.52V1474.56H1955.8400000000001V0.0H1673.216L1032.192 983.04V0.0ZM2994.176 0.0V1214.464H2529.2799999999997V1474.56H3737.5999999999995V1214.464H3272.7039999999997V0.0ZM4534.272 -30.72Q4313.088 -30.72 4152.832 65.536Q3992.576 161.792 3906.048 334.848Q3819.52 507.904 3819.52 737.28Q3819.52 966.6560000000001 3906.048 1139.712Q3992.576 1312.768 4152.832 1409.024Q4313.088 1505.28 4534.272 1505.28Q4755.456 1505.28 4915.7119999999995 1409.024Q5075.968 1312.768 5162.495999999999 1139.712Q5249.023999999999 966.6560000000001 5249.023999999999 737.28Q5249.023999999999 507.904 5162.495999999999 334.848Q5075.968 161.792 4915.7119999999995 65.536Q4755.456 -30.72 4534.272 -30.72ZM4534.272 231.424Q4674.5599999999995 229.376 4767.744 291.84000000000003Q4860.928 354.30400000000003 4907.52 468.9920000000001Q4954.112 583.6800000000001 4954.112 737.28Q4954.112 890.88 4907.52 1003.52Q4860.928 1116.16 4767.744 1178.624Q4674.5599999999995 1241.088 4534.272 1243.136Q4393.984 1245.184 4300.8 1182.72Q4207.616 1120.256 4161.023999999999 1005.568Q4114.432 890.88 4114.432 737.28Q4114.432 583.6800000000001 4161.023999999999 471.0400000000001Q4207.616 358.40000000000003 4300.8 295.93600000000004Q4393.984 233.472 4534.272 231.424ZM6053.888 -30.72Q5875.7119999999995 -30.72 5740.544 41.472Q5605.376 113.664 5529.6 244.736Q5453.824 375.808 5453.824 552.96V1472.512L5736.448 1474.56V555.008Q5736.448 482.30400000000003 5761.024 422.91200000000003Q5785.6 363.52 5829.120000000001 320.512Q5872.64 277.504 5930.496 254.464Q5988.352 231.424 6053.888 231.424Q6121.472 231.424 6179.3279999999995 254.976Q6237.184 278.528 6280.192 321.536Q6323.2 364.544 6347.263999999999 423.93600000000004Q6371.3279999999995 483.32800000000003 6371.3279999999995 555.008V1474.56H6653.952V552.96Q6653.952 375.808 6578.1759999999995 244.736Q6502.4 113.664 6367.232 41.472Q6232.064 -30.72 6053.888 -30.72ZM7573.504 -30.72Q7352.32 -30.72 7192.064 65.536Q7031.808 161.792 6945.28 334.848Q6858.7519999999995 507.904 6858.7519999999995 737.28Q6858.7519999999995 966.6560000000001 6945.28 1139.712Q7031.808 1312.768 7192.064 1409.024Q7352.32 1505.28 7573.504 1505.28Q7827.456 1505.28 8000.0 1379.328Q8172.544 1253.376 8243.2 1038.336L7962.624 960.5120000000001Q7921.664 1094.656 7824.384 1168.896Q7727.104 1243.136 7573.504 1243.136Q7433.216 1243.136 7339.52 1180.672Q7245.824 1118.208 7198.719999999999 1004.5440000000001Q7151.616 890.88 7151.616 737.28Q7151.616 583.6800000000001 7198.719999999999 470.0160000000001Q7245.824 356.35200000000003 7339.52 293.88800000000003Q7433.216 231.424 7573.504 231.424Q7727.104 231.424 7824.384 306.176Q7921.664 380.928 7962.624 514.048L8243.2 436.224Q8172.544 221.184 8000.0 95.232Q7827.456 -30.72 7573.504 -30.72ZM8468.48 0.0V1474.56H8747.008V868.352H9406.464V1474.56H9684.991999999998V0.0H9406.464V608.256H8747.008V0.0Z",
+      "width": 9828.352,
+      "focus": 3133.44
     },
     "ENTRE EM": {
-      "d": "M137 0V1409H1245V1181H432V827H1184V599H432V228H1286V0ZM2227.88 0 1613.88 1085Q1631.88 927 1631.88 831V0H1369.88V1409H1706.88L2329.88 315Q2311.88 466 2311.88 590V1409H2573.88V0ZM3351.76 1181V0H3056.76V1181H2601.76V1409H3807.76V1181ZM4801.64 0 4474.64 535H4128.64V0H3833.6400000000003V1409H4537.64Q4789.64 1409 4926.64 1300.5Q5063.64 1192 5063.64 989Q5063.64 841 4979.64 733.5Q4895.64 626 4752.64 592L5133.64 0ZM4766.64 977Q4766.64 1180 4506.64 1180H4128.64V764H4514.64Q4638.64 764 4702.64 820.0Q4766.64 876 4766.64 977ZM5179.52 0V1409H6287.52V1181H5474.52V827H6226.52V599H5474.52V228H6328.52V0ZM6848.280000000001 0V1409H7956.280000000001V1181H7143.280000000001V827H7895.280000000001V599H7143.280000000001V228H7997.280000000001V0ZM9251.16 0V854Q9251.16 883 9251.66 912.0Q9252.16 941 9261.16 1161Q9190.16 892 9156.16 786L8902.16 0H8692.16L8438.16 786L8331.16 1161Q8343.16 929 8343.16 854V0H8081.160000000001V1409H8476.16L8728.16 621L8798.16 356L8861.16 582L9120.16 1409H9513.16V0Z",
-      "width": 9650.160000000002,
-      "focus": 3204.26
+      "d": "M143.36 0.0V1474.56H1105.92V1214.464H421.88800000000003V899.072H983.04V638.976H421.88800000000003V260.096H1105.92V0.0ZM1351.6799999999998 0.0V1474.56H1634.304L2275.328 491.52V1474.56H2557.952V0.0H2275.328L1634.304 983.04V0.0ZM3186.688 0.0V1214.464H2721.792V1474.56H3930.112V1214.464H3465.216V0.0ZM4093.9519999999998 0.0V1474.56H4716.544Q4738.048 1474.56 4774.4 1473.024Q4810.7519999999995 1471.488 4839.424 1466.368Q4971.5199999999995 1445.888 5056.0 1379.328Q5140.48 1312.768 5180.415999999999 1211.904Q5220.352 1111.04 5220.352 987.136Q5220.352 801.792 5128.191999999999 670.2080000000001Q5036.031999999999 538.624 4839.424 507.904L4716.544 499.712H4372.48V0.0ZM4925.44 0.0 4634.624 600.064 4921.344 655.36 5240.831999999999 0.0ZM4372.48 759.808H4704.255999999999Q4725.759999999999 759.808 4751.36 761.856Q4776.96 763.904 4798.464 770.048Q4854.784 785.408 4885.504 821.76Q4916.224 858.112 4928.0 902.656Q4939.776 947.2 4939.776 987.136Q4939.776 1027.0720000000001 4928.0 1071.616Q4916.224 1116.16 4885.504 1152.5120000000002Q4854.784 1188.864 4798.464 1204.224Q4776.96 1210.368 4751.36 1212.416Q4725.759999999999 1214.464 4704.255999999999 1214.464H4372.48ZM5466.111999999999 0.0V1474.56H6428.672V1214.464H5744.639999999999V899.072H6305.7919999999995V638.976H5744.639999999999V260.096H6428.672V0.0ZM7084.031999999999 0.0V1474.56H8046.592V1214.464H7362.5599999999995V899.072H7923.7119999999995V638.976H7362.5599999999995V260.096H8046.592V0.0ZM8292.351999999999 0.0V1474.56H8542.207999999999L9029.632 495.616L9517.055999999999 1474.56H9766.912V0.0H9506.815999999999V880.64L9078.784 0.0H8980.48L8552.447999999999 880.64V0.0Z",
+      "width": 9910.272,
+      "focus": 3325.952
     },
     "CONTATO": {
-      "d": "M795 212Q1062 212 1166 480L1423 383Q1340 179 1179.5 79.5Q1019 -20 795 -20Q455 -20 269.5 172.5Q84 365 84 711Q84 1058 263.0 1244.0Q442 1430 782 1430Q1030 1430 1186.0 1330.5Q1342 1231 1405 1038L1145 967Q1112 1073 1015.5 1135.5Q919 1198 788 1198Q588 1198 484.5 1074.0Q381 950 381 711Q381 468 487.5 340.0Q594 212 795 212ZM2852.88 711Q2852.88 491 2765.88 324.0Q2678.88 157 2516.88 68.5Q2354.88 -20 2138.88 -20Q1806.88 -20 1618.38 175.5Q1429.88 371 1429.88 711Q1429.88 1050 1617.88 1240.0Q1805.88 1430 2140.88 1430.0Q2475.88 1430 2664.38 1238.0Q2852.88 1046 2852.88 711ZM2551.88 711Q2551.88 939 2443.88 1068.5Q2335.88 1198 2140.88 1198Q1942.88 1198 1834.88 1069.5Q1726.88 941 1726.88 711Q1726.88 479 1837.38 345.5Q1947.88 212 2138.88 212Q2336.88 212 2444.38 342.0Q2551.88 472 2551.88 711ZM3800.76 0 3186.76 1085Q3204.76 927 3204.76 831V0H2942.76V1409H3279.76L3902.76 315Q3884.76 466 3884.76 590V1409H4146.76V0ZM4924.64 1181V0H4629.64V1181H4174.64V1409H5380.64V1181ZM6402.52 0 6277.52 360H5740.52L5615.52 0H5320.52L5834.52 1409H6182.52L6694.52 0ZM6211.52 582 6072.52 987 6008.52 1192Q5992.52 1134 5978.52 1088.0Q5964.52 1042 5806.52 582ZM7388.400000000001 1181V0H7093.400000000001V1181H6638.400000000001V1409H7844.400000000001V1181ZM9240.28 711Q9240.28 491 9153.28 324.0Q9066.28 157 8904.28 68.5Q8742.28 -20 8526.28 -20Q8194.28 -20 8005.780000000001 175.5Q7817.280000000001 371 7817.280000000001 711Q7817.280000000001 1050 8005.280000000001 1240.0Q8193.28 1430 8528.28 1430.0Q8863.28 1430 9051.78 1238.0Q9240.28 1046 9240.28 711ZM8939.28 711Q8939.28 939 8831.28 1068.5Q8723.28 1198 8528.28 1198Q8330.28 1198 8222.28 1069.5Q8114.280000000001 941 8114.280000000001 711Q8114.280000000001 479 8224.78 345.5Q8335.28 212 8526.28 212Q8724.28 212 8831.78 342.0Q8939.28 472 8939.28 711Z",
-      "width": 9326.28,
-      "focus": 4777.14
+      "d": "M776.192 -30.72Q555.008 -30.72 394.752 65.536Q234.496 161.792 147.96800000000002 334.848Q61.44 507.904 61.44 737.28Q61.44 966.6560000000001 147.96800000000002 1139.712Q234.496 1312.768 394.752 1409.024Q555.008 1505.28 776.192 1505.28Q1030.144 1505.28 1202.688 1379.328Q1375.232 1253.376 1445.888 1038.336L1165.3120000000001 960.5120000000001Q1124.352 1094.656 1027.0720000000001 1168.896Q929.792 1243.136 776.192 1243.136Q635.904 1243.136 542.208 1180.672Q448.512 1118.208 401.408 1004.5440000000001Q354.30400000000003 890.88 354.30400000000003 737.28Q354.30400000000003 583.6800000000001 401.408 470.0160000000001Q448.512 356.35200000000003 542.208 293.88800000000003Q635.904 231.424 776.192 231.424Q929.792 231.424 1027.0720000000001 306.176Q1124.352 380.928 1165.3120000000001 514.048L1445.888 436.224Q1375.232 221.184 1202.688 95.232Q1030.144 -30.72 776.192 -30.72ZM2304.0 -30.72Q2082.816 -30.72 1922.56 65.536Q1762.304 161.792 1675.776 334.848Q1589.248 507.904 1589.248 737.28Q1589.248 966.6560000000001 1675.776 1139.712Q1762.304 1312.768 1922.56 1409.024Q2082.816 1505.28 2304.0 1505.28Q2525.184 1505.28 2685.44 1409.024Q2845.696 1312.768 2932.224 1139.712Q3018.752 966.6560000000001 3018.752 737.28Q3018.752 507.904 2932.224 334.848Q2845.696 161.792 2685.44 65.536Q2525.184 -30.72 2304.0 -30.72ZM2304.0 231.424Q2444.288 229.376 2537.4719999999998 291.84000000000003Q2630.656 354.30400000000003 2677.248 468.9920000000001Q2723.84 583.6800000000001 2723.84 737.28Q2723.84 890.88 2677.248 1003.52Q2630.656 1116.16 2537.4719999999998 1178.624Q2444.288 1241.088 2304.0 1243.136Q2163.712 1245.184 2070.5280000000002 1182.72Q1977.344 1120.256 1930.752 1005.568Q1884.16 890.88 1884.16 737.28Q1884.16 583.6800000000001 1930.752 471.0400000000001Q1977.344 358.40000000000003 2070.5280000000002 295.93600000000004Q2163.712 233.472 2304.0 231.424ZM3223.552 0.0V1474.56H3506.176L4147.2 491.52V1474.56H4429.8240000000005V0.0H4147.2L3506.176 983.04V0.0ZM5058.56 0.0V1214.464H4593.664V1474.56H5801.984V1214.464H5337.088V0.0ZM5863.424 0.0 6313.984 1474.56H6729.728L7180.2880000000005 0.0H6893.568L6492.16 1300.48H6545.407999999999L6150.144 0.0ZM6133.76 307.2V567.296H6912.0V307.2ZM7706.624 0.0V1214.464H7241.727999999999V1474.56H8450.047999999999V1214.464H7985.152V0.0ZM9246.720000000001 -30.72Q9025.536 -30.72 8865.279999999999 65.536Q8705.024 161.792 8618.496 334.848Q8531.968 507.904 8531.968 737.28Q8531.968 966.6560000000001 8618.496 1139.712Q8705.024 1312.768 8865.279999999999 1409.024Q9025.536 1505.28 9246.720000000001 1505.28Q9467.904 1505.28 9628.16 1409.024Q9788.416000000001 1312.768 9874.944 1139.712Q9961.472 966.6560000000001 9961.472 737.28Q9961.472 507.904 9874.944 334.848Q9788.416000000001 161.792 9628.16 65.536Q9467.904 -30.72 9246.720000000001 -30.72ZM9246.720000000001 231.424Q9387.008 229.376 9480.192 291.84000000000003Q9573.376 354.30400000000003 9619.968 468.9920000000001Q9666.56 583.6800000000001 9666.56 737.28Q9666.56 890.88 9619.968 1003.52Q9573.376 1116.16 9480.192 1178.624Q9387.008 1241.088 9246.720000000001 1243.136Q9106.432 1245.184 9013.248 1182.72Q8920.064 1120.256 8873.472000000002 1005.568Q8826.880000000001 890.88 8826.880000000001 737.28Q8826.880000000001 583.6800000000001 8873.472000000002 471.0400000000001Q8920.064 358.40000000000003 9013.248 295.93600000000004Q9106.432 233.472 9246.720000000001 231.424Z",
+      "width": 10022.912,
+      "focus": 5197.824
     }
   },
   "page_title": {
@@ -907,7 +955,7 @@
     }
   },
   "contact": {
-    "ready": false,
+    "ready": true,
     "endpoint": "https://ep-portfolio-contact.eduardojr-pereira.workers.dev/contact",
     "site_key": "0x4AAAAAAGZI_qkLRZzIP2t2",
     "origin": "https://eduardojr-pereira.github.io",

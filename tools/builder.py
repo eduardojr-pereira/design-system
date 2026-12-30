@@ -144,14 +144,13 @@ def _render(source, plan=None, *, complete_site=False, build_date=None):
     rendered = {}
     og_images = set()
     project_by_route = {route: project for project, route in report_routes.items()}
-    landing_plotly = False
+    showcase_media = {}
     cv_paths = institutional_cv_paths(ROOT, landing) if landing is not None else {}
     for route, (kind, local, title_key, sections) in pages.items():
         base = resource_base(route)
-        extra = landing_context(landing, base, local, brand, report_routes, selected_records, catalog, evidence, collections=registry['collections'], domains=registry['domains'], shared_messages=shared) if kind == 'landing' else {}
+        extra = landing_context(landing, base, local, brand, report_routes, selected_records, catalog, evidence, domains=registry['domains'], shared_messages=shared) if kind == 'landing' else {}
         if kind == 'landing' and landing is not None:
-            landing_plotly = any(p['frames'] for p in extra['landing']['selected'])
-            extra['landing_plotly_href'] = base + PLOTLY_RUNTIME if landing_plotly else None
+            showcase_media = extra.pop('showcase_media')
         is_legal = landing is not None and route in legal.values()
         if is_legal:
             page = landing['legal'][next(key for key, value in legal.items() if value == route)]
@@ -185,14 +184,14 @@ def _render(source, plan=None, *, complete_site=False, build_date=None):
         template = 'legal' if is_legal else 'base' if kind == 'plain' else kind
         html = env.get_template('templates/' + template + '.html').render(
             brand=brand, navigation=navigation, title_key=title_key, sections=sections, open_graph=social, build_year=build_year, **extra,
-            head=head_resources(base, local, messages=messages, asset_root=brand['asset_root'], landing=kind == 'landing' and landing is not None, legal=is_legal, landing_charts=landing_plotly),
+            head=head_resources(base, local, messages=messages, asset_root=brand['asset_root'], landing=kind == 'landing' and landing is not None, legal=is_legal),
             **{key: base + path for key, path in shell_images(brand['asset_root']).items()},
             landing_href=relative_href(route, 'index.html'),
             privacy_href=relative_href(route, legal['privacy']), terms_href=relative_href(route, legal['terms']),
             report_sections=[{'label': s['label'], 'href': '#' + s.get('fragment', s['id'])} for s in sections if s.get('navigable', True)])
         validate_bindings(html, local, messages=messages)
         rendered[route] = html
-    return rendered, reports, {'landing': landing is not None, 'plotly': landing_plotly, 'brand_data': brand, 'institutional': landing, 'cv_paths': cv_paths, 'badge_data': catalog, 'open_graph': sorted(og_images)}
+    return rendered, reports, {'landing': landing is not None, 'showcase_media': showcase_media, 'brand_data': brand, 'institutional': landing, 'cv_paths': cv_paths, 'badge_data': catalog, 'open_graph': sorted(og_images)}
 
 
 def render(source, plan=None, *, complete_site=False, build_date=None):
@@ -209,14 +208,14 @@ def build(source, plan, output, *, complete_site=False, build_date=None):
         require(not output.is_relative_to(protected) and not protected.is_relative_to(output), 'Output must be isolated from source and brand')
     require(output.parent.is_dir(), 'Output parent must exist')
     pages, reports, landing = _render(source, plan, complete_site=complete_site, build_date=build_date)
-    media = {}
+    media = dict(landing['showcase_media'])
     for report in reports.values():
         for destination, source_path in report['files'].items():
             require(destination not in media,
                     f'Duplicate consumer media destination: {destination}')
             media[destination] = source_path
     report_badges = sorted(set().union(*(r['badges'] for r in reports.values())))
-    plotly_runtime = landing['plotly'] or any(r['context']['charts'] for r in reports.values())
+    plotly_runtime = any(r['context']['charts'] for r in reports.values())
     resource_inputs = {key: landing[key] for key in ('brand_data', 'institutional', 'cv_paths', 'badge_data')}
     resource_inputs['ui_data'] = DEPENDENCIES
     resource_inputs['open_graph'] = landing['open_graph']

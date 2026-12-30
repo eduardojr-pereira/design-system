@@ -33,13 +33,6 @@ class ProjectEvidence:
                     for key in self.report_metrics), 'Invalid metric key or metric outside project namespace')
         require(not set(self.report_metrics) & set(self.translations['en']), 'Report metric collides with static translations')
         self.metric_values = {}
-        if 'showcase' in record:
-            entry = record['showcase']
-            require(isinstance(entry, dict) and isinstance(entry.get('metrics'), list), 'Invalid showcase metrics')
-            for item in entry['metrics']:
-                fields(item, {'label', 'metric'}, 'showcase metric')
-                require(isinstance(item['metric'], str) and item['metric'] in self.report_metrics,
-                        'Unknown declared metric: ' + str(item['metric']))
         self.charts = {}
         self.specs = {}
         self.outputs = {}
@@ -55,6 +48,19 @@ class ProjectEvidence:
             require(path.startswith('outputs/figures/') and path.endswith('.json') and '/pt-BR/' not in path, 'Invalid chart specification path')
             self.charts[ident] = {**item, 'fallback': item.get('fallback', default_fallback)}
 
+        if 'showcase' in record:
+            require(record['showcase']['chart'] in self.charts, 'Unknown declared showcase chart')
+
+    def showcase(self, ident, messages):
+        """Resolve the localized SVG derivatives of one declared native chart."""
+        require(ident in self.charts, 'Unknown declared showcase chart')
+        item = self.charts[ident]
+        path = Path(item['path']).with_suffix('.svg')
+        paths = {'en': path.as_posix(), 'pt-BR': (path.parent / 'pt-BR' / path.name).as_posix()}
+        for name in paths.values():
+            local_file(self.root, name)
+        return {'paths': paths, 'label': self.project_message(messages, item['label'])}
+
     def merge(self, local):
         require(all(not set(entries) & set(local[lang]) for lang, entries in self.translations.items()), 'Report translation collides with generated metadata or another project')
         for lang, entries in self.translations.items():
@@ -69,7 +75,7 @@ class ProjectEvidence:
         require(isinstance(key, str) and (key.startswith(self.prefix) or key.startswith('shared.')), 'Project message outside its namespace')
         return {'key': key, 'text': static_message(messages, key)}
 
-    def chart(self, ident, local, *, mount=None, messages=None):
+    def chart(self, ident, local, *, messages=None):
         require(ident in self.charts, 'Unknown declared chart: ' + str(ident))
         item = self.charts[ident]
         path = item['path']
@@ -89,10 +95,9 @@ class ProjectEvidence:
         messages = dictionaries(local, shared=self.shared) if messages is None else messages
         def message(key):
             return self.project_message(messages, key)
-        mount = mount or ident
         payload = Markup('<script type="application/json" data-ui-plotly-spec>' +
-                         inert_json({'id': mount, **self.specs[path]}) + '</script>')
-        return {'id': mount, 'label': message(item['label']),
+                         inert_json({'id': ident, **self.specs[path]}) + '</script>')
+        return {'id': ident, 'label': message(item['label']),
                 'fallback': message(item['fallback']) if item['fallback'] is not None else None,
                 'payload': payload}
 

@@ -30,7 +30,7 @@ This document consolidates the terms applicable to the three core repositories. 
 | Original source code | [MIT](#mit) |
 | Original technical and editorial content | [CC BY-NC 4.0](#cc-by-nc-4-0) |
 | EP visual identity | [Brand identity terms](#brand-identity) |
-| Inter and Manrope fonts | [SIL OFL 1.1](#sil-ofl-1-1) |
+| Inter, Manrope, Source Serif 4 and IBM Plex Mono fonts | [SIL OFL 1.1](#sil-ofl-1-1) |
 | Scientific Colour Maps | [MIT](#scientific-colour-maps) |
 | Third-party materials | [Respective terms and notices](#third-party-notices) |
 
@@ -122,10 +122,12 @@ Public access to this repository does not grant permission to reproduce, modify,
 
 ### SIL OFL 1.1
 
-Both fonts remain under SIL OFL 1.1; the original English text governs.
+All four font families remain under SIL OFL 1.1; the original English text governs.
 
 - Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 - Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+- Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
+- Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 
 [OFL and FAQ](https://scripts.sil.org/OFL)
 
@@ -271,7 +273,7 @@ Technology and social names and logos identify technologies and contact channels
 
 #### Distributed dependencies and analytical palettes
 
-- [Manrope OFL](#sil-ofl-1-1) and [Inter OFL](#sil-ofl-1-1).
+- Manrope, Inter, Source Serif 4 and IBM Plex Mono: [SIL OFL 1.1](#sil-ofl-1-1).
 - [Lottie-web MIT](#mit), pinned version 5.12.2.
 - [Plotly.js and locale MIT](#mit): JS runtime 4.1.1 extracted byte-for-byte from pinned Plotly.py 7.1.0; tagged [upstream license](https://github.com/plotly/plotly.js/blob/v4.1.1/LICENSE). The original JS copyright header is preserved. Runtime SHA-256: `3b6e15d45dbb7fca5bd2094291e961ddc5472cd887009e6009a56dab668d721f`. The runtime is copied only by explicit selection; Portuguese locale remains shared.
 - Scientific Colour Maps 9.0.0, Fabio Crameri, [MIT notice](#scientific-colour-maps), [DOI](https://doi.org/10.5281/zenodo.24343380). Preserve credit and licence when distributing derived palettes.
@@ -338,7 +340,7 @@ Esta licença consolida os termos aplicáveis aos três repositórios principais
 | Código-fonte autoral | [MIT](#mit-pt-br) |
 | Conteúdo técnico e editorial autoral | [CC BY-NC 4.0](#cc-by-nc-4-0-pt-br) |
 | Identidade visual EP | [Termos da identidade visual](#brand-identity-pt-br) |
-| Fontes Inter e Manrope | [SIL OFL 1.1](#sil-ofl-1-1-pt-br) |
+| Fontes Inter, Manrope, Source Serif 4 e IBM Plex Mono | [SIL OFL 1.1](#sil-ofl-1-1-pt-br) |
 | Scientific Colour Maps | [MIT](#scientific-colour-maps-pt-br) |
 | Materiais de terceiros | [Termos e avisos próprios](#third-party-notices-pt-br) |
 
@@ -393,7 +395,7 @@ Copyright © 2026 Eduardo Junior Pereira. Este aviso não restringe direitos já
 
 ### SIL OFL 1.1
 
-As duas fontes permanecem sob SIL OFL 1.1; o texto original em inglês prevalece.
+As quatro famílias tipográficas permanecem sob SIL OFL 1.1; o texto original em inglês prevalece.
 
 Consulte o [texto integral em inglês e os avisos originais das fontes](#sil-ofl-1-1).
 
@@ -449,7 +451,7 @@ Os nomes e logotipos tecnológicos e sociais são usados para identificação de
 
 #### Dependências distribuídas e paletas analíticas
 
-- Manrope e Inter: [SIL OFL 1.1](#sil-ofl-1-1-pt-br).
+- Manrope, Inter, Source Serif 4 e IBM Plex Mono: [SIL OFL 1.1](#sil-ofl-1-1-pt-br).
 - Lottie-web: [MIT](#mit-pt-br), versão fixada 5.12.2.
 - Plotly.js e locale: [MIT](#mit-pt-br); runtime JS 4.1.1 extraído byte a byte do Plotly.py 7.1.0 fixado; [licença na tag de origem](https://github.com/plotly/plotly.js/blob/v4.1.1/LICENSE). Cabeçalho original de copyright JS preservado. SHA-256 do runtime: `3b6e15d45dbb7fca5bd2094291e961ddc5472cd887009e6009a56dab668d721f`. Runtime copiado apenas por seleção explícita; locale português permanece compartilhado.
 - Scientific Colour Maps 9.0.0, Fabio Crameri: [aviso MIT](#scientific-colour-maps-pt-br), [DOI](https://doi.org/10.5281/zenodo.24343380). Preservar créditos e licença ao distribuir paletas derivadas.

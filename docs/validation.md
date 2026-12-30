@@ -30,7 +30,7 @@
 
 Domain-specific schemas, technology identities, message arguments, route syntax, output paths and artifact authorization remain with their respective owners. This helper is not a complete filesystem sandbox and does not authorize publication or implement URL validation. It does not select a repository root or manage runtime preferences.
 
-The catalog, builder, resources, presentation, badge catalog, badge renderer and Plotly presentation services import the common functions directly. Production configuration readers use `read_json`; presentation owns inert JSON serialization. Resource selection does not directly import the project catalog or presentation engine. Repository-relative roots are resolved by the respective service rather than obtained from an unrelated domain module. Do not add compatibility wrappers or unrelated general-purpose helpers.
+The catalog, builder, resources, presentation, badge catalog and Plotly presentation services import the common functions directly. Production configuration readers use `read_json`; presentation owns inert JSON serialization. Resource selection does not directly import the project catalog or presentation engine. Repository-relative roots are resolved by the respective service rather than obtained from an unrelated domain module. Do not add compatibility wrappers or unrelated general-purpose helpers.
 
 Run `python -B tests/test_validation.py` and `python -B tests/support.py` in the existing test environment. The full regression covers domain contracts and existing components. Valid canonical input must produce unchanged build artifacts; schema errors must fail explicitly.
 
@@ -57,7 +57,7 @@ python -m pip install -r .github/validation/requirements.txt
 python -m pip check
 ```
 
-The runner verifies package versions declared in both manifests. Running `tests/support.py` without the integrated site may skip tests. Treat the following commands as partial checks, not full acceptance.
+The runner verifies package versions declared in both manifests. Running `tests/support.py` without the integrated site may skip tests. Treat the following commands as partial checks, not full acceptance. Browser tests synchronize on the relevant observable state, such as the native disclosure event, geometry or animation endpoint. A bounded observation interval is appropriate when checking movement or sustained stability, not as a substitute for a state transition.
 
 ```bash
 python -B tests/support.py
@@ -124,7 +124,7 @@ Keep changes proportional: extend existing owners and tests before introducing n
 
 Schemas específicos de domínio, identificadores de tecnologias, argumentos de mensagens, sintaxe de rotas, caminhos de saída e autorização de artefatos permanecem sob responsabilidade de seus respectivos módulos. Este utilitário não constitui uma sandbox completa do sistema de arquivos, não autoriza publicação nem implementa validação de URLs. Não seleciona a raiz do repositório nem gerencia preferências em tempo de execução.
 
-Os serviços de catálogo, builder, recursos, apresentação, catálogo de badges, renderização de badges e apresentação Plotly importam diretamente as funções compartilhadas. Os leitores de configuração de produção utilizam `read_json`; a apresentação é responsável pela serialização de JSON inerte. A seleção de recursos não importa diretamente o catálogo de projetos nem o mecanismo de apresentação. As raízes relativas ao repositório são resolvidas pelo serviço correspondente, em vez de serem obtidas de um módulo de outro domínio. Não adicione wrappers de compatibilidade nem utilitários genéricos alheios a esse contrato.
+Os serviços de catálogo, builder, recursos, apresentação, catálogo de badges e apresentação Plotly importam diretamente as funções compartilhadas. Os leitores de configuração de produção utilizam `read_json`; a apresentação é responsável pela serialização de JSON inerte. A seleção de recursos não importa diretamente o catálogo de projetos nem o mecanismo de apresentação. As raízes relativas ao repositório são resolvidas pelo serviço correspondente, em vez de serem obtidas de um módulo de outro domínio. Não adicione wrappers de compatibilidade nem utilitários genéricos alheios a esse contrato.
 
 Execute `python -B tests/test_validation.py` e `python -B tests/support.py` no ambiente de testes existente. A regressão completa abrange os contratos de domínio e os componentes existentes. Entradas canônicas válidas devem produzir artefatos de build inalterados; erros de schema devem provocar falhas explícitas.
 
@@ -151,7 +151,7 @@ python -m pip install -r .github/validation/requirements.txt
 python -m pip check
 ```
 
-O executor verifica as versões dos pacotes declarados nos dois manifestos. Executar `tests/support.py` sem o site integrado pode indicar testes ignorados. Os comandos a seguir são verificações parciais, não comprovam o aceite integral.
+O executor verifica as versões dos pacotes declarados nos dois manifestos. Executar `tests/support.py` sem o site integrado pode indicar testes ignorados. Os comandos a seguir são verificações parciais, não comprovam o aceite integral. Os testes de navegador sincronizam-se com estados observáveis, como o evento do expansível nativo, a geometria ou o fim da animação. Um intervalo de observação delimitado é adequado para verificar movimento ou estabilidade mantida, não para substituir uma transição de estado.
 
 ```bash
 python -B tests/support.py

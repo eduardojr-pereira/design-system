@@ -7,5 +7,4 @@
 {% block header %}{{ h.landing_header(brand,navigation,logo_src) }}{% endblock %}
 {% block footer %}{{ f.footer(brand,navigation,'',logo_src,privacy_href,terms_href,year=build_year,section_motion=landing is defined) }}{% endblock %}
 
-{% block extra_head %}{% if landing is defined %}{% if landing_plotly_href %}<script defer src="{{ landing_plotly_href }}"></script>{% endif %}{% endif %}{% endblock %}
 {% block content %}{% if landing is defined %}{% include 'templates/landing_content.html' %}{% else %}{{ super() }}{% endif %}{% endblock %}

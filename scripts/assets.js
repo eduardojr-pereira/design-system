@@ -89,6 +89,14 @@
             }
         }
     }
+    function setInteractiveSpeed(animation, frames) {
+        const token = getComputedStyle(document.documentElement).getPropertyValue('--ui-duration-interactive').trim();
+        const duration = parseFloat(token) / (token.endsWith('ms') ? 1000 : 1);
+        const speed = frames / animation.frameRate / duration;
+        if (!Number.isFinite(speed) || speed <= 0) return false;
+        animation.setSpeed(speed);
+        return true;
+    }
     function mount(host, options) {
         unmount(host);
         const entry = {options, generation:0, player:null, pending:false}; mounts.set(host,entry);
@@ -105,5 +113,5 @@
     });
     // Consumers explicitly unmount removed components; cleanup detached hosts on DOM removal.
     new MutationObserver(() => { for (const host of mounts.keys()) if (!host.isConnected) unmount(host); }).observe(document.documentElement,{childList:true,subtree:true});
-    window.UI.assets = Object.freeze({url,json:source,mount,unmount,get,isPending});
+    window.UI.assets = Object.freeze({url,json:source,mount,unmount,get,isPending,setInteractiveSpeed});
 })();

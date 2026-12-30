@@ -14,7 +14,7 @@
     };
     const clamp = value => Math.max(-12, Math.min(12, value));
     function pause(node) {
-        node.toggleAttribute('data-ui-orbit-paused', document.hidden || !document.hasFocus() || !orbits.get(node));
+        node.toggleAttribute('data-ui-orbit-paused', document.hidden || !orbits.get(node));
     }
     function init() {
         document.querySelectorAll('button[data-ui-notice]').forEach(button => {
@@ -41,11 +41,10 @@
             ['pointerleave', 'pointercancel', 'blur'].forEach(name => node.addEventListener(name, () => reset(node)));
         });
         [fine, reduce].forEach(query => query.addEventListener('change', () => orbits.forEach((_, node) => reset(node))));
-        const syncWindow = () => orbits.forEach((_, node) => { pause(node); if (document.hidden || !document.hasFocus()) reset(node); });
-        document.addEventListener('visibilitychange', syncWindow);
-        window.addEventListener('blur', syncWindow);
-        window.addEventListener('focus', syncWindow);
-        window.addEventListener('pageshow', syncWindow);
+        const syncVisibility = () => orbits.forEach((_, node) => { pause(node); if (document.hidden) reset(node); });
+        document.addEventListener('visibilitychange', syncVisibility);
+        window.addEventListener('blur', () => orbits.forEach((_, node) => reset(node)));
+        window.addEventListener('pageshow', syncVisibility);
     }
     function setSendState(node, state, options = {}) {
         if (!['idle', 'pending', 'success', 'error'].includes(state)) throw new RangeError('Invalid send state');
@@ -59,6 +58,7 @@
     function updateFeedback(node) {
         const state = node.dataset.state;
         const status = node.querySelector('[role="status"]');
+        if (!status) return;
         const source = node.querySelector(`[data-ui-send-copy="${state}"]`);
         if (source) UI.i18n.bindFrom(status, source);
         else UI.i18n.clear(status);

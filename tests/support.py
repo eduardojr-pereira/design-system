@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from presentation import environment, head_resources, DEPENDENCIES, dictionaries, validate_bindings
 ENV = environment()
-FONT_PATHS = ('assets/fonts/manrope/Manrope.ttf', 'assets/fonts/inter/Inter.ttf')
+FONT_PATHS = ('assets/fonts/Manrope.ttf', 'assets/fonts/Inter.ttf')
 ORIGIN = 'http://127.0.0.1:18765'
 _BROWSER_ERRORS = WeakKeyDictionary()
 
@@ -41,6 +41,23 @@ def close_browser(browser):
         assert not _BROWSER_ERRORS.get(browser), _BROWSER_ERRORS.get(browser)
     finally:
         browser.close()
+
+
+def wait_visual(locator, condition):
+    """Wait for an observable computed state without modifying browser timing."""
+    handle = locator.element_handle()
+    try:
+        locator.page.wait_for_function(
+            """element => {
+                const matrix = node => new DOMMatrix(getComputedStyle(node).transform);
+                const style = (node, pseudo = null) => getComputedStyle(node, pseudo);
+                const e = element;
+                return e.isConnected && (""" + condition + """);
+            }""",
+            arg=handle,
+        )
+    finally:
+        handle.dispose()
 
 
 def header_geometry(header):
@@ -149,9 +166,10 @@ def validate_contract():
         if name.endswith('.html'):
             assert not re.search(r'<(?:style|script)\b|\sstyle=', source, re.I), name
     assert '--ui-color-ink:' in (ROOT / 'styles/foundations.css').read_text()
-    assert '--ui-color-ink:' not in (ROOT / 'styles/buttons.css').read_text()
+    actions_css = (ROOT / 'styles/actions.css').read_text()
+    assert '--ui-color-ink:' not in actions_css
     assert '--ui-distance-text:' in (ROOT / 'styles/motion.css').read_text()
-    assert '--ui-distance-text:' not in (ROOT / 'styles/links.css').read_text()
+    assert '--ui-distance-text:' not in actions_css
     dictionaries()
     # No legacy local translation adapters or independent language/theme preference.
     for path in (ROOT / 'scripts').glob('*.js'):
@@ -174,9 +192,8 @@ def validate_contract():
     for name in ('navigation','animated_icons'):
         source = (ROOT/'scripts'/f'{name}.js').read_text()
         assert not re.search(r'\b(?:fetch|loadAnimation|document\.documentElement\.lang)\b',source),name
-    for name in ('header','animated_icons'):
-        css = (ROOT/'styles'/f'{name}.css').read_text()
-        assert '@keyframes' not in css and not re.search(r'--ui-color-[\w-]+\s*:',css),name
+    css = (ROOT/'styles/shell.css').read_text()
+    assert '@keyframes' not in css and not re.search(r'--ui-color-[\w-]+\s*:',css), 'shell.css'
     brand = json.loads((ROOT/'config/brand.json').read_text())
     nav = json.loads((ROOT/'config/navigation.json').read_text())
     labels = dictionaries()['en']
@@ -209,8 +226,8 @@ def validate_contract():
         text=path.read_text()
         assert not re.search(r'data-(?:light|dark|en|pt-br)-src=',text),path.name
         assert 'data-ui-artifact-query' not in text,path.name
-    for folder,ext in [('scripts','js'),('components/web','html'),('styles','css')]:
-        path=ROOT/folder/f'disclosure.{ext}'
+    for name in ('scripts/interactive.js', 'components/web/disclosure.html', 'styles/interactive.css'):
+        path=ROOT/name
         assert not re.search(r'shared\.artifacts\.|data-ui-artifact-|ui-file-search',path.read_text()),path.name
     css=(ROOT/'styles/report_sections.css').read_text()
     # Report-specific disclosure composition is allowed; reusable state and search remain canonical.
@@ -230,8 +247,8 @@ def validate_contract():
             assert selector in report_selectors, f'Unowned disclosure styling: {selector}'
             found.add(selector)
     assert found == report_selectors, 'Missing report disclosure composition'
-    disclosure_css = (ROOT/'styles/disclosure.css').read_text()
-    assert not re.search(r'\.ui-(?:conclusion-columns|report-section)', disclosure_css)
+    interactive_css = (ROOT/'styles/interactive.css').read_text()
+    assert not re.search(r'\.ui-(?:conclusion-columns|report-section)', interactive_css)
     assert 'localeModule' not in (ROOT/'scripts/plotly.js').read_text()
     assert DEPENDENCIES['defer_scripts'].index('scripts/assets.js') < DEPENDENCIES['defer_scripts'].index('scripts/plotly.js')
     print('PASS: canonical dependencies, responsibility headers, neutral names and token ownership', flush=True)

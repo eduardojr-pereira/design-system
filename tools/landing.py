@@ -3,7 +3,7 @@ Boundaries: No preference state, analytical execution, URL discovery, generic bu
 """
 from pathlib import Path
 from validation import fields, localized, require
-from routing import relative_href
+from routing import relative_href, report_public_root
 from badge_catalog import active_entry
 from presentation import inert_json, dictionaries, register_message
 from institutional import institutional_data, institutional_media_paths
@@ -22,7 +22,7 @@ def landing_data(plan):
     return data
 
 
-def landing_context(data, base, local, brand, report_routes, records, catalog, evidence, *, collections, domains, shared_messages=None):
+def landing_context(data, base, local, brand, report_routes, records, catalog, evidence, *, domains, shared_messages=None):
     if data is None:
         return {}
     media = {key: base + path for key, path in data['media'].items()}
@@ -30,6 +30,10 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
         key='content.landing.'+key
         register_message(local, key, value, collision='Duplicate landing translation')
         return {'key':key,'text':value['en']}
+    methodology_keys = {'methodology.title', 'methodology.description'} | {f'methodology.{i}.{field}' for i in range(1, 7) for field in ('label', 'title', 'body')}
+    require({key for key in data['copy'] if key.startswith('methodology.')} == methodology_keys, 'Invalid methodology copy')
+    for key in methodology_keys:
+        localized(data['copy'][key], key)
     copy={key:ref(key,value) for key,value in data['copy'].items()}
     # Keep the institutional signature authoritative; the Hero selects its
     # first two disciplines and the first rotating specialty from it.
@@ -42,13 +46,10 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
         values={lang:segments[lang][i].lower() for lang in local}
         copy['hero.'+key]=ref('signature.'+key,values)
     hero_specialties=[copy['hero.specialty.'+str(i)] for i in range(5)]
-    collection_labels = {item['id']: ref('collection.' + item['id'] + '.label', item['label']) for item in collections}
-    filters = [{'value': item['id'], 'label': ref('collection.' + item['id'] + '.filter_label', item['filter_label'])} for item in collections]
-    projects=[]; selected=[]; areas={}; topic_labels={}
+    showcase_media={}; projects=[]; selected=[]; areas={}; topic_labels={}
     explore=ref('catalog.explore',{'en':'Explore Project','pt-BR':'Explorar Projeto'})
-    copy['marquee.ring']=ref('marquee.ring',{'en':'GET IN TOUCH ✳ GET IN TOUCH ✳ ','pt-BR':'ENTRE EM CONTATO ✳ ENTRE EM CONTATO ✳ '})
-    for index,record in enumerate(records):
-        project_id=record['id']; prefix=f'project.{project_id}'; kind=record['collection_id']
+    for record in records:
+        project_id=record['id']; prefix=f'project.{project_id}'
         editorial=record.get('landing_card',{'title':record['name'],'subtitle':record['description']})
         title=ref(prefix+'.title',editorial['title']); subtitle=ref(prefix+'.subtitle',editorial['subtitle'])
         desc=ref(prefix+'.description',record['description']); search_title=ref(prefix+'.search_title',record['name']); topic_refs=[]
@@ -67,7 +68,7 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
             badges.append({'label':label})
         report=relative_href('index.html', report_routes[project_id])
         links=[{'label':explore,'href':report,'primary':True}]
-        p={'title':title,'subtitle':subtitle,'description':desc,'search_title':search_title,'collection':kind,'collection_label':collection_labels[kind],'areas':[domain['id'] for domain in record['domains']],'domains':domain_refs,'topics':topic_refs,'badges':badges,'links':links,'href':report}
+        p={'title':title,'subtitle':subtitle,'description':desc,'search_title':search_title,'primary_domain_label':areas[record['primary_domain_id']] if record['primary_domain_id'] is not None else None,'areas':[domain['id'] for domain in record['domains']],'domains':domain_refs,'topics':topic_refs,'badges':badges,'links':links,'href':report}
         projects.append(p)
         if record['featured_order'] is not None:
             entry=record.get('showcase')
@@ -75,37 +76,28 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
             inputs=evidence[project_id]
             inputs.merge(local)
             messages=dictionaries(local, shared=shared_copy)
-            def message(key):
-                return inputs.project_message(messages,key)
             # Share the same metadata-derived title hierarchy with reports.
             display_title, display_subtitle = (record['title'], record['subtitle'])
             title = ref(prefix+'.feature.title', display_title)
             subtitle = ref(prefix+'.feature.subtitle', display_subtitle) if display_subtitle else None
-            frames=[]; metrics=[]; chart_ids=set()
-            require(isinstance(entry['frames'],list) and entry['frames'], 'Featured project needs evidence frames')
-            require(isinstance(entry['metrics'],list) and entry['metrics'], 'Featured project needs metrics')
-            for i,frame in enumerate(entry['frames']):
-                fields(frame,{'chart','caption'},'showcase frame')
-                ident=frame['chart']
-                require(isinstance(ident,str) and ident not in chart_ids,'Duplicate or invalid showcase chart')
-                chart_ids.add(ident)
-                frames.append({'chart':inputs.chart(ident,local,mount=f'selected-{index}-{i}',messages=messages), 'caption':message(frame['caption'])})
-            metric_refs={}
-            for m in entry['metrics']:
-                key=m['metric']
-                if key not in metric_refs:
-                    metric_refs[key]=ref(f"{prefix}.metric_value.{key.removeprefix(inputs.prefix)}",inputs.metric_value(key))
-                metrics.append({'label':message(m['label']),'value':metric_refs[key]})
-            selected.append((record['featured_order'], {**p,'title':title,'subtitle':subtitle,'frames':frames,'metrics':metrics}))
+            figure = inputs.showcase(entry['chart'], messages)
+            public_root = report_public_root(report_routes[project_id], record['source_path'])
+            paths = {}
+            for locale, path in figure['paths'].items():
+                destination = public_root + '/' + path
+                showcase_media[destination] = record['source_path'] + '/' + path
+                paths[locale] = relative_href('index.html', destination)
+            selected.append((record['featured_order'], {**p,'title':title,'subtitle':subtitle,
+                'figure':{'paths':paths,'label':figure['label']}}))
     selected = [project for _, project in sorted(selected, key=lambda entry: entry[0])]
     panels=[]
     for i,panel in enumerate(data['about']):
-        required={'label','eyebrow','title','body','detail'}
+        required={'label','eyebrow','body'}
         optional={'link','background','credentials'}
         require(isinstance(panel,dict) and required<=set(panel)<=required|optional,'Invalid about panel')
         require(isinstance(panel['body'],list) and len(panel['body'])>0,'Invalid about paragraphs')
         prefix=f'about.{i}'
-        item={k:ref(f'{prefix}.{k}',panel[k]) for k in ('label','eyebrow','title','detail')}
+        item={k:ref(f'{prefix}.{k}',panel[k]) for k in ('label','eyebrow')}
         item['body']=[ref(f'{prefix}.body.{j}',paragraph) for j,paragraph in enumerate(panel['body'])]
         if 'link' in panel:
             item['link']=ref(f'{prefix}.link',panel['link'])
@@ -129,4 +121,4 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
     for label,shape in outlines.items():
         fields(shape,{'d','width','focus'},'CTA outline')
         require(isinstance(shape['d'],str) and all(isinstance(shape[k],(int,float)) and shape[k]>0 for k in ('width','focus')),'Invalid CTA geometry')
-    return {'landing':{'copy':copy,'hero_specialties':hero_specialties,'projects':projects,'selected':selected,'collections':filters,'areas':[{'value':domain['id'],'label':areas[domain['id']]} for domain in domains if domain['id'] in areas],'about':panels,'media':media,'contact':data['contact'],'outlines':Markup(inert_json(outlines))}}
+    return {'showcase_media':showcase_media,'landing':{'copy':copy,'hero_specialties':hero_specialties,'projects':projects,'selected':selected,'areas':[{'value':domain['id'],'label':areas[domain['id']]} for domain in domains if domain['id'] in areas],'about':panels,'media':media,'contact':data['contact'],'outlines':Markup(inert_json(outlines))}}

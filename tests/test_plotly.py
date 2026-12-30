@@ -152,37 +152,6 @@ def fallback_browser(browser):
     finally: page.close()
 
 
-def evidence_scope_browser(browser, *, expect_global=False):
-    """Use a real evidence control with one unrelated chart and two compact frames."""
-    env=environment(LOCAL)
-    message=env.globals['message']
-    frames=[dict(chart=dict(id=ident,label=message('content.alt'),fallback=message('content.fallback'),payload=payload(ident)),caption=message('content.title')) for ident in ('compact_a','compact_b')]
-    body=env.from_string("{% import 'components/web/interactive.html' as i %}{% import 'components/web/plotly.html' as p %}{{ i.evidence(frames) }}{{ p.chart('outside',message('content.alt')) }}").render(frames=frames)+str(payload('outside'))
-    page=new_page(browser,viewport={'width':950,'height':800},reduced_motion='reduce')
-    try:
-        load_page(page,body,local=LOCAL)
-        page.add_script_tag(content=get_plotlyjs());page.evaluate('UI.plotly.refresh()')
-        page.wait_for_function("['compact_a','outside'].every(id=>document.getElementById(id).hasAttribute('data-ui-plotly-ready'))")
-        assert not page.locator('#compact_b').is_visible()
-        page.evaluate('''()=>{window.evidenceReads={globalScans:0,lookups:[]};const qs=Document.prototype.querySelectorAll,byId=Document.prototype.getElementById;Document.prototype.querySelectorAll=function(s){if(s==='script[type="application/json"][data-ui-plotly-spec]'&&new Error().stack.includes('plotly.js'))evidenceReads.globalScans++;return qs.call(this,s)};Document.prototype.getElementById=function(id){if(['compact_a','compact_b','outside'].includes(id)&&new Error().stack.includes('plotly.js'))evidenceReads.lookups.push(id);return byId.call(this,id)}}''')
-        dot=page.locator('[data-ui-evidence] [data-ui-frame-index="1"]')
-        dot.click()
-        page.locator('#compact_b[data-ui-plotly-ready]').wait_for()
-        assert dot.get_attribute('aria-current')=='true' and page.locator('#compact_b').is_visible()
-        assert not page.locator('#compact_a').is_visible()
-        page.evaluate('()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
-        counts=page.evaluate('evidenceReads')
-        if expect_global:
-            assert counts['globalScans']>=1 and 'outside' in counts['lookups'], counts
-        else:
-            assert 'outside' not in counts['lookups'], counts
-        assert page.locator('#outside[data-ui-plotly-ready]').is_visible()
-        print(f"PASS: evidence click ({'baseline global discovery reproduced' if expect_global else 'local discovery only'}): {counts}",flush=True)
-        return counts
-    finally:
-        page.close()
-
-
 def delayed_geometry_browser(browser):
     """A locale update must apply the live width after a delayed native react."""
     env=environment(LOCAL)
@@ -212,5 +181,5 @@ if __name__=='__main__':
     validate_payload()
     with sync_playwright() as pw:
         browser=launch_browser(pw)
-        try: main_browser(browser); editorial_horizontal_browser(browser); fallback_browser(browser); evidence_scope_browser(browser); delayed_geometry_browser(browser)
+        try: main_browser(browser); editorial_horizontal_browser(browser); fallback_browser(browser); delayed_geometry_browser(browser)
         finally: close_browser(browser)

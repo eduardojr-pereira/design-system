@@ -32,7 +32,7 @@ Optional primitives for report content; no imposed report grid, data processing,
 
 All Projects uses `ui-editorial-grid ui-grid--three` and `ui-surface`; Selected Projects uses `metrics(...,true)`. Both retain the canonical geometry. Analytical surfaces do not inherit catalogue hover motion.
 
-Use figures, tables and prose directly when a surface is unnecessary. Interactive applications may use either a surface or free composition. Reuse `interactive.evidence()` for image playback, Navigation for links and Buttons for actions. Do not add separate chart/table/application cards, per-project palettes, independent preference state or duplicate Evidence controls. Follow the respective Plotly, Conclusion and References contracts for their compositions.
+Use figures, tables and prose directly when a surface is unnecessary. Interactive applications may use either a surface or free composition. Use Navigation for links and Buttons for actions. Do not add separate chart/table/application cards, per-project palettes, independent preference state or duplicate Evidence controls. Follow the respective Plotly, Conclusion and References contracts for their compositions.
 
 Supply translated content through the existing presentation dictionary and `message(key)`. Do not use fixture numbers as project results. Table values and units, captions, figure alt text, accessible controls and plot behavior are the consumer's responsibility. An empty table body is valid only when the consumer intentionally supplies headers without observations; provide explanatory text in the surrounding content when applicable.
 
@@ -178,7 +178,7 @@ Primitivas opcionais para conteúdo de relatório; sem imposição de grade de r
 
 All Projects usa `ui-editorial-grid ui-grid--three` e `ui-surface`; Selected Projects usa `metrics(...,true)`. Ambos preservam a geometria canônica. As superfícies analíticas não herdam o movimento de hover do catálogo.
 
-Use figuras, tabelas e textos sem superfície quando ela não for necessária. Aplicações interativas podem usar uma superfície ou composição livre. Reutilize `interactive.evidence()` para reprodução de imagens, Navigation para links e Buttons para ações. Não adicione cards separados para gráficos, tabelas ou aplicações, paletas por projeto, estados independentes de preferências ou controles duplicados de Evidence. Siga os contratos de Plotly, Conclusion e References para suas composições.
+Use figuras, tabelas e textos sem superfície quando ela não for necessária. Aplicações interativas podem usar uma superfície ou composição livre. Use Navigation para links e Buttons para ações. Não adicione cards separados para gráficos, tabelas ou aplicações, paletas por projeto, estados independentes de preferências ou controles duplicados de Evidence. Siga os contratos de Plotly, Conclusion e References para suas composições.
 
 Forneça conteúdo traduzido por meio do dicionário de apresentação existente e `message(key)`. Não use números de cenários de teste como resultados de projeto. Valores e unidades de tabelas, legendas, texto alternativo de figuras, controles acessíveis e comportamento dos gráficos são responsabilidade do consumidor. Um corpo de tabela vazio só é válido quando o consumidor fornece intencionalmente cabeçalhos sem observações; forneça texto explicativo no conteúdo circundante quando aplicável.
 

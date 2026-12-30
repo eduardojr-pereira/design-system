@@ -33,9 +33,9 @@
 </section>
 <section class="ui-section ui-landing-section ui-landing-catalog ui-container ui-container--wide" id="all-projects" data-ui-section aria-labelledby="landing-catalog-title">
   {{ e.section_heading(message('shared.nav.all_projects'),c['catalog.description'],'landing-catalog-title',section_motion=true,align='end') }}
-  {{ i.catalog('landing-catalog',landing.projects,landing.areas,landing.collections,true,editorial=true) }}
+  {{ i.catalog('landing-catalog',landing.projects,landing.areas,true,editorial=true) }}
 </section>
-{{ i.marquee(brand.email,'#contact',true,c['marquee.ring']) }}
+{{ i.marquee('#contact',true) }}
 <section class="ui-section ui-landing-section ui-landing-about ui-container ui-container--wide" id="about" data-ui-section aria-labelledby="landing-about-title">
   {{ e.section_heading(message('shared.nav.about'),c['about.description'],'landing-about-title',section_motion=true) }}
   <div class="ui-landing-about__composition">
@@ -45,7 +45,6 @@
       <div class="ui-landing-about__copy">
         {% if panel.background %}<div class="ui-landing-about__background-clip" aria-hidden="true"><img class="ui-landing-about__background" src="{{ panel.background }}" alt="" loading="lazy" decoding="async"></div>{% endif %}
         <div class="ui-landing-about__identifier"{{ t.binding(panel.eyebrow) }}>{{ t.value(panel.eyebrow) }}</div>
-        <h3{{ t.binding(panel.title) }}>{{ t.value(panel.title) }}</h3>
         <div class="ui-landing-about__paragraphs">{% for paragraph in panel.body %}<p{{ t.binding(paragraph) }}>{{ t.value(paragraph) }}</p>{% endfor %}</div>
         {% if panel.credentials %}<div class="ui-landing-about__credentials">
           {% for credential in panel.credentials %}<div class="ui-landing-about__credential">
@@ -53,10 +52,24 @@
           </div>{% endfor %}
         </div>{% endif %}
         {% if panel.link %}{{ n.diagonal(panel.link,brand.knowledge_base) }}{% endif %}
-        <small{{ t.binding(panel.detail) }}>{{ t.value(panel.detail) }}</small>
       </div>
       {% endcall %}{% endfor %}
     </div>
+  </div>
+</section>
+<section class="ui-section ui-landing-section ui-container ui-container--wide ui-landing-methodology" id="methodology" data-ui-section aria-labelledby="landing-methodology-title">
+  {{ e.section_heading(c['methodology.title'],c['methodology.description'],'landing-methodology-title',section_motion=true) }}
+  <div class="ui-methodology__track" data-landing-methodology>
+    <svg class="ui-methodology__path" aria-hidden="true"><path data-methodology-base/><path data-methodology-fill/><circle data-methodology-dot r="5"/></svg>
+    <ol class="ui-methodology__steps">
+      {% for index in range(1,7) %}{% set prefix = 'methodology.' ~ index ~ '.' %}
+      <li class="ui-methodology__step">
+        <span class="ui-methodology__label"><span aria-hidden="true">{{ '%02d'|format(index) }} / </span><span{{ t.binding(c[prefix+'label']) }}>{{ t.value(c[prefix+'label']) }}</span></span>
+        <h3{{ t.binding(c[prefix+'title']) }}>{{ t.value(c[prefix+'title']) }}</h3>
+        <p{{ t.binding(c[prefix+'body']) }}>{{ t.value(c[prefix+'body']) }}</p>
+      </li>
+      {% endfor %}
+    </ol>
   </div>
 </section>
 <section class="ui-landing-cta" id="cta" aria-labelledby="landing-cta-title" data-landing-cta data-ui-nav-neutral>
@@ -87,11 +100,10 @@
           {% for key,typ in [('name','text'),('email','email'),('subject','text'),('message','textarea')] %}{% set limit = landing.contact.limits[key] %}
           <div class="ui-landing-contact__field ui-field"{{ motion.section(order=loop.index0,trigger='once') }}><label for="landing-{{ key }}"{{ t.binding(c['contact.'+key]) }}>{{ t.value(c['contact.'+key]) }}</label><div class="ui-field__control ui-underline" data-ui-focus-within>{% if typ=='textarea' %}<textarea id="landing-{{ key }}" data-contact-field="{{ key }}" required maxlength="{{ limit }}" placeholder="{{ t.value(c['contact.'+key+'Ph']) }}"{{ t.binding(c['contact.'+key+'Ph'],'placeholder') }} aria-describedby="landing-{{ key }}-error" rows="4"></textarea>{% else %}<input id="landing-{{ key }}" data-contact-field="{{ key }}" type="{{ typ }}" required maxlength="{{ limit }}"{% if key in ['name','email'] %} autocomplete="{{ key }}"{% endif %} placeholder="{{ t.value(c['contact.'+key+'Ph']) }}"{{ t.binding(c['contact.'+key+'Ph'],'placeholder') }} aria-describedby="landing-{{ key }}-error">{% endif %}</div><span id="landing-{{ key }}-error" class="ui-landing-contact__error"></span></div>
           {% endfor %}
-          <div class="ui-landing-contact__verification" data-contact-verification hidden></div>
-          <div class="ui-landing-contact__send"{{ motion.section(order=4,trigger='once') }}>{{ b.send_action() }}</div>
+          <div class="ui-landing-contact__send"{{ motion.section(order=4,trigger='once') }}>{{ b.send_action(show_feedback=false) }}<div class="ui-landing-contact__verification" data-contact-verification hidden></div></div>
         </fieldset>
+        {% if landing.contact.ready %}<p class="ui-landing-contact__privacy"><span{{ t.binding(c['contact.privacyIntro']) }}>{{ t.value(c['contact.privacyIntro']) }}</span> {{ n.text_link(message('shared.footer.privacy'),privacy_href) }}.</p>{% endif %}
         <p data-landing-form-status role="status" aria-live="polite"></p>
-        {% if landing.contact.ready %}<p class="ui-landing-contact__privacy"><a href="{{ privacy_href }}"{{ t.binding(c['contact.privacy']) }}>{{ t.value(c['contact.privacy']) }}</a></p>{% endif %}
 
       </form>
     </div>

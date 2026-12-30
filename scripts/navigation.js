@@ -1,5 +1,5 @@
 /*
- * Responsibility: Manage header geometry and controls, menu disclosure, filter selection and active section navigation.
+ * Responsibility: Manage header geometry, visibility and controls, menu disclosure, filter selection and active section navigation.
  * Boundaries: Consume global asset and i18n services; no preference ownership.
  */
 
@@ -24,20 +24,15 @@
         player.resetSegments(true);
         player.goToAndStop(selected ? 44 : 0, true);
     }
-    function checkDuration() {
-        const value = getComputedStyle(document.documentElement).getPropertyValue('--ui-duration-link').trim();
-        return parseFloat(value) * (value.endsWith('ms') ? 1 : 1000) || 0;
-    }
     function animateCheck(item, selected, animate) {
         const host = checkHost(item);
         const player = host && UI.assets.get(host);
         if (!player) return false;
-        if (reduced.matches || !animate || !checkDuration() || !player.frameRate) {
+        const segment = selected ? [0, 44] : [85, 119];
+        if (reduced.matches || !animate || !UI.assets.setInteractiveSpeed(player, segment[1] - segment[0])) {
             snapCheck(player, selected);
             return false;
         }
-        const segment = selected ? [0, 44] : [85, 119];
-        player.setSpeed((segment[1] - segment[0]) / player.frameRate / (checkDuration() / 1000));
         player.playSegments(segment, true);
         return true;
     }
@@ -71,6 +66,47 @@
         el.open = false;
         if (restore) el.querySelector('summary').focus();
     }
+    function initHeaderVisibility(header, details) {
+        const position = () => Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+        const hideDistance = 24, showDistance = 12;
+        const hidden = 'data-ui-header-hidden';
+        let edge = position(), frame = 0;
+        function reveal() {
+            edge = position();
+            header.removeAttribute(hidden);
+        }
+        function update() {
+            frame = 0;
+            const y = position();
+            if (reduced.matches || details.open || header.querySelector(':focus-visible') || y <= header.offsetHeight) {
+                reveal();
+                return;
+            }
+            // Track the directional extreme, not individual scroll-event deltas.
+            // Small reversals around the same position must not toggle visibility.
+            if (header.hasAttribute(hidden)) {
+                edge = Math.max(edge, y);
+                if (edge - y >= showDistance) reveal();
+            } else {
+                edge = Math.min(edge, y);
+                if (y - edge >= hideDistance) {
+                    header.setAttribute(hidden, '');
+                    edge = y;
+                }
+            }
+        }
+        window.addEventListener('scroll', () => {
+            if (!frame) frame = requestAnimationFrame(update);
+        }, { passive: true });
+        window.addEventListener('resize', reveal, { passive: true });
+        window.addEventListener('pageshow', reveal);
+        header.addEventListener('focusin', reveal);
+        details.addEventListener('toggle', () => {
+            // A delayed close notification must not reset a newer scroll decision.
+            if (details.open) reveal();
+        });
+        reduced.addEventListener('change', reveal);
+    }
     function initHeader(header) {
         const details = header.querySelector('[data-ui-header-menu]');
         const controls = header.querySelector('.ui-header__controls');
@@ -87,9 +123,6 @@
             // Measure the closed shell with the panel out of flow.
             details.dataset.uiMenuMode = 'normal';
             const offset = header.offsetHeight;
-            const root = document.documentElement;
-            const value = `${offset}px`;
-            if (root.style.getPropertyValue('--ui-sticky-offset') !== value) root.style.setProperty('--ui-sticky-offset',value);
             if (!details.open) return;
             const available = Math.max(0, innerHeight - offset);
             if (panel.offsetHeight > available && innerWidth >= 540 && panel.querySelector('.ui-header__links')) {
@@ -125,19 +158,18 @@
             if (!player) return;
             const end = details.open ? openedFrame : 0;
             target = null;
-            if (!animate || reduced.matches || Math.abs(player.currentFrame-end)<1) {
+            if (!animate || reduced.matches || Math.abs(player.currentFrame-end)<1 || !UI.assets.setInteractiveSpeed(player, openedFrame)) {
                 player.goToAndStop(end,true);
                 return;
             }
             target = end;
             player.setDirection(end>player.currentFrame?1:-1);
-            player.setSpeed(1);
             player.play();
         }
         function configureAnimation() {
             target = null;
             if (!hasAnimation || reduced.matches) { UI.assets.unmount(host); return; }
-            UI.assets.mount(host,{id:'hamburger',variant:'theme',onReady:player=>{
+            UI.assets.mount(host,{id:'hamburger',onReady:player=>{
                 player.addEventListener('enterFrame',()=>{
                     if (target===null || UI.assets.get(host)!==player) return;
                     if ((target===openedFrame && player.currentFrame>=target) || (target===0 && player.currentFrame<=target)) {
@@ -161,6 +193,7 @@
         });
         reduced.addEventListener('change',configureAnimation);
         configureAnimation();
+        initHeaderVisibility(header, details);
     }
     function init() {
         document.querySelectorAll('[data-ui-header]').forEach(initHeader);
@@ -195,8 +228,9 @@
                 const result=select(group,multiple?(values.includes(value)?values.filter(v=>v!==value):[...values,value]):value);
                 if (group.matches(dropdown) && !multiple) {
                     clearTimeout(closeTimers.get(group));
+                    // Keep the existing brief single-select feedback window independent of full Lottie travel.
                     if (result?.animated) {
-                        closeTimers.set(group, setTimeout(() => closeDisclosure(group, true), checkDuration() + 10));
+                        closeTimers.set(group, setTimeout(() => closeDisclosure(group, true), 460));
                     } else closeDisclosure(group, true);
                 }
             } else if (target.matches('a') && target.closest(dropdown)) {
@@ -241,13 +275,11 @@
         let frame = 0, locked = null, timer = 0;
         const neutralAreas = [...document.querySelectorAll('[data-ui-footer], [data-ui-nav-neutral]')];
         const header = document.querySelector('[data-ui-header]');
-        const usableOffset = () => Math.min(innerHeight, Math.max(0, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ui-sticky-offset')) || 0));
         function visibleHeight(rect, offset) {
             return Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, offset));
         }
-        function neutralDominates(offset, rectangle) {
-            const usable = innerHeight - offset;
-            return usable > 0 && neutralAreas.some(area => visibleHeight(rectangle(area), offset) > usable / 2);
+        function neutralDominates(rectangle) {
+            return innerHeight > 0 && neutralAreas.some(area => visibleHeight(rectangle(area), 0) > innerHeight / 2);
         }
         function rectangles() {
             const measured = new Map();
@@ -275,10 +307,9 @@
         function update() {
             frame = 0;
             const bottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
-            const top = usableOffset();
             const neutralRectangle = rectangles();
-            const neutralActive = neutralDominates(top, neutralRectangle);
-            const transitionVisible = neutralAreas.some(area => area.hasAttribute('data-ui-nav-neutral') && visibleHeight(neutralRectangle(area), top) > 0);
+            const neutralActive = neutralDominates(neutralRectangle);
+            const transitionVisible = neutralAreas.some(area => area.hasAttribute('data-ui-nav-neutral') && visibleHeight(neutralRectangle(area), 0) > 0);
             for (const group of groups) {
                 // Keep measurements local to one group, before activate writes attributes.
                 const rectangle = rectangles();
@@ -287,9 +318,8 @@
                     const footer = neutralAreas.find(area => group.scrollRoot.contains(area) && visibleHeight(rectangle(area), viewport.top) > viewport.height / 2);
                     if (footer) { activate(group, null); continue; }
                     const match = locked && group.items.find(entry => entry.section === locked);
-                    const offset = parseFloat(getComputedStyle(group.items[0].section).scrollMarginTop) || 0;
                     const sorted = orderedItems(group.items, rectangle);
-                    activate(group, match || (sorted.filter(entry => entry.top <= viewport.top + offset + 2).at(-1) || sorted[0]).item);
+                    activate(group, match || (sorted.filter(entry => entry.top <= viewport.top + 2).at(-1) || sorted[0]).item);
                     continue;
                 }
                 if (neutralActive) { activate(group, null); continue; }
@@ -298,13 +328,12 @@
                     if (match) { activate(group, match); continue; }
                 }
                 if (transitionVisible) {
-                    const dominant = group.items.find(entry => visibleHeight(rectangle(entry.section), top) > (innerHeight - top) / 2);
+                    const dominant = group.items.find(entry => visibleHeight(rectangle(entry.section), 0) > innerHeight / 2);
                     activate(group, dominant || null); continue;
                 }
-                const offset = Math.max(group.root.closest('[data-ui-header]') ? top : 0, parseFloat(getComputedStyle(group.items[0].section).scrollMarginTop) || 0);
                 const sorted = orderedItems(group.items, rectangle);
                 const entry = bottom && document.documentElement.scrollHeight > innerHeight ? sorted.at(-1) :
-                    sorted.filter(entry => entry.top <= offset + 2).at(-1) || sorted[0];
+                    sorted.filter(entry => entry.top <= 2).at(-1) || sorted[0];
                 activate(group, entry.item);
             }
         }

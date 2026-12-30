@@ -53,6 +53,7 @@ def upgrade(source, ident, profile='plain'):
         for lang, name in [('en','Observations'),('pt-BR','Observações')]:
             path = project/'outputs/figures'/('pt-BR/line.json' if lang == 'pt-BR' else 'line.json')
             write_json(path, {'data':[{'type':'scatter','x':[1,2],'y':[2,3]}], 'layout':{'title':{'text':name},'paper_bgcolor':'rgba(0,0,0,0)','plot_bgcolor':'rgba(0,0,0,0)'}})
+            path.with_suffix('.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="340"/>')
         meta['report']['charts'].append({'id':'line-chart','path':'outputs/figures/line.json','label':prefix+'chart','fallback':prefix+'fallback'})
     elif profile == 'app':
         (project/'content/app.js').write_text(APP, encoding='utf-8')
@@ -91,7 +92,7 @@ class ReportContentTests(unittest.TestCase):
                  (('en', 'Example <text>'), ('pt-BR', 'Exemplo <texto>'))}
         env = environment(local)
         message = env.globals['message']('content.fixture.text')
-        report = dict(collection_label=message, licenses=[], intro_title=message,
+        report = dict(primary_domain_label=message, licenses=[], intro_title=message,
                       intro_subtitle=None, description=message, technologies=[],
                       links={'notebooks': [{'href': '/notebook', 'label': 'Notebook'}], 'documentation': {'en': '/en', 'pt-BR': '/pt'}})
         hero = dict(category=message, licenses=[], title=message, subtitle=None,
@@ -185,8 +186,7 @@ class ReportContentTests(unittest.TestCase):
             metric_key = prefix+'metric.fixture_value'
             meta['report']['metrics'] = {metric_key: {'format':'number','decimals':0,'operation':'value',
                 'operands':[{'file':'outputs/table.csv','match':{'x':'1'},'column':'y'}]}}
-            meta['showcase']={'frames':[{'chart':'line-chart','caption':prefix+'chart'}],
-                              'metrics':[{'label':prefix+'chart','metric':metric_key}]}
+            meta['showcase']={'chart':'line-chart'}
             write_json(project/'project.json',meta)
         write_json(self.source/'config/registry.json',registry)
         self.plan['landing_content']=True
@@ -203,47 +203,66 @@ class ReportContentTests(unittest.TestCase):
         self.assertEqual(pages,6)
         html=(self.output/'index.html').read_text(encoding='utf-8')
         about = html.split('id="about"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('class="ui-marquee__mask" aria-hidden="true"', html)
+        self.assertIn('data-ui-marquee-link', html)
+        self.assertNotIn('marquee-contact-ring', html)
+        self.assertNotIn('content.landing.marquee.ring', html)
         self.assertIn('data-ui-disclosure-required', about)
         panels = re.findall(r'<details\b[^>]*>', about)
-        self.assertEqual(len(panels), len(read_json(ROOT / 'config/institutional.json')['about']))
+        records = read_json(ROOT / 'config/institutional.json')['about']
+        self.assertEqual(len(records), 4)
+        self.assertEqual(len(panels), len(records))
+        sections = re.findall(r'<details\b[^>]*>(.*?)</details>', about, re.S)
+        self.assertEqual(len(sections), len(records))
+        for index, (record, section) in enumerate(zip(records, sections)):
+            self.assertFalse({'title', 'detail'} & record.keys())
+            self.assertNotRegex(section, r'<(?:h3|small)\b')
+            self.assertEqual(section.count('class="ui-landing-about__credential"'), 0 if index else 2)
+            self.assertEqual(section.count('class="ui-landing-about__background"'), int(index > 0))
+            self.assertEqual(section.count('class="ui-landing-about__identifier"'), 1)
+            for field in (record['label'], record['eyebrow'], *record['body']):
+                self.assertEqual(set(field), {'en', 'pt-BR'})
+                self.assertTrue(all(value.strip() for value in field.values()))
+        kb = read_json(ROOT / 'config/brand.json')['knowledge_base']
+        self.assertIn(f'href="{kb}"', sections[-1])
         self.assertTrue(all('name="landing-about"' in tag for tag in panels))
         self.assertEqual([i for i, tag in enumerate(panels) if re.search(r'\sopen(?=[\s=>])', tag)], [0])
         for namespace in ('demo','second_example','third_example'):
             self.assertIn('content.'+namespace+'.chart',html)
-        self.assertEqual(html.count('data-ui-plotly-compact'),3)
+        self.assertEqual(html.count('data-ui-feature-figure'),3)
         orbit = html.split('class="ui-landing-hero__orbit"', 1)[1].split('</div>', 1)[0]
         self.assertIn('href="#selected-works"', orbit)
         for ident in ('demo','second_example','third_example'):
             self.assertIn('content.landing.project.'+ident+'.title', html)
         self.assertNotIn('content.landing.project.0.title', html)
         self.assertIn('class="ui-catalog__area" hidden', html)
-        for collection_id in ('selected', 'learning', 'independent'):
-            self.assertIn('content.landing.collection.' + collection_id + '.filter_label', html)
-        mounts = [html.index(f'id="selected-{index}-0"') for index in (2, 1, 0)]
+        self.assertNotIn('data-ui-filter="collection"', html)
+        self.assertNotIn('data-collection=', html)
+        mounts = [html.index(f'src="{route}/outputs/figures/line.svg"') for route in ('independent_experiments/third_example','selected_projects/second_example','learning_labs/demo')]
         self.assertEqual(mounts, sorted(mounts))
         card_start = html.index('id="all-projects"')
         cards = [html.index(f'href="{route}"', card_start) for route in ('learning_labs/demo/reports/index.html', 'selected_projects/second_example/reports/index.html', 'independent_experiments/third_example/reports/index.html')]
         self.assertEqual(cards, sorted(cards))
 
-        # Null feature order excludes projects without changing their collections.
+        # Null feature order excludes projects without removing them from the catalog.
         registry['projects'][0]['featured_order'] = None
         registry['projects'][1]['featured_order'] = None
         write_json(self.source/'config/registry.json', registry)
         mixed = self.root/'mixed'
         build(self.source, self.plan, mixed, complete_site=True)
         html = (mixed/'index.html').read_text(encoding='utf-8')
-        self.assertEqual(html.count('data-ui-plotly-compact'), 1)
-        self.assertIn('id="selected-2-0"', html)
-        self.assertNotIn('id="selected-0-0"', html)
-        self.assertNotIn('id="selected-1-0"', html)
-        for collection_id in ('selected', 'learning', 'independent'):
-            self.assertIn(f'data-collection="{collection_id}"', html)
+        self.assertEqual(html.count('data-ui-feature-figure'), 1)
+        self.assertIn('src="independent_experiments/third_example/outputs/figures/line.svg"', html)
+        self.assertNotIn('src="learning_labs/demo/outputs/figures/line.svg"', html)
+        self.assertNotIn('src="selected_projects/second_example/outputs/figures/line.svg"', html)
+        self.assertEqual(html.count('data-ui-project '), 3)
+        self.assertNotIn('data-collection=', html)
 
     def test_featured_project_requires_showcase(self):
         registry = read_json(self.source/'config/registry.json')
         registry['projects'][0]['featured_order'] = 1
         write_json(self.source/'config/registry.json', registry)
-        self.reject('Featured project requires v4 showcase metadata')
+        self.reject('Featured project requires v5 showcase metadata')
 
     def test_derived_plan_excludes_unpublished_projects(self):
         registry = read_json(self.source/'config/registry.json')
@@ -627,16 +646,13 @@ class ReportContentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Metric must reference a declared output source'):
             prepare(self.source, self.plan)
 
-    def test_unknown_showcase_metric(self):
-        self.meta['showcase'] = {'frames':[{'chart':'line-chart','caption':'content.demo.chart'}],
-            'metrics':[{'label':'content.demo.chart','metric':'content.demo.metric.absent'}]}
-        self.reject('Unknown declared metric')
+    def test_unknown_showcase_chart(self):
+        self.meta['showcase'] = {'chart':'absent'}
+        self.reject('Unknown declared showcase chart')
 
-    def test_reject_inline_showcase_metric(self):
-        self.meta['showcase'] = {'frames':[{'chart':'line-chart','caption':'content.demo.chart'}],
-            'metrics':[{'label':'content.demo.chart','format':'number','decimals':0,'operation':'value',
-            'operands':[{'file':'outputs/table.csv','match':{'x':'1'},'column':'y'}]}]}
-        self.reject('showcase metric')
+    def test_reject_inline_showcase_data(self):
+        self.meta['showcase'] = {'chart':'line-chart','extra':[]}
+        self.reject('showcase')
 
     def test_metric_translation_collision(self):
         self.meta['report']['metrics'] = {'content.demo.chart': {'format':'number','decimals':0,'operation':'value',

@@ -20,7 +20,7 @@
 
 ### Source evidence
 
-EP animation integration and adaptations: Eduardo Junior Pereira. The reported source of third-party animations is LottieFiles; Award and Search-to-X retain the verified useAnimations MIT source. Other individual source pages have not been verified. The canonical runtime registry is [config/ui.json](../config/ui.json); it declares 13 identities and 13 JSON files. Ten use runtime graphite, white and copper recolouring; Checkbox, Initials and Hamburger do not use theme recolouring.
+EP animation integration and adaptations: Eduardo Junior Pereira. The reported source of third-party animations is LottieFiles; Award and Search-to-X retain the verified useAnimations MIT source. Other individual source pages have not been verified. The canonical runtime registry is [config/ui.json](../config/ui.json); it declares 13 identities and 13 JSON files. Nine identities declare graphite/white/copper runtime variants; Checkbox and Initials can use explicit colour tokens. Search-to-X uses CSS currentColor without remounting. Hamburger retains a fixed three-colour palette (#C5BEB5, #C98D62, #ED8C7E) in both themes.
 
 <details>
 <summary><strong>Animation authorship and source evidence</strong></summary>
@@ -37,7 +37,7 @@ EP animation integration and adaptations: Eduardo Junior Pereira. The reported s
 | **[GitHub](../assets/animations/lottie_github_graphite.json)** (`github`) — Social navigation | LottieFiles — reported source; EP adaptation/integration. Individual license not verified; trademark rights separate. |
 | **[LinkedIn](../assets/animations/lottie_linkedin_graphite.json)** (`linkedin`) — Social navigation | LottieFiles — reported source; EP adaptation/integration. Individual license not verified; trademark rights separate. |
 | **[Discord](../assets/animations/lottie_discord_graphite.json)** (`discord`) — Social navigation | LottieFiles — reported source; EP adaptation/integration. Individual license not verified; trademark rights separate. |
-| **[Knowledge](../assets/animations/lottie_knowledge_graphite.json)** (`knowledge`) — Knowledge Base artwork in the library | LottieFiles — reported source; EP adaptation/integration. Individual source page and license not verified. |
+| **[Knowledge](../assets/animations/lottie_knowledge_graphite.json)** (`knowledge`) — Existing Knowledge Base artwork reused for the Methodology navigation link | LottieFiles — reported source; EP adaptation/integration. Individual source page and license not verified. |
 | **[Search-to-X](../assets/animations/lottie_search_to_x_graphite.json)** (`search_to_x`) — Search and disclosure controls | [useAnimations](https://github.com/useAnimations/react-useanimations/blob/f7af6f53f6f1a97486ad95756b281a34e9f7c670/icons/searchToX.json) — MIT; EP colour adaptation. The retained graphite file and former colour variants differ from upstream only in static RGB values; original motion credited to useAnimations. |
 | **[Hamburger](../assets/animations/lottie_hamburger_universal.json)** (`hamburger`) — Header menu | Ilya Gusinski (Ilya G.) — EP colour adaptation. See the [specific notice and original terms](../LICENSE.md#third-party-notices). |
 
@@ -51,7 +51,7 @@ EP animation integration and adaptations: Eduardo Junior Pereira. The reported s
 
 Lottie-web is an MIT-licensed runtime, not a license for the animation artwork. Do not infer artwork rights from an exporter or player. The two useAnimations assets preserve the upstream notice in [global third-party notices](../LICENSE.md#third-party-notices). The registry and consuming components define the JSON assets, timing, scale, geometry and colour.
 
-Animated icons and interactive state integration use [animated_icons.html](../components/web/animated_icons.html), [animated_icons.css](../styles/animated_icons.css) and [animated_icons.js](../scripts/animated_icons.js). The [presentation contract](presentation.md#english) documents shared loading.
+Animated icons and interactive state integration use [animated_icons.html](../components/web/animated_icons.html), [shell.css](../styles/shell.css) and [animated_icons.js](../scripts/animated_icons.js). The [presentation contract](presentation.md#english) documents shared loading.
 
 ---
 
@@ -77,7 +77,7 @@ Animated icons and interactive state integration use [animated_icons.html](../co
 
 ### Evidências das fontes
 
-Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem informada das animações de terceiros é LottieFiles; Award e Search-to-X conservam a fonte MIT comprovada de useAnimations. As demais páginas individuais de origem não foram verificadas. O registro canônico de execução é [config/ui.json](../config/ui.json); ele declara 13 identidades e 13 arquivos JSON. Dez usam recoloração grafite, branco e cobre em runtime; Checkbox, Initials e Hamburger não usam recoloração por tema.
+Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem informada das animações de terceiros é LottieFiles; Award e Search-to-X conservam a fonte MIT comprovada de useAnimations. As demais páginas individuais de origem não foram verificadas. O registro canônico de execução é [config/ui.json](../config/ui.json); ele declara 13 identidades e 13 arquivos JSON. Nove identidades declaram variantes grafite/branco/cobre em runtime; Checkbox e Initials podem usar tokens explícitos de cor. Search-to-X usa currentColor do CSS sem remontagem. Hamburger mantém uma paleta fixa de três cores (#C5BEB5, #C98D62, #ED8C7E) nos dois temas.
 
 <details>
 <summary><strong>Autoria das animações e evidências das fontes</strong></summary>
@@ -94,7 +94,7 @@ Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem i
 | **[GitHub](../assets/animations/lottie_github_graphite.json)** (`github`) — Navegação social | LottieFiles — origem informada; adaptação/integração EP. Licença individual não verificada; direitos de marca separados. |
 | **[LinkedIn](../assets/animations/lottie_linkedin_graphite.json)** (`linkedin`) — Navegação social | LottieFiles — origem informada; adaptação/integração EP. Licença individual não verificada; direitos de marca separados. |
 | **[Discord](../assets/animations/lottie_discord_graphite.json)** (`discord`) — Navegação social | LottieFiles — origem informada; adaptação/integração EP. Licença individual não verificada; direitos de marca separados. |
-| **[Knowledge](../assets/animations/lottie_knowledge_graphite.json)** (`knowledge`) — Arte da Knowledge Base na biblioteca | LottieFiles — origem informada; adaptação/integração EP. Página e licença individuais não verificadas. |
+| **[Knowledge](../assets/animations/lottie_knowledge_graphite.json)** (`knowledge`) — Arte existente da Knowledge Base reutilizada no link de navegação de Metodologia | LottieFiles — origem informada; adaptação/integração EP. Página e licença individuais não verificadas. |
 | **[Search-to-X](../assets/animations/lottie_search_to_x_graphite.json)** (`search_to_x`) — Controles de busca e expansão | [useAnimations](https://github.com/useAnimations/react-useanimations/blob/f7af6f53f6f1a97486ad95756b281a34e9f7c670/icons/searchToX.json) — MIT; adaptação cromática EP. O arquivo grafite preservado e as antigas variantes diferem da fonte original apenas nos valores RGB estáticos; a animação original é creditada a useAnimations. |
 | **[Hamburger](../assets/animations/lottie_hamburger_universal.json)** (`hamburger`) — Menu do cabeçalho | Ilya Gusinski (Ilya G.) — adaptação cromática EP. Consulte o [aviso específico e os termos originais](../LICENSE.md#third-party-notices-pt-br). |
 
@@ -108,4 +108,4 @@ Integração e adaptações de animação EP: Eduardo Junior Pereira. A origem i
 
 Lottie-web é um runtime sob licença MIT, não uma licença para as artes das animações. Não deduza os direitos sobre a arte a partir do exportador ou do player. Os dois recursos de useAnimations preservam o aviso da fonte original nos [avisos globais de terceiros](../LICENSE.md#third-party-notices-pt-br). O registro e os componentes consumidores definem os recursos JSON, temporização, escala, geometria e cor.
 
-A integração dos ícones animados e dos estados interativos utiliza [animated_icons.html](../components/web/animated_icons.html), [animated_icons.css](../styles/animated_icons.css) e [animated_icons.js](../scripts/animated_icons.js). O [contrato de apresentação](presentation.md#portugues) documenta o carregamento compartilhado.
+A integração dos ícones animados e dos estados interativos utiliza [animated_icons.html](../components/web/animated_icons.html), [shell.css](../styles/shell.css) e [animated_icons.js](../scripts/animated_icons.js). O [contrato de apresentação](presentation.md#portugues) documenta o carregamento compartilhado.

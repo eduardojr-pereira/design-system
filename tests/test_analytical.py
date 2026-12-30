@@ -22,13 +22,12 @@ FIXTURE='''{% import 'components/web/analytical.html' as a %}
 
 def markup():
     env=environment(LOCAL); m=env.globals['message']; metrics=[{'value':m('content.value'),'label':m('content.metric')},{'value':'0','label':'Zero'}]
-    project=dict(title='Example',description='Synthetic content',collection='selected',collection_label='Selected',areas=['test'],topics=[],badges=[],links=[],href='#analysis-fixture',frames=[],metrics=metrics)
+    project=dict(title='Example',description='Synthetic content',primary_domain_label='Analytics',areas=['test'],topics=[],badges=[],links=[],href='#analysis-fixture',figure=dict(paths={'en':PIXEL,'pt-BR':PIXEL},label=m('content.figure')))
     columns=[dict(label='Category',row_header=True)]+[dict(label=f'Column {i}',numeric=True) for i in range(8)]
     rows=[['<sample>']+['1234567890123']*8]
     html=env.from_string(FIXTURE).render(metrics=metrics,project=project,columns=columns,rows=rows,image={'src':PIXEL,'alt':m('content.figure')})
     validate_bindings(html,LOCAL)
     assert '&lt;sample&gt;' in html and '<sample>' not in html
-    assert 'ui-feature__metrics' not in html
     return html
 
 def rows(page, selector):
@@ -45,9 +44,8 @@ def rows(page, selector):
     }""")
 
 def check_geometry(page):
-    assert page.locator('.ui-metrics').count()==3
+    assert page.locator('.ui-metrics').count()==2
     assert page.locator('.ui-project-card.ui-surface').count()==1
-    assert page.locator('.ui-selected .ui-metrics--compact').count()==1
     for selector in ('.ui-editorial-grid .ui-surface','.ui-project-card'):
         assert page.locator(selector).first.evaluate('e=>getComputedStyle(e).padding')=='22px'
         assert page.locator(selector).first.evaluate('e=>getComputedStyle(e).borderRadius')=='16px'
@@ -89,7 +87,7 @@ if __name__=='__main__':
             p.wait_for_function('initial=>document.querySelector(".ui-table-scroll").scrollLeft>initial',arg=initial)
             assert p.evaluate('scrollX')==before
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-            print('PASS: responsive grids, contained wide-table overflow and compact Selected metrics',flush=True);p.close()
+            print('PASS: responsive grids, contained wide-table overflow and static Selected figure',flush=True);p.close()
             p=new_page(browser,viewport={'width':360,'height':740},java_script_enabled=False);load_page(p,html,local=LOCAL,scripts=False)
             assert p.locator('.ui-table caption').is_visible() and p.locator('.ui-metric').first.is_visible()
             print('PASS: native analytical content without JavaScript',flush=True);p.close()

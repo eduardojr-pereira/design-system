@@ -20,8 +20,7 @@ EXTRA = '''{% import 'components/web/navigation.html' as n %}{% import 'componen
 def fixture(page, theme='dark', scripts=True, lottie=False, suffix=''):
     env = environment(LOCAL); projects=deepcopy(PROJECTS); msg=env.globals['message']
     projects[0]['description']=msg('content.description')
-    projects[0]['frames'][0]['alt']=msg('content.alt')
-    projects[0]['frames'][0]['caption']=msg('content.caption')
+    projects[0]['figure']['label']=msg('content.alt')
     body=env.from_string(EXTRA+INTERACTIVE).render(projects=projects,areas=[{'value':'analytics','label':msg('content.area')},{'value':'python','label':'Python'}])
     load_page(page, body, theme, local=LOCAL, scripts=scripts,lottie=lottie,title='Portfolio test',title_key='content.title',css='section{margin:20px}#contact{height:1100px}',suffix=suffix)
 
@@ -34,9 +33,9 @@ def switches(page):
     page.locator('.ui-catalog__search [data-ui-search-toggle]').click()
     page.get_by_role('searchbox').fill('regression')
     assert page.locator('[data-ui-count]').inner_text()=='1 project'
-    page.locator('[data-ui-evidence-toggle]').click()
     page.get_by_role('button',name='Next project').click()
-    page.wait_for_timeout(750)
+    page.wait_for_function("document.querySelector('[data-ui-carousel-count]').textContent==='02 / 02'")
+    page.locator('[data-ui-marquee]').hover()
     page.get_by_role('button',name='Pause marquee').click()
     page.evaluate("UI.actions.setSendState(document.querySelector('[data-ui-send]'),'success',{confirmed:true})")
     page.evaluate("window.filterEvents=0; document.addEventListener('ui:filterchange',()=>filterEvents++); UI.i18n.set('pt-BR')")
@@ -49,19 +48,19 @@ def switches(page):
     assert page.get_by_role('searchbox').get_attribute('placeholder')=='Pesquise projetos, temas ou tecnologias…'
     assert page.locator('[data-ui-count]').inner_text()=='1 projeto'
     assert page.locator('[data-ui-carousel-count]').inner_text()=='02 / 02'
-    assert page.locator('[data-ui-evidence-toggle]').get_attribute('aria-label')=='Reproduzir resultados'
     assert page.locator('[data-ui-send]').get_attribute('data-state')=='success'
     assert page.locator('[data-ui-send] [role=status]').inner_text()=='Entraremos em contato em breve.'
     assert page.locator('[data-ui-ring-label]').text_content().startswith('EXPLORE MEU TRABALHO')
-    assert page.locator('[data-ui-frame]').first.get_attribute('alt')=='Figura um'
+    assert page.locator('[data-figure-locale="pt-BR"]').first.get_attribute('alt')=='Figura um'
     assert page.get_by_role('button',name='Reproduzir faixa').is_visible()
+    assert page.get_by_role('link',name='Explore possibilidades de colaboração').is_visible()
     assert page.locator('.ui-marquee__track [data-i18n-text]').count()==1
     assert page.evaluate('filterEvents')==0
     page.get_by_role('searchbox').fill('xyz')
     assert page.locator('[data-ui-count]').inner_text()=='0 projetos'
     page.evaluate("UI.theme.set('light')")
     assert page.locator('html').get_attribute('data-theme')=='light'
-    assert page.locator('[data-ui-frame]').first.get_attribute('src')==PROJECTS[0]['frames'][0]['src']
+    assert page.locator('[data-figure-locale="pt-BR"]').first.get_attribute('src')==PROJECTS[0]['figure']['paths']['pt-BR']
     assert page.evaluate("UI.assets.url('animations/lottie_checkbox_v1_orange.json')").endswith('/assets/animations/lottie_checkbox_v1_orange.json')
     assert page.evaluate("UI.i18n.format('shared.catalog.count',{count:1234})")=='1.234 projetos'
     assert page.evaluate("() => {try{UI.assets.url('../config/brand.json');return false}catch{return true}}")
