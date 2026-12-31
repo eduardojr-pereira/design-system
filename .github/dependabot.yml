@@ -1,5 +1,5 @@
-# Responsibility: Propose periodic updates to pinned GitHub Actions.
-# Boundaries: Review through pull requests; no automatic merge or scientific dependency changes.
+# Responsibility: Propose periodic updates to pinned GitHub Actions and Python dependencies.
+# Boundaries: Review through pull requests; no automatic merge or unreviewed dependency changes.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
@@ -7,3 +7,16 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 3
+  - package-ecosystem: "pip"
+    directories:
+      - "/"
+      - "/.github/validation"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 1
+    groups:
+      python-dependencies:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        group-by: dependency-name

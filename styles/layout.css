@@ -65,11 +65,6 @@
     margin-inline: 0;
 }
 
-.ui-container--full-bleed {
-    max-width: none;
-    padding-inline: 0;
-}
-
 .ui-editorial-grid {
     display: grid;
     grid-template-columns: repeat(var(--ui-grid-columns), minmax(0, 1fr));

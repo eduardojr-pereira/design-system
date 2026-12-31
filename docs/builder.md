@@ -121,6 +121,12 @@ Landing-only CSS and deferred scripts are declared in `config/ui.json` under `co
 
 ---
 
+### Document security policy
+
+The canonical base template emits one enforcing CSP meta before resource loads. The builder supplies declared chart consumers and validated contact configuration to presentation. Scripts are local except Turnstile on a ready Landing, which permits only the challenge origin for scripts/frames and the exact Worker origin for connections. Native form submission, objects, base changes and workers are blocked. Plotly style elements use hashes tied to the pinned runtime; only heatmap reports permit inline style attributes. Chart reports permit data images for rendering and blob images for native PNG export, exclusively in img-src. Executable inline scripts, eval, wildcard hosts and blob sources in every other directive are prohibited. Focused browser acceptance passed in CLA-IV R2 on all 12 pages, including native PNG export and synthetic contact with zero real transmissions. The accepted changes were applied locally under CLA-IV.04. Meta CSP cannot enforce frame-ancestors or Report-Only; provider acceptance and publication remain separate.
+
+---
+
 <a id="readme-top-pt-br"></a>
 
 <a id="portugues"></a>
@@ -243,3 +249,7 @@ A partir do Design System, execute `python -B tests/test_routing.py`, `python -B
 O builder compartilha um único registro validado, dicionário de traduções, identidade de marca, conteúdo institucional, catálogo de badges e manifesto de dependências de UI com a Landing e os relatórios durante a renderização/build. O cache de evidências limitado ao build lê traduções declaradas e entradas de gráficos uma vez. A Landing seleciona montagens compactas de gráficos dos metadados do projeto em vez de copiar imagens de evidências do consumidor. Os artefatos declarados dos relatórios são copiados uma vez nos caminhos declarados. As vinculações de tradução por página e projeto permanecem isoladas. A seleção de recursos é revalidada antes da cópia; não se introduz cache global mutável nem política específica de projeto. Auxiliares independentes mantêm sua validação e comportamento padrão de carregamento.
 
 CSS exclusivo da Landing e scripts deferidos são declarados em `config/ui.json` sob `conditional.landing`; o builder os resolve para a Landing institucional e o copiador de recursos valida o mesmo contrato. Metadados de tecnologias e licenças são compartilhados no contexto do build, sem cache global.
+
+### Política de segurança do documento
+
+O template base canônico emite uma meta CSP de imposição antes dos recursos. O builder fornece consumidores de gráficos declarados e a configuração validada de contato à apresentação. Scripts são locais, exceto Turnstile na Landing habilitada, que permite somente a origem do desafio para scripts/frames e a origem exata do Worker para conexões. Submissão nativa, objetos, alteração da base e workers são bloqueados. Elementos style do Plotly usam hashes vinculados ao runtime fixado; somente relatórios com mapas de calor permitem atributos style inline. Relatórios com gráficos permitem imagens data para renderização e blob para exportação PNG nativa, exclusivamente em img-src. Scripts executáveis inline, eval, hosts curingas e origens blob em qualquer outra diretiva são proibidos. O aceite dirigido em navegador passou na CLA-IV R2 nas 12 páginas, incluindo exportação PNG nativa e contato sintético com zero transmissões reais. As alterações aceitas foram aplicadas localmente conforme CLA-IV.04. Meta CSP não impõe frame-ancestors nem Report-Only; aceite do provedor e publicação permanecem separados.

@@ -47,7 +47,7 @@
       }
     },
     "assets/images/about_knowledge.webp": {
-      "sha256": "ada94602e058b142bb177bf8a8dde2c0666736d828f90b8b7a9e93991dbf6f26",
+      "sha256": "4910d18f58ac190e9171693b4e62da4675bdf2ac9a57f1a7f46d2126f9ddd236",
       "source_file": "04-knowledge-base-arvore(1).png",
       "rights_review": "pending",
       "source_note": "Declared AI-assisted production (Bing AI, own prompts; no third-party references declared) / Produção assistida por IA declarada (Bing AI, prompts próprios; sem referências de terceiros declaradas). Historical terms and rights not independently verified / Termos históricos e direitos não verificados independentemente.",
@@ -56,8 +56,10 @@
         "format": "WebP",
         "width": 1024,
         "height": 1024,
-        "lossless_encoding": true,
-        "resized": true
+        "lossless_encoding": false,
+        "resized": true,
+        "quality": 82,
+        "recompressed_from_sha256": "ada94602e058b142bb177bf8a8dde2c0666736d828f90b8b7a9e93991dbf6f26"
       }
     },
     "assets/images/contact_base.webp": {
@@ -106,7 +108,7 @@
       }
     },
     "assets/images/portrait.webp": {
-      "sha256": "b5faab6489e7da7f6d45685eec3a6fcb7495ea81a00863be9d60cf0de91b7fb2",
+      "sha256": "701663b664ba702db86416dab2c53e16ce27f729133631b67ab12ce0a672f5f2",
       "source_file": "ep_retrato_oculos(2).png",
       "rights_review": "pending",
       "previous_sha256": "ca6f1583b45272e20ff38f9605819d1ddaba0728fbcd896a4c46e41bae815809",
@@ -116,8 +118,10 @@
         "format": "WebP",
         "width": 1089,
         "height": 1445,
-        "lossless_encoding": true,
-        "resized": false
+        "lossless_encoding": false,
+        "resized": false,
+        "quality": 82,
+        "recompressed_from_sha256": "b5faab6489e7da7f6d45685eec3a6fcb7495ea81a00863be9d60cf0de91b7fb2"
       }
     },
     "assets/open_graph/og_bike_sharing.jpg": {
