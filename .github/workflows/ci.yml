@@ -26,7 +26,7 @@ jobs:
       PYTHONDONTWRITEBYTECODE: '1'
       TMPDIR: /tmp
       # Immutable Portfolio reference validated with this EP integration.
-      PORTFOLIO_COMMIT: '817ea40b5ee6e765b1bd0f12d3a88d3dd9b6c610'
+      PORTFOLIO_COMMIT: 'd42ae4b8671462c86955ab375141ba6b3443a2d6'
       DESIGN_SYSTEM_ROOT: ${{ github.workspace }}/brand
 
     steps:
