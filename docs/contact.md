@@ -18,7 +18,7 @@
 
 ### Architecture and responsibilities
 
-The public form remains disabled. Activation depends on the technical, contractual and legal controls described in this document.
+The public form is configured for release. Operational availability depends on the deployed backend and the applicable technical and data protection requirements.
 
 The static Landing uses the canonical contact controller. The browser obtains a challenge token from Turnstile and submits JSON to the Worker; Turnstile is not a message relay. The Worker verifies the token with Siteverify, validates input and signs an envelope for Apps Script. MailApp sends to a fixed recipient. The service has no separate message database.
 
@@ -100,7 +100,7 @@ The controller determines the portfolio purposes. Cloudflare handles Worker proc
 | Apps Script to Gmail / mailbox access | Verify Google consumer-account coverage, roles, locations, onward transfers and retention |
 | GitHub hosting and direct email | Separately review existing operations and applicable safeguards; a disabled form does not exempt them |
 
-Under ANPD Resolution 19/2024, direct international collection is distinct from a transfer between agents; applicable LGPD duties remain. For a regulated transfer, record its legal basis and an applicable art. 33 mechanism (e.g. adequacy within its scope or Brazilian standard clauses validly incorporated). Do not equate EU clauses, a privacy notice, or a provider's generic compliance statement with proof of Brazilian safeguards. Preserve dated account-specific contractual evidence privately; disclose required transfer information and rights mechanisms in the public notice. If relying on specific consent, it must satisfy the distinct requirements of art. 33 VIII and cannot be assumed from submitting the form. No blanket consent checkbox is introduced. If a valid mechanism cannot be established under free plans, leave the form disabled and reassess the architecture; do not pay or change providers without approval.
+Under ANPD Resolution 19/2024, direct international collection is distinct from a transfer between agents; applicable LGPD duties remain. For a regulated transfer, record its legal basis and an applicable art. 33 mechanism (e.g. adequacy within its scope or Brazilian standard clauses validly incorporated). Do not equate EU clauses, a privacy notice, or a provider's generic compliance statement with proof of Brazilian safeguards. Preserve dated account-specific contractual evidence privately; disclose required transfer information and rights mechanisms in the public notice. If relying on specific consent, it must satisfy the distinct requirements of art. 33 VIII and cannot be assumed from submitting the form. No blanket consent checkbox is introduced. If a valid mechanism cannot be established under free plans, reassess the lawful operation of the service; do not pay or change providers without approval.
 
 <a id="retention-rights-and-incidents-j06j08"></a>
 
@@ -116,7 +116,7 @@ On suspected incidents: contain promptly, disable public submissions and `CONTAC
 
 #### Account security and release conditions
 
-Confirm MFA on Google, Cloudflare and GitHub, recovery methods, active sessions, minimum permissions, no unnecessary mailbox forwarding or delegation, protected recovery codes and disabled unnecessary observability. Store evidence privately; never commit account screenshots, secrets, real messages or recovery codes. These checks are pending until verified by the account owner. Maintain both legal pages in `config/institutional.json`, retaining bilingual parity. Before public activation, adopt this procedure, resolve international transfers, verify accounts, update the public notice to reflect the enabled state and applicable guarantees, and obtain technical and legal acceptance. No legal certification is claimed; both release switches remain false until authorized.
+Confirm MFA on Google, Cloudflare and GitHub, recovery methods, active sessions, minimum permissions, no unnecessary mailbox forwarding or delegation, protected recovery codes and disabled unnecessary observability. Store evidence privately; never commit account screenshots, secrets, real messages or recovery codes. These checks are pending until verified by the account owner. Maintain both legal pages in `config/institutional.json`, retaining bilingual parity. Before public activation, adopt this procedure, resolve international transfers, verify accounts, update the public notice to reflect the enabled state and applicable guarantees, and obtain technical and legal acceptance. No legal certification is claimed; release switches are managed through controlled authorization.
 
 ---
 
@@ -170,7 +170,7 @@ Run the canonical suite with `python -B tests/support.py --contact-site PATH_TO_
 
 ### Arquitetura e responsabilidades
 
-O formulário público permanece desabilitado. A ativação depende dos controles técnicos, contratuais e jurídicos descritos neste documento.
+O formulário público está configurado para publicação. A disponibilidade operacional depende do backend implantado e dos requisitos técnicos e de proteção de dados aplicáveis.
 
 A Landing estática usa o controlador canônico de contato. O navegador obtém um token do Turnstile e envia JSON ao Worker; o Turnstile não encaminha mensagens. O Worker verifica o token com Siteverify, valida os dados e assina um envelope para o Apps Script. O MailApp envia a um destinatário fixo. Não existe banco separado de mensagens.
 
@@ -252,7 +252,7 @@ O responsável determina as finalidades do portfólio. A Cloudflare trata requis
 | Apps Script para Gmail / acesso à caixa postal | Verificar cobertura da conta pessoal Google, papéis, locais, transferências subsequentes e retenção |
 | Hospedagem GitHub e e-mail direto | Revisar separadamente as operações existentes e garantias aplicáveis; desabilitar o formulário não as isenta |
 
-Pela Resolução ANPD 19/2024, coleta internacional direta distingue-se de transferência entre agentes; permanecem os deveres aplicáveis da LGPD. Para transferência regulamentada, registrar a base legal e mecanismo aplicável do art. 33 (por exemplo, adequação dentro de seu escopo ou cláusulas-padrão brasileiras validamente incorporadas). Não equiparar cláusulas europeias, aviso de privacidade ou declaração genérica do fornecedor a comprovação de garantias brasileiras. Preservar evidências contratuais datadas das contas em ambiente privado; divulgar no aviso público informações exigidas sobre transferências e exercício de direitos. Se utilizado consentimento específico, cumprir os requisitos distintos do art. 33 VIII, sem presumir consentimento pelo envio do formulário. Não incluir checkbox genérico. Se não for possível estabelecer mecanismo válido nos planos gratuitos, manter formulário desabilitado e reavaliar arquitetura; não contratar ou trocar fornecedores sem aprovação.
+Pela Resolução ANPD 19/2024, coleta internacional direta distingue-se de transferência entre agentes; permanecem os deveres aplicáveis da LGPD. Para transferência regulamentada, registrar a base legal e mecanismo aplicável do art. 33 (por exemplo, adequação dentro de seu escopo ou cláusulas-padrão brasileiras validamente incorporadas). Não equiparar cláusulas europeias, aviso de privacidade ou declaração genérica do fornecedor a comprovação de garantias brasileiras. Preservar evidências contratuais datadas das contas em ambiente privado; divulgar no aviso público informações exigidas sobre transferências e exercício de direitos. Se utilizado consentimento específico, cumprir os requisitos distintos do art. 33 VIII, sem presumir consentimento pelo envio do formulário. Não incluir checkbox genérico. Se não for possível estabelecer mecanismo válido nos planos gratuitos, reavaliar a operação lícita do serviço; não contratar ou trocar fornecedores sem aprovação.
 
 <a id="retention-rights-and-incidents-j06j08-pt-br"></a>
 
@@ -268,7 +268,7 @@ Em suspeita de incidente: conter prontamente, desabilitar envios públicos e `CO
 
 #### Segurança das contas e condições de liberação
 
-Confirmar MFA em Google, Cloudflare e GitHub, meios de recuperação, sessões ativas, permissões mínimas, ausência de encaminhamentos ou delegações desnecessários na caixa postal, proteção dos códigos de recuperação e observabilidade desnecessária desabilitada. Guardar evidências privadamente; nunca versionar capturas de contas, segredos, mensagens reais ou códigos de recuperação. Verificações pendentes até comprovação pelo titular das contas. Manter ambas as páginas legais em `config/institutional.json`, preservando paridade bilíngue. Antes da ativação pública, adotar este procedimento, resolver transferências internacionais, verificar contas, atualizar aviso público para refletir estado habilitado e garantias aplicáveis, e obter aceite técnico e jurídico. Não se declara certificação jurídica; ambos os interruptores permanecem falsos até autorização.
+Confirmar MFA em Google, Cloudflare e GitHub, meios de recuperação, sessões ativas, permissões mínimas, ausência de encaminhamentos ou delegações desnecessários na caixa postal, proteção dos códigos de recuperação e observabilidade desnecessária desabilitada. Guardar evidências privadamente; nunca versionar capturas de contas, segredos, mensagens reais ou códigos de recuperação. Verificações pendentes até comprovação pelo titular das contas. Manter ambas as páginas legais em `config/institutional.json`, preservando paridade bilíngue. Antes da ativação pública, adotar este procedimento, resolver transferências internacionais, verificar contas, atualizar aviso público para refletir estado habilitado e garantias aplicáveis, e obter aceite técnico e jurídico. Não se declara certificação jurídica; os controles de liberação são gerenciados mediante autorização controlada.
 
 ---
 

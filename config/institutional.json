@@ -559,8 +559,8 @@
               "pt-BR": "Quando habilitado, o Worker processa e encaminha a mensagem ao Google Apps Script para envio por e-mail. A Cloudflare também trata sinais de verificação para suas próprias finalidades de detecção de bots, conforme seu adendo de privacidade do Turnstile. O Google trata comunicações e dados técnicos conforme seus termos aplicáveis. Os papéis dos fornecedores dependem da operação específica."
             },
             {
-              "en": "These operations may involve processing outside Brazil. Public form submission remains disabled until the applicable international transfer safeguards have been established for the actual services and accounts. The provider policies below do not, by themselves, establish a lawful transfer mechanism.",
-              "pt-BR": "Essas operações podem envolver tratamento fora do Brasil. O envio público pelo formulário permanece desabilitado até que sejam estabelecidas as garantias aplicáveis às transferências internacionais para os serviços e contas efetivamente utilizados. As políticas dos fornecedores abaixo não estabelecem, por si sós, um mecanismo de transferência válido."
+              "en": "These operations may involve processing outside Brazil. The contact form processes voluntarily submitted personal data for professional correspondence, subject to the applicable data protection requirements. The provider policies below do not, by themselves, establish a lawful transfer mechanism.",
+              "pt-BR": "Essas operações podem envolver tratamento fora do Brasil. O formulário de contato trata dados pessoais fornecidos voluntariamente para comunicação profissional, observados os requisitos aplicáveis de proteção de dados. As políticas dos fornecedores abaixo não estabelecem, por si sós, um mecanismo de transferência válido."
             }
           ]
         },
