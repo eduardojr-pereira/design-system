@@ -2,6 +2,7 @@
 Boundaries: No preference state, analytical execution, URL discovery, generic build orchestration or deployment.
 """
 from pathlib import Path
+from urllib.parse import urlsplit
 from validation import fields, localized, require
 from routing import relative_href, report_public_root
 from badge_catalog import active_entry
@@ -105,13 +106,22 @@ def landing_context(data, base, local, brand, report_routes, records, catalog, e
             require(panel['background'] in {'about_journey','about_approach','about_knowledge'},'Invalid About background')
             item['background']=media[panel['background']]
         if 'credentials' in panel:
-            require('background' not in panel and isinstance(panel['credentials'],list) and len(panel['credentials'])==2,'Invalid academic credentials')
+            require('background' not in panel and isinstance(panel['credentials'],list) and len(panel['credentials']) in (2,3),'Invalid background credentials')
             item['credentials']=[]
             for j,credential in enumerate(panel['credentials']):
-                fields(credential,{'eyebrow','degree','institution','year'},'Academic credential')
-                require(type(credential['year']) is int and 1900<=credential['year']<=2100,'Invalid credential year')
-                values={k:ref(f'{prefix}.credential.{j}.{k}',credential[k]) for k in ('eyebrow','degree','institution')}
-                values['year']=credential['year']
+                if j < 2:
+                    fields(credential,{'eyebrow','degree','institution','year'},'Academic credential')
+                    require(type(credential['year']) is int and 1900<=credential['year']<=2100,'Invalid credential year')
+                    values={k:ref(f'{prefix}.credential.{j}.{k}',credential[k]) for k in ('eyebrow','degree','institution')}
+                    values['year']=credential['year']
+                else:
+                    fields(credential,{'eyebrow','degree','href'},'Professional certification')
+                    href=credential['href']
+                    require(isinstance(href,str) and not any(c.isspace() or ord(c)<32 or ord(c)==127 for c in href) and '\\' not in href,'Invalid certification URL')
+                    target=urlsplit(href)
+                    require(target.scheme=='https' and target.hostname and target.username is None and target.password is None,'Invalid certification URL')
+                    values={k:ref(f'{prefix}.credential.{j}.{k}',credential[k]) for k in ('eyebrow','degree')}
+                    values['href']=href
                 item['credentials'].append(values)
         panels.append(item)
     # Vector paths are inert geometric data; not code. Serialize using shared safe helper.

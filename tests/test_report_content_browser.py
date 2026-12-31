@@ -330,6 +330,13 @@ def validate_about(site):
                             && s.fontFamily.includes('Manrope') && s.fontWeight==='600'
                             && s.writingMode===args[1];
                     }""",[expected,'horizontal-tb' if width<=760 else 'vertical-rl']), (width,theme,locale,expected)
+                certification=items.first.locator('.ui-landing-about__credential--certification')
+                assert certification.count()==1
+                link=certification.get_by_role('link',name='Microsoft Azure AI-900',exact=True)
+                assert link.count()==1 and link.is_visible()
+                assert link.get_attribute('href').startswith('https://www.certiport.com/')
+                assert certification.locator('p, strong').count()==0
+                assert certification.evaluate("e=>getComputedStyle(e).gridColumnStart==='1' && getComputedStyle(e).gridColumnEnd==='-1'")
                 credentials=items.first.locator('.ui-landing-about__credential p')
                 assert credentials.count()>0
                 assert credentials.evaluate_all("""els=>els.every(e=>{
