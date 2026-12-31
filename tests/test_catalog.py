@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from jsonschema import Draft202012Validator
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from catalog import load_projects, load_registry
 from test_builder import report_fixture
@@ -26,6 +27,15 @@ class CatalogTests(unittest.TestCase):
         self.metadata = report_fixture(self.root, self.path)
         self.metadata.update(topic_ids=['analytics'], notebooks=['analysis.ipynb'])
 
+    @staticmethod
+    def _validator(schema):
+        path = Path(__file__).resolve().parents[1] / 'schemas' / f'{schema}.schema.json'
+        return Draft202012Validator(json.loads(path.read_text()))
+
+    def _reset_report_fixture(self):
+        self.write()
+        self.metadata = report_fixture(self.root, self.path)
+
     def write(self):
         (self.root / 'config/registry.json').write_text(json.dumps(self.registry), encoding='utf-8')
         (self.project / 'project.json').write_text(json.dumps(self.metadata), encoding='utf-8')
@@ -36,8 +46,7 @@ class CatalogTests(unittest.TestCase):
             load_projects(self.root)
 
     def test_landing_card_editorial(self):
-        from jsonschema import Draft202012Validator
-        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/registry.schema.json').read_text()))
+        validator = self._validator('registry')
         entry = self.registry['projects'][0]
         card = {'title':{'en':'Card','pt-BR':'Card'},'subtitle':{'en':'One sentence','pt-BR':'Uma frase'}}
         entry['landing_card'] = card
@@ -57,8 +66,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_route_default_preserves_registry_plan_and_records(self):
         from builder import derive_plan
-        from jsonschema import Draft202012Validator
-        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/registry.schema.json').read_text()))
+        validator = self._validator('registry')
         self.write()
         original = load_registry(self.root)
         records = load_projects(self.root)
@@ -78,8 +86,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(load_projects(self.root)[0]['route'], entry['route'])
 
     def test_route_default_rejects_invalid_overrides(self):
-        from jsonschema import Draft202012Validator
-        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/registry.schema.json').read_text()))
+        validator = self._validator('registry')
         entry = self.registry['projects'][0]
         for value in (None, '', '../reports/index.html', 'shared/example/reports/index.html', 'example/report.html', 'https://example.com/reports/index.html'):
             with self.subTest(value=value):
@@ -103,12 +110,9 @@ class CatalogTests(unittest.TestCase):
         self.reject()
 
     def test_documentation_default_preserves_links(self):
-        from jsonschema import Draft202012Validator
         from routing import project_source_links
-        from test_builder import report_fixture
-        self.write()
-        self.metadata = report_fixture(self.root, self.path)
-        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
+        self._reset_report_fixture()
+        validator = self._validator('project')
         original = load_projects(self.root)[0]
         del self.metadata['documentation']
         self.write()
@@ -127,11 +131,8 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(project_source_links('https://example.com/repo', record)['documentation']['pt-BR'].endswith('/guide.pt-BR.md'))
 
     def test_documentation_default_rejects_invalid_paths(self):
-        from jsonschema import Draft202012Validator
-        from test_builder import report_fixture
-        self.write()
-        self.metadata = report_fixture(self.root, self.path)
-        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
+        self._reset_report_fixture()
+        validator = self._validator('project')
         for value in (None, {}, {'en': 'README.md'}, {'en': 'README.md', 'pt-BR': ''}, {'en': 'README.md', 'pt-BR': 'README.pt-BR.md', 'fr': 'README.md'}):
             with self.subTest(value=value):
                 self.metadata['documentation'] = value
@@ -148,12 +149,9 @@ class CatalogTests(unittest.TestCase):
         self.reject()
 
     def test_optional_project_fields_preserve_records_and_links(self):
-        from jsonschema import Draft202012Validator
         from routing import project_source_links
-        from test_builder import report_fixture
-        self.write()
-        self.metadata = report_fixture(self.root, self.path)
-        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
+        self._reset_report_fixture()
+        validator = self._validator('project')
         original = load_projects(self.root)[0]
         self.assertIsNone(original['subtitle'])
         self.assertEqual(original['notebooks'], [])
@@ -180,11 +178,8 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(project_source_links('https://example.com/repo', record)['notebooks'][0]['href'].endswith('/analysis.ipynb'))
 
     def test_optional_project_fields_preserve_strict_controls(self):
-        from jsonschema import Draft202012Validator
-        from test_builder import report_fixture
-        self.write()
-        self.metadata = report_fixture(self.root, self.path)
-        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
+        self._reset_report_fixture()
+        validator = self._validator('project')
         for field, value, structural in (
             ('subtitle', False, True), ('subtitle', '', True),
             ('subtitle', 'content.example.metadata.missing', False),
@@ -214,9 +209,8 @@ class CatalogTests(unittest.TestCase):
                 self.metadata[field] = value
 
     def test_plural_notebooks_preserve_order_and_reject_singular(self):
-        from jsonschema import Draft202012Validator
         from routing import project_source_links
-        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
+        validator = self._validator('project')
         nested = self.project / 'nested'
         nested.mkdir()
         (nested / 'second.ipynb').write_text('fixture', encoding='utf-8')
@@ -238,8 +232,7 @@ class CatalogTests(unittest.TestCase):
         self.reject()
 
     def test_legacy_project_schema_rejected(self):
-        from jsonschema import Draft202012Validator
-        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/project.schema.json').read_text()))
+        validator = self._validator('project')
         self.metadata = {'schema_version': 1, 'name': {'en':'Title','pt-BR':'Título'},
             'description': {'en':'Description','pt-BR':'Descrição'}, 'topic_ids': ['analytics'],
             'technologies': ['python'], 'documentation': {'en':'README.md','pt-BR':'README.pt-BR.md'},
@@ -353,8 +346,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_reject_retired_collection_fields_and_registry_v3(self):
         from copy import deepcopy
-        from jsonschema import Draft202012Validator
-        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/registry.schema.json').read_text()))
+        validator = self._validator('registry')
         valid = deepcopy(self.registry)
         for kind in ('legacy_version', 'collections', 'collection_id'):
             self.registry = deepcopy(valid)
@@ -407,8 +399,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_registry_optional_metadata_preserves_records(self):
         from builder import derive_plan
-        from jsonschema import Draft202012Validator
-        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/registry.schema.json').read_text()))
+        validator = self._validator('registry')
         self.write()
         original = load_registry(self.root)
         records = load_projects(self.root)
@@ -426,8 +417,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIsNone(load_projects(self.root)[0]['featured_order'])
 
     def test_registry_optional_metadata_preserves_strict_controls(self):
-        from jsonschema import Draft202012Validator
-        validator = Draft202012Validator(json.loads((Path(__file__).resolve().parents[1] / 'schemas/registry.schema.json').read_text()))
+        validator = self._validator('registry')
         entry = self.registry['projects'][0]
         for field in ('featured_order', 'primary_domain_id', 'secondary_domain_ids'):
             del entry[field]

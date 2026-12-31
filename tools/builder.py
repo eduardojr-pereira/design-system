@@ -13,7 +13,7 @@ from institutional import institutional_cv_paths, legal_context
 from badge_catalog import load_catalog
 from project_evidence import ProjectEvidence
 from validation import fields, local_file, read_json, require
-from presentation import open_graph_metadata, DEPENDENCIES, dictionaries, environment, head_resources, validate_bindings, register_message
+from presentation import content_security_policy, open_graph_metadata, DEPENDENCIES, dictionaries, environment, head_resources, validate_bindings, register_message
 from routing import page_path, relative_href, resource_base, validate_links, validate_page_routes
 from resources import open_graph_image, _resource_paths, _copy_selected_resources, shell_images, PLOTLY_RUNTIME
 from report_content import prepare_report, prepare_report_sections, render_report
@@ -184,6 +184,9 @@ def _render(source, plan=None, *, complete_site=False, build_date=None):
         template = 'legal' if is_legal else 'base' if kind == 'plain' else kind
         html = env.get_template('templates/' + template + '.html').render(
             brand=brand, navigation=navigation, title_key=title_key, sections=sections, open_graph=social, build_year=build_year, **extra,
+            content_security_policy=content_security_policy(
+                charts=reports[route]['context']['charts'].values() if route in reports else (),
+                contact=landing['contact'] if kind == 'landing' and landing is not None else None),
             head=head_resources(base, local, messages=messages, asset_root=brand['asset_root'], landing=kind == 'landing' and landing is not None, legal=is_legal),
             **{key: base + path for key, path in shell_images(brand['asset_root']).items()},
             landing_href=relative_href(route, 'index.html'),

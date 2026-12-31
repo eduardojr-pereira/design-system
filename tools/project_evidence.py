@@ -99,7 +99,9 @@ class ProjectEvidence:
                          inert_json({'id': ident, **self.specs[path]}) + '</script>')
         return {'id': ident, 'label': message(item['label']),
                 'fallback': message(item['fallback']) if item['fallback'] is not None else None,
-                'payload': payload}
+                'payload': payload,
+                'trace_types': {trace.get('type', 'scatter') for figure in self.specs[path].values()
+                                for trace in figure['data']}}
 
     def operand(self, selector):
         require(isinstance(selector, dict), 'Invalid metric selector')

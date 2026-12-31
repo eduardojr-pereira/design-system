@@ -274,7 +274,7 @@ Technology and social names and logos identify technologies and contact channels
 #### Distributed dependencies and analytical palettes
 
 - Manrope, Inter, Source Serif 4 and IBM Plex Mono: [SIL OFL 1.1](#sil-ofl-1-1).
-- [Lottie-web MIT](#mit), pinned version 5.12.2.
+- [Lottie-web MIT](#mit), pinned version 5.12.2. Vendored runtime: `assets/vendor/lottie/lottie.min.js`. Runtime SHA-256: `a0757321f974527bda3cc2593bf56cc7ffe4578421249ced6ae49ffb1c529f90` (measured from the tracked file; upstream distribution equivalence not independently verified).
 - [Plotly.js and locale MIT](#mit): JS runtime 4.1.1 extracted byte-for-byte from pinned Plotly.py 7.1.0; tagged [upstream license](https://github.com/plotly/plotly.js/blob/v4.1.1/LICENSE). The original JS copyright header is preserved. Runtime SHA-256: `3b6e15d45dbb7fca5bd2094291e961ddc5472cd887009e6009a56dab668d721f`. The runtime is copied only by explicit selection; Portuguese locale remains shared.
 - Scientific Colour Maps 9.0.0, Fabio Crameri, [MIT notice](#scientific-colour-maps), [DOI](https://doi.org/10.5281/zenodo.24343380). Preserve credit and licence when distributing derived palettes.
 
@@ -452,7 +452,7 @@ Os nomes e logotipos tecnológicos e sociais são usados para identificação de
 #### Dependências distribuídas e paletas analíticas
 
 - Manrope, Inter, Source Serif 4 e IBM Plex Mono: [SIL OFL 1.1](#sil-ofl-1-1-pt-br).
-- Lottie-web: [MIT](#mit-pt-br), versão fixada 5.12.2.
+- Lottie-web: [MIT](#mit-pt-br), versão fixada 5.12.2. Runtime incorporado: `assets/vendor/lottie/lottie.min.js`. SHA-256 do runtime: `a0757321f974527bda3cc2593bf56cc7ffe4578421249ced6ae49ffb1c529f90` (calculado a partir do arquivo rastreado; equivalência com a distribuição de origem não verificada independentemente).
 - Plotly.js e locale: [MIT](#mit-pt-br); runtime JS 4.1.1 extraído byte a byte do Plotly.py 7.1.0 fixado; [licença na tag de origem](https://github.com/plotly/plotly.js/blob/v4.1.1/LICENSE). Cabeçalho original de copyright JS preservado. SHA-256 do runtime: `3b6e15d45dbb7fca5bd2094291e961ddc5472cd887009e6009a56dab668d721f`. Runtime copiado apenas por seleção explícita; locale português permanece compartilhado.
 - Scientific Colour Maps 9.0.0, Fabio Crameri: [aviso MIT](#scientific-colour-maps-pt-br), [DOI](https://doi.org/10.5281/zenodo.24343380). Preservar créditos e licença ao distribuir paletas derivadas.
 

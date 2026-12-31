@@ -4,6 +4,7 @@ Boundaries: No page composition, runtime preference, asset copying or component-
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 from html.parser import HTMLParser
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup, escape
@@ -154,3 +155,45 @@ def head_resources(resource_base, local=None, scripts=True, *, messages=None, as
     if scripts:
         tags.extend(Markup('<script defer src="{}"></script>').format(escape(base + name)) for name in DEPENDENCIES['defer_scripts'] + conditional['defer_scripts'] if name not in omitted)
     return Markup('\n').join(tags)
+
+
+# Plotly 4.1.1 creates an empty stylesheet before CSSOM insertRule and a
+# fixed MapLibre stylesheet. Hashes cover their exact initial text, not
+# arbitrary inline styles. Re-audit whenever the vendored runtime changes.
+PLOTLY_STYLE_HASHES = (
+    "'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='",
+    "'sha256-ji27qzEtxXZW+7dun6UwjHXJ18e6WAin1VvNtkzIE/o='",
+)
+
+
+def content_security_policy(*, charts=(), contact=None):
+    """Build a document-specific CSP from canonical, validated consumers."""
+    self_source = "'self'"
+    none = "'none'"
+    script, connect, frame = [self_source], [self_source], [none]
+    style_elements = [self_source]
+    style_attributes = [none]
+    images = [self_source]
+    if charts:
+        style_elements.extend(PLOTLY_STYLE_HASHES)
+        # Heatmap rendering uses inline SVG styles and data images. The
+        # latter support rendering; SVG-to-PNG export reads a blob image.
+        if any('heatmap' in chart['trace_types'] for chart in charts):
+            style_attributes = ["'unsafe-inline'"]
+        images.extend(('data:', 'blob:'))
+    if contact and contact['ready']:
+        # institutional_data has already validated the HTTPS endpoint.
+        endpoint = urlsplit(contact['endpoint'])
+        challenge = 'https://challenges.cloudflare.com'
+        script.append(challenge)
+        frame = [challenge]
+        connect.append(f'{endpoint.scheme}://{endpoint.netloc}')
+    directives = {
+        'default-src': [none], 'script-src': script,
+        'style-src': [self_source], 'style-src-elem': style_elements,
+        'style-src-attr': style_attributes, 'img-src': images,
+        'font-src': [self_source], 'media-src': [self_source],
+        'connect-src': connect, 'frame-src': frame, 'worker-src': [none],
+        'object-src': [none], 'base-uri': [none], 'form-action': [none],
+    }
+    return '; '.join(' '.join((name, *sources)) for name, sources in directives.items())
