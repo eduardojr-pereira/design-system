@@ -60,12 +60,12 @@ def main():
                     page.locator('#line-chart[data-ui-plotly-ready]').wait_for(timeout=30000)
                     assert page.locator('#line-chart').evaluate('(n)=>Array.from(n.data[0].y)')==[2,3]
                     page.evaluate("UI.i18n.set('pt-BR'); UI.theme.set('light')")
-                    page.wait_for_function("document.querySelector('#line-chart').closest('[data-ui-plotly-container]').querySelector('h2,h3,h4,h5,h6').textContent.trim() === 'Observações'")
+                    page.wait_for_function("() => document.querySelector('#line-chart').closest('[data-ui-plotly-container]').querySelector('h2,h3,h4,h5,h6').textContent.trim() === 'Observações'")
                     assert page.locator('#line-chart').get_attribute('aria-label') == 'Observações'
                     assert not page.locator('#line-chart').evaluate("n=>n.layout.title?.text")
                     assert page.locator('html').evaluate("n=>n.hasAttribute('data-ui-smooth-scroll')")
                     assert page.locator('#line-chart').evaluate("n=>n.closest('[data-ui-plotly-container]').dataset.scrollTrigger==='repeat'&&!n.hasAttribute('data-motion')")
-                    page.wait_for_function("document.documentElement.dataset.theme === 'light'")
+                    page.wait_for_function("() => document.documentElement.dataset.theme === 'light'")
                     assert page.locator('#line-chart').evaluate('(n)=>Array.from(n.data[0].y)')==[2,3]
                     assert page.locator('[data-ui-artifact-explorer]').count()==0
                     assert page.locator('a[download]').count()==1
@@ -81,7 +81,7 @@ def main():
                     assert page.locator('#play').inner_text()=='Jogar'
                     assert page.evaluate('typeof window.Plotly')=='undefined'
                     page.locator('#play').click()
-                    page.wait_for_function("document.querySelector('#result').textContent === 'fixture'")
+                    page.wait_for_function("() => document.querySelector('#result').textContent === 'fixture'")
                     page.evaluate("UI.i18n.set('en'); UI.theme.set('dark')")
                     assert page.locator('#play').inner_text()=='Play'
                     assert page.locator('#result').inner_text()=='fixture'
@@ -133,7 +133,7 @@ def assert_editorial_reentry(page):
     try:
         assert wrapper.get_attribute('data-scroll-trigger')=='repeat'
         page.emulate_media(reduced_motion='no-preference')
-        page.wait_for_function("document.documentElement.dataset.uiMotion==='active'",timeout=15000)
+        page.wait_for_function("() => document.documentElement.dataset.uiMotion==='active'",timeout=15000)
         record('motion_enabled')
         center()
         # The state alone can already be visible when motion resumes. Center()
@@ -157,7 +157,7 @@ def assert_editorial_reentry(page):
         page.wait_for_function("s=>[...document.querySelectorAll(s)].at(-1).dataset.uiMotionState==='visible'",arg=selector,timeout=15000)
         record('reentry_confirmed')
         page.emulate_media(reduced_motion='reduce')
-        page.wait_for_function("!document.documentElement.hasAttribute('data-ui-motion')",timeout=15000)
+        page.wait_for_function("() => !document.documentElement.hasAttribute('data-ui-motion')",timeout=15000)
         assert wrapper.evaluate("e=>getComputedStyle(e).opacity==='1'&&getComputedStyle(e).transform==='none'")
         record('reduced_motion_confirmed')
     except Exception:
@@ -435,7 +435,7 @@ def validate_cta(site):
                         seek(0)
                         assert cta.get_attribute('data-landing-revealed') is None
                         page.emulate_media(reduced_motion='reduce')
-                        page.wait_for_function("!document.querySelector('#cta').hasAttribute('data-landing-enhanced')")
+                        page.wait_for_function("() => !document.querySelector('#cta').hasAttribute('data-landing-enhanced')")
                         assert cta.locator('h2').evaluate('e=>e.getBoundingClientRect().width>1 && getComputedStyle(e).clipPath==="none"')
                         page.close()
                         print(f'PASS CTA {width}x{height} {theme} {locale}', flush=True)
