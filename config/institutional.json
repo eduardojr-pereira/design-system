@@ -303,6 +303,17 @@
             "pt-BR": "PUC Minas"
           },
           "year": 2022
+        },
+        {
+          "eyebrow": {
+            "en": "professional certification",
+            "pt-BR": "certificação profissional"
+          },
+          "degree": {
+            "en": "Microsoft Azure AI-900",
+            "pt-BR": "Microsoft Azure AI-900"
+          },
+          "href": "https://www.certiport.com/Portal/Pages/PrintTranscriptInfo.aspx?action=Cert&id=455&cvid=ZxqaJx6xp2iG9qYOEfMQGQ=="
         }
       ]
     },

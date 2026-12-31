@@ -133,6 +133,7 @@
 }
 .ui-landing-about__credentials { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ui-space-4); }
 .ui-landing-about__credential { min-width:0; display:flex; flex-direction:column; gap:var(--ui-space-2); overflow-wrap:anywhere; padding-block:var(--ui-space-3); min-height:8rem; align-items:center; justify-content:center; text-align:center; }
+.ui-landing-about__credential--certification { grid-column:1/-1; min-height:0; }
 .ui-landing-about__credential h4 { font-size:clamp(15px,1.5vw,22px); line-height:1.2; font-weight:var(--ui-weight-medium); margin:0; }
 .ui-landing-about__credential p { font-size:var(--ui-text-sm); line-height:var(--ui-line-small); }
 .ui-landing-about__credential p strong { font-family:var(--ui-font-mono); color:var(--ui-color-accent); font-weight:var(--ui-weight-regular); white-space:nowrap; }

@@ -47,8 +47,10 @@
         <div class="ui-landing-about__identifier"{{ t.binding(panel.eyebrow) }}>{{ t.value(panel.eyebrow) }}</div>
         <div class="ui-landing-about__paragraphs">{% for paragraph in panel.body %}<p{{ t.binding(paragraph) }}>{{ t.value(paragraph) }}</p>{% endfor %}</div>
         {% if panel.credentials %}<div class="ui-landing-about__credentials">
-          {% for credential in panel.credentials %}<div class="ui-landing-about__credential">
-            {{ e.eyebrow(credential.eyebrow) }}<h4{{ t.binding(credential.degree) }}>{{ t.value(credential.degree) }}</h4><p{{ t.binding(credential.institution) }}>{{ t.value(credential.institution) }}</p><p><span{{ t.binding(c['about.completed']) }}>{{ t.value(c['about.completed']) }}</span> <strong>{{ credential.year }}</strong></p>
+          {% for credential in panel.credentials %}<div class="ui-landing-about__credential{% if credential.href is defined %} ui-landing-about__credential--certification{% endif %}">
+            {{ e.eyebrow(credential.eyebrow) }}
+            {% if credential.href is defined %}<h4><a class="ui-link ui-link--accent ui-underline" href="{{ credential.href }}"{{ t.binding(credential.degree) }}>{{ t.value(credential.degree) }}</a></h4>
+            {% else %}<h4{{ t.binding(credential.degree) }}>{{ t.value(credential.degree) }}</h4><p{{ t.binding(credential.institution) }}>{{ t.value(credential.institution) }}</p><p><span{{ t.binding(c['about.completed']) }}>{{ t.value(c['about.completed']) }}</span> <strong>{{ credential.year }}</strong></p>{% endif %}
           </div>{% endfor %}
         </div>{% endif %}
         {% if panel.link %}{{ n.diagonal(panel.link,brand.knowledge_base) }}{% endif %}

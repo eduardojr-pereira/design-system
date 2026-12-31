@@ -2,6 +2,7 @@
 Boundaries: Synthetic data only; no real report migration, model execution, or deployment.
 """
 import re
+from html import escape
 import sys
 import unittest
 from pathlib import Path
@@ -218,6 +219,16 @@ class ReportContentTests(unittest.TestCase):
             self.assertFalse({'title', 'detail'} & record.keys())
             self.assertNotRegex(section, r'<(?:h3|small)\b')
             self.assertEqual(section.count('class="ui-landing-about__credential"'), 0 if index else 2)
+            self.assertEqual(section.count('ui-landing-about__credential--certification'), 0 if index else 1)
+            if not index:
+                certification = record['credentials'][2]
+                self.assertEqual(set(certification), {'eyebrow','degree','href'})
+                self.assertEqual(certification['eyebrow'], {'en':'professional certification','pt-BR':'certificação profissional'})
+                self.assertEqual(certification['degree'], dict.fromkeys(('en','pt-BR'),'Microsoft Azure AI-900'))
+                linked = section.split('ui-landing-about__credential--certification', 1)[1].split('</div>', 1)[0]
+                self.assertIn(f'href="{escape(certification["href"], quote=True)}"', linked)
+                self.assertIn('Microsoft Azure AI-900</a>', linked)
+                self.assertNotRegex(linked, r'<(?:p|strong)\b')
             self.assertEqual(section.count('class="ui-landing-about__background"'), int(index > 0))
             self.assertEqual(section.count('class="ui-landing-about__identifier"'), 1)
             for field in (record['label'], record['eyebrow'], *record['body']):
