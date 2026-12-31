@@ -73,7 +73,7 @@ python -B tools/builder.py --source "$PORTFOLIO_ROOT" \
   --output "$WORK/site" --complete-site
 ```
 
-To include the integrated Contact layout, run `python -B tests/support.py --contact-site "$WORK/site"`. Tests use the actual fonts, canonical components, pinned Lottie runtime and presentation services; see the [Contact guide](./contact.md#english) for mocks and their scope. The service remains disabled. Activation requires backend validation and publication acceptance. Technical checks do not replace visual and functional acceptance on GitHub Pages.
+To include the integrated Contact layout, run `python -B tests/support.py --contact-site "$WORK/site"`. Tests use the actual fonts, canonical components, pinned Lottie runtime and presentation services; see the [Contact guide](./contact.md#english) for mocks and their scope. Public service availability depends on the release configuration and deployed backend. Technical checks do not replace visual and functional acceptance on GitHub Pages.
 
 The integrated gate runs the following existing entry points, in accordance with the CI workflow:
 
@@ -175,7 +175,7 @@ python -B tools/builder.py --source "$PORTFOLIO_ROOT" \
   --output "$WORK/site" --complete-site
 ```
 
-Para incluir o layout integrado de Contact, execute `python -B tests/support.py --contact-site "$WORK/site"`. Os testes utilizam fontes reais, componentes canônicos, runtime Lottie fixado e serviços de apresentação; consulte o [guia de Contact](./contact.md#portugues) para os mocks e seu escopo. O serviço permanece desativado. Ativação exige validação do backend e aceite de publicação. Testes técnicos não substituem o aceite visual e funcional no GitHub Pages.
+Para incluir o layout integrado de Contact, execute `python -B tests/support.py --contact-site "$WORK/site"`. Os testes utilizam fontes reais, componentes canônicos, runtime Lottie fixado e serviços de apresentação; consulte o [guia de Contact](./contact.md#portugues) para os mocks e seu escopo. A disponibilidade pública do serviço depende da configuração de liberação e do backend implantado. Testes técnicos não substituem o aceite visual e funcional no GitHub Pages.
 
 O gate integrado executa os seguintes pontos de entrada existentes, conforme o workflow de CI:
 
