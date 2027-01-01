@@ -1,7 +1,7 @@
 # Build environment is the canonical root source; no duplicate build pins.
 -r ../../requirements.txt
 # Direct test and integration imports
-playwright==1.65.2
+playwright==1.66.1
 plotly==7.1.0
 jsonschema==4.26.0
 numpy==2.5.4
